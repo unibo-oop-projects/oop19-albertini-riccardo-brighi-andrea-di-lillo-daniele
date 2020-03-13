@@ -28,4 +28,6 @@ public final class UIController {
             " is running on Java ", System.getProperty("java.version"));
         lbl.setText(elements.stream().collect(Collectors.joining("")));
     }
+
+
 }
