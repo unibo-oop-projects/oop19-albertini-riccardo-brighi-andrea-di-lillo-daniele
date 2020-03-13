@@ -1,0 +1,90 @@
+package elements2D;
+
+public class Vector2DImpl implements Vector2D {
+
+    private final double xComponent;
+    private final double yComponent;
+
+    public Vector2DImpl(double xComponent, double yComponent) {
+        this.xComponent = xComponent;
+        this.yComponent = yComponent;
+
+    }
+
+    private void nullVectorCheck() throws IllegalStateException{
+        if(this.isNullVector()){
+            throw new IllegalStateException();
+        }
+    }
+
+    @Override
+    public double getXComponent() {
+        return this.xComponent;
+    }
+
+    @Override
+    public double getYComponent() {
+        return this.yComponent;
+    }
+
+    @Override
+    public double getRadiansAngle() throws IllegalStateException {
+        this.nullVectorCheck();
+        return Math.atan2(this.yComponent, this.xComponent);
+    }
+
+    @Override
+    public double getDegreesAngle() throws IllegalStateException {
+        return Math.toDegrees(this.getRadiansAngle());
+    }
+
+    @Override
+    public boolean isNullVector() {
+        return this.xComponent ==0 && this.yComponent ==0;
+    }
+
+    @Override
+    public double getModulus() {
+        return Math.sqrt(Math.pow(this.xComponent, 2) + Math.pow(this.yComponent, 2));
+    }
+
+    @Override
+    public Vector2D getNormalizedVector() throws ArithmeticException {
+        this.nullVectorCheck();
+        double modulus = this.getModulus();
+        return new Vector2DImpl(this.xComponent / modulus, this.yComponent / modulus);
+    }
+
+    @Override
+    public Vector2D scalarMultiplication(double scalar) {
+        return new Vector2DImpl(this.xComponent * scalar, this.yComponent * scalar);
+    }
+
+    @Override
+    public String toString() {
+        return "Vector2D ( x: " + this.xComponent + ", y :" + this.yComponent + " )";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Vector2DImpl)) return false;
+
+        Vector2DImpl vector2D = (Vector2DImpl) o;
+
+        if (Double.compare(vector2D.getXComponent(), this.xComponent) != 0) return false;
+        return Double.compare(vector2D.getYComponent(), this.yComponent) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        int result;
+        long temp;
+        temp = Double.doubleToLongBits(this.xComponent);
+        result = (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(this.yComponent);
+        result = 31 * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+}
