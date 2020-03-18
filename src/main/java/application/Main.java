@@ -14,19 +14,17 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final int SceneWidth = (int)(Screen.getPrimary().getBounds().getWidth() / 5);
-        final int SceneHeigth = (int)(Screen.getPrimary().getBounds().getHeight() / 2);
+        final int sceneWidth = (int)(Screen.getPrimary().getBounds().getWidth()*0.182291);
+        final int sceneHeight = (int)(Screen.getPrimary().getBounds().getHeight()*5/9);
+
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        final Scene scene = new Scene(root, SceneWidth, SceneHeigth);
+        final Scene scene = new Scene(root, sceneWidth, sceneHeight);
         // Stage configuration
         stage.setTitle("JavaFX - Complete Example");
         stage.setScene(scene);
-
         stage.setResizable(false);
         stage.show();
     }
-
-
 
     /**
      * 
