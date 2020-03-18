@@ -54,6 +54,20 @@
 								<Image url="@./../images/ball.png" />
 							</image>
 						</ImageView>
+						<HBox alignment="TOP_CENTER" prefWidth="220.0">
+							<children>
+								<ImageView fx:id="shop" onMouseClicked="#clickShop" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+									<image>
+										<Image url="@./../images/shop-button.png" />
+									</image>
+								</ImageView>
+								<ImageView fx:id="play" onMouseClicked="#clickPlay" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+									<image>
+										<Image url="@./../images/play-again.png" />
+									</image>
+								</ImageView>
+							</children>
+						</HBox>
 					</children>
 				</VBox>
 			</children>
