@@ -44,6 +44,16 @@
 								<Image url="@./../images/BBTAN-bot-start-menu.png" />
 							</image>
 						</ImageView>
+						<ImageView fx:id="logo" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+							<image>
+								<Image url="@./../images/BBTAN-logo.png" />
+							</image>
+						</ImageView>
+						<ImageView fx:id="ball" fitHeight="8.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
+							<image>
+								<Image url="@./../images/ball.png" />
+							</image>
+						</ImageView>
 					</children>
 				</VBox>
 			</children>
