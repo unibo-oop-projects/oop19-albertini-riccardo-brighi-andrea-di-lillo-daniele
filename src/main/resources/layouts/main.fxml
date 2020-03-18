@@ -48,6 +48,9 @@
 							<image>
 								<Image url="@./../images/BBTAN-logo.png" />
 							</image>
+							<VBox.margin>
+								<Insets fx:id="marginOverBall" bottom="30.0" top="30.0" />
+							</VBox.margin>
 						</ImageView>
 						<ImageView fx:id="ball" fitHeight="8.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
 							<image>
@@ -60,15 +63,24 @@
 									<image>
 										<Image url="@./../images/shop-button.png" />
 									</image>
+									<HBox.margin>
+										<Insets right="5" />
+									</HBox.margin>
 								</ImageView>
 								<ImageView fx:id="play" onMouseClicked="#clickPlay" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
 									<image>
 										<Image url="@./../images/play-again.png" />
 									</image>
+									<HBox.margin>
+										<Insets left="5" />
+									</HBox.margin>
 								</ImageView>
 							</children>
 						</HBox>
 					</children>
+					<padding>
+						<Insets bottom="25.0" top="10.0" />
+					</padding>
 				</VBox>
 			</children>
 		</VBox>
