@@ -3,6 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
 
 <BorderPane style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.UIController">
 	<top>
@@ -22,7 +23,22 @@
 		</VBox>
 	</top>
 	<center>
-
+		<VBox>
+			<children>
+				<VBox alignment="TOP_RIGHT">
+					<children>
+						<ImageView fx:id="help" onMouseClicked="#clickHelp"  fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+							<image>
+								<Image url="@./../images/help-button.png" />
+							</image>
+							<VBox.margin>
+								<Insets top="10.0" right="15" bottom="10"/>
+							</VBox.margin>
+						</ImageView>
+					</children>
+				</VBox>
+			</children>
+		</VBox>
 	</center>
 	<bottom>
 		<ImageView fx:id="footer_image">
