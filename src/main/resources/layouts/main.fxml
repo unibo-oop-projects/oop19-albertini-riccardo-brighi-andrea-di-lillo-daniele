@@ -37,6 +37,15 @@
 						</ImageView>
 					</children>
 				</VBox>
+				<VBox alignment="TOP_CENTER">
+					<children>
+						<ImageView fx:id="BBTAN_bot" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+							<image>
+								<Image url="@./../images/BBTAN-bot-start-menu.png" />
+							</image>
+						</ImageView>
+					</children>
+				</VBox>
 			</children>
 		</VBox>
 	</center>
