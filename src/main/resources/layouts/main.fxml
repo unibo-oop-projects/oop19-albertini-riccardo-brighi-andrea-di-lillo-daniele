@@ -22,11 +22,11 @@
 		</VBox>
 	</top>
 	<center>
-		<VBox>
+		<VBox fx:id="exchangeable_part">
 			<children>
 				<VBox alignment="TOP_RIGHT">
 					<children>
-						<ImageView fx:id="help" onMouseClicked="#clickHelp"  fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+						<ImageView fx:id="help" onMouseClicked="#clickHelp"  fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
 							<image>
 								<Image url="@./../images/help-button.png" />
 							</image>
