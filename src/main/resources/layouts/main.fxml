@@ -8,12 +8,12 @@
 	<top>
 		<VBox>
 			<children>
-				<ImageView fx:id="score">
+				<ImageView fx:id="score" preserveRatio="true">
 					<image>
 						<Image url="@./../images/bottomScore.png" />
 					</image>
 				</ImageView>
-				<ImageView fx:id="header_image">
+				<ImageView fx:id="header_image" preserveRatio="true">
 					<image>
 						<Image url="@./../images/bodyBackgroundTop.png" />
 					</image>
@@ -101,7 +101,7 @@
 		</VBox>
 	</center>
 	<bottom>
-		<ImageView fx:id="footer_image">
+		<ImageView fx:id="footer_image" preserveRatio="true">
 			<image>
 				<Image url="@./../images/bodyBackgroundBot.png" />
 			</image>
