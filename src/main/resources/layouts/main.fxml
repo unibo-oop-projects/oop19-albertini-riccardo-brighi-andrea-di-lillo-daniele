@@ -24,7 +24,7 @@
 	<center>
 		<VBox fx:id="exchangeable_part">
 			<children>
-				<HBox>
+				<HBox alignment="CENTER">
 					<children>
 						<VBox alignment="TOP_LEFT">
 							<children>
@@ -33,7 +33,7 @@
 										<Image url="@./../images/top-scores.png" />
 									</image>
 									<VBox.margin>
-										<Insets top="10.0" left="15" bottom="10"/>
+										<Insets top="10.0" left="15" right="220" bottom="10"/>
 									</VBox.margin>
 								</ImageView>
 							</children>
