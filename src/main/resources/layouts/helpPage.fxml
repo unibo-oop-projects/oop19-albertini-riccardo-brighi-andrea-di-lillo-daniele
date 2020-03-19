@@ -1,14 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="controllers.HelpController"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<BorderPane fx:id="rootPane" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.HelpController">
+    <center>
+        <VBox fx:id="exchangeable_part">
+            <children>
+                <VBox alignment="TOP_RIGHT" >
+                    <children>
+                        <ImageView fx:id="back_home" onMouseClicked="#backHome" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" >
+                            <image>
+                                <Image url="@./../images/home-button.png" />
+                            </image>
+                            <VBox.margin>
+                                <Insets top="10.0" right="15" bottom="15"/>
+                            </VBox.margin>
+                        </ImageView>
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER">
+                    <children>
+                        <ImageView fx:id="helper_image" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@./../images/instruction_BBTAN.jpg" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
