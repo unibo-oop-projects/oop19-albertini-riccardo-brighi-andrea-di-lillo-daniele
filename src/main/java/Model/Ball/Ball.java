@@ -48,6 +48,16 @@ public interface Ball {
 
     /**
      *
+     * @param newDirection the new direction of the ball
+     * @throws NullPointerException if @param newDirection is null
+     *
+     * change the direction of the ball
+     */
+
+    void setDirection(Vector2D newDirection) throws NullPointerException;
+
+    /**
+     *
      * @param timeInterval elapsed time interval
      *
      * move the ball to the next position based on current direction, speed and @param timeInterval
@@ -62,16 +72,17 @@ public interface Ball {
      *  move the ball to the next position based on current direction and @param distance
      */
 
-    void moveByDistance(int distance);
+    void moveByDistance(double distance);
 
     /**
      *
      * @param centerPoint the point of the ball's center when collides with other elements that influence is direction
      * @param newDirection the new direction of the ball
      * @throws IllegalArgumentException if @param centerPoint doesn't match with the current values
+     * @throws NullPointerException if @param newDirection or @param centerPoint is null
      *
      * update the ball position based on @param centerPoint and @param newDirection
      */
 
-    void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException;
+    void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException, NullPointerException;
 }
