@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding ="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BLKController">
+    <top>
+        <VBox>
+            <children>
+                <ImageView fx:id="score">
+                    <image>
+                        <Image url="@./../images/bottomScore.png" />
+                    </image>
+                </ImageView>
+                <ImageView fx:id="header_image">
+                    <image>
+                        <Image url="@./../images/bodyBackgroundTop.png" />
+                    </image>
+                </ImageView>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+
+        <GridPane fx:id="Grid" alignment="TOP_CENTER" snapToPixel="false" />
+
+    </center>
+
+    <bottom>
+        <ImageView fx:id="footer_image">
+            <image>
+                <Image url="@./../images/bodyBackgroundBot.png" />
+            </image>
+        </ImageView>
+    </bottom>
+
+</BorderPane>
