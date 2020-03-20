@@ -1,0 +1,9 @@
+@font-face {
+    src: url("../fonts/Square.ttf");
+}
+
+.scrollpane-text{
+    -fx-text-fill:#FFFFFF;
+    -fx-font-family: "SquareFont";
+    -fx-font-size:20px;
+}
