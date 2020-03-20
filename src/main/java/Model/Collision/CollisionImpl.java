@@ -12,14 +12,18 @@ public class CollisionImpl implements Collision {
     private Point2D topLeftField;
     private Point2D bottomRightField;
 
-    public CollisionImpl(Map<Pair<Integer, Integer>, Block> _blocks, Point2D _topLeftField, Point2D _bottomRightField){
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks, final Point2D _topLeftField, final Point2D _bottomRightField){
         blocks = _blocks;
         topLeftField = _topLeftField;
         bottomRightField = _bottomRightField;
     }
 
+    public void updateBlocks(final Map<Pair<Integer, Integer>, Block> _blocks){
+        blocks = _blocks;
+    }
+
     @Override
-    public Optional<CollisionDetected> checkCollision(Ball ball) {
+    public Optional<CollisionDetected> checkCollision(final Ball ball) {
         return Optional.empty();
     }
 }
