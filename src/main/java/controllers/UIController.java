@@ -22,6 +22,9 @@ import java.util.ResourceBundle;
 public final class UIController implements Initializable  {
 
     @FXML
+    private BorderPane container;
+
+    @FXML
     private VBox exchangeable_part;
 
     @FXML
@@ -65,7 +68,7 @@ public final class UIController implements Initializable  {
     public void clickPlay() throws IOException {
         System.out.println("PLAY!!!");
         BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
-        exchangeable_part.getChildren().setAll(pane.getCenter());
+        container.getChildren().setAll(pane);
         //reindirizza alla pagina del gioco
     }
 
