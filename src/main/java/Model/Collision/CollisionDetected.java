@@ -11,7 +11,7 @@ public class CollisionDetected {
     public Optional<Vector2D> newDirection;
     public Optional<Point2D> newCenterPosition;
 
-    public CollisionDetected(Optional<List<Block>> _blocks, Optional<Vector2D> _newDirection, Optional<Point2D> _newCenterPosition){
+    public CollisionDetected(final Optional<List<Block>> _blocks, final Optional<Vector2D> _newDirection, final Optional<Point2D> _newCenterPosition){
         blocks = _blocks;
         newDirection = _newDirection;
         newCenterPosition = _newCenterPosition;
