@@ -8,7 +8,24 @@ import java.util.Map;
 import java.util.Optional;
 
 public interface Collision {
+    /**
+     * @param ball the ball that i need to check
+     * @return CollisionDetected with different cases:
+     * <ul>
+     *     <li>Empty if there isn't any collision</li>
+     *     <li>If the collision is present there are 4 types of return CollisionDetected</li>
+     *     <ul>
+     *         <li>BONUS, list<block> contains the blocks and Vector2D and Point 2D are empty.</li>
+     *         <li>BLOCKS, list<block> contains the blocks, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
+     *         <li>BOTTOM BORDER, list<block> empty, Vector2D empty, Point 2D that contain the center of the ball where was the collision.</li>
+     *         <li>OTHER BORDERS, list<block> empty, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
+     *     </ul>
+     * </ul>
+     */
     Optional<CollisionDetected> checkCollision(final Ball ball);
 
+    /**
+     * @param _blocks all the current blocks on the field
+     */
     void updateBlocks(final Map<Pair<Integer, Integer>, Block> _blocks);
 }
