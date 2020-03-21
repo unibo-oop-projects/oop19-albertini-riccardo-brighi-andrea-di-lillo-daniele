@@ -1,13 +1,17 @@
 package elements2D;
 
+import java.math.BigDecimal;
+import java.math.MathContext;
+
 public class Vector2DImpl implements Vector2D {
 
-    private final double xComponent;
-    private final double yComponent;
+    private final BigDecimal xComponent;
+    private final BigDecimal yComponent;
 
     public Vector2DImpl(double xComponent, double yComponent) {
-        this.xComponent = xComponent;
-        this.yComponent = yComponent;
+        MathContext precision = new MathContext(6);
+        this.xComponent = new BigDecimal(xComponent, precision);
+        this.yComponent = new BigDecimal(yComponent, precision);
 
     }
 
@@ -19,18 +23,18 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public double getXComponent() {
-        return this.xComponent;
+        return this.xComponent.doubleValue();
     }
 
     @Override
     public double getYComponent() {
-        return this.yComponent;
+        return this.yComponent.doubleValue();
     }
 
     @Override
     public double getRadiansAngle() throws IllegalStateException {
         this.nullVectorCheck();
-        return Math.atan2(this.yComponent, this.xComponent);
+        return Math.atan2(this.getYComponent(), this.getXComponent());
     }
 
     @Override
@@ -40,24 +44,24 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public boolean isNullVector() {
-        return this.xComponent ==0 && this.yComponent ==0;
+        return this.getXComponent() ==0 && this.getYComponent() ==0;
     }
 
     @Override
     public double getModulus() {
-        return Math.sqrt(Math.pow(this.xComponent, 2) + Math.pow(this.yComponent, 2));
+        return Math.sqrt(Math.pow(this.getXComponent(), 2) + Math.pow(this.getYComponent(), 2));
     }
 
     @Override
     public Vector2D getNormalizedVector() throws ArithmeticException {
         this.nullVectorCheck();
         double modulus = this.getModulus();
-        return new Vector2DImpl(this.xComponent / modulus, this.yComponent / modulus);
+        return new Vector2DImpl(this.getXComponent() / modulus, this.getYComponent() / modulus);
     }
 
     @Override
     public Vector2D scalarMultiplication(double scalar) {
-        return new Vector2DImpl(this.xComponent * scalar, this.yComponent * scalar);
+        return new Vector2DImpl(this.getXComponent() * scalar, this.getYComponent() * scalar);
     }
 
     @Override
@@ -72,17 +76,17 @@ public class Vector2DImpl implements Vector2D {
 
         Vector2DImpl vector2D = (Vector2DImpl) o;
 
-        if (Double.compare(vector2D.getXComponent(), this.xComponent) != 0) return false;
-        return Double.compare(vector2D.getYComponent(), this.yComponent) == 0;
+        if (Double.compare(vector2D.getXComponent(), this.getXComponent()) != 0) return false;
+        return Double.compare(vector2D.getYComponent(), this.getYComponent()) == 0;
     }
 
     @Override
     public int hashCode() {
         int result;
         long temp;
-        temp = Double.doubleToLongBits(this.xComponent);
+        temp = Double.doubleToLongBits(this.getXComponent());
         result = (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.yComponent);
+        temp = Double.doubleToLongBits(this.getYComponent());
         result = 31 * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
