@@ -58,6 +58,13 @@ public interface Ball {
 
     /**
      *
+     * @return true if the ball is stationary, false otherwise
+     */
+
+    boolean isStationary();
+
+    /**
+     *
      * @param timeInterval elapsed time interval
      *
      * move the ball to the next position based on current direction, speed and @param timeInterval
