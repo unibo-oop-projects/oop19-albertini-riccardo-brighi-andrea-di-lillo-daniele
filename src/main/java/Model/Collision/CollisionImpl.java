@@ -4,6 +4,8 @@ import Model.Ball.Ball;
 import Model.Block.Block;
 import elements2D.Point2D;
 import javafx.util.Pair;
+
+import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Optional;
 
@@ -12,8 +14,7 @@ import java.util.Optional;
  */
 public class CollisionImpl implements Collision {
     private Map<Pair<Integer, Integer>, Block> blocks;
-    private Point2D topLeftField;
-    private Point2D bottomRightField;
+    private double top, left, bottom, right;
 
     /**
      * @param _blocks all the current blocks
@@ -24,8 +25,10 @@ public class CollisionImpl implements Collision {
      */
     public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks, final Point2D _topLeftField, final Point2D _bottomRightField){
         blocks = _blocks;
-        topLeftField = _topLeftField;
-        bottomRightField = _bottomRightField;
+        top = _topLeftField.getY();
+        left = _topLeftField.getX();
+        bottom = _bottomRightField.getY();
+        right = _bottomRightField.getX();
     }
 
     @Override
