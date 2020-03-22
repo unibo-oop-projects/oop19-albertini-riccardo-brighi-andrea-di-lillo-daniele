@@ -75,7 +75,8 @@ public final class UIController implements Initializable  {
     public void clickPlay() throws IOException {
         System.out.println("PLAY!!!");
         BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
-        container.getChildren().setAll(pane);
+        container.setTop(pane.getTop());
+        container.setCenter(pane.getCenter());
         //reindirizza alla pagina del gioco
     }
 
