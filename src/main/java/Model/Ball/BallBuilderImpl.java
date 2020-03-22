@@ -1,0 +1,142 @@
+package Model.Ball;
+
+import Utility.*;
+import elements2D.Point2D;
+import elements2D.Vector2D;
+import elements2D.Vector2DImpl;
+
+import java.util.Objects;
+
+public class BallBuilderImpl implements BallBuilder {
+
+    private double radius = 1;
+    private int damage = 1;
+    final private Source<Ball> movementUpdate = new SourceImpl<>();
+    final private Source<Ball> stopUpdate = new SourceImpl<>();
+    private Point2D startPosition;
+
+    @Override
+    public Ball build() {
+        return new Ball() {
+
+            private Counter speed = new CounterImpl(1);
+            private Point2D position = startPosition;
+            private Vector2D direction = new Vector2DImpl(0, 0);
+
+            @Override
+            public double getRadius() {
+                return radius;
+            }
+
+            @Override
+            public double getSpeed() {
+                return speed.getValue();
+            }
+
+            @Override
+            public void incrementSpeed() {
+                this.speed.increment();
+            }
+
+            @Override
+            public int getDamage() {
+                return damage;
+            }
+
+            @Override
+            public Point2D getPosition() {
+                return this.position;
+            }
+
+            @Override
+            public Vector2D getDirection() {
+                return this.direction;
+            }
+
+            @Override
+            public void setDirection(Vector2D newDirection) throws IllegalArgumentException {
+                if (Objects.isNull(newDirection)) {
+                    throw new IllegalArgumentException();
+                }
+                this.direction = newDirection;
+                if (this.direction.isNullVector()) {
+                    stopUpdate.notifyObservers(this);
+                } else {
+                    this.direction = this.direction.getNormalizedVector();
+                }
+            }
+
+            @Override
+            public boolean isStationary() {
+                return this.direction.isNullVector();
+            }
+
+            @Override
+            public void moveByTime(long timeInterval) {
+                this.moveByDistance(timeInterval * this.getSpeed());
+            }
+
+            @Override
+            public void moveByDistance(double distance) {
+                this.position = this.position.sum(this.direction.scalarMultiplication(distance));
+            }
+
+            @Override
+            public void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException {
+                if (Objects.isNull(centerPoint) || Objects.isNull(newDirection)) {
+                    throw new IllegalArgumentException();
+                }
+                Vector2D distance = centerPoint.subtraction(this.position);
+                if (!distance.getNormalizedVector().equals(this.direction)) {
+                    throw new IllegalArgumentException();
+                }
+                this.moveByDistance(distance.getModulus());
+            }
+        };
+    }
+
+    @Override
+    public BallBuilder setRadius(double radius) throws IllegalArgumentException {
+        if (radius <= 0) {
+            throw new IllegalArgumentException();
+        }
+        this.radius = radius;
+        return this;
+    }
+
+    @Override
+    public BallBuilder setDamage(int damage) throws IllegalArgumentException {
+        if (damage <= 0) {
+            throw new IllegalArgumentException();
+        }
+        this.damage = damage;
+        return this;
+    }
+
+    @Override
+    public BallBuilder setStartPosition(Point2D startPosition) throws IllegalArgumentException {
+        if (Objects.isNull(startPosition)) {
+            throw new IllegalArgumentException();
+        }
+        this.startPosition = startPosition;
+        return this;
+    }
+
+    @Override
+    public BallBuilder addMovementObserver(Observer<Ball> observer) throws IllegalArgumentException {
+        if (Objects.isNull(observer)) {
+            throw new IllegalArgumentException();
+        }
+        this.movementUpdate.addObserver(observer);
+        return this;
+    }
+
+    @Override
+    public BallBuilder addStopObserver(Observer<Ball> observer) {
+        if (Objects.isNull(observer)) {
+            throw new IllegalArgumentException();
+        }
+        this.stopUpdate.addObserver(observer);
+        return this;
+    }
+}
