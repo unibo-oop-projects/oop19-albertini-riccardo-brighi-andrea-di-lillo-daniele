@@ -11,7 +11,7 @@ public class TestUtility {
     RangeFactory factory=new RangeFactoryImpl();
 
     @Test
-    void TestRangeIterator(){
+    void testRangeIterator(){
 
         Iterator<Integer> range=factory.standardRange(2).iterator();
 
@@ -26,14 +26,14 @@ public class TestUtility {
     }
 
     @Test
-    void TestWrongRange(){
+    void testWrongRange(){
 
        assertThrows(IllegalArgumentException.class,()->factory.standardRangeFrom(2,0));
 
     }
 
     @Test
-    void TestCountFrom0(){
+    void testCountFrom0(){
         Counter counter=new CounterImpl();
         assertEquals(0,counter.getValue());
         for(int i:factory.standardRange(3)){
@@ -45,7 +45,7 @@ public class TestUtility {
     }
 
     @Test
-    void TestCountFromN(){
+    void testCountFromN(){
         Counter counter=new CounterImpl(3);
         assertEquals(3,counter.getValue());
         for(int i:factory.standardRange(3)){
