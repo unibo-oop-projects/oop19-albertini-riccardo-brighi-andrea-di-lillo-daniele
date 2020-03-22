@@ -32,12 +32,30 @@ public class LBController implements Initializable{
     @FXML
     public Pane MainPageContent;
 
+    int data = 0;
+
+    public LBController(){}
+    public LBController(int data){
+        this.data = data;
+    }
+
     @FXML
     public void onClick() throws IOException {
         System.out.println("CIAOOOOO");
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
-        MainPageContent.getChildren().setAll(pane);
+        if(data == 2) {
+            Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+            MainPageContent.getChildren().setAll(pane);
+        } else {
+            Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+            MainPageContent.getChildren().setAll(pane);
+        }
 
+
+    }
+
+    public void init(int data){
+        this.data = data;
+        System.out.println("Data="+this.data);
     }
 
 
@@ -55,6 +73,7 @@ public class LBController implements Initializable{
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        System.out.println("Data="+data);
         restartButton.setOnMouseEntered(eventHandlerOver);
         restartButton.setOnMouseExited(eventHandlerExit);
     }

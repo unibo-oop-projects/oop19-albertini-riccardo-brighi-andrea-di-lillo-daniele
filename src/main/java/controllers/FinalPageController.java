@@ -33,8 +33,16 @@ public class FinalPageController implements Initializable {
     public void clickHandler() throws IOException {
         System.out.println("CiAO");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
-        MainPageContent.getChildren().setAll(pane);
 
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("./../layouts/leaderboard.fxml"));
+        Pane pane1 = (Pane)loader.load();
+        LBController controller = loader.<LBController>getController();
+
+        System.out.println(controller);
+
+
+        MainPageContent.getChildren().setAll(pane1);//(Pane)loader.load() pane
+        controller.init(2);
     }
 
     @FXML
