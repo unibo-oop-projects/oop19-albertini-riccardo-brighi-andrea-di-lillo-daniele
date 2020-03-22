@@ -6,9 +6,33 @@ import javafx.scene.image.Image;
 
 public class Block extends Label {
 
-    final int BlockSize = 50;
-    float posx, posy;
-    int number;
+    private final int BlockSize = 50;
+    private float posx, posy;
+    private int number;
+
+    public float getPosx() {
+        return posx;
+    }
+
+    public void setPosx(float posx) {
+        this.posx = posx;
+    }
+
+    public float getPosy() {
+        return posy;
+    }
+
+    public void setPosy(float posy) {
+        this.posy = posy;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public void setNumber(int number) {
+        this.number = number;
+    }
 
     public void inizializeBlock(float x, float y, int number) {
         this.posx = x;

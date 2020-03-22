@@ -2,6 +2,7 @@ package controllers;
 
 import Model.Block.Block;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
@@ -28,55 +29,29 @@ public final class BLKController {
 
         Grid.setPadding(new Insets(0, 1, 1, 1));
 
-        Random rand = new Random();
+        this.createGrid(myBlock);
 
-        int n = rand.nextInt(100);
-
-        for(int x = 0; x <= 6; x++) {
-
-            ColumnConstraints cc = new ColumnConstraints(40, 100, 150);
-            Grid.getColumnConstraints().add(cc);
-            cc.setHgrow(Priority.ALWAYS);
-
-            for (int y = 0; y <= 6; y++) {
-                myBlock.put(addBlock(x, y, n), new Pair<>(x, y));
-            }
-            n = rand.nextInt(90)+10;
-        }
-
+        Block tmp = getNode(this.Grid, 3, 3);
     }
 
     private Block addBlock(int x, int y, int n) {
 
         final Block block = new Block();
-        //String imgBlock;
 
         block.inizializeBlock(x, y, n);
 
-        if(n<20){
-            block.setStyle("-fx-border-color: red; -fx-text-fill: red; -fx-font-size: 25px;");
-            //imgBlock = "images/bottone_rosso.png";
-        }
-        else if (n<40){
-            block.setStyle("-fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 25px;");
-            //imgBlock = "images/bottone_giallo.png";
-        }
-        else if (n<60){
-            block.setStyle("-fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 25px;");
-            //imgBlock = "images/bottone_blue.png";
-        }
-        else {
-            block.setStyle("-fx-border-color: green; -fx-text-fill: green; -fx-font-size: 25px;");
-            //imgBlock = "images/bottone_verde.png";
-        }
-
-        /*temp.setStyle("-fx-background-image: url('" + imgBlock + "'); " +
-                "-fx-background-repeat: stretch;" );*/
+        if(n<20){ block.setStyle("-fx-border-color: red; -fx-text-fill: red; -fx-font-size: 25px;"); }
+        else if (n<40){ block.setStyle("-fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 25px;"); }
+        else if (n<60){ block.setStyle("-fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 25px;"); }
+        else block.setStyle("-fx-border-color: green; -fx-text-fill: green; -fx-font-size: 25px;");
 
         block.setText(Integer.toString(n));
         block.setId(x+","+y);
+        /*Questo controllo ci permette di aggiungere la riga iniziale vuota*/ if(x == 0) block.setVisible(false);
         Grid.add(block, y, x, 1,  1);
 
+
+        /*Grid setup*/
         Grid.setFillWidth(block, true);
         block.setMaxWidth(Double.MAX_VALUE);
         block.setAlignment(Pos.CENTER);
@@ -84,4 +59,62 @@ public final class BLKController {
 
         return block;
     }
+
+    private void setBlockLine (int x, Map<Block, Pair<Integer,Integer>> map){
+    /*
+        //Random value of Block
+        Random rand = new Random();
+
+        //Value of the Block
+        int n = rand.nextInt(100);
+
+        for (int y = 0; y <= 7; y++) {
+
+            //Random value for create random Block on each line
+            int rndBlock = rand.nextInt(1000);
+
+            if(rndBlock%2 == 0) map.put(
+                    addBlock(x, y, n), new Pair<>(x, y));
+        }
+    */
+    }
+
+    private void createGrid(Map<Block, Pair<Integer,Integer>> map){
+
+        /*Random value of Block*/
+        Random rand = new Random();
+
+        /*Value of the Block*/
+        int n = rand.nextInt(100);
+
+        for(int x = 0; x <= 7; x++) {
+
+            /*Setup for each block*/
+            ColumnConstraints cc = new ColumnConstraints(40, 100, 150);
+            Grid.getColumnConstraints().add(cc);
+            cc.setHgrow(Priority.ALWAYS);
+
+            for (int y = 0; y <= 7; y++) {
+
+                /*Random value for create random Block on each line*/
+                int rndBlock = rand.nextInt(1000);
+
+                if(rndBlock%2 == 0) map.put(
+                        addBlock(x, y, n), new Pair<>(x, y));
+            }
+
+            n = rand.nextInt(90)+10;
+        }
+    }
+
+    // Method for finding Block in Gridpane
+    private Block getNode(GridPane gridPane, int col, int row) {
+        for (Node node : gridPane.getChildren()) {
+            if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
+                return (Block) node;
+            }
+        }
+        return null;
+    }
+
 }
