@@ -60,6 +60,7 @@ public class BallBuilderImpl implements BallBuilder {
                 }
                 this.direction = newDirection;
                 if (this.direction.isNullVector()) {
+                    this.speed.reset();
                     stopUpdate.notifyObservers(this);
                 } else {
                     this.direction = this.direction.getNormalizedVector();
