@@ -40,14 +40,14 @@
                                     <Image url="@../images/leaderboard.png" />
                                 </image>
                             </ImageView>
-                            <ScrollPane maxHeight="242.0" maxWidth="234.0" minHeight="80.0" minWidth="60.0" prefHeight="242.0" prefWidth="123.0" style="-fx-background-color: #500546;" vbarPolicy="NEVER">
+                            <ScrollPane maxHeight="299.0" maxWidth="304.0" minHeight="80.0" minWidth="60.0" prefHeight="299.0" prefWidth="304.0" style="-fx-background-color: #500546;" vbarPolicy="NEVER">
                                 <cursor>
                                     <Cursor fx:constant="S_RESIZE" />
                                 </cursor>
                                 <content>
                                     <VBox prefHeight="240.0" prefWidth="230.0">
                                         <children>
-                                            <BorderPane prefHeight="200.0" prefWidth="200.0">
+                                            <BorderPane minWidth="-Infinity" prefHeight="577.0" prefWidth="266.0">
                                                 <left>
                                                     <VBox>
                                                         <Label styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Label" BorderPane.alignment="TOP_LEFT">
