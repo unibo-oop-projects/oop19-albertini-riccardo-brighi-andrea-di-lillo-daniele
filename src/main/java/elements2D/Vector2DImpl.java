@@ -5,29 +5,30 @@ import java.math.MathContext;
 
 public class Vector2DImpl implements Vector2D {
 
-    private final double xComponent;
-    private final double yComponent;
+    private final BigDecimal xComponent;
+    private final BigDecimal yComponent;
 
     public Vector2DImpl(double xComponent, double yComponent) {
-        this.xComponent = xComponent;
-        this.yComponent = yComponent;
+        MathContext precision = new MathContext(8);
+        this.xComponent = new BigDecimal(xComponent, precision);
+        this.yComponent = new BigDecimal(yComponent, precision);
 
     }
 
-    private void nullVectorCheck() throws IllegalStateException {
-        if (this.isNullVector()) {
+    private void nullVectorCheck() throws IllegalStateException{
+        if(this.isNullVector()){
             throw new IllegalStateException();
         }
     }
 
     @Override
     public double getXComponent() {
-        return this.xComponent;
+        return this.xComponent.doubleValue();
     }
 
     @Override
     public double getYComponent() {
-        return this.yComponent;
+        return this.yComponent.doubleValue();
     }
 
     @Override
@@ -43,7 +44,7 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public boolean isNullVector() {
-        return this.getXComponent() == 0 && this.getYComponent() == 0;
+        return this.getXComponent() ==0 && this.getYComponent() ==0;
     }
 
     @Override
