@@ -30,7 +30,7 @@ public interface Ball {
      * @return damage inflicted by the ball to blocks
      */
 
-    double getDamage();
+    int getDamage();
 
     /**
      *
