@@ -49,12 +49,19 @@ public interface Ball {
     /**
      *
      * @param newDirection the new direction of the ball
-     * @throws NullPointerException if @param newDirection is null
+     * @throws IllegalArgumentException if @param newDirection is null
      *
      * change the direction of the ball
      */
 
-    void setDirection(Vector2D newDirection) throws NullPointerException;
+    void setDirection(Vector2D newDirection) throws IllegalArgumentException;
+
+    /**
+     *
+     * @return true if the ball is stationary, false otherwise
+     */
+
+    boolean isStationary();
 
     /**
      *
@@ -78,11 +85,10 @@ public interface Ball {
      *
      * @param centerPoint the point of the ball's center when collides with other elements that influence is direction
      * @param newDirection the new direction of the ball
-     * @throws IllegalArgumentException if @param centerPoint doesn't match with the current values
-     * @throws NullPointerException if @param newDirection or @param centerPoint is null
+     * @throws IllegalArgumentException if @param centerPoint doesn't match with the current values or is null
      *
      * update the ball position based on @param centerPoint and @param newDirection
      */
 
-    void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException, NullPointerException;
+    void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException;
 }
