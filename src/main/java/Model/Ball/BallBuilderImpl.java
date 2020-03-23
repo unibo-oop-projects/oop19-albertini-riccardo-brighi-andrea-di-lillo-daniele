@@ -23,7 +23,6 @@ public class BallBuilderImpl implements BallBuilder {
             private Counter speed = new CounterImpl(1);
             private Point2D position = startPosition;
             private Vector2D direction = new Vector2DImpl(0, 0);
-            @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
             private Optional<Point2D> destination = Optional.empty();
 
             @Override
