@@ -52,7 +52,10 @@ public class TestBall {
         final Vector2D direction = new Vector2DImpl(1, 1);
         Point2D position = new Point2DImpl(0, 0);
 
-        Ball ball = builder.setStartPosition(position).build();
+        Ball ball = builder.setStartPosition(position)
+                .addMovementObserver((source, arg) -> System.out.println("test"))
+                .addStopObserver((source, arg) -> System.out.println("stop"))
+                .build();
         ball.setDirection(direction);
 
         final double distance = 40;
@@ -61,6 +64,7 @@ public class TestBall {
             assertEquals(position.sum(ball.getDirection().scalarMultiplication(distance)), ball.getPosition());
             position = ball.getPosition();
         }
+        ball.setDirection(new Vector2DImpl(0, 0));
     }
 
     @Test
