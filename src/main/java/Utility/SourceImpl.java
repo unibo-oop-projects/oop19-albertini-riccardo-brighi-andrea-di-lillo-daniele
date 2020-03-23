@@ -13,7 +13,7 @@ public class SourceImpl<T> implements Source<T> {
     }
 
     @Override
-    public void addAllObservers(Set<Observer<? super T>> observers) throws NullPointerException {
+    public void addAllObservers(Set<? extends Observer<? super T>> observers) throws NullPointerException {
         this.observers.addAll(observers);
     }
 
@@ -23,7 +23,7 @@ public class SourceImpl<T> implements Source<T> {
     }
 
     @Override
-    public void removeAllObservers(Set<Observer<? super T>> observers) throws NullPointerException {
+    public void removeAllObservers(Set<? extends Observer<? super T>> observers) throws NullPointerException {
         this.observers.removeAll(observers);
     }
 
