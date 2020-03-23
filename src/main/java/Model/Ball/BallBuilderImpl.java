@@ -92,6 +92,7 @@ public class BallBuilderImpl implements BallBuilder {
                     }
                 }
                 this.position = this.position.sum(this.direction.scalarMultiplication(distance));
+                movementUpdate.notifyObservers(this);
             }
 
             @Override
