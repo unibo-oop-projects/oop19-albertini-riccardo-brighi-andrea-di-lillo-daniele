@@ -85,4 +85,10 @@ public interface Ball {
      */
 
     void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException;
+
+    /**
+     *
+     * @param destination the destination to reach
+     */
+    void setDestination(Point2D destination);
 }

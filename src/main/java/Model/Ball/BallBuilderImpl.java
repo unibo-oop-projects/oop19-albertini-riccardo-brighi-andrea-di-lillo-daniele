@@ -6,6 +6,7 @@ import elements2D.Vector2D;
 import elements2D.Vector2DImpl;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public class BallBuilderImpl implements BallBuilder {
 
@@ -22,6 +23,8 @@ public class BallBuilderImpl implements BallBuilder {
             private Counter speed = new CounterImpl(1);
             private Point2D position = startPosition;
             private Vector2D direction = new Vector2DImpl(0, 0);
+            @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+            private Optional<Point2D> destination = Optional.empty();
 
             @Override
             public double getRadius() {
@@ -79,6 +82,13 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public void moveByDistance(double distance) {
+                if(destination.isPresent()){
+                    Vector2D difference=destination.get().subtraction(this.position);
+                    if( difference.getNormalizedVector().equals(this.direction) && difference.getModulus()<distance){
+                        this.position = this.position.sum(difference);
+                        this.setDirection(new Vector2DImpl(0,0));
+                    }
+                }
                 this.position = this.position.sum(this.direction.scalarMultiplication(distance));
             }
 
@@ -94,6 +104,11 @@ public class BallBuilderImpl implements BallBuilder {
                 this.position = centerPoint;
                 this.setDirection(newDirection);
                 this.moveByDistance(distance.getModulus());
+            }
+
+            @Override
+            public void setDestination(Point2D destination) {
+                this.destination = Optional.of(destination);
             }
         };
     }
