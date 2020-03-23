@@ -16,5 +16,5 @@ public interface BallsControllerFactory {
      */
 
 
-    BallsController standardBallController(BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint);
+    BallsController standardBallsController(BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint);
 }
