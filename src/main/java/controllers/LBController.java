@@ -1,8 +1,8 @@
 package controllers;
 
 
-import ControllerDilo.PlayerImpl;
-import ControllerDilo.PlayersCollectionImpl;
+import Model.Player.PlayerImpl;
+import Model.Player.PlayersCollectionImpl;
 import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
