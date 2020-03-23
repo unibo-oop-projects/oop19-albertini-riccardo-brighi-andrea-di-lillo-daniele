@@ -18,6 +18,9 @@ public class BallBuilderImpl implements BallBuilder {
 
     @Override
     public Ball build() {
+        if (Objects.isNull(startPosition)) {
+            throw new IllegalStateException();
+        }
         return new Ball() {
 
             private Counter speed = new CounterImpl(1);
