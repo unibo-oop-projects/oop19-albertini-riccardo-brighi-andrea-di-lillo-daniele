@@ -14,7 +14,7 @@ import java.util.Set;
 
 public class BallsControllerFactoryImpl implements BallsControllerFactory {
     @Override
-    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint) {
+    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint, final Object lock) {
         if (Objects.isNull(builder) || Objects.isNull(endLaunch) || Objects.isNull(startPoint)) {
             throw new IllegalArgumentException();
         }
@@ -32,18 +32,20 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             {
                 builder.addStopObserver((source, arg) -> {
-                    if (endLaunchPoint.isEmpty()) {
-                        endLaunchPoint = Optional.of(arg.getPosition());
-                    } else {
-                        if (!arg.getPosition().equals(endLaunchPoint.get())) {
-                            arg.setDirection(endLaunchPoint.get().subtraction(arg.getPosition()));
-                            arg.setDestination(endLaunchPoint.get());
+                    synchronized (lock) {
+                        if (endLaunchPoint.isEmpty()) {
+                            endLaunchPoint = Optional.of(arg.getPosition());
+                        } else {
+                            if (!arg.getPosition().equals(endLaunchPoint.get())) {
+                                arg.setDirection(endLaunchPoint.get().subtraction(arg.getPosition()));
+                                arg.setDestination(endLaunchPoint.get());
+                            }
                         }
-                    }
-                    if (this.areBallsStationary()) {
-                        this.startLaunchPoint = endLaunchPoint;
-                        this.endLaunchPoint = Optional.empty();
-                        ballsStop.notifyObservers(this);
+                        if (this.areBallsStationary()) {
+                            this.startLaunchPoint = endLaunchPoint;
+                            this.endLaunchPoint = Optional.empty();
+                            ballsStop.notifyObservers(this);
+                        }
                     }
                 });
 
@@ -52,7 +54,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             private Thread ballsMovementThread = new Thread(() -> {
                 while (!this.pause || this.areBallsStationary()) {
-                    synchronized (balls) {
+                    synchronized (lock) {
                         balls.stream()
                                 .filter(i -> !i.isStationary())
                                 .forEach(i -> i.moveByTime(timeInterval));
@@ -76,7 +78,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                 new Thread(() -> {
                     boolean startThread = false;
                     for (final Ball ball : balls) {
-                        synchronized (balls) {
+                        synchronized (lock) {
                             ball.setDirection(startVector);
                         }
                         if (!startThread) {
@@ -93,7 +95,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             }
 
             private void addBallImpl() {
-                synchronized (balls) {
+                synchronized (lock) {
                     balls.add(builder
                             .setStartPosition(this.startLaunchPoint
                                     .orElseThrow(IllegalStateException::new))
@@ -123,14 +125,14 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             @Override
             public Set<Ball> getBalls() {
-                synchronized (balls) {
+                synchronized (lock) {
                     return Set.copyOf(balls);
                 }
             }
 
             @Override
             public boolean areBallsStationary() {
-                synchronized (balls) {
+                synchronized (lock) {
                     return balls.stream().allMatch(Ball::isStationary);
                 }
             }

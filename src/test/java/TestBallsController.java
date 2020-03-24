@@ -10,18 +10,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBallsController {
 
-    BallsControllerFactory factory = new BallsControllerFactoryImpl();
-    Point2D start = new Point2DImpl(0, 0);
+    private BallsControllerFactory factory = new BallsControllerFactoryImpl();
+    private Point2D start = new Point2DImpl(0, 0);
+    private final Integer lock = 0;
 
 
     @Test
     void TestFactory() throws InterruptedException {
         BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
-            arg.setDestination(new Point2DImpl(0,100));
+            arg.setDestination(new Point2DImpl(0, 100));
         });
-
-        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start);
+        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start, lock);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
@@ -30,7 +30,9 @@ public class TestBallsController {
         Thread.sleep(40);
         assertFalse(controller.areBallsStationary());
         Thread.sleep(60);
-        assertEquals(1,controller.getBalls().stream().filter(Ball::isStationary).count());
+        synchronized (lock) {
+            assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
+        }
         assertFalse(controller.areBallsStationary());
         Thread.sleep(40);
         assertTrue(controller.areBallsStationary());
