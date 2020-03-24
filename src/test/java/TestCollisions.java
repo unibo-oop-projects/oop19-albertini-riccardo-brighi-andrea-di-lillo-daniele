@@ -28,7 +28,8 @@ public class TestCollisions {
     @Test
     void testBottomCollision() {
         Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
-        Point2D position = new Point2DImpl(5, 5);
+        int x = 5;
+        Point2D position = new Point2DImpl(x, 5);
         Ball ball = builder.setStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, -1));
         //4
@@ -48,15 +49,15 @@ public class TestCollisions {
 
         ball.moveByDistance(1);
         //0
-        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(5,1)));
+        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(x,1)));
 
         ball.moveByDistance(2);
         //-1
-        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(5,1)));
+        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(x,1)));
 
         ball.moveByDistance(3);
         //-2
-        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(5,1)));
+        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(x,1)));
     }
 
     private Optional<CollisionDetected> bottomCollision(final Point2D newpos){

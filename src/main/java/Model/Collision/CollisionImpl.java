@@ -76,7 +76,7 @@ public class CollisionImpl implements Collision {
             correctPosition = relocateBall(ball);
             return this.collisionWithBorders(ball, correctPosition);
         }
-        
+
         //TODO  check block collision
 
         return Optional.empty();
