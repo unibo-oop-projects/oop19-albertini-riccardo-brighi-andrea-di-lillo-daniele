@@ -65,31 +65,46 @@ public class CollisionImpl implements Collision {
             return Optional.empty();
         }
 
+        Point2D correctPosition;
+
         //attualmente controllo solo se fuori dai bordi
         if(checkBallInField(ball)){
-            return Optional.empty();
+            correctPosition = ball.getPosition();
+        }
+        else{
+            //riposiziona
+            correctPosition = relocateBall(ball);
+
+            return this.collisionWithBorders(ball, correctPosition);
         }
 
-        //riposiziona pallina
-        Point2D correctPosition = relocateBall(ball);
-
-        if(ball.getPosition().getY() - ball.getRadius() <= bottom){
-            return this.collisionWithBottomBorder(ball);
-        }
-
-        if(ball.getPosition().getY() >= top || ball.getPosition().getX() <= left ||  ball.getPosition().getX() >= right){
-            return this.collisionWithBorders(ball);
-        }
-
-        //TODO
+        //TODO  check block collision
 
         return Optional.empty();
     }
 
     private boolean checkBallInField(final Ball ball){
+        if(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball))){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    private boolean checkBallOutYComponent(final Ball ball){
         double radius = ball.getRadius();
-        if(ball.getPosition().getY() - radius > bottom && ball.getPosition().getY() + radius < top &&
-                ball.getPosition().getX() - radius > left && ball.getPosition().getX() + radius > right){
+        if(ball.getPosition().getY() - radius < bottom && ball.getPosition().getY() + radius > top){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    private boolean checkBallOutXComponent(final Ball ball){
+        double radius = ball.getRadius();
+        if(ball.getPosition().getX() - radius < left && ball.getPosition().getX() + radius > right){
             return true;
         }
         else{
@@ -98,43 +113,65 @@ public class CollisionImpl implements Collision {
     }
 
     private Point2D relocateBall(final Ball ball){
-        return null;
+        Point2D pos = null;
+        //bottom top
+        if(checkBallOutYComponent(ball)){
+            if(ball.getPosition().getY() < bottom){
+                pos = changeXAxis(ball, bottom, bottom + ball.getRadius());
+            }
+            else{
+                pos = changeXAxis(ball, top, top - ball.getRadius());
+            }
+        }
+
+        //sx dx
+        if(checkBallOutXComponent(ball)){
+            if(ball.getPosition().getX() < left){
+                pos = changeYAxis(ball, left, left + ball.getRadius());
+            }
+            else{
+                pos = changeYAxis(ball, right, right - ball.getRadius());
+            }
+        }
+        return pos;
     }
 
-    private Optional<CollisionDetected> collisionWithBottomBorder(final Ball ball){
-        double newX = getCorrectPosition(bottom ,ball.getPosition().getY() , ball.getRadius(),
+    //calculate X axis and fix y
+    private Point2D changeXAxis(final Ball ball, final double pos, final double newY){
+        double newX = getCorrectPosition(pos ,ball.getPosition().getY() , ball.getRadius(),
                 ball.getDirection().getRadiansAngle(), ball.getPosition().getX(), ball.getDirection().getXComponent());
-        Point2D newPosition = new Point2DImpl(newX,bottom + ball.getRadius());
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newPosition)));
+        return new Point2DImpl(newX, newY);
     }
 
-    private Optional<CollisionDetected> collisionWithBorders(final Ball ball){
-        Vector2D newDirection;
-        Point2D newPosition;
-        if(ball.getPosition().getY() >= top){
-            newDirection = new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
+    //calculate y axis and fix x
+    private Point2D changeYAxis(final Ball ball, final double pos, final double newX){
+        double newY = getCorrectPosition(pos ,ball.getPosition().getX() , ball.getRadius(),
+                ball.getDirection().getRadiansAngle(), ball.getPosition().getY(), ball.getDirection().getYComponent());
+        return new Point2DImpl(newX, newY);
+    }
 
-            double newX = getCorrectPosition(top ,ball.getPosition().getY() , ball.getRadius(),
-                    ball.getDirection().getRadiansAngle(), ball.getPosition().getX(), ball.getDirection().getXComponent());
-            newPosition = new Point2DImpl(newX, top - ball.getRadius());
+    private Optional<CollisionDetected> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
+
+        //son da gestire le collisioni direttamente con gli spigoli
+
+        Vector2D newDirection;
+
+        if(relocatedPosition.getY() - ball.getRadius() == bottom){
+            return this.collisionWithBottomBorder(relocatedPosition);
+        }
+
+        if(relocatedPosition.getY() + ball.getRadius() == top){
+            newDirection = new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
         }
         else{
             newDirection = new Vector2DImpl(ball.getDirection().getXComponent() * -1, ball.getDirection().getYComponent());
-
-            if(ball.getPosition().getX() <= left) {
-                //sx
-                double newY = getCorrectPosition(left ,ball.getPosition().getX() , ball.getRadius(),
-                        ball.getDirection().getRadiansAngle(), ball.getPosition().getY(), ball.getDirection().getYComponent());
-                newPosition = new Point2DImpl(left + ball.getRadius(), newY);
-            }
-            else{
-                //dx
-                double newY = getCorrectPosition(right ,ball.getPosition().getX() , ball.getRadius(),
-                        ball.getDirection().getRadiansAngle(), ball.getPosition().getY(), ball.getDirection().getYComponent());
-                newPosition = new Point2DImpl(right - ball.getRadius(), newY);
-            }
         }
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newDirection), Optional.of(newPosition)));
+
+        return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newDirection), Optional.of(relocatedPosition)));
+    }
+
+    private Optional<CollisionDetected> collisionWithBottomBorder(final Point2D newPosition){
+        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newPosition)));
     }
 
     private double getCorrectPosition(final double from, final double to, final double radius, final double radiansAngle,
