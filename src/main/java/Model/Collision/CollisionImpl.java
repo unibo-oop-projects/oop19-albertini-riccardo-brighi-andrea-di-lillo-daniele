@@ -9,6 +9,7 @@ import elements2D.Vector2DImpl;
 import javafx.util.Pair;
 import java.util.Map;
 import java.util.Optional;
+
 import static java.lang.Math.tan;
 
 /**
@@ -19,6 +20,7 @@ public class CollisionImpl implements Collision {
     private double top, left, bottom, right;
 
     /**
+     *
      * @param _blocks all the current blocks
      * @param _topLeftField the current top left position of the field
      * @param _bottomRightField the current bottom right position of the field
@@ -63,6 +65,14 @@ public class CollisionImpl implements Collision {
             return Optional.empty();
         }
 
+        //attualmente controllo solo se fuori dai bordi
+        if(checkBallInField(ball)){
+            return Optional.empty();
+        }
+
+        //riposiziona pallina
+        Point2D correctPosition = relocateBall(ball);
+
         if(ball.getPosition().getY() - ball.getRadius() <= bottom){
             return this.collisionWithBottomBorder(ball);
         }
@@ -74,6 +84,21 @@ public class CollisionImpl implements Collision {
         //TODO
 
         return Optional.empty();
+    }
+
+    private boolean checkBallInField(final Ball ball){
+        double radius = ball.getRadius();
+        if(ball.getPosition().getY() - radius > bottom && ball.getPosition().getY() + radius < top &&
+                ball.getPosition().getX() - radius > left && ball.getPosition().getX() + radius > right){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    private Point2D relocateBall(final Ball ball){
+        return null;
     }
 
     private Optional<CollisionDetected> collisionWithBottomBorder(final Ball ball){
