@@ -13,6 +13,9 @@ import java.util.Optional;
 import java.util.Set;
 
 public class BallsControllerFactoryImpl implements BallsControllerFactory {
+
+    private LaunchFactory launchFactory = new LaunchFactoryImpl();
+
     @Override
     public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint, final Object lock) {
         if (Objects.isNull(builder) || Objects.isNull(endLaunch) || Objects.isNull(startPoint)) {
@@ -26,7 +29,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             private Optional<Point2D> startLaunchPoint = Optional.of(startPoint);
             private Optional<Point2D> endLaunchPoint = Optional.empty();
-            private boolean pause = false;
+            private volatile boolean pause = false;
             private final long timeInterval = 20;
             private final Set<Ball> balls = new HashSet<>();
 
@@ -68,6 +71,8 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             });
 
+            private Launch ballsLaunchThread = launchFactory.singleThreadBallLaunchWithInterval(balls, ballsMovementThread, timeInterval * 2, lock);
+
 
             @Override
             public void launchBalls(double x, double y) throws IllegalStateException {
@@ -75,23 +80,9 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                 if (!this.areBallsStationary()) {
                     throw new IllegalStateException();
                 }
-                new Thread(() -> {
-                    boolean startThread = false;
-                    for (final Ball ball : balls) {
-                        synchronized (lock) {
-                            ball.setDirection(startVector);
-                        }
-                        if (!startThread) {
-                            startThread = true;
-                            ballsMovementThread.start();
-                        }
-                        try {
-                            Thread.sleep(timeInterval * 2);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                }).start();
+                ballsLaunchThread.setVector(startVector);
+                ballsLaunchThread.launch();
+
             }
 
             private void addBallImpl() {
@@ -115,12 +106,14 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             @Override
             public void pause() {
                 this.pause = true;
+                ballsLaunchThread.pause();
             }
 
             @Override
             public void restart() {
                 this.pause = false;
                 ballsMovementThread.start();
+                ballsLaunchThread.restart();
             }
 
             @Override
@@ -136,6 +129,8 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                     return balls.stream().allMatch(Ball::isStationary);
                 }
             }
-        };
+        }
+
+                ;
     }
 }
