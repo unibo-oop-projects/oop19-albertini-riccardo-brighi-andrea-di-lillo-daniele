@@ -129,8 +129,6 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                     return balls.stream().allMatch(Ball::isStationary);
                 }
             }
-        }
-
-                ;
+        };
     }
 }
