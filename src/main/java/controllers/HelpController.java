@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * This is the controller for the help page
+ */
 public class HelpController {
 
     @FXML
