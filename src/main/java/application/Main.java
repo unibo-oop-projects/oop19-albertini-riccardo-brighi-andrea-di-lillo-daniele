@@ -1,11 +1,14 @@
 package application;
 
+import Utility.Log;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+
+import java.util.logging.Level;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -23,6 +26,9 @@ public final class Main extends Application {
         stage.setTitle("JavaFX - Complete Example");
         stage.setScene(scene);
         stage.setResizable(false);
+        /*Log.log("Inizia il gioco");
+        Log.log("test");
+        Log.log(Level.SEVERE, "ciao");*/
         stage.show();
     }
 
