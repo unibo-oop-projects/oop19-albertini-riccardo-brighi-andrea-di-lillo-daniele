@@ -106,13 +106,15 @@ public class BallBuilderImpl implements BallBuilder {
                 if (Objects.isNull(centerPoint) || Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
-                Vector2D distance = this.position.subtraction(centerPoint);
-                if (!distance.getNormalizedVector().equals(this.direction)) {
-                    throw new IllegalArgumentException();
+                if (!centerPoint.equals(this.position)) {
+                    Vector2D distance = this.position.subtraction(centerPoint);
+                    if (!distance.getNormalizedVector().equals(this.direction)) {
+                        throw new IllegalArgumentException();
+                    }
+                    this.position = centerPoint;
+                    this.setDirection(newDirection);
+                    this.moveByDistance(distance.getModulus());
                 }
-                this.position = centerPoint;
-                this.setDirection(newDirection);
-                this.moveByDistance(distance.getModulus());
             }
 
             @Override
