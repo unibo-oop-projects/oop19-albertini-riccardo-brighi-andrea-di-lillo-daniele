@@ -35,7 +35,7 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public double getSpeed() {
-                return speed.getValue();
+                return direction.isNullVector() ? 0 : speed.getValue();
             }
 
             @Override
