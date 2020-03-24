@@ -84,18 +84,18 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public void moveByDistance(double distance) {
-                if(destination.isPresent()){
-                    Vector2D difference=destination.get().subtraction(this.position);
-                    if(difference.getNormalizedVector().equals(this.direction) && difference.getModulus()<=distance){
+                if (destination.isPresent()) {
+                    Vector2D difference = destination.get().subtraction(this.position);
+                    if (difference.getNormalizedVector().equals(this.direction) && difference.getModulus() <= distance) {
                         this.move(difference);
-                        this.setDirection(new Vector2DImpl(0,0));
+                        this.setDirection(new Vector2DImpl(0, 0));
                     }
                 }
-               this.move(this.direction.scalarMultiplication(distance));
+                this.move(this.direction.scalarMultiplication(distance));
             }
 
-            private void move(Vector2D distance){
-                if(!distance.isNullVector()) {
+            private void move(Vector2D distance) {
+                if (!distance.isNullVector()) {
                     this.position = this.position.sum(distance);
                     movementUpdate.notifyObservers(this);
                 }
@@ -117,7 +117,11 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public void setDestination(Point2D destination) {
-                this.destination = Optional.of(destination);
+                if (this.position.equals(destination)) {
+                    this.setDirection(new Vector2DImpl(0, 0));
+                } else {
+                    this.destination = Optional.of(destination);
+                }
             }
         };
     }
