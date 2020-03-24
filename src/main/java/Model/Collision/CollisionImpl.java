@@ -9,7 +9,6 @@ import elements2D.Vector2DImpl;
 import javafx.util.Pair;
 import java.util.Map;
 import java.util.Optional;
-
 import static java.lang.Math.tan;
 
 /**
@@ -26,12 +25,30 @@ public class CollisionImpl implements Collision {
      *
      * Constructor of CollisionImpl
      */
-    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks, final Point2D _topLeftField, final Point2D _bottomRightField){
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks,
+                         final Point2D _topLeftField, final Point2D _bottomRightField){
         blocks = _blocks;
         top = _topLeftField.getY();
         left = _topLeftField.getX();
         bottom = _bottomRightField.getY();
         right = _bottomRightField.getX();
+    }
+
+    /**
+     *
+     * @param _blocks all the current blocks
+     * @param _top the current position of top of the filed
+     * @param _left the current position of left of the filed
+     * @param _bottom the current position of bottom of the filed
+     * @param _right the current position of right of the filed
+     */
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks,
+                         final double _top, final double _left, final double _bottom, final double _right){
+        blocks = _blocks;
+        top = _top;
+        left = _left;
+        bottom = _bottom;
+        right = _right;
     }
 
     @Override
