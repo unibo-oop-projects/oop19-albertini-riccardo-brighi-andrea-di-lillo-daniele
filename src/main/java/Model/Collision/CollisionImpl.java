@@ -83,52 +83,37 @@ public class CollisionImpl implements Collision {
     }
 
     private boolean checkBallInField(final Ball ball){
-        if(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball))){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball)));
     }
 
     private boolean checkBallOutYComponent(final Ball ball){
         double radius = ball.getRadius();
-        if(ball.getPosition().getY() - radius <= bottom || ball.getPosition().getY() + radius >= top){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return(ball.getPosition().getY() - radius <= bottom || ball.getPosition().getY() + radius >= top);
     }
 
     private boolean checkBallOutXComponent(final Ball ball){
         double radius = ball.getRadius();
-        if(ball.getPosition().getX() - radius <= left || ball.getPosition().getX() + radius >= right){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return (ball.getPosition().getX() - radius <= left || ball.getPosition().getX() + radius >= right);
     }
 
     private Point2D relocateBall(final Ball ball){
         Point2D pos = ball.getPosition();
         //bottom top
         if(checkBallOutYComponent(ball)){
-            if(ball.getPosition().getY() < bottom){
+            if(ball.getPosition().getY() - ball.getRadius() < bottom){
                 pos = changeXAxis(ball, bottom, bottom + ball.getRadius());
             }
-            else if(ball.getPosition().getY() > top){
+            else if(ball.getPosition().getY() + ball.getRadius() > top){
                 pos = changeXAxis(ball, top, top - ball.getRadius());
             }
         }
 
         //sx dx
         if(checkBallOutXComponent(ball)){
-            if(ball.getPosition().getX() < left){
+            if(ball.getPosition().getX() - ball.getRadius() < left){
                 pos = changeYAxis(ball, left, left + ball.getRadius());
             }
-            else if (ball.getPosition().getX() > right){
+            else if (ball.getPosition().getX() + ball.getRadius() > right){
                 pos = changeYAxis(ball, right, right - ball.getRadius());
             }
         }
@@ -176,7 +161,7 @@ public class CollisionImpl implements Collision {
     private double getCorrectPosition(final double from, final double to, final double radius, final double radiansAngle,
                                       final double currentPosition,  final double currentDirection){
         double x = getBadMovement(from, to, radius, radiansAngle);
-        return (currentDirection >= 0) ? currentPosition - x : currentPosition + x;
+        return (currentDirection >= 0) ? currentPosition + x : currentPosition - x;
     }
 
     private double getBadMovement(final double from, final double to, final double radius, final double radiansAngle){
@@ -184,7 +169,7 @@ public class CollisionImpl implements Collision {
     }
 
     private double getDistancePlusRadius(final double from, final double to, final double radius){
-        return (Math.abs(from - to) + radius);
+        return (Math.abs(from - to) - radius);
     }
 
     private Optional<CollisionDetected> collisionWithBlocks(final Ball ball){

@@ -50,18 +50,58 @@ public class TestCollisions {
         ball.moveByDistance(1);
         //0
         assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(x,1)));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), ball.getDirection());
 
         ball.moveByDistance(2);
         //-1
         assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(x,1)));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), ball.getDirection());
 
         ball.moveByDistance(3);
         //-2
         assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(x,1)));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), ball.getDirection());
     }
 
-    private Optional<CollisionDetected> bottomCollision(final Point2D newpos){
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newpos)));
+    private Optional<CollisionDetected> bottomCollision(final Point2D newPos){
+        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newPos)));
+    }
+
+    @Test
+    void testBottomCollisionNotVerticalDirection() {
+        Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
+        int x = 5;
+        Point2D position = new Point2DImpl(x, 5);
+        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        ball.setDirection(new Vector2DImpl(1, -1));
+        //4
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //3.7
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //2.6
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //1.9
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //1.2
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //0.5
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //-0.2
+        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(9,1)));
+        //this is correct and Brighi method take error!!!!
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), ball.getDirection());
     }
 
 }
