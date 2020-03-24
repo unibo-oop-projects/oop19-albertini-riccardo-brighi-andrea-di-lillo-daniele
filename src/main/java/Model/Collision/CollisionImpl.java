@@ -74,9 +74,10 @@ public class CollisionImpl implements Collision {
         else{
             //riposiziona
             correctPosition = relocateBall(ball);
-
             return this.collisionWithBorders(ball, correctPosition);
         }
+
+
 
         //TODO  check block collision
 
@@ -94,7 +95,7 @@ public class CollisionImpl implements Collision {
 
     private boolean checkBallOutYComponent(final Ball ball){
         double radius = ball.getRadius();
-        if(ball.getPosition().getY() - radius < bottom && ball.getPosition().getY() + radius > top){
+        if(ball.getPosition().getY() - radius <= bottom || ball.getPosition().getY() + radius >= top){
             return true;
         }
         else{
@@ -104,7 +105,7 @@ public class CollisionImpl implements Collision {
 
     private boolean checkBallOutXComponent(final Ball ball){
         double radius = ball.getRadius();
-        if(ball.getPosition().getX() - radius < left && ball.getPosition().getX() + radius > right){
+        if(ball.getPosition().getX() - radius <= left || ball.getPosition().getX() + radius >= right){
             return true;
         }
         else{
@@ -113,13 +114,13 @@ public class CollisionImpl implements Collision {
     }
 
     private Point2D relocateBall(final Ball ball){
-        Point2D pos = null;
+        Point2D pos = ball.getPosition();
         //bottom top
         if(checkBallOutYComponent(ball)){
             if(ball.getPosition().getY() < bottom){
                 pos = changeXAxis(ball, bottom, bottom + ball.getRadius());
             }
-            else{
+            else if(ball.getPosition().getY() > top){
                 pos = changeXAxis(ball, top, top - ball.getRadius());
             }
         }
@@ -129,7 +130,7 @@ public class CollisionImpl implements Collision {
             if(ball.getPosition().getX() < left){
                 pos = changeYAxis(ball, left, left + ball.getRadius());
             }
-            else{
+            else if (ball.getPosition().getX() > right){
                 pos = changeYAxis(ball, right, right - ball.getRadius());
             }
         }
