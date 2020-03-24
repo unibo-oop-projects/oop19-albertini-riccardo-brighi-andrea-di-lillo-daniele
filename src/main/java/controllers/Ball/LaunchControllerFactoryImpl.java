@@ -4,16 +4,16 @@ import Model.Ball.Ball;
 
 import java.util.Set;
 
-public class LaunchFactoryImpl implements LaunchFactory {
+public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     @Override
-    public Launch singleThreadBallLaunch(Set<Ball> balls, Thread thread, Object lock) {
+    public LaunchController singleThreadBallLaunch(Set<Ball> balls, Thread thread, Object lock) {
         final long timeInterval = 0;
         return this.singleThreadBallLaunchWithInterval(balls, thread, timeInterval, lock);
     }
 
     @Override
-    public Launch singleThreadBallLaunchWithInterval(Set<Ball> balls, Thread thread, long timeInterval, Object lock) {
-        return new AbstractLaunch() {
+    public LaunchController singleThreadBallLaunchWithInterval(Set<Ball> balls, Thread thread, long timeInterval, Object lock) {
+        return new LaunchControllerAbstract() {
 
             private boolean fistGone = false;
 

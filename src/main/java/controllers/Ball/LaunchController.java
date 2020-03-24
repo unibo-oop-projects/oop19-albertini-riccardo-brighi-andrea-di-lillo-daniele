@@ -2,7 +2,7 @@ package controllers.Ball;
 
 import elements2D.Vector2D;
 
-public interface Launch {
+public interface LaunchController {
 
     /**
      *

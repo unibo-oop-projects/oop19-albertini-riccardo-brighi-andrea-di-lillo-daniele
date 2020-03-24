@@ -4,7 +4,7 @@ import Model.Ball.Ball;
 
 import java.util.Set;
 
-public interface LaunchFactory {
+public interface LaunchControllerFactory {
 
     /**
      * @param balls        the set of ball to launch
@@ -13,7 +13,7 @@ public interface LaunchFactory {
      * @return a Launch based on the class Thread
      */
 
-    Launch singleThreadBallLaunch(Set<Ball> balls, Thread thread, Object lock);
+    LaunchController singleThreadBallLaunch(Set<Ball> balls, Thread thread, Object lock);
 
     /**
      * @param balls        the set of ball to launch
@@ -23,5 +23,5 @@ public interface LaunchFactory {
      * @return a Launch based on the class Thread
      */
 
-    Launch singleThreadBallLaunchWithInterval(Set<Ball> balls, Thread thread, long timeInterval, Object lock);
+    LaunchController singleThreadBallLaunchWithInterval(Set<Ball> balls, Thread thread, long timeInterval, Object lock);
 }

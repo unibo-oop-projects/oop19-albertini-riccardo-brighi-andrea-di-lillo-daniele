@@ -4,7 +4,7 @@ import elements2D.Vector2D;
 
 import java.util.Optional;
 
-public abstract class AbstractLaunch extends Thread implements Launch {
+public abstract class LaunchControllerAbstract extends Thread implements LaunchController {
     private Optional<Vector2D> direction = Optional.empty();
     private volatile boolean pause = false;
     private boolean isLaunchOver = true;
