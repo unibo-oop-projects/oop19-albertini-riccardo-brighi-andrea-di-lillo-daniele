@@ -161,7 +161,7 @@ public class CollisionImpl implements Collision {
     private double getCorrectPosition(final double from, final double to, final double radius, final double radiansAngle,
                                       final double currentPosition,  final double currentDirection){
         double x = getBadMovement(from, to, radius, radiansAngle);
-        return (currentDirection >= 0) ? currentPosition + x : currentPosition - x;
+        return currentPosition + x;//(currentDirection >= 0) ? currentPosition + x : currentPosition - x;
     }
 
     private double getBadMovement(final double from, final double to, final double radius, final double radiansAngle){
