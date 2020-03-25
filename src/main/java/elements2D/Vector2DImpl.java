@@ -1,17 +1,14 @@
 package elements2D;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
-
 public class Vector2DImpl implements Vector2D {
 
-    private final BigDecimal xComponent;
-    private final BigDecimal yComponent;
+    private final double xComponent;
+    private final double yComponent;
 
     public Vector2DImpl(double xComponent, double yComponent) {
-        MathContext precision = new MathContext(8);
-        this.xComponent = new BigDecimal(xComponent, precision);
-        this.yComponent = new BigDecimal(yComponent, precision);
+        final int precision = 8;
+        this.xComponent = Elements.round(xComponent, precision);
+        this.yComponent = Elements.round(yComponent, precision);
 
     }
 
@@ -23,12 +20,12 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public double getXComponent() {
-        return this.xComponent.doubleValue();
+        return this.xComponent;
     }
 
     @Override
     public double getYComponent() {
-        return this.yComponent.doubleValue();
+        return this.yComponent;
     }
 
     @Override
