@@ -125,27 +125,40 @@ public class CollisionImpl implements Collision {
     //calculate X axis and fix y
     private Point2D changeXAxis(final Ball ball, final double pos, final double newY){
         double newX = getCorrectPosition(pos ,ball.getPosition().getY() , ball.getRadius(),
-                ball.getDirection().getRadiansAngle(), ball.getPosition().getX(), ball.getDirection().getXComponent());
+                ball.getDirection().getRadiansAngle(), ball.getPosition().getX(), ball.getDirection(), true);
         return new Point2DImpl(newX, newY);
     }
 
     //calculate y axis and fix x
     private Point2D changeYAxis(final Ball ball, final double pos, final double newX){
         double newY = getCorrectPosition(pos ,ball.getPosition().getX() , ball.getRadius(),
-                ball.getDirection().getRadiansAngle(), ball.getPosition().getY(), ball.getDirection().getYComponent());
+                ball.getDirection().getRadiansAngle(), ball.getPosition().getY(), ball.getDirection(), false);
         return new Point2DImpl(newX, newY);
     }
 
     private double getCorrectPosition(final double from, final double to,
                                       final double radius, final double radiansAngle,
-                                      final double currentPosition,  final double currentDirection){
-        double x = getBadMovement(from, to, radius, radiansAngle);
+                                      final double currentPosition,  final Vector2D currentDirection, boolean xAxis){
+        double x1 = getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection);
+        double x = getBadMovementWithAngle(from, to, radius, radiansAngle);
         return currentPosition + x;//(currentDirection >= 0) ? currentPosition + x : currentPosition - x;
     }
 
     //TODO think to calculate this distance without tan!!
-    private double getBadMovement(final double from, final double to, final double radius, final double radiansAngle){
+    private double getBadMovementWithAngle(final double from, final double to, final double radius, final double radiansAngle){
         return getDistancePlusRadius(from, to, radius) * tan(Math.PI/2 - Math.abs(radiansAngle));
+    }
+
+    private double getBadMovementWithoutAngle(final double from, final double to, final double radius,
+                                              final boolean x, final Vector2D direction){
+        if(x){
+            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getYComponent() /
+                    direction.getNormalizedVector().getXComponent();
+        }
+        else{
+            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getXComponent() /
+                    direction.getNormalizedVector().getYComponent();
+        }
     }
 
     private double getDistancePlusRadius(final double from, final double to, final double radius){
