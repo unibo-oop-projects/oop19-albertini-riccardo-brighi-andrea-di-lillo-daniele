@@ -3,7 +3,7 @@ package Model.Ball;
 import Utility.*;
 import elements2D.Point2D;
 import elements2D.Vector2D;
-import elements2D.Elements2D;
+import elements2D.Elements;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -25,7 +25,7 @@ public class BallBuilderImpl implements BallBuilder {
 
             private Counter speed = new CounterImpl(1);
             private Point2D position = startPosition;
-            private Vector2D direction = Elements2D.VECTOR_NULL;
+            private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
 
             @Override
@@ -88,7 +88,7 @@ public class BallBuilderImpl implements BallBuilder {
                     Vector2D difference = destination.get().subtraction(this.position);
                     if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
                         this.move(difference);
-                        this.setDirection(Elements2D.VECTOR_NULL);
+                        this.setDirection(Elements.VECTOR_NULL);
                     }
                 }
                 this.move(this.direction.scalarMultiplication(distance));
@@ -120,7 +120,7 @@ public class BallBuilderImpl implements BallBuilder {
             @Override
             public void setDestination(Point2D destination) {
                 if (this.position.equals(destination)) {
-                    this.setDirection(Elements2D.VECTOR_NULL);
+                    this.setDirection(Elements.VECTOR_NULL);
                 } else {
                     this.destination = Optional.of(destination);
                 }

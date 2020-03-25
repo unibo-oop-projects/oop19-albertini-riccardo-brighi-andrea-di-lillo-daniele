@@ -32,7 +32,7 @@ public class TestBall {
     void testBallMovementByTime() {
 
         final Vector2D direction = new Vector2DImpl(1, 1);
-        Point2D position =  Elements2D.ORIGIN;
+        Point2D position =  Elements.ORIGIN;
 
         Ball ball = builder.setStartPosition(position).build();
         ball.setDirection(direction);
@@ -49,7 +49,7 @@ public class TestBall {
     void testBallMovementByDistance() {
 
         final Vector2D direction = new Vector2DImpl(1, 1);
-        Point2D position =  Elements2D.ORIGIN;
+        Point2D position =  Elements.ORIGIN;
 
         Ball ball = builder.setStartPosition(position)
                 .addMovementObserver((source, arg) -> System.out.println("test"))
@@ -63,14 +63,14 @@ public class TestBall {
             assertEquals(position.sum(ball.getDirection().scalarMultiplication(distance)), ball.getPosition());
             position = ball.getPosition();
         }
-        ball.setDirection(Elements2D.VECTOR_NULL);
+        ball.setDirection(Elements.VECTOR_NULL);
     }
 
     @Test
     void testBallCollision() {
         final Vector2D direction = new Vector2DImpl(1, 0);
-        final Vector2D newDirection = Elements2D.VECTOR_NULL;
-        Point2D position =  Elements2D.ORIGIN;
+        final Vector2D newDirection = Elements.VECTOR_NULL;
+        Point2D position =  Elements.ORIGIN;
 
         Ball ball = builder.setStartPosition(position).build();
         ball.setDirection(direction);

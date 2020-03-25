@@ -1,6 +1,6 @@
 import Model.Ball.*;
 import controllers.Ball.*;
-import elements2D.Elements2D;
+import elements2D.Elements;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
 import org.junit.jupiter.api.Test;
@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestBallsController {
 
     private BallsControllerFactory factory = new BallsControllerFactoryImpl();
-    private Point2D start = Elements2D.ORIGIN;
+    private Point2D start = Elements.ORIGIN;
     private final Integer lock = 0;
 
 
