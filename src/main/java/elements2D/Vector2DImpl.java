@@ -15,8 +15,8 @@ public class Vector2DImpl implements Vector2D {
 
     }
 
-    private void nullVectorCheck() throws IllegalStateException{
-        if(this.isNullVector()){
+    private void nullVectorCheck() throws IllegalStateException {
+        if (this.isNullVector()) {
             throw new IllegalStateException();
         }
     }
@@ -44,7 +44,7 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public boolean isNullVector() {
-        return this.getXComponent() ==0 && this.getYComponent() ==0;
+        return this.getXComponent() == 0 && this.getYComponent() == 0;
     }
 
     @Override
@@ -65,14 +65,20 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public boolean hasSameNormalizedVector(Vector2D vector2D) {
-        return this.hasSameNormalizedVector(vector2D,4);
+    public boolean hasSameNormalizedVector(Vector2D vector2D) throws IllegalStateException {
+        return this.hasSameNormalizedVector(vector2D, 4);
     }
 
     @Override
-    public boolean hasSameNormalizedVector(Vector2D vector2D, int precision) {
-        double delta=Math.pow(10,precision);
-        return Math.abs(this.getXComponent()-vector2D.getXComponent())<=delta && Math.abs(this.getYComponent()-vector2D.getYComponent())<=delta;
+    public boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException {
+        double delta = Math.pow(10, precision);
+        if (this.isNullVector() || vector2D.isNullVector()) {
+            throw new IllegalStateException();
+        }
+        Vector2D v1 = this.getNormalizedVector();
+        Vector2D v2 = vector2D.getNormalizedVector();
+        return Math.abs(v1.getXComponent() - v2.getXComponent()) <= delta && Math.abs(v1.getYComponent() - v2.getYComponent()) <= delta;
+
     }
 
     @Override

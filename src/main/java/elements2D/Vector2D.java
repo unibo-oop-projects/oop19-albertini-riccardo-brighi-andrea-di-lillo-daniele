@@ -57,14 +57,16 @@ public interface Vector2D {
     /**
      * @param vector2D the vector to compare
      * @return true if the normalized vectors are equals with precision 4
+     * @throws IllegalStateException if either of them is arithmetic null
      */
-    boolean hasSameNormalizedVector(Vector2D vector2D);
+
+    boolean hasSameNormalizedVector(Vector2D vector2D) throws IllegalStateException;
 
     /**
-     *
-     * @param vector2D the vector to compare
+     * @param vector2D  the vector to compare
      * @param precision the precision of the comparison
      * @return true if the normalized vectors are equals with precision @param precision
+     * @throws IllegalStateException if either of them is arithmetic null
      */
-    boolean hasSameNormalizedVector(Vector2D vector2D, int precision);
+    boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException;
 }
