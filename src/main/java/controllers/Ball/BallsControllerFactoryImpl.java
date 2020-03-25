@@ -34,11 +34,16 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             private final Set<Ball> balls = new HashSet<>();
 
             private Thread ballsMovementThread = new Thread(() -> {
+                long lastUpdate = System.currentTimeMillis();
                 while (!this.pause || this.areBallsStationary()) {
                     synchronized (lock) {
+                        final long time = System.currentTimeMillis();
+                        final long interval=(time - lastUpdate)/4;//create one with timeInterval for test
+                        System.out.println(interval);
                         balls.stream()
                                 .filter(i -> !i.isStationary())
-                                .forEach(i -> i.moveByTime(timeInterval));
+                                .forEach(i -> i.moveByTime(interval));
+                        lastUpdate = time;
                     }
                     try {
                         Thread.sleep(timeInterval);

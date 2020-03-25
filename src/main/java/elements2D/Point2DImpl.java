@@ -9,7 +9,7 @@ public class Point2DImpl implements Point2D {
     private final BigDecimal y;
 
     public Point2DImpl(double x, double y) {
-        MathContext precision = new MathContext(6);
+        MathContext precision = new MathContext(8);
         this.x = new BigDecimal(x, precision);
         this.y =  new BigDecimal(y, precision);
     }
