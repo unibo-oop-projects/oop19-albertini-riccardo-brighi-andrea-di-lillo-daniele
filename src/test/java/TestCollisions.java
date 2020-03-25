@@ -314,5 +314,28 @@ public class TestCollisions {
     }
 
     //-------------------------------------LEFT------------------------------------
-    
+
+    @Test
+    void testLeftHorizontalCollision() {
+        int x = 3, y= 10;
+        Point2D position = new Point2DImpl(x, y);
+        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        ball.setDirection(new Vector2DImpl(-1, 0));
+        //2
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByDistance(1);
+        //1
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByDistance(1);
+        //0
+        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,y), new Vector2DImpl(1, 0)));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), collisionCheck.checkCollision(ball).get().newDirection.get());
+
+        ball.moveByDistance(2);
+        //-1
+        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,y), new Vector2DImpl(1, 0)));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), collisionCheck.checkCollision(ball).get().newDirection.get());
+    }
 }
