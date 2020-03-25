@@ -86,7 +86,7 @@ public class BallBuilderImpl implements BallBuilder {
             public void moveByDistance(double distance) {
                 if (destination.isPresent()) {
                     Vector2D difference = destination.get().subtraction(this.position);
-                    if (difference.getNormalizedVector().equals(this.direction) && difference.getModulus() <= distance) {
+                    if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
                         this.move(difference);
                         this.setDirection(new Vector2DImpl(0, 0));
                     }
@@ -108,7 +108,7 @@ public class BallBuilderImpl implements BallBuilder {
                 }
                 if (!centerPoint.equals(this.position)) {
                     Vector2D distance = this.position.subtraction(centerPoint);
-                    if (!distance.getNormalizedVector().equals(this.direction)) {
+                    if (!distance.hasSameNormalizedVector(this.direction)) {
                         throw new IllegalArgumentException();
                     }
                     this.position = centerPoint;

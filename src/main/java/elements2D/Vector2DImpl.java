@@ -65,6 +65,17 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
+    public boolean hasSameNormalizedVector(Vector2D vector2D) {
+        return this.hasSameNormalizedVector(vector2D,4);
+    }
+
+    @Override
+    public boolean hasSameNormalizedVector(Vector2D vector2D, int precision) {
+        double delta=Math.pow(10,precision);
+        return Math.abs(this.getXComponent()-vector2D.getXComponent())<=delta && Math.abs(this.getYComponent()-vector2D.getYComponent())<=delta;
+    }
+
+    @Override
     public String toString() {
         return "Vector2D ( x: " + this.xComponent + ", y :" + this.yComponent + " )";
     }
