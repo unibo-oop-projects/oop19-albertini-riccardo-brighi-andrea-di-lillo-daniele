@@ -205,4 +205,35 @@ public class TestCollisions {
         assertEquals(collisionCheck.checkCollision(ball), topCollision(new Point2DImpl(8,499), new Vector2DImpl(1, -1)));
         ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), ball.getDirection());
     }
+
+    @Test
+    void testTopCollisionNotVerticalDirectionFromRight() {
+        int x = 10, y= 496;
+        Point2D position = new Point2DImpl(x, y);
+        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        ball.setDirection(new Vector2DImpl(-1, 1));
+        //497
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //497.7
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //498.4
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //499.1
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //499.8
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+
+        ball.moveByTime(1);
+        //500.5
+        assertEquals(collisionCheck.checkCollision(ball), topCollision(new Point2DImpl(7,499), new Vector2DImpl(-1, -1)));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), ball.getDirection());
+    }
 }
