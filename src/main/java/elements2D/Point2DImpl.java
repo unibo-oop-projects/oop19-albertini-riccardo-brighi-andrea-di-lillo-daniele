@@ -1,8 +1,5 @@
 package elements2D;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
-
 public class Point2DImpl implements Point2D {
 
     private final double x;
