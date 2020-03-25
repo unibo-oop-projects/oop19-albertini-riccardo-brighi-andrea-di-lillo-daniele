@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBall {
 
-    private static final double DOUBLE_PRECISION = 0.1;
     private BallBuilder builder = new BallBuilderImpl();
     private RangeFactory rangeFactory = new RangeFactoryImpl();
 
@@ -33,7 +32,7 @@ public class TestBall {
     void testBallMovementByTime() {
 
         final Vector2D direction = new Vector2DImpl(1, 1);
-        Point2D position = new Point2DImpl(0, 0);
+        Point2D position =  Elements2D.ORIGIN;
 
         Ball ball = builder.setStartPosition(position).build();
         ball.setDirection(direction);
@@ -50,7 +49,7 @@ public class TestBall {
     void testBallMovementByDistance() {
 
         final Vector2D direction = new Vector2DImpl(1, 1);
-        Point2D position = new Point2DImpl(0, 0);
+        Point2D position =  Elements2D.ORIGIN;
 
         Ball ball = builder.setStartPosition(position)
                 .addMovementObserver((source, arg) -> System.out.println("test"))
@@ -64,14 +63,14 @@ public class TestBall {
             assertEquals(position.sum(ball.getDirection().scalarMultiplication(distance)), ball.getPosition());
             position = ball.getPosition();
         }
-        ball.setDirection(new Vector2DImpl(0, 0));
+        ball.setDirection(Elements2D.VECTOR_NULL);
     }
 
     @Test
     void testBallCollision() {
         final Vector2D direction = new Vector2DImpl(1, 0);
-        final Vector2D newDirection = new Vector2DImpl(0, 1);
-        Point2D position = new Point2DImpl(0, 0);
+        final Vector2D newDirection = Elements2D.VECTOR_NULL;
+        Point2D position =  Elements2D.ORIGIN;
 
         Ball ball = builder.setStartPosition(position).build();
         ball.setDirection(direction);
