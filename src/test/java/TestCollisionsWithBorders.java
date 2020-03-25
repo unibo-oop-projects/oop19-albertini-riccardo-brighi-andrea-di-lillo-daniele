@@ -12,7 +12,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestCollisions {
+public class TestCollisionsWithBorders {
     private BallBuilder builder = new BallBuilderImpl();
     private static Optional NO_COLLISION = Optional.empty();
     Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
