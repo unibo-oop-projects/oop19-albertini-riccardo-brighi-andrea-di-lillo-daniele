@@ -6,8 +6,8 @@ public abstract class PauseThread extends Thread implements Pause {
     private boolean isOver = true;
 
     @Override
-    public void start(){
-        this.isOver=false;
+    public void start() {
+        this.isOver = false;
         super.start();
     }
 
@@ -35,5 +35,9 @@ public abstract class PauseThread extends Thread implements Pause {
     @Override
     public boolean isOver() {
         return isOver;
+    }
+
+    protected void over() {
+        this.isOver = true;
     }
 }
