@@ -66,11 +66,11 @@ public class PlayerInsertionPage {
     @FXML
     public void  btnGetBack_onClick() throws IOException {
         if(paginaChiamante == 0) {
-            BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+            Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
             mainPageContent.getChildren().setAll(pane);
         } else {
-            Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
-            mainPageContent.getChildren().setAll(pane);
+            //Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
+            //mainPageContent.getChildren().setAll(pane);
         }
     }
 
