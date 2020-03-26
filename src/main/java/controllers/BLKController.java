@@ -22,7 +22,10 @@ public final class BLKController {
     @FXML
     private GridPane Grid;
 
-    public void initialize() {
+    /*Random value of Block*/
+    Random rand = new Random();
+
+    public void initialize() throws InterruptedException {
         Pane root = new Pane();
 
         Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
@@ -31,10 +34,16 @@ public final class BLKController {
 
         this.createGrid(myBlock);
 
-        Block tmp = getNode(this.Grid, 3, 3);
+        List<Pair<Block, Pair<Integer, Integer>>> test = this.newBlockLine(8);
+
+        for(Pair<Block, Pair<Integer, Integer>> a : test){
+            this.addBlock(a.getKey());
+        }
+
+        //Block tmp = getNode(this.Grid, 3, 3);
     }
 
-    private Block addBlock(int x, int y, int n) {
+    private Block newBlock(int x, int y, int n) {
 
         final Block block = new Block();
 
@@ -47,42 +56,47 @@ public final class BLKController {
 
         block.setText(Integer.toString(n));
         block.setId(x+","+y);
-        /*Questo controllo ci permette di aggiungere la riga iniziale vuota*/ if(x == 0) block.setVisible(false);
-        Grid.add(block, y, x, 1,  1);
 
+        /*Questo controllo ci permette di aggiungere la riga iniziale vuota
+        * e mettere random i blocchi in una riga*/
 
-        /*Grid setup*/
-        Grid.setFillWidth(block, true);
-        block.setMaxWidth(Double.MAX_VALUE);
-        block.setAlignment(Pos.CENTER);
-        Grid.setHalignment(block, HPos.RIGHT);
+        if(x == 0 || rand.nextInt(1000) %2 == 0) block.setVisible(false);
 
         return block;
     }
 
-    private void setBlockLine (int x, Map<Block, Pair<Integer,Integer>> map){
-    /*
-        //Random value of Block
-        Random rand = new Random();
+    private void addBlock(Block blc) {
 
-        //Value of the Block
-        int n = rand.nextInt(100);
+        Grid.add(blc, blc.getPosy(), blc.getPosx(), 1,  1);
 
-        for (int y = 0; y <= 7; y++) {
+        /*Grid setup*/
+        Grid.setFillWidth(blc, true);
+        blc.setMaxWidth(Double.MAX_VALUE);
+        blc.setAlignment(Pos.CENTER);
+        Grid.setHalignment(blc, HPos.RIGHT);
 
-            //Random value for create random Block on each line
-            int rndBlock = rand.nextInt(1000);
-
-            if(rndBlock%2 == 0) map.put(
-                    addBlock(x, y, n), new Pair<>(x, y));
-        }
-    */
     }
 
-    private void createGrid(Map<Block, Pair<Integer,Integer>> map){
+    private List<Pair<Block, Pair<Integer, Integer>>> newBlockLine (int x){
+
+        List<Pair<Block, Pair<Integer, Integer>>> tmpLine = new ArrayList<>();
 
         /*Random value of Block*/
         Random rand = new Random();
+
+        /*Value of the Block*/
+        int n = rand.nextInt(100);
+
+        for(int y = 0; y <= 7; y++){
+            tmpLine.add(new Pair<>(
+                    this.newBlock(x, y, n), new Pair<>(x, y)
+            ));
+        }
+
+        return tmpLine;
+    }
+
+    private void createGrid(Map<Block, Pair<Integer,Integer>> map){
 
         /*Value of the Block*/
         int n = rand.nextInt(100);
@@ -96,11 +110,11 @@ public final class BLKController {
 
             for (int y = 0; y <= 7; y++) {
 
-                /*Random value for create random Block on each line*/
-                int rndBlock = rand.nextInt(1000);
-
-                if(rndBlock%2 == 0) map.put(
-                        addBlock(x, y, n), new Pair<>(x, y));
+                Block block = this.newBlock(x, y, n);
+                this.addBlock(block);
+                if(x!=0) map.put(
+                        block,
+                        new Pair<>(x, y));
             }
 
             n = rand.nextInt(90)+10;

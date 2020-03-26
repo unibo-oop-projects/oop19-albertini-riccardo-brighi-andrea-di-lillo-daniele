@@ -7,22 +7,22 @@ import javafx.scene.image.Image;
 public class Block extends Label {
 
     private final int BlockSize = 50;
-    private float posx, posy;
+    private int posx, posy;
     private int number;
 
-    public float getPosx() {
+    public int getPosx() {
         return posx;
     }
 
-    public void setPosx(float posx) {
+    public void setPosx(int posx) {
         this.posx = posx;
     }
 
-    public float getPosy() {
+    public int getPosy() {
         return posy;
     }
 
-    public void setPosy(float posy) {
+    public void setPosy(int posy) {
         this.posy = posy;
     }
 
@@ -34,7 +34,7 @@ public class Block extends Label {
         this.number = number;
     }
 
-    public void inizializeBlock(float x, float y, int number) {
+    public void inizializeBlock(int x, int y, int number) {
         this.posx = x;
         this.posy = y;
         this.number = number;
