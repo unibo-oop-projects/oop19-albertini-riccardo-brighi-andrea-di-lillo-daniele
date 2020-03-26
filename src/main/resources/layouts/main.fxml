@@ -24,8 +24,8 @@
 	<center>
 		<VBox fx:id="exchangeable_part">
 			<children>
-				<HBox alignment="CENTER">
-					<children>
+				<BorderPane>
+					<left>
 						<VBox alignment="TOP_LEFT">
 							<children>
 								<ImageView fx:id="stats" onMouseClicked="#clickStats"  fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
@@ -33,11 +33,27 @@
 										<Image url="@./../images/top-scores.png" />
 									</image>
 									<VBox.margin>
-										<Insets top="10.0" left="15" right="220" bottom="10"/>
+										<Insets top="10.0" left="10" bottom="10"/>
 									</VBox.margin>
 								</ImageView>
 							</children>
 						</VBox>
+					</left>
+					<center>
+						<VBox alignment="CENTER">
+							<children>
+								<ImageView fx:id="player" onMouseClicked="#clickPlayer"  fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+									<image>
+										<Image url="@./../images/top-scores.png" />
+									</image>
+									<VBox.margin>
+										<Insets top="10.0" bottom="10"/>
+									</VBox.margin>
+								</ImageView>
+							</children>
+						</VBox>
+					</center>
+					<right>
 						<VBox alignment="TOP_RIGHT">
 							<children>
 								<ImageView fx:id="help" onMouseClicked="#clickHelp"  fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
@@ -45,13 +61,13 @@
 										<Image url="@./../images/help-button.png" />
 									</image>
 									<VBox.margin>
-										<Insets top="13.0" right="15" bottom="10"/>
+										<Insets top="13.0" right="10" bottom="10"/>
 									</VBox.margin>
 								</ImageView>
 							</children>
 						</VBox>
-					</children>
-				</HBox>
+					</right>
+				</BorderPane>
 				<VBox alignment="TOP_CENTER">
 					<children>
 						<ImageView fx:id="BBTAN_bot" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
