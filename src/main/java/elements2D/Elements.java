@@ -1,5 +1,8 @@
 package elements2D;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 public class Elements {
 
     /**
@@ -14,10 +17,16 @@ public class Elements {
 
     /**
      * @param value     the value to round
-     * @param precision the number of digit after the ,
+     * @param places the number of digit after the ,
+     * @throws IllegalArgumentException if the place is minus of 0
      * @return the value rounded
      */
-    public static double round(double value, int precision) {
-        return Math.round(value * Math.pow(10, precision)) * Math.pow(10, -precision);
+    public static double round(double value, int places) throws IllegalArgumentException {
+        if (places < 0) {
+            throw new IllegalArgumentException();
+        }
+        BigDecimal bd = BigDecimal.valueOf(value);
+        bd = bd.setScale(places, RoundingMode.HALF_UP);
+        return bd.doubleValue();
     }
 }

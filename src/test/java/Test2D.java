@@ -82,4 +82,11 @@ public class Test2D {
         assertThrows(IllegalStateException.class, v::getDegreesAngle);
         assertThrows(IllegalStateException.class, v::getNormalizedVector);
     }
+
+    @Test
+    void testRound(){
+        assertEquals(13.000005,Elements.round(13.0000049,6));
+
+        assertEquals(213.000004,Elements.round(213.0000044,6));
+    }
 }
