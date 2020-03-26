@@ -48,8 +48,8 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickHelp() throws IOException {
         System.out.println("HELP!!!!");
-        BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
-        exchangeable_part.getChildren().setAll(pane.getCenter());
+        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        exchangeable_part.getChildren().setAll(pane.getChildren());
         //reindirizza alla pagina di aiuto
     }
 
