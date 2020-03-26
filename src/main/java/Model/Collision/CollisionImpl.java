@@ -74,7 +74,6 @@ public class CollisionImpl implements Collision {
         else{
             //reallocate the ball
             correctPosition = relocateBall(ball);
-            //TODO collision with corners
             //calculate the new direction
             return this.collisionWithBorders(ball, correctPosition);
         }
@@ -197,17 +196,17 @@ public class CollisionImpl implements Collision {
     }
 
     private Optional<CollisionDetected> collisionWithBlocks(final Ball ball){
-        //TODO
+        //TODO collisionWithBlocks
         return Optional.empty();
     }
 
     private Optional<CollisionDetected> collisionWithBlocksNormal(final Ball ball){
-        //TODO
+        //TODO collisionWithBlocksNormal
         return Optional.empty();
     }
 
     private Optional<CollisionDetected> collisionWithBlocksBonus(final Ball ball){
-        //TODO
+        //TODO collisionWithBlocksBonus
         return Optional.empty();
     }
 }
