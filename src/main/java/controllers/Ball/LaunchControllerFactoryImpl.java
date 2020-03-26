@@ -1,19 +1,74 @@
 package controllers.Ball;
 
 import Model.Ball.Ball;
+import Utility.RangeFactoryImpl;
+import elements2D.Vector2D;
 
+import java.util.Optional;
 import java.util.Set;
 
 public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
+
     @Override
-    public LaunchController singleThreadBallLaunch(Set<Ball> balls, Thread thread, Object lock) {
-        final long timeInterval = 0;
-        return this.singleThreadBallLaunchWithInterval(balls, thread, timeInterval, lock);
+    public LaunchController standardBallLaunch(Set<Ball> balls, BallMovement ballMovement, int movementInterval) {
+        return new LaunchController() {
+
+            Optional<Vector2D> direction = Optional.empty();
+
+            @Override
+            public void setVector(Vector2D direction) throws IllegalArgumentException {
+                if (direction.isNullVector() || direction.getYComponent() <= 0) {
+                    throw new IllegalArgumentException();
+                }
+                this.direction = Optional.of(direction);
+            }
+
+            @Override
+            public void launch() throws IllegalStateException {
+                if (direction.isEmpty()) {
+                    throw new IllegalStateException();
+                }
+                for (final Ball ball : balls) {
+                    if (ball.isStationary()) {
+                        ball.setDirection(direction.get());
+                        for (int i : new RangeFactoryImpl().standardRange(movementInterval)) {
+                            ballMovement.move();
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void restart() throws UnsupportedOperationException {
+                throw new UnsupportedOperationException();
+            }
+
+            @Override
+            public void pause() throws UnsupportedOperationException {
+                throw new UnsupportedOperationException();
+            }
+
+            @Override
+            public boolean isPause() {
+                return false;
+            }
+
+            @Override
+            public boolean isOver() {
+                return true;
+            }
+        };
     }
 
     @Override
-    public LaunchController singleThreadBallLaunchWithInterval(Set<Ball> balls, Thread thread, long timeInterval, Object lock) {
-        return new LaunchControllerAbstract() {
+    public LaunchController standardTheadBallLaunch(Set<Ball> balls, BallMovement ballMovement, long timeInterval, Object lock) {
+        LaunchController launchController = standardThreadPauseBallLaunch(balls, ballMovement, timeInterval, lock);
+        return new LaunchControllerNoPause(launchController);
+    }
+
+    @Override
+    public LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallMovement ballMovement, long timeInterval, Object lock) {
+        return new LaunchControllerThread() {
 
             private boolean fistGone = false;
 
@@ -35,7 +90,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                         }
                         if (!this.fistGone) {
                             this.fistGone = true;
-                            thread.start();
+                            ballMovement.move();
                         }
                         try {
                             Thread.sleep(timeInterval);
