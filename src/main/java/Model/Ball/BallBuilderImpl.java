@@ -63,12 +63,14 @@ public class BallBuilderImpl implements BallBuilder {
                 if (Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
-                this.direction = newDirection;
-                if (this.direction.isNullVector()) {
-                    this.speed.reset();
-                    stopUpdate.notifyObservers(this);
-                } else {
-                    this.direction = this.direction.getNormalizedVector();
+                if(!this.direction.equals(newDirection)) {
+                    this.direction = newDirection;
+                    if (this.direction.isNullVector()) {
+                        this.speed.reset();
+                        stopUpdate.notifyObservers(this);
+                    } else {
+                        this.direction = this.direction.getNormalizedVector();
+                    }
                 }
             }
 
