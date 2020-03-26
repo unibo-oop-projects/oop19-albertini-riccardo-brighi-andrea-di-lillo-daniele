@@ -23,7 +23,7 @@
 			</VBox>
 		</top>
 		<center>
-			<VBox fx:id="exchangeable_part">
+			<VBox>
 				<children>
 					<BorderPane>
 						<left>
