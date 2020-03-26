@@ -2,33 +2,33 @@ package controllers.Ball;
 
 public interface Pause {
 
+
     /**
-     * start it
+     * @throws UnsupportedOperationException if the class doesn't support pause
+     *                                       <p>
+     *                                       restart it
+     *                                       </p>
      */
 
-    void start();
+    void restart() throws UnsupportedOperationException;
 
     /**
-     * restart it
+     * @throws UnsupportedOperationException if the class doesn't support pause
+     *                                       <p>
+     *                                       pause it
+     *                                       </p>
      */
 
-    void restart();
+    void pause() throws UnsupportedOperationException;
+
 
     /**
-     * pause it
-     */
-
-    void pause();
-
-    /**
-     *
      * @return true if it's in pause else false
      */
 
     boolean isPause();
 
     /**
-     *
      * @return true if it's over else false
      */
 
