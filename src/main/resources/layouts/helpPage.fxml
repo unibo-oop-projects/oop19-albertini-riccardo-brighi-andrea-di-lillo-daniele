@@ -6,7 +6,23 @@
 <?import javafx.geometry.Insets?>
 
 <Pane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.HelpController">
-    <BorderPane fx:id="rootPane" style="-fx-background-color: black;" >
+    <BorderPane fx:id="rootPane" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;" >
+        <top>
+            <VBox>
+                <children>
+                    <ImageView fx:id="score" preserveRatio="true">
+                        <image>
+                            <Image url="@./../images/bottomScore.png" />
+                        </image>
+                    </ImageView>
+                    <ImageView fx:id="header_image" preserveRatio="true">
+                        <image>
+                            <Image url="@./../images/bodyBackgroundTop.png" />
+                        </image>
+                    </ImageView>
+                </children>
+            </VBox>
+        </top>
         <center>
             <VBox fx:id="exchangeable_part">
                 <children>
@@ -34,5 +50,12 @@
                 </children>
             </VBox>
         </center>
+        <bottom>
+            <ImageView fx:id="footer_image" preserveRatio="true">
+                <image>
+                    <Image url="@./../images/bodyBackgroundBot.png" />
+                </image>
+            </ImageView>
+        </bottom>
     </BorderPane>
 </Pane>

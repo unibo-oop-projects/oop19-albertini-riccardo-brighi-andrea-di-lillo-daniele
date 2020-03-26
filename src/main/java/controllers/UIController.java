@@ -26,9 +26,6 @@ public final class UIController implements Initializable  {
     private BorderPane container;
 
     @FXML
-    private VBox exchangeable_part;
-
-    @FXML
     private ImageView BBTAN_bot;
 
     @FXML
@@ -49,7 +46,7 @@ public final class UIController implements Initializable  {
     public void clickHelp() throws IOException {
         System.out.println("HELP!!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
-        exchangeable_part.getChildren().setAll(pane.getChildren());
+        container.getChildren().setAll(pane);
         //reindirizza alla pagina di aiuto
     }
 

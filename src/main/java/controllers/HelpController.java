@@ -22,8 +22,7 @@ public class HelpController {
     public void backHome() throws Exception{
         System.out.println("Home!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        BorderPane tmp = (BorderPane) pane.getChildren().get(0);
-        rootPane.setCenter(tmp.getCenter());
+        rootPane.getChildren().setAll(pane);
         //reindirizza alla pagina Home
     }
 }
