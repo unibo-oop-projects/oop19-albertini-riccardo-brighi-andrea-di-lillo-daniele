@@ -49,8 +49,10 @@ public class TestCollisionsWithCorners {
 
         ball.moveByDistance(1);
         //-0.5
-        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,499), new Vector2DImpl(1, -1).getNormalizedVector()));
-        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(), collisionCheck.checkCollision(ball).get().newDirection.get());
+        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,499),
+                                            new Vector2DImpl(1, -1).getNormalizedVector()));
+        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(),
+                        collisionCheck.checkCollision(ball).get().newDirection.get());
 
     }
 
