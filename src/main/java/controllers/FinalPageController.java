@@ -22,6 +22,8 @@ public class FinalPageController implements Initializable {
     public ImageView restartButtonnn;
     @FXML
     public ImageView stats;
+    @FXML
+    public ImageView btnHome;
 
     @FXML
     public Pane MainPageContent;
@@ -42,7 +44,13 @@ public class FinalPageController implements Initializable {
 
 
         MainPageContent.getChildren().setAll(pane1);//(Pane)loader.load() pane
-        controller.init(1);
+        controller.init(2);
+    }
+
+    @FXML
+    public void btnHome_onClick() throws IOException {
+        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        MainPageContent.getChildren().setAll(pane);
     }
 
     @FXML
@@ -82,5 +90,8 @@ public class FinalPageController implements Initializable {
         restartButtonnn.setOnMouseExited(eventHandlerExit);
         stats.setOnMouseEntered(eventHandlerOver);
         stats.setOnMouseExited(eventHandlerExit);
+        btnHome.setOnMouseEntered(eventHandlerOver);
+        btnHome.setOnMouseExited(eventHandlerExit);
+
     }
 }
