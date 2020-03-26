@@ -47,7 +47,7 @@
                                 <content>
                                     <VBox prefHeight="240.0" prefWidth="230.0">
                                         <children>
-                                            <BorderPane minWidth="-Infinity" prefHeight="577.0" prefWidth="266.0">
+                                            <BorderPane fx:id="leaderPane" minWidth="-Infinity" prefHeight="577.0" prefWidth="266.0">
                                                 <left>
                                                     <VBox>
                                                         <Label styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Label" BorderPane.alignment="TOP_LEFT">

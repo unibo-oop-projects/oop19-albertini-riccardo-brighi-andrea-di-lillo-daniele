@@ -1,27 +1,24 @@
 package elements2D;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
-
 public class Point2DImpl implements Point2D {
 
-    private final BigDecimal x;
-    private final BigDecimal y;
+    private final double x;
+    private final double y;
 
     public Point2DImpl(double x, double y) {
-        MathContext precision = new MathContext(6);
-        this.x = new BigDecimal(x, precision);
-        this.y =  new BigDecimal(y, precision);
+        final int precision = 6;
+        this.x = Elements.round(x, precision);
+        this.y = Elements.round(y, precision);
     }
 
     @Override
     public double getX() {
-        return this.x.doubleValue();
+        return this.x;
     }
 
     @Override
     public double getY() {
-        return this.y.doubleValue();
+        return this.y;
     }
 
     @Override
@@ -31,7 +28,7 @@ public class Point2DImpl implements Point2D {
 
     @Override
     public Vector2D subtraction(Point2D p) {
-        return new Vector2DImpl(this.getX()-p.getX(),this.getY()-p.getY());
+        return new Vector2DImpl(this.getX() - p.getX(), this.getY() - p.getY());
     }
 
     @Override

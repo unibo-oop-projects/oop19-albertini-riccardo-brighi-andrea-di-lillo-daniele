@@ -4,107 +4,125 @@
 <?import javafx.scene.image.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane fx:id="container" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.UIController">
-	<top>
-		<VBox>
-			<children>
-				<ImageView fx:id="score" preserveRatio="true">
-					<image>
-						<Image url="@./../images/bottomScore.png" />
-					</image>
-				</ImageView>
-				<ImageView fx:id="header_image" preserveRatio="true">
-					<image>
-						<Image url="@./../images/bodyBackgroundTop.png" />
-					</image>
-				</ImageView>
-			</children>
-		</VBox>
-	</top>
-	<center>
-		<VBox fx:id="exchangeable_part">
-			<children>
-				<HBox alignment="CENTER">
-					<children>
-						<VBox alignment="TOP_LEFT">
-							<children>
-								<ImageView fx:id="stats" onMouseClicked="#clickStats"  fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-									<image>
-										<Image url="@./../images/top-scores.png" />
-									</image>
-									<VBox.margin>
-										<Insets top="10.0" left="15" right="220" bottom="10"/>
-									</VBox.margin>
-								</ImageView>
-							</children>
-						</VBox>
-						<VBox alignment="TOP_RIGHT">
-							<children>
-								<ImageView fx:id="help" onMouseClicked="#clickHelp"  fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-									<image>
-										<Image url="@./../images/help-button.png" />
-									</image>
-									<VBox.margin>
-										<Insets top="13.0" right="15" bottom="10"/>
-									</VBox.margin>
-								</ImageView>
-							</children>
-						</VBox>
-					</children>
-				</HBox>
-				<VBox alignment="TOP_CENTER">
-					<children>
-						<ImageView fx:id="BBTAN_bot" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-							<image>
-								<Image url="@./../images/BBTAN-bot-start-menu.png" />
-							</image>
-						</ImageView>
-						<ImageView fx:id="logo" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-							<image>
-								<Image url="@./../images/BBTAN-logo.png" />
-							</image>
-							<VBox.margin>
-								<Insets fx:id="marginOverBall" bottom="30.0" top="30.0" />
-							</VBox.margin>
-						</ImageView>
-						<ImageView fx:id="ball" fitHeight="8.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
-							<image>
-								<Image url="@./../images/ball.png" />
-							</image>
-						</ImageView>
-						<HBox alignment="TOP_CENTER" prefWidth="220.0">
-							<children>
-								<ImageView fx:id="shop" onMouseClicked="#clickShop" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
-									<image>
-										<Image url="@./../images/shop-button.png" />
-									</image>
-									<HBox.margin>
-										<Insets right="5" />
-									</HBox.margin>
-								</ImageView>
-								<ImageView fx:id="play" onMouseClicked="#clickPlay" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
-									<image>
-										<Image url="@./../images/play-again.png" />
-									</image>
-									<HBox.margin>
-										<Insets left="5" />
-									</HBox.margin>
-								</ImageView>
-							</children>
-						</HBox>
-					</children>
-					<padding>
-						<Insets bottom="25.0" top="10.0" />
-					</padding>
-				</VBox>
-			</children>
-		</VBox>
-	</center>
-	<bottom>
-		<ImageView fx:id="footer_image" preserveRatio="true">
-			<image>
-				<Image url="@./../images/bodyBackgroundBot.png" />
-			</image>
-		</ImageView>
-	</bottom>
-</BorderPane>
+<Pane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="controllers.UIController">
+	<BorderPane fx:id="container" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;" >
+		<top>
+			<VBox>
+				<children>
+					<ImageView fx:id="score" preserveRatio="true">
+						<image>
+							<Image url="@./../images/bottomScore.png" />
+						</image>
+					</ImageView>
+					<ImageView fx:id="header_image" preserveRatio="true">
+						<image>
+							<Image url="@./../images/bodyBackgroundTop.png" />
+						</image>
+					</ImageView>
+				</children>
+			</VBox>
+		</top>
+		<center>
+			<VBox>
+				<children>
+					<BorderPane>
+						<left>
+							<VBox alignment="TOP_LEFT">
+								<children>
+									<ImageView fx:id="stats" onMouseClicked="#clickStats"  fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+										<image>
+											<Image url="@./../images/top-scores.png" />
+										</image>
+										<VBox.margin>
+											<Insets top="10.0" left="10" bottom="10"/>
+										</VBox.margin>
+									</ImageView>
+								</children>
+							</VBox>
+						</left>
+						<center>
+							<VBox alignment="CENTER">
+								<children>
+									<ImageView fx:id="player" onMouseClicked="#clickPlayer"  fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+										<image>
+											<Image url="@./../images/top-scores.png" />
+										</image>
+										<VBox.margin>
+											<Insets top="10.0" bottom="10"/>
+										</VBox.margin>
+									</ImageView>
+								</children>
+							</VBox>
+						</center>
+						<right>
+							<VBox alignment="TOP_RIGHT">
+								<children>
+									<ImageView fx:id="help" onMouseClicked="#clickHelp"  fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+										<image>
+											<Image url="@./../images/help-button.png" />
+										</image>
+										<VBox.margin>
+											<Insets top="13.0" right="10" bottom="10"/>
+										</VBox.margin>
+									</ImageView>
+								</children>
+							</VBox>
+						</right>
+					</BorderPane>
+					<VBox alignment="TOP_CENTER">
+						<children>
+							<ImageView fx:id="BBTAN_bot" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+								<image>
+									<Image url="@./../images/BBTAN-bot-start-menu.png" />
+								</image>
+							</ImageView>
+							<ImageView fx:id="logo" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+								<image>
+									<Image url="@./../images/BBTAN-logo.png" />
+								</image>
+								<VBox.margin>
+									<Insets fx:id="marginOverBall" bottom="30.0" top="30.0" />
+								</VBox.margin>
+							</ImageView>
+							<ImageView fx:id="ball" fitHeight="8.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
+								<image>
+									<Image url="@./../images/ball.png" />
+								</image>
+							</ImageView>
+							<HBox alignment="TOP_CENTER" prefWidth="220.0">
+								<children>
+									<ImageView fx:id="shop" onMouseClicked="#clickShop" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+										<image>
+											<Image url="@./../images/shop-button.png" />
+										</image>
+										<HBox.margin>
+											<Insets right="5" />
+										</HBox.margin>
+									</ImageView>
+									<ImageView fx:id="play" onMouseClicked="#clickPlay" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+										<image>
+											<Image url="@./../images/play-again.png" />
+										</image>
+										<HBox.margin>
+											<Insets left="5" />
+										</HBox.margin>
+									</ImageView>
+								</children>
+							</HBox>
+						</children>
+						<padding>
+							<Insets bottom="25.0" top="10.0" />
+						</padding>
+					</VBox>
+				</children>
+			</VBox>
+		</center>
+		<bottom>
+			<ImageView fx:id="footer_image" preserveRatio="true">
+				<image>
+					<Image url="@./../images/bodyBackgroundBot.png" />
+				</image>
+			</ImageView>
+		</bottom>
+	</BorderPane>
+</Pane>

@@ -12,7 +12,7 @@ public class Test2D {
 
     @Test
     void testDistancePoint2D() {
-        Point2D p0 = new Point2DImpl(0, 0);
+        Point2D p0 = Elements.ORIGIN;
         Point2D p1 = new Point2DImpl(0, 1);
 
         assertEquals(1, p0.distance(p1), DOUBLE_PRECISION);
@@ -75,7 +75,7 @@ public class Test2D {
 
     @Test
     void testNullVector2D() {
-        Vector2D v = new Vector2DImpl(0, 0);
+        Vector2D v = Elements.VECTOR_NULL;
         assertEquals(Math.sqrt(0.0), v.getModulus(), DOUBLE_PRECISION);
         assertTrue(v.isNullVector());
         assertThrows(IllegalStateException.class, v::getRadiansAngle);

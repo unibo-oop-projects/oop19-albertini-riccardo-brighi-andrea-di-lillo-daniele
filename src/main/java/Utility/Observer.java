@@ -5,8 +5,8 @@ public interface Observer<T> {
 
     /**
      *
-     * @param s the source of the call
-     * @param arg the new object
+     * @param source the source of the call
+     * @param argument the new object
      */
-     void update(Source<? extends T> s, T arg);
+     void update(Source<? extends T> source, T argument);
 }

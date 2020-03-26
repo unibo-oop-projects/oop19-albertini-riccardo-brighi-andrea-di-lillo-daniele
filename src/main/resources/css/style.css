@@ -7,3 +7,20 @@
     -fx-font-family: "SquareFont";
     -fx-font-size:20px;
 }
+
+.button_style{
+    -fx-font-size:12px;
+    -fx-background-color: rgba(80, 5, 70, 1);
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #d9157b;
+    -fx-border-width: 3;
+}
+
+.button_style:hover {
+    -fx-background-color: rgba(80, 5, 70, 0.7);
+}
+
+.textfield_style{
+    -fx-border-color: #d9157b;
+    -fx-border-width: 3;
+}

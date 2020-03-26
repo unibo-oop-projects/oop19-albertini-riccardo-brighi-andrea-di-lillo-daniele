@@ -1,0 +1,119 @@
+package controllers.MainController;
+
+import Model.Ball.Ball;
+import Model.Block.Block;
+import Model.Collision.CollisionDetected;
+import Model.Collision.CollisionImpl;
+import Model.Player.Player;
+import Utility.Observer;
+import Utility.Source;
+import javafx.util.Pair;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class MainControllerImpl implements MainController{
+
+    private Optional<Player> player;
+    private int currentScore;
+    private Map<Pair<Integer, Integer>, Block> blocks;
+
+
+    public MainControllerImpl(){
+        CollisionImpl collController = new CollisionImpl(blocks, 0,0,0,0);
+
+        Observer checkCollision = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball arg) {
+                CollisionDetected cd = collController.checkCollision(arg).get();
+
+                if(cd.blocks.isPresent() && cd.newCenterPosition.isEmpty() && cd.newDirection.isEmpty()){
+                    //TODO politiche di gestione bonus
+                }
+                if(cd.blocks.isPresent() && cd.newCenterPosition.isPresent() && cd.newDirection.isPresent()){
+                    arg.collision(cd.newCenterPosition.get(), cd.newDirection.get());
+                    notifyHittedBlocks(cd.blocks.get());
+                }
+                if(cd.blocks.isEmpty() && cd.newCenterPosition.isPresent() && cd.newDirection.isPresent()){
+                    arg.collision(cd.newCenterPosition.get(), cd.newDirection.get());
+                }
+                if(cd.blocks.isEmpty() && cd.newCenterPosition.isPresent() && cd.newDirection.isEmpty()){
+                    arg.collision(null, null);
+                    //TODO avviso bottom border colpito
+                }
+            }
+        };
+
+    }
+
+    @Override
+    public boolean isLaunchPossible() {
+        return false;
+    }
+
+    @Override
+    public void notifyHittedBlocks(List<Block> blocks) {
+
+    }
+
+    @Override
+    public boolean isGameFinished() {
+        return false;
+    }
+
+    @Override
+    public int getScore() {
+        return 0;
+    }
+
+    @Override
+    public void addScore() {
+
+    }
+
+    @Override
+    public void addMoney(int money) {
+
+    }
+
+    @Override
+    public void addBall() {
+
+    }
+
+    @Override
+    public void setPositionLaunch(int x, int y) {
+
+    }
+
+    @Override
+    public void updateGridBlocks(List<Block> newRow) {
+
+    }
+
+    @Override
+    public List<Block> getColumnOfBlocks(int colIndex) {
+        return null;
+    }
+
+    @Override
+    public List<Block> getRowOfBlocks(int rowIndex) {
+        return null;
+    }
+
+    @Override
+    public void selectUser(String name) {
+
+    }
+
+    @Override
+    public List<Ball> getBalls() {
+        return null;
+    }
+
+    @Override
+    public List<Block> getBlocks() {
+        return null;
+    }
+}

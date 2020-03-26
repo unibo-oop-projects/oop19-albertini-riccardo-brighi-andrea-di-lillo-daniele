@@ -1,16 +1,14 @@
 package elements2D;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
-
 public class Vector2DImpl implements Vector2D {
 
     private final double xComponent;
     private final double yComponent;
 
     public Vector2DImpl(double xComponent, double yComponent) {
-        this.xComponent = xComponent;
-        this.yComponent = yComponent;
+        final int precision = 8;
+        this.xComponent = Elements.round(xComponent, precision);
+        this.yComponent = Elements.round(yComponent, precision);
 
     }
 
@@ -61,6 +59,23 @@ public class Vector2DImpl implements Vector2D {
     @Override
     public Vector2D scalarMultiplication(double scalar) {
         return new Vector2DImpl(this.getXComponent() * scalar, this.getYComponent() * scalar);
+    }
+
+    @Override
+    public boolean hasSameNormalizedVector(Vector2D vector2D) throws IllegalStateException {
+        return this.hasSameNormalizedVector(vector2D, 4);
+    }
+
+    @Override
+    public boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException {
+        double delta = Math.pow(10, precision);
+        if (this.isNullVector() || vector2D.isNullVector()) {
+            throw new IllegalStateException();
+        }
+        Vector2D v1 = this.getNormalizedVector();
+        Vector2D v2 = vector2D.getNormalizedVector();
+        return Math.abs(v1.getXComponent() - v2.getXComponent()) <= delta && Math.abs(v1.getYComponent() - v2.getYComponent()) <= delta;
+
     }
 
     @Override

@@ -3,10 +3,12 @@ package Model.Collision;
 import Model.Ball.Ball;
 import Model.Block.Block;
 import javafx.util.Pair;
-
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Interface to checking the collisions
+ */
 public interface Collision {
     /**
      * @param ball the ball that i need to check
