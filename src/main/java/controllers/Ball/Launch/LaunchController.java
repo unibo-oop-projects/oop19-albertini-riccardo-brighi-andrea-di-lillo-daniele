@@ -1,5 +1,6 @@
-package controllers.Ball;
+package controllers.Ball.Launch;
 
+import controllers.Ball.Pause;
 import elements2D.Vector2D;
 
 public interface LaunchController extends Pause {

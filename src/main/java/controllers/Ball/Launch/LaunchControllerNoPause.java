@@ -1,4 +1,4 @@
-package controllers.Ball;
+package controllers.Ball.Launch;
 
 import elements2D.Vector2D;
 

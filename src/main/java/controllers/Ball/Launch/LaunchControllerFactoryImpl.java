@@ -1,7 +1,8 @@
-package controllers.Ball;
+package controllers.Ball.Launch;
 
 import Model.Ball.Ball;
 import Utility.RangeFactoryImpl;
+import controllers.Ball.BallMovement;
 import elements2D.Vector2D;
 
 import java.util.Optional;
