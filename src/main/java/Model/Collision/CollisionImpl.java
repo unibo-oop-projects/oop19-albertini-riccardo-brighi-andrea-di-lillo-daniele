@@ -9,8 +9,6 @@ import elements2D.Vector2DImpl;
 import javafx.util.Pair;
 import java.util.Map;
 import java.util.Optional;
-
-import static java.lang.Math.max;
 import static java.lang.Math.tan;
 
 /**
@@ -175,8 +173,7 @@ public class CollisionImpl implements Collision {
     }
 
     private Optional<CollisionDetected> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
-        //TODO collision with corners
-        Vector2D newDirection;
+        Vector2D newDirection = null;
 
         if(relocatedPosition.getY() - ball.getRadius() == bottom){
             return this.collisionWithBottomBorder(relocatedPosition);
@@ -186,9 +183,11 @@ public class CollisionImpl implements Collision {
             newDirection = new Vector2DImpl(ball.getDirection().getXComponent(),
                                 ball.getDirection().getYComponent() * -1);
         }
-        else{
+
+        if(relocatedPosition.getX() - ball.getRadius() == left ||
+                relocatedPosition.getX() + ball.getRadius() == right){
             newDirection = new Vector2DImpl(ball.getDirection().getXComponent() * -1,
-                                                        ball.getDirection().getYComponent());
+                    ball.getDirection().getYComponent());
         }
         return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newDirection), Optional.of(relocatedPosition)));
     }
