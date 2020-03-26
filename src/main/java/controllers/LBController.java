@@ -52,7 +52,7 @@ public class LBController implements Initializable{
     public void onClick() throws IOException {
         System.out.println("CIAOOOOO");
         if(paginaChiamante == 2) {
-            Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+            Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
             MainPageContent.getChildren().setAll(pane);
         } else {
             Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
