@@ -1,8 +1,6 @@
 package controllers.Ball.BallMovement;
 
-import controllers.Ball.Pause;
-
-public interface BallsAgent extends Pause {
+public interface BallsAgent {
 
     /**
      * move all the ball

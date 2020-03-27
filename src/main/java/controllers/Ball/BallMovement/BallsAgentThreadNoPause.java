@@ -1,10 +1,10 @@
 package controllers.Ball.BallMovement;
 
-public class BallsAgentNoPause implements BallsAgent {
+public class BallsAgentThreadNoPause extends BallsAgentThread {
 
-    private final BallsAgent ballsAgent;
+    private final BallsAgentThread ballsAgent;
 
-    public BallsAgentNoPause(BallsAgent ballsAgent) {
+    public BallsAgentThreadNoPause(BallsAgentThread ballsAgent) {
         this.ballsAgent = ballsAgent;
     }
 
