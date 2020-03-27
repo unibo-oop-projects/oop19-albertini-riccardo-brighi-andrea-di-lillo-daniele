@@ -7,6 +7,10 @@ import elements2D.Point2DImpl;
 import elements2D.Vector2D;
 import elements2D.Vector2DImpl;
 import javafx.util.Pair;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
+
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import static java.lang.Math.tan;
@@ -17,6 +21,13 @@ import static java.lang.Math.tan;
 public class CollisionImpl implements Collision {
     private Map<Pair<Integer, Integer>, Block> blocks;
     private double top, left, bottom, right;
+
+    /**
+     *Default Constructor empty
+     */
+    public CollisionImpl() {
+        this(null, new Point2DImpl(0,0) , new Point2DImpl(0,0) );
+    }
 
     /**
      *
@@ -58,18 +69,18 @@ public class CollisionImpl implements Collision {
     }
 
     @Override
-    public Optional<CollisionDetected> checkCollision(final Ball ball) {
+    public Optional<CollisionDetectedImpl> checkCollision(final Ball ball) {
 
         if(ball.getSpeed() == 0) {
             return Optional.empty();
         }
 
-        Point2D correctPosition;
+        Point2D correctPosition = ball.getPosition();
 
         //at the moment i check only if the ball is out of field
         if(checkBallInField(ball)){
             //check collision with blocks
-            correctPosition = ball.getPosition();
+
         }
         else{
             //reallocate the ball
@@ -81,6 +92,12 @@ public class CollisionImpl implements Collision {
         //TODO  check block collision
 
         return Optional.empty();
+    }
+
+    public Optional<Triple<Optional<List<Block>>, Optional<Vector2D>, Optional<Point2D>>> checkCollision2(final Ball ball){
+        Triple t = new ImmutableTriple(1, 2 , 3);
+
+        return null;
     }
 
     private boolean checkBallInField(final Ball ball){
@@ -140,7 +157,12 @@ public class CollisionImpl implements Collision {
         return currentDirection.getYComponent() >= 0 ? currentPosition + x : currentPosition - x;
     }
 
-    //calculate the distance with trigonometric, not good idea!!
+    /**
+     * calculate the distance with trigonometric, not good idea!!
+     *
+     * @deprecated use {@link #getDistancePlusRadius(double, double, double)} instead.
+     */
+    @Deprecated
     private double getBadMovementWithAngle(final double from, final double to, final double radius, final double radiansAngle){
         return getDistancePlusRadius(from, to, radius) * tan(Math.PI/2 - Math.abs(radiansAngle));
     }
@@ -168,7 +190,7 @@ public class CollisionImpl implements Collision {
         return (Math.abs(from - to) - radius);
     }
 
-    private Optional<CollisionDetected> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
+    private Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
         Vector2D newDirection = ball.getDirection();
 
         if(relocatedPosition.getY() - ball.getRadius() == bottom){
@@ -185,24 +207,26 @@ public class CollisionImpl implements Collision {
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1,
                                                         newDirection.getYComponent());
         }
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newDirection), Optional.of(relocatedPosition)));
+        return Optional.of(new CollisionDetectedImpl(Optional.empty(), Optional.of(newDirection), Optional.of(relocatedPosition)));
     }
 
-    private Optional<CollisionDetected> collisionWithBottomBorder(final Point2D newPosition){
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newPosition)));
+    private Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition){
+        return Optional.of(new CollisionDetectedImpl(Optional.empty(), Optional.empty(), Optional.of(newPosition)));
     }
 
-    private Optional<CollisionDetected> collisionWithBlocks(final Ball ball){
+    private Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
         //TODO collisionWithBlocks
+
+        //blocks.get(new Pair<>(0,0)).
         return Optional.empty();
     }
 
-    private Optional<CollisionDetected> collisionWithBlocksNormal(final Ball ball){
+    private Optional<CollisionDetectedImpl> collisionWithBlocksNormal(final Ball ball){
         //TODO collisionWithBlocksNormal
         return Optional.empty();
     }
 
-    private Optional<CollisionDetected> collisionWithBlocksBonus(final Ball ball){
+    private Optional<CollisionDetectedImpl> collisionWithBlocksBonus(final Ball ball){
         //TODO collisionWithBlocksBonus
         return Optional.empty();
     }
