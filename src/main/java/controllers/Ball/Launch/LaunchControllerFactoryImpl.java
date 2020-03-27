@@ -11,7 +11,7 @@ import java.util.Set;
 public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
     @Override
-    public LaunchController standardBallLaunch(Set<Ball> balls, BallMovement ballMovement, int movementInterval) {
+    public LaunchController standardBallLaunch(Set<Ball> balls, double movementInterval) {
         return new LaunchController() {
 
             Optional<Vector2D> direction = Optional.empty();
@@ -32,9 +32,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                 for (final Ball ball : balls) {
                     if (ball.isStationary()) {
                         ball.setDirection(direction.get());
-                        for (int i : new RangeFactoryImpl().standardRange(movementInterval)) {
-                            ballMovement.move();
-                        }
+                        balls.stream().filter(i -> !i.isStationary()).forEach(i -> i.moveByDistance(movementInterval));
                     }
                 }
             }
