@@ -7,37 +7,40 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class PlayersCollectionImpl implements java.io.Serializable{
+public class PlayersCollectionImpl implements java.io.Serializable, PlayersCollection{
 
     private static final long serialVersionUID = 1L;
-    private List<PlayerImpl> players;
+    private List<Player> players;
+    private Optional<Player> currentPlayer;
 
     //fare un costruttore e un metodo che accettino una lista di player
     public PlayersCollectionImpl(){
         players = new ArrayList<>();
+        currentPlayer = Optional.empty();
     }
 
     public void modifyPlayersBestScore(final String namePlayer, final int bestScore){
-
+        this.players.stream().filter(i -> i.getName().equals(namePlayer)).findAny().get().setNewBestScore(bestScore);
     }
 
-    public void addPlayer(final PlayerImpl player){
+    @Override
+    public void addPlayer(final Player player){
+        if(containsPlayer(player.getName()))
+            throw new IllegalStateException();
         players.add(player);
     }
 
-    public List<PlayerImpl> getPlayers(){
+    @Override
+    public void addPlayer(String name) {
+        //TODO with Builder
+    }
+
+    @Override
+    public List<Player> getPlayers(){
         return this.players;
     }
 
-    public String toString(){
-        String c = "";
-        for(PlayerImpl p : players){
-            c += p.getName() + "-";
-        }
-        return c;
-    }
-
-    static Optional<PlayersCollectionImpl> getLeaderboardInformation(){
+    static public Optional<PlayersCollectionImpl> getLeaderboardInformation(){
 
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
 
@@ -50,4 +53,46 @@ public class PlayersCollectionImpl implements java.io.Serializable{
         return Optional.empty();
     }
 
+    @Override
+    public Player getBestPlayer() {
+        return this.players.stream().max((o1, o2) -> o2.getBestScore() - o1.getBestScore()).get();
+    }
+
+    @Override
+    public Player getPlayer(String name) {
+        if(this.containsPlayer(name))
+            return this.players.stream().filter(i -> i.getName().equals(name)).findAny().get();
+        throw new IllegalStateException();
+    }
+
+    @Override
+    public void modifyPlayerBestScore(String name, int score) {
+        //TODO
+    }
+
+    @Override
+    public Player getCurrentPlayer() {
+        return null;
+    }
+
+    @Override
+    public void setCurrentPlayer(Player player) {
+
+    }
+
+    @Override
+    public boolean containsPlayer(String name) {
+        if(players.stream().map(i -> i.getName()).filter(i -> i.equals(name)).count() > 0)
+            return true;
+        else
+            return false;
+    }
+
+    public String toString(){
+        String c = "";
+        for(Player p : players){
+            c += p.getName() + "-";
+        }
+        return c;
+    }
 }
