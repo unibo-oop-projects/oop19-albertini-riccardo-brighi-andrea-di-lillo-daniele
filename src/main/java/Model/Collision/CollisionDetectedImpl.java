@@ -3,36 +3,18 @@ package Model.Collision;
 import Model.Block.Block;
 import elements2D.Point2D;
 import elements2D.Vector2D;
-import java.util.Collections;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * Class that permit to return multiple arguments at the same time
  *
- * @deprecated use triple of apache commons instead.
  */
-@Deprecated
-public class CollisionDetectedImpl {
-    private Optional<List<Block>> blocks;
-    private Optional<Vector2D> newDirection;
-    private Optional<Point2D> newCenterPosition;
+public class CollisionDetectedImpl implements CollisionDetected{
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        CollisionDetectedImpl that = (CollisionDetectedImpl) o;
-        return Objects.equals(blocks, that.blocks) &&
-                Objects.equals(newDirection, that.newDirection) &&
-                Objects.equals(newCenterPosition, that.newCenterPosition);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(blocks, newDirection, newCenterPosition);
-    }
+    private Triple<Optional<List<Block>>, Optional<Vector2D>, Optional<Point2D>> collisionElements;
 
     /**
      * @param blocks list of blocks that the bal hit.
@@ -41,33 +23,22 @@ public class CollisionDetectedImpl {
      *
      * Constructor of CollisionDetectedImpl
      */
-    public CollisionDetectedImpl(final Optional<List<Block>> blocks, final Optional<Vector2D> newDirection, final Optional<Point2D> newCenterPosition){
-        this.blocks = blocks;
-        this.newDirection = newDirection;
-        this.newCenterPosition = newCenterPosition;
+    public CollisionDetectedImpl(final List<Block> blocks, final Vector2D newDirection, final Point2D newCenterPosition){
+        collisionElements = new ImmutableTriple<>(Optional.of(blocks), Optional.of(newDirection), Optional.of(newCenterPosition));
     }
 
-    /**
-     *
-     * @return a immutable list of blocks
-     */
+    @Override
     public Optional<List<Block>> getBlocks() {
-        return blocks.map(Collections::unmodifiableList);
+        return collisionElements.getLeft();
     }
 
-    /**
-     *
-     * @return the new direction
-     */
+    @Override
     public Optional<Vector2D> getNewDirection() {
-        return newDirection;
+        return collisionElements.getMiddle();
     }
 
-    /**
-     *
-     * @return the new center position
-     */
+    @Override
     public Optional<Point2D> getNewCenterPosition() {
-        return newCenterPosition;
+        return collisionElements.getRight();
     }
 }
