@@ -7,10 +7,6 @@ import elements2D.Point2DImpl;
 import elements2D.Vector2D;
 import elements2D.Vector2DImpl;
 import javafx.util.Pair;
-import org.apache.commons.lang3.tuple.ImmutableTriple;
-import org.apache.commons.lang3.tuple.Triple;
-
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import static java.lang.Math.tan;
@@ -92,12 +88,6 @@ public class CollisionImpl implements Collision {
         //TODO  check block collision
 
         return Optional.empty();
-    }
-
-    public Optional<Triple<Optional<List<Block>>, Optional<Vector2D>, Optional<Point2D>>> checkCollision2(final Ball ball){
-        Triple t = new ImmutableTriple(1, 2 , 3);
-
-        return null;
     }
 
     private boolean checkBallInField(final Ball ball){
@@ -207,11 +197,11 @@ public class CollisionImpl implements Collision {
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1,
                                                         newDirection.getYComponent());
         }
-        return Optional.of(new CollisionDetectedImpl(Optional.empty(), Optional.of(newDirection), Optional.of(relocatedPosition)));
+        return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
 
     private Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition){
-        return Optional.of(new CollisionDetectedImpl(Optional.empty(), Optional.empty(), Optional.of(newPosition)));
+        return Optional.of(new CollisionDetectedImpl(newPosition));
     }
 
     private Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
