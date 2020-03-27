@@ -10,7 +10,10 @@ import java.util.Optional;
 
 /**
  * Class that permit to return multiple arguments at the same time
+ *
+ * @deprecated use triple of apache commons instead.
  */
+@Deprecated
 public class CollisionDetected {
     private Optional<List<Block>> blocks;
     private Optional<Vector2D> newDirection;
@@ -32,16 +35,16 @@ public class CollisionDetected {
     }
 
     /**
-     * @param _blocks list of blocks that the bal hit.
-     * @param _newDirection new direction of the ball.
-     * @param _newCenterPosition new position of the ball (where was the collision).
+     * @param blocks list of blocks that the bal hit.
+     * @param newDirection new direction of the ball.
+     * @param newCenterPosition new position of the ball (where was the collision).
      *
      * Constructor of CollisionDetected
      */
-    public CollisionDetected(final Optional<List<Block>> _blocks, final Optional<Vector2D> _newDirection, final Optional<Point2D> _newCenterPosition){
-        blocks = _blocks;
-        newDirection = _newDirection;
-        newCenterPosition = _newCenterPosition;
+    public CollisionDetected(final Optional<List<Block>> blocks, final Optional<Vector2D> newDirection, final Optional<Point2D> newCenterPosition){
+        this.blocks = blocks;
+        this.newDirection = newDirection;
+        this.newCenterPosition = newCenterPosition;
     }
 
     /**
@@ -49,12 +52,7 @@ public class CollisionDetected {
      * @return a immutable list of blocks
      */
     public Optional<List<Block>> getBlocks() {
-        if(blocks.isPresent()) {
-            return Optional.of(Collections.unmodifiableList(blocks.get()));
-        }
-        else{
-            return Optional.empty();
-        }
+        return blocks.map(Collections::unmodifiableList);
     }
 
     /**
