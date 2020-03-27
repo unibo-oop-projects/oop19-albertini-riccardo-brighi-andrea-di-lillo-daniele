@@ -23,7 +23,7 @@ public interface LaunchControllerFactory {
      * @return a Launch based on the class Thread
      */
 
-    LaunchController standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
+    LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
 
     /**
      * @param balls        the set of ball to launch
@@ -33,5 +33,5 @@ public interface LaunchControllerFactory {
      * @return a Launch based on the class Thread
      */
 
-    LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
+    LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
 }

@@ -35,37 +35,17 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                     }
                 }
             }
-
-            @Override
-            public void restart() throws UnsupportedOperationException {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public void pause() throws UnsupportedOperationException {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public boolean isPause() {
-                return false;
-            }
-
-            @Override
-            public boolean isOver() {
-                return true;
-            }
         };
     }
 
     @Override
-    public LaunchController standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
-        LaunchController launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval, lock);
-        return new LaunchControllerNoPause(launchController);
+    public LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
+        LaunchControllerThread launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval, lock);
+        return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
+    public LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
         return new LaunchControllerThread() {
 
             private boolean fistGone = false;
