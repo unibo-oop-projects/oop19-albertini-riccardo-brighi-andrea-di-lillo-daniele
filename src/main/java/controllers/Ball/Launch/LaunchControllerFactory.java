@@ -9,12 +9,11 @@ public interface LaunchControllerFactory {
 
     /**
      * @param balls            the set of ball to launch
-     * @param ballMovement     the class of the ball movement
      * @param movementInterval the interval between the launch of a ball and the next one
      * @return a LaunchController
      */
 
-    LaunchController standardBallLaunch(Set<Ball> balls, BallMovement ballMovement, int movementInterval);
+    LaunchController standardBallLaunch(Set<Ball> balls, double movementInterval);
 
     /**
      * @param balls        the set of ball to launch
