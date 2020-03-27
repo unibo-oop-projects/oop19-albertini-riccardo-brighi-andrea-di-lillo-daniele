@@ -3,6 +3,7 @@ package controllers;
 import Model.Block.Block;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import java.util.Map.Entry;
 import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
@@ -32,15 +33,19 @@ public final class BLKController {
 
         Grid.setPadding(new Insets(0, 1, 1, 1));
 
-        this.createGrid(myBlock);
+        myBlock = this.createMap();
 
-        List<Block> test = this.newBlockLine(8);
+        this.setGrid(myBlock);
+
+        /*      TEST
+        List<Block> test = this.newBlockLine(0);
 
         for(Block a : test){
-            this.addBlock(a);
-        }
+           myBlock.put(a, new Pair<>(a.getPosx(), a.getPosy()));
+        }*/
 
-        //Block tmp = getNode(this.Grid, 3, 3);
+        /*stampiamo la nuova*/
+        //this.createGrid(myBlock);
     }
 
     private Block newBlock(int x, int y, int n) {
@@ -95,29 +100,45 @@ public final class BLKController {
         return tmpLine;
     }
 
-    private void createGrid(Map<Block, Pair<Integer,Integer>> map){
+    private Map<Block, Pair<Integer,Integer>> createMap(){
+
+        Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
         /*Value of the Block*/
         int n = rand.nextInt(100);
 
         for(int x = 0; x <= 7; x++) {
-
-            /*Setup for each block*/
-            ColumnConstraints cc = new ColumnConstraints(40, 100, 150);
-            Grid.getColumnConstraints().add(cc);
-            cc.setHgrow(Priority.ALWAYS);
-
             for (int y = 0; y <= 7; y++) {
-
                 Block block = this.newBlock(x, y, n);
-                this.addBlock(block);
-                if(x!=0) map.put(
+                tmpMap.put(
                         block,
                         new Pair<>(x, y));
             }
 
             n = rand.nextInt(90)+10;
         }
+
+        return tmpMap;
+    }
+
+    private void setGrid(Map<Block, Pair<Integer,Integer>> map){
+
+        /*Puliamo la Grid*/
+        Grid.getChildren().clear();
+
+        for (Entry<Block, Pair<Integer, Integer>> entry : map.entrySet()){
+
+            /*Setup for each block*/
+            ColumnConstraints cc = new ColumnConstraints(43.5, 100, 150);
+            Grid.getColumnConstraints().add(cc);
+            cc.setHgrow(Priority.ALWAYS);
+
+            this.addBlock(entry.getKey());
+
+        }
+
+
+
     }
 
     // Method for finding Block in Gridpane
