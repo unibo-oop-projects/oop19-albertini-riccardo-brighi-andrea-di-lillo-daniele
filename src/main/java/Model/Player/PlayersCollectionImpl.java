@@ -1,7 +1,11 @@
 package Model.Player;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class PlayersCollectionImpl implements java.io.Serializable{
 
@@ -31,6 +35,19 @@ public class PlayersCollectionImpl implements java.io.Serializable{
             c += p.getName() + "-";
         }
         return c;
+    }
+
+    static Optional<PlayersCollectionImpl> getLeaderboardInformation(){
+
+        try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
+
+            Optional<PlayersCollectionImpl> coll = Optional.of((PlayersCollectionImpl)in.readObject());
+            System.out.println(coll);
+            return coll;
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return Optional.empty();
     }
 
 }
