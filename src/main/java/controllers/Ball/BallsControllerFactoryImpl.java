@@ -24,7 +24,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
     private BallsAgentFactory ballsAgentFactory = new BallsAgentFactoryImpl();
 
     @Override
-    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint, final Object lock) {
+    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint) {
         if (Objects.isNull(builder) || Objects.isNull(endLaunch) || Objects.isNull(startPoint)) {
             throw new IllegalArgumentException();
         }
@@ -38,13 +38,12 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             private final long timeInterval = 20;
             private final Set<Ball> balls = new HashSet<>();
 
-            private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(this.balls, this.timeInterval, lock);
+            private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(this.balls, this.timeInterval);
 
-            private LaunchControllerThread ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2, lock);
+            private LaunchControllerThread ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
 
             {
                 builder.addStopObserver((source, arg) -> {
-                    synchronized (lock) {
                         if (endLaunchPoint.isEmpty()) {
                             endLaunchPoint = Optional.of(arg.getPosition());
                         } else {
@@ -58,7 +57,6 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                             this.endLaunchPoint = Optional.empty();
                             ballsStop.notifyObservers(this);
                         }
-                    }
                 });
 
                 balls.add(builder.setStartPosition(startPoint).build());
@@ -77,7 +75,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             }
 
             private void addBallImpl() {
-                synchronized (lock) {
+                synchronized (balls) {
                     balls.add(builder
                             .setStartPosition(this.startLaunchPoint
                                     .orElseThrow(IllegalStateException::new))
@@ -108,16 +106,14 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             @Override
             public Set<Ball> getBalls() {
-                synchronized (lock) {
+                synchronized (balls) {
                     return Set.copyOf(balls);
                 }
             }
 
             @Override
             public boolean areBallsStationary() {
-                synchronized (lock) {
                     return balls.stream().allMatch(Ball::isStationary);
-                }
             }
         };
     }

@@ -39,13 +39,13 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     }
 
     @Override
-    public LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
-        LaunchControllerThread launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval, lock);
+    public LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
+        LaunchControllerThread launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
         return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
+    public LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
         return new LaunchControllerThread() {
 
             private boolean fistGone = false;
@@ -63,9 +63,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                         if (this.isPause()) {
                             break;
                         }
-                        synchronized (lock) {
-                            ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
-                        }
+                        ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
                         if (!this.fistGone) {
                             this.fistGone = true;
                             ballsAgent.move();

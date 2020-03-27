@@ -16,39 +16,37 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
     }
 
     @Override
-    public BallsAgentThread standardThreadBallMovement(Set<Ball> balls, long timeInterval, Object lock) {
-        return new BallsAgentThreadNoPause(this.standardThreadBallPauseMovement(balls, timeInterval, lock));
+    public BallsAgentThread standardThreadBallMovement(Set<Ball> balls, long timeInterval) {
+        return new BallsAgentThreadNoPause(this.standardThreadBallPauseMovement(balls, timeInterval));
     }
 
     @Override
-    public BallsAgentThread standardThreadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock) {
-        return threadBallPauseMovement(balls, timeInterval, lock, i -> timeInterval);
+    public BallsAgentThread standardThreadBallPauseMovement(Set<Ball> balls, long timeInterval) {
+        return threadBallPauseMovement(balls, timeInterval, i -> timeInterval);
     }
 
     @Override
-    public BallsAgentThread effectiveTimeThreadBallMovement(Set<Ball> balls, long timeInterval, Object lock) {
-        return new BallsAgentThreadNoPause(this.effectiveTimeThreadBallPauseMovement(balls, timeInterval, lock));
+    public BallsAgentThread effectiveTimeThreadBallMovement(Set<Ball> balls, long timeInterval) {
+        return new BallsAgentThreadNoPause(this.effectiveTimeThreadBallPauseMovement(balls, timeInterval));
     }
 
     @Override
-    public BallsAgentThread effectiveTimeThreadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock) {
-        return threadBallPauseMovement(balls, timeInterval, lock, UnaryOperator.identity());
+    public BallsAgentThread effectiveTimeThreadBallPauseMovement(Set<Ball> balls, long timeInterval) {
+        return threadBallPauseMovement(balls, timeInterval, UnaryOperator.identity());
     }
 
-    private BallsAgentThread threadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock, UnaryOperator<Long> calculateTime) {
+    private BallsAgentThread threadBallPauseMovement(Set<Ball> balls, long timeInterval, UnaryOperator<Long> calculateTime) {
         return new BallsAgentThread() {
             @Override
             public void run() {
                 long lastUpdate = System.currentTimeMillis();
                 while (!(this.isPause() || areBallsStationary())) {
-                    synchronized (lock) {
-                        final long time = System.currentTimeMillis();
-                        final long interval = (time - lastUpdate);
-                        balls.stream()
-                                .filter(i -> !i.isStationary())
-                                .forEach(i -> i.moveByTime(calculateTime.apply(interval)));
-                        lastUpdate = time;
-                    }
+                    final long time = System.currentTimeMillis();
+                    final long interval = (time - lastUpdate);
+                    balls.stream()
+                            .filter(i -> !i.isStationary())
+                            .forEach(i -> i.moveByTime(calculateTime.apply(interval)));
+                    lastUpdate = time;
                     try {
                         Thread.sleep(timeInterval);
                     } catch (InterruptedException e) {
@@ -58,7 +56,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             private boolean areBallsStationary() {
-                synchronized (lock) {
+                synchronized (balls) {
                     return balls.stream().allMatch(Ball::isStationary);
                 }
             }

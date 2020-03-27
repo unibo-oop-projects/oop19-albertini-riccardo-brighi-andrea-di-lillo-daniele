@@ -17,21 +17,19 @@ public interface LaunchControllerFactory {
 
     /**
      * @param balls        the set of ball to launch
-     * @param ballsAgent the class of the ball movement
+     * @param ballsAgent   the class of the ball movement
      * @param timeInterval the interval between the launch of a ball and the next one
-     * @param lock         the object of the lock
      * @return a Launch based on the class Thread
      */
 
-    LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
+    LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval);
 
     /**
      * @param balls        the set of ball to launch
-     * @param ballsAgent the class of the ball movement
+     * @param ballsAgent   the class of the ball movement
      * @param timeInterval the interval between the launch of a ball and the next one
-     * @param lock         the object of the lock
      * @return a Launch based on the class Thread
      */
 
-    LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
+    LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval);
 }
