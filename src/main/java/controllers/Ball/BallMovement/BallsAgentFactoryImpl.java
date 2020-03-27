@@ -7,53 +7,30 @@ import java.util.Set;
 public class BallsAgentFactoryImpl implements BallsAgentFactory {
     @Override
     public BallsAgent standardBallMovement(Set<Ball> balls, long timeInterval) {
-        return new BallsAgent() {
-            @Override
-            public void move() {
-                while (balls.stream().noneMatch(Ball::isStationary)) {
-                    balls.stream().filter(i -> !i.isStationary()).forEach(i -> i.moveByTime(timeInterval));
-                }
-            }
-
-            @Override
-            public void restart() throws UnsupportedOperationException {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public void pause() throws UnsupportedOperationException {
-                throw new UnsupportedOperationException();
-            }
-
-            @Override
-            public boolean isPause() {
-                return false;
-            }
-
-            @Override
-            public boolean isOver() {
-                return true;
+        return () -> {
+            while (balls.stream().noneMatch(Ball::isStationary)) {
+                balls.stream().filter(i -> !i.isStationary()).forEach(i -> i.moveByTime(timeInterval));
             }
         };
     }
 
     @Override
-    public BallsAgent standardThreadBallMovement(Set<Ball> balls, long timeInterval, Object lock) {
-        return new BallsAgentNoPause(this.standardThreadBallPauseMovement(balls, timeInterval, lock));
+    public BallsAgentThread standardThreadBallMovement(Set<Ball> balls, long timeInterval, Object lock) {
+        return new BallsAgentThreadNoPause(this.standardThreadBallPauseMovement(balls, timeInterval, lock));
     }
 
     @Override
-    public BallsAgent standardThreadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock) {
+    public BallsAgentThread standardThreadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock) {
         return null;
     }
 
     @Override
-    public BallsAgent effectiveTimeThreadBallMovement(Set<Ball> balls, long timeInterval, Object lock) {
-        return new BallsAgentNoPause(this.effectiveTimeThreadBallPauseMovement(balls, timeInterval, lock));
+    public BallsAgentThread effectiveTimeThreadBallMovement(Set<Ball> balls, long timeInterval, Object lock) {
+        return new BallsAgentThreadNoPause(this.effectiveTimeThreadBallPauseMovement(balls, timeInterval, lock));
     }
 
     @Override
-    public BallsAgent effectiveTimeThreadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock) {
+    public BallsAgentThread effectiveTimeThreadBallPauseMovement(Set<Ball> balls, long timeInterval, Object lock) {
         return null;
     }
 }
