@@ -4,6 +4,8 @@ import Model.Block.Block;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import java.util.Map.Entry;
+
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
@@ -40,6 +42,8 @@ public final class BLKController {
 
         Grid.setPadding(new Insets(0, 1, 1, 1));
 
+        this.setupColumn();
+
         myBlock = this.createMap();
 
         this.setGrid(myBlock);
@@ -56,6 +60,17 @@ public final class BLKController {
         for(Block a : test){
            myBlock.put(a, new Pair<>(a.getPosx(), a.getPosy()));
         }*/
+    }
+
+    private void setupColumn(){
+
+        for(int i= 0; i<stndLineNumber; i++) {
+            /*Setup for each block*/
+            ColumnConstraints cc = new ColumnConstraints(49.7); /*non mi odiare pado ahah*/
+            //cc.setPercentWidth(50);
+            Grid.getColumnConstraints().add(cc);
+        }
+
     }
 
     private Block newBlock(int x, int y, int n) {
@@ -81,19 +96,13 @@ public final class BLKController {
     }
 
     private void addBlock(Block blc) {
-
         Grid.add(blc, blc.getPosy(), blc.getPosx());
-
-        /*Setup for each block*/
-        ColumnConstraints cc = new ColumnConstraints(49.7); /*non mi odiare pado ahah*/
-        Grid.getColumnConstraints().add(cc);
 
         /*Grid setup*/
         Grid.setFillWidth(blc, true);
         blc.setMaxWidth(Double.MAX_VALUE);
         blc.setAlignment(Pos.CENTER);
         Grid.setHalignment(blc, HPos.RIGHT);
-
     }
 
     private List<Block> newBlockLine (int x){
@@ -184,4 +193,7 @@ public final class BLKController {
         return null;
     }
 
+    public void clickPause(MouseEvent mouseEvent) {
+        /**/
+    }
 }

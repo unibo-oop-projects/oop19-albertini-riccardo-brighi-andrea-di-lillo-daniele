@@ -16,7 +16,7 @@
                     <left>
                         <VBox alignment="TOP_LEFT">
                             <children>
-                                <ImageView fx:id="pause" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                                <ImageView fx:id="pause" onMouseClicked="#clickPause" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                                     <image>
                                         <Image url="@./../images/pause.png" />
                                     </image>
@@ -31,14 +31,14 @@
                     <center>
                         <VBox alignment="CENTER">
                             <children>
-                                    <Label fx:id="lblPoint" style="-fx-font-family: SquareFont;" text="0" textFill="WHITE">
+                                    <Label fx:id="lblPoint" style="-fx-font-family: SquareFont;" text="2934" textFill="WHITE">
 
                                         <font>
-                                            <Font size="30.0" />
+                                            <Font size="25.0" />
                                         </font>
 
                                         <VBox.margin>
-                                            <Insets top="12.0" right="9" bottom="10"/>
+                                            <Insets top="10.0" bottom="10"/>
                                         </VBox.margin>
 
                                     </Label>
@@ -49,14 +49,14 @@
                     <right>
                         <VBox alignment="TOP_RIGHT">
                             <children>
-                                    <Label fx:id="lblTopScore" style="-fx-font-family: SquareFont;" text="SCORE: " textFill="WHITE">
+                                    <Label fx:id="lblTopScore" style="-fx-font-family: SquareFont;" text="SCORE: 39405" textFill="WHITE">
 
                                         <font>
-                                            <Font size="20.0" />
+                                            <Font size="15.0" />
                                         </font>
 
                                         <VBox.margin>
-                                            <Insets top="19.0" right="13" bottom="10"/>
+                                            <Insets top="20.0" right="32" bottom="10"/>
                                         </VBox.margin>
 
                                     </Label>
@@ -80,9 +80,7 @@
     <center>
         <VBox>
             <children>
-
-                <GridPane fx:id="Grid" alignment="TOP_CENTER" snapToPixel="false" />
-
+                <GridPane fx:id="Grid" alignment="TOP_CENTER" snapToPixel="false"/>
             </children>
         </VBox>
     </center>
