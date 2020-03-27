@@ -1,10 +1,8 @@
 package Model.Collision;
 
 import Model.Block.Block;
-import com.google.common.collect.ImmutableList;
 import elements2D.Point2D;
 import elements2D.Vector2D;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
