@@ -1,5 +1,9 @@
 package controllers.Ball.BallMovement;
 
+import elements2D.Point2D;
+
+import java.util.Optional;
+
 public class BallsAgentThreadNoPause extends BallsAgentThread {
 
     private final BallsAgentThread ballsAgent;
@@ -36,5 +40,30 @@ public class BallsAgentThreadNoPause extends BallsAgentThread {
     @Override
     public void start() {
         ballsAgent.start();
+    }
+
+    @Override
+    public void setEndPoint(Point2D endPoint) {
+        ballsAgent.setEndPoint(endPoint);
+    }
+
+    @Override
+    public Optional<Point2D> getStartPoint() throws IllegalStateException {
+        return ballsAgent.getStartPoint();
+    }
+
+    @Override
+    public Optional<Point2D> getEndPoint() throws IllegalStateException {
+        return ballsAgent.getEndPoint();
+    }
+
+    @Override
+    public void groupBalls() {
+        ballsAgent.groupBalls();
+    }
+
+    @Override
+    public void resetEndPoint() {
+        ballsAgent.resetEndPoint();
     }
 }

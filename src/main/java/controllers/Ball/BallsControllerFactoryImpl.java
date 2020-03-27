@@ -15,7 +15,6 @@ import elements2D.Vector2D;
 
 import java.util.HashSet;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 
 public class BallsControllerFactoryImpl implements BallsControllerFactory {
@@ -30,42 +29,27 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
         }
         Source<BallsController> ballsStop = new SourceImpl<>();
         ballsStop.addAllObservers(endLaunch);
-
         return new BallsController() {
-
-            private Optional<Point2D> startLaunchPoint = Optional.of(startPoint);
-            private Optional<Point2D> endLaunchPoint = Optional.empty();
-            private final long timeInterval = 20;
             private final Set<Ball> balls = new HashSet<>();
-
-            private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(this.balls, this.timeInterval);
-
+            private final long timeInterval = 20;
+            private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(balls, startPoint, timeInterval);
             private LaunchControllerThread ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
 
             {
                 builder.addStopObserver((source, arg) -> {
-                        if (endLaunchPoint.isEmpty()) {
-                            endLaunchPoint = Optional.of(arg.getPosition());
-                        } else {
-                            if (!arg.getPosition().equals(endLaunchPoint.get())) {
-                                arg.setDirection(endLaunchPoint.get().subtraction(arg.getPosition()));
-                                arg.setDestination(endLaunchPoint.get());
-                            }
-                        }
-                        if (this.areBallsStationary()) {
-                            this.startLaunchPoint = endLaunchPoint;
-                            this.endLaunchPoint = Optional.empty();
-                            ballsStop.notifyObservers(this);
-                        }
+                    ballsAgentThread.setEndPoint(arg.getPosition());
+                    ballsAgentThread.groupBalls();
+                    if (this.areBallsStationary()) {
+                        ballsStop.notifyObservers(this);
+                    }
                 });
-
                 balls.add(builder.setStartPosition(startPoint).build());
             }
 
 
             @Override
             public void launchBalls(double x, double y) throws IllegalStateException {
-                Vector2D startVector = new Point2DImpl(x, y).subtraction(startLaunchPoint.orElseThrow(IllegalStateException::new));
+                Vector2D startVector = new Point2DImpl(x, y).subtraction(ballsAgentThread.getStartPoint().orElseThrow(IllegalStateException::new));
                 if (!this.areBallsStationary()) {
                     throw new IllegalStateException();
                 }
@@ -77,7 +61,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             private void addBallImpl() {
                 synchronized (balls) {
                     balls.add(builder
-                            .setStartPosition(this.startLaunchPoint
+                            .setStartPosition(ballsAgentThread.getStartPoint()
                                     .orElseThrow(IllegalStateException::new))
                             .build());
                 }
@@ -113,7 +97,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             @Override
             public boolean areBallsStationary() {
-                    return balls.stream().allMatch(Ball::isStationary);
+                return balls.stream().allMatch(Ball::isStationary);
             }
         };
     }
