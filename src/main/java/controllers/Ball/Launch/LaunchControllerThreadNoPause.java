@@ -12,12 +12,12 @@ public class LaunchControllerThreadNoPause extends LaunchControllerThread {
 
     @Override
     public void setVector(Vector2D direction) throws IllegalArgumentException {
-        thread.setVector(direction);
+        this.thread.setVector(direction);
     }
 
     @Override
     public void launch() throws IllegalStateException {
-        thread.launch();
+        this.thread.launch();
     }
 
     @Override
@@ -32,11 +32,16 @@ public class LaunchControllerThreadNoPause extends LaunchControllerThread {
 
     @Override
     public boolean isPause() {
-        return thread.isPause();
+        return this.thread.isPause();
     }
 
     @Override
     public boolean isOver() {
-        return thread.isOver();
+        return this.thread.isOver();
+    }
+
+    @Override
+    public void start(){
+        this.thread.start();
     }
 }
