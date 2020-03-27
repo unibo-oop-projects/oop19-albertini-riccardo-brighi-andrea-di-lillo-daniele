@@ -32,6 +32,9 @@ public class FinalPageController implements Initializable {
     public Label lblPunteggio;
 
     @FXML
+    public ImageView imgLogin;
+
+    @FXML
     public void clickHandler() throws IOException {
         System.out.println("CiAO");
         //Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
@@ -44,7 +47,21 @@ public class FinalPageController implements Initializable {
 
 
         MainPageContent.getChildren().setAll(pane1);//(Pane)loader.load() pane
-        controller.init(2);
+        controller.init(1);
+    }
+
+    @FXML
+    public void imgLogin_onClick() throws IOException{
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("./../layouts/playerInsertionPage.fxml"));
+        Pane pane1 = (Pane)loader.load();
+        PlayerInsertionPage controller = loader.<PlayerInsertionPage>getController();
+
+        System.out.println(controller);
+
+
+        MainPageContent.getChildren().setAll(pane1);
+        controller.setGameOverPageCaller();
     }
 
     @FXML

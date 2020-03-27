@@ -1,5 +1,7 @@
 package Model.Player;
 
+import java.util.List;
+
 public interface PlayersCollection {
 
     /**
@@ -15,8 +17,22 @@ public interface PlayersCollection {
      */
     Player getPlayer(String name);
 
+    List<Player> getPlayers();
+
     void modifyPlayerBestScore(String name, int score);
 
-    void addPlayer();
+    void addPlayer(Player player);
+
+    void addPlayer(String name);
+
+    Player getCurrentPlayer();
+
+    void setCurrentPlayer(Player player);
+
+    boolean containsPlayer(String name);
+
+
+
+
 
 }

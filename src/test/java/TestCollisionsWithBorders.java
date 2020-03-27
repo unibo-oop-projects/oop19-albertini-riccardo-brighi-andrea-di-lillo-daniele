@@ -7,7 +7,6 @@ import elements2D.Point2DImpl;
 import elements2D.Vector2D;
 import elements2D.Vector2DImpl;
 import org.junit.jupiter.api.Test;
-
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,8 +26,8 @@ public class TestCollisionsWithBorders {
         assertEquals(collisionCheck1.checkCollision(ball), NO_COLLISION);
     }
 
-    private Optional<CollisionDetected> bottomCollision(final Point2D newPos){
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newPos)));
+    private Optional<CollisionDetectedImpl> bottomCollision(final Point2D newPos){
+        return Optional.of(new CollisionDetectedImpl(newPos));
     }
 
     //----------------------------------BOTTOM------------------------------------
@@ -143,8 +142,8 @@ public class TestCollisionsWithBorders {
     }
 
     //------------------------------------TOP------------------------------------
-    private Optional<CollisionDetected> generalBorderCollision(final Point2D newPos, final Vector2D newVec){
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newVec), Optional.of(newPos)));
+    private Optional<CollisionDetectedImpl> generalBorderCollision(final Point2D newPos, final Vector2D newVec){
+        return Optional.of(new CollisionDetectedImpl(newVec, newPos));
     }
 
     @Test

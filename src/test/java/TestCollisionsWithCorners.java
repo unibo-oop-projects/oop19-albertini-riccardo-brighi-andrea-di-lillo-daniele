@@ -2,7 +2,7 @@ import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
 import Model.Ball.BallBuilderImpl;
 import Model.Collision.Collision;
-import Model.Collision.CollisionDetected;
+import Model.Collision.CollisionDetectedImpl;
 import Model.Collision.CollisionImpl;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
@@ -18,8 +18,8 @@ public class TestCollisionsWithCorners {
     private static Optional NO_COLLISION = Optional.empty();
     Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
 
-    private Optional<CollisionDetected> generalBorderCollision(final Point2D newPos, final Vector2D newVec){
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newVec), Optional.of(newPos)));
+    private Optional<CollisionDetectedImpl> generalBorderCollision(final Point2D newPos, final Vector2D newVec){
+        return Optional.of(new CollisionDetectedImpl(newVec, newPos));
     }
 
     @Test
@@ -88,8 +88,8 @@ public class TestCollisionsWithCorners {
                         collisionCheck.checkCollision(ball).get().getNewDirection().get());
     }
 
-    private Optional<CollisionDetected> bottomCollision(final Point2D newPos){
-        return Optional.of(new CollisionDetected(Optional.empty(), Optional.empty(), Optional.of(newPos)));
+    private Optional<CollisionDetectedImpl> bottomCollision(final Point2D newPos){
+        return Optional.of(new CollisionDetectedImpl(newPos));
     }
 
     @Test

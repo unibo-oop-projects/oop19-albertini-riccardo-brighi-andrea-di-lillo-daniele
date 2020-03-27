@@ -1,13 +1,13 @@
-package controllers.Ball;
+package controllers.Ball.Launch;
 
+import controllers.Ball.PauseThread;
 import elements2D.Vector2D;
 
 import java.util.Optional;
 
-public abstract class LaunchControllerAbstract extends Thread implements LaunchController {
+public abstract class LaunchControllerThread extends PauseThread implements LaunchController {
     private Optional<Vector2D> direction = Optional.empty();
-    private volatile boolean pause = false;
-    private boolean isLaunchOver = true;
+
 
     @Override
     public void setVector(Vector2D direction) throws IllegalArgumentException {
@@ -25,27 +25,6 @@ public abstract class LaunchControllerAbstract extends Thread implements LaunchC
     }
 
     @Override
-    public void restart() {
-        if (!this.isLaunchOver) {
-            this.pause = false;
-            this.start();
-        }
-    }
-
-    @Override
-    public void pause() {
-        if (!this.isLaunchOver) {
-            this.pause = true;
-            this.interrupt();
-        }
-    }
-
-    @Override
-    public boolean isPause() {
-        return this.pause;
-    }
-
-    @Override
     public void launch() throws IllegalStateException {
         this.start();
     }
@@ -55,20 +34,14 @@ public abstract class LaunchControllerAbstract extends Thread implements LaunchC
         if (this.direction.isEmpty()) {
             throw new IllegalStateException();
         }
-        this.isLaunchOver = false;
         super.start();
-    }
-
-    @Override
-    public boolean isLaunchOver() {
-        return isLaunchOver;
     }
 
     /**
      * set the end of the launch
      */
     protected void launchOver() {
-        this.isLaunchOver = true;
+        this.over();
         this.direction = Optional.empty();
     }
 }

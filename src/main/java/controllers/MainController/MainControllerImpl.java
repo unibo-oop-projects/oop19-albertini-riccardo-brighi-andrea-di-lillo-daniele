@@ -2,7 +2,7 @@ package controllers.MainController;
 
 import Model.Ball.Ball;
 import Model.Block.Block;
-import Model.Collision.CollisionDetected;
+import Model.Collision.CollisionDetectedImpl;
 import Model.Collision.CollisionImpl;
 import Model.Player.Player;
 import Utility.Observer;
@@ -26,7 +26,7 @@ public class MainControllerImpl implements MainController{
         Observer checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionDetected cd = collController.checkCollision(arg).get();
+                CollisionDetectedImpl cd = collController.checkCollision(arg).get();
 
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                     //TODO politiche di gestione bonus

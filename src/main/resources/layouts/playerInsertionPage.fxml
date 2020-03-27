@@ -7,21 +7,6 @@
 <?import javafx.scene.text.*?>
 
 <BorderPane fx:id="mainPageContent" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PlayerInsertionPage">
-   <top>
-      <VBox prefHeight="173.0" prefWidth="350.0" BorderPane.alignment="CENTER">
-         <children>
-            <ImageView fitHeight="154.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/bottomScore.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/bodyBackgroundTop.png" />
-               </image>
-            </ImageView>
-         </children></VBox>
-   </top>
    <bottom>
       <ImageView fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
          <image>
@@ -62,8 +47,32 @@
                   <Insets top="40.0" />
                </VBox.margin>
             </HBox>
-            <Label fx:id="lblControl" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Label" textFill="WHITE" />
+            <Label fx:id="lblControl" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Controllo" textFill="WHITE" />
+            <ImageView fx:id="imgPlay" fitHeight="74.0" fitWidth="139.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/play-again.png" />
+               </image>
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+            </ImageView>
          </children>
       </VBox>
    </center>
+   <top>
+      <VBox prefHeight="173.0" prefWidth="350.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="154.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/bottomScore.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/bodyBackgroundTop.png" />
+               </image>
+            </ImageView>
+         </children>
+      </VBox>
+   </top>
 </BorderPane>

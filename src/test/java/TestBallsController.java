@@ -13,7 +13,6 @@ public class TestBallsController {
 
     private BallsControllerFactory factory = new BallsControllerFactoryImpl();
     private Point2D start = Elements.ORIGIN;
-    private final Integer lock = 0;
 
 
     @Test
@@ -22,7 +21,7 @@ public class TestBallsController {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start, lock);
+        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
@@ -31,9 +30,7 @@ public class TestBallsController {
         Thread.sleep(40);
         assertFalse(controller.areBallsStationary());
         Thread.sleep(60);
-        synchronized (lock) {
-            assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
-        }
+        assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(40);
         assertTrue(controller.areBallsStationary());
