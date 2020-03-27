@@ -51,8 +51,8 @@ public class TestCollisionsWithCorners {
         //-0.5
         assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,499),
                                             new Vector2DImpl(1, -1).getNormalizedVector()));
-        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(),
-                        collisionCheck.checkCollision(ball).get().newDirection.get());
+        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
+                        collisionCheck.checkCollision(ball).get().getNewDirection().get());
     }
 
     @Test
@@ -84,8 +84,8 @@ public class TestCollisionsWithCorners {
         //-0.5
         assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(349,499),
                                             new Vector2DImpl(-1, -1).getNormalizedVector()));
-        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(),
-                        collisionCheck.checkCollision(ball).get().newDirection.get());
+        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
+                        collisionCheck.checkCollision(ball).get().getNewDirection().get());
     }
 
     private Optional<CollisionDetected> bottomCollision(final Point2D newPos){
@@ -120,7 +120,7 @@ public class TestCollisionsWithCorners {
         ball.moveByDistance(1);
         //-0.5
         assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(1,1)));
-        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(),
+        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
                         new Vector2DImpl(0,0));
     }
 
@@ -152,7 +152,7 @@ public class TestCollisionsWithCorners {
         ball.moveByDistance(1);
         //-0.5
         assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(349,1)));
-        ball.collision(collisionCheck.checkCollision(ball).get().newCenterPosition.get(),
+        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
                         new Vector2DImpl(0,0));
     }
 }
