@@ -4,7 +4,7 @@ import elements2D.Vector2D;
 
 public class LaunchControllerNoPause implements LaunchController {
 
-    private LaunchController thread;
+    private final LaunchController thread;
 
     public LaunchControllerNoPause(LaunchController thread) {
         this.thread = thread;
@@ -21,13 +21,13 @@ public class LaunchControllerNoPause implements LaunchController {
     }
 
     @Override
-    public void restart() {
+    public void restart() throws UnsupportedOperationException {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public void pause() {
-        thread.pause();
+    public void pause() throws UnsupportedOperationException {
+        throw new UnsupportedOperationException();
     }
 
     @Override
