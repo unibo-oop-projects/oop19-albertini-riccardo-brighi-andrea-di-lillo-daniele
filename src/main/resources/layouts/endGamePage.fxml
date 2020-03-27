@@ -63,7 +63,7 @@
                                  <Font size="23.0" />
                               </font>
                            </Label>
-                           <ImageView fitHeight="40.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
+                           <ImageView fx:id="imgLogin" fitHeight="40.0" fitWidth="84.0" onMouseClicked="#imgLogin_onClick" pickOnBounds="true" preserveRatio="true">
                               <image>
                                  <Image url="@../images/Login-button.png" />
                               </image>
