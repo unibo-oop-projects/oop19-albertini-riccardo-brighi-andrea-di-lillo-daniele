@@ -14,25 +14,25 @@ public class Block extends Label {
         return posx;
     }
 
-    public void setPosx(int posx) {
+    /*public void setPosx(int posx) {
         this.posx = posx;
-    }
+    }*/
 
-    public int getPosy() {
-        return posy;
-    }
+    public void incPosx() { this.posx++; }
 
-    public void setPosy(int posy) {
+    public int getPosy() { return posy; }
+
+    public void incPosY() { this.posy++;}
+
+    /*public void setPosy(int posy) {
         this.posy = posy;
-    }
+    }*/
 
-    public int getNumber() {
-        return number;
-    }
+    public int getNumber() { return number; }
 
-    public void setNumber(int number) {
+    /*public void setNumber(int number) {
         this.number = number;
-    }
+    }*/
 
     public void inizializeBlock(int x, int y, int number) {
         this.posx = x;

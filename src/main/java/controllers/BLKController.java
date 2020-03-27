@@ -24,16 +24,26 @@ public final class BLKController {
     private GridPane Grid;
 
     /*Random value of Block*/
-    Random rand = new Random();
+    private Random rand = new Random();
+
+    /*Max number of Block in one line*/
+    private final int maxBlockOnLine = 7;
+
+    /*My Map*/
+    private Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
 
     public void initialize() throws InterruptedException {
         Pane root = new Pane();
 
-        Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
-
         Grid.setPadding(new Insets(0, 1, 1, 1));
 
         myBlock = this.createMap();
+
+        this.setGrid(myBlock);
+
+        /////////////////////////////////////
+
+        myBlock = this.addNewBlockLine(this.newBlockLine(1));
 
         this.setGrid(myBlock);
 
@@ -43,9 +53,6 @@ public final class BLKController {
         for(Block a : test){
            myBlock.put(a, new Pair<>(a.getPosx(), a.getPosy()));
         }*/
-
-        /*stampiamo la nuova*/
-        //this.createGrid(myBlock);
     }
 
     private Block newBlock(int x, int y, int n) {
@@ -65,7 +72,7 @@ public final class BLKController {
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
         * e mettere random i blocchi in una riga*/
 
-        if(x == 0 || rand.nextInt(1000) %2 == 0) block.setVisible(false);
+        if(x == 0 || rand.nextInt(1000)%2 == 0) block.setVisible(false);
 
         return block;
     }
@@ -92,7 +99,7 @@ public final class BLKController {
         /*Value of the Block*/
         int n = rand.nextInt(100);
 
-        for(int y = 0; y <= 7; y++){
+        for(int y = 0; y <= maxBlockOnLine; y++){
             tmpLine.add(
                     this.newBlock(x, y, n));
         }
@@ -107,8 +114,8 @@ public final class BLKController {
         /*Value of the Block*/
         int n = rand.nextInt(100);
 
-        for(int x = 0; x <= 7; x++) {
-            for (int y = 0; y <= 7; y++) {
+        for(int x = 1; x <= maxBlockOnLine; x++) {
+            for (int y = 0; y <= maxBlockOnLine; y++) {
                 Block block = this.newBlock(x, y, n);
                 tmpMap.put(
                         block,
@@ -126,6 +133,8 @@ public final class BLKController {
         /*Puliamo la Grid*/
         Grid.getChildren().clear();
 
+        this.EmptyLine();
+
         for (Entry<Block, Pair<Integer, Integer>> entry : map.entrySet()){
 
             /*Setup for each block*/
@@ -137,7 +146,31 @@ public final class BLKController {
 
         }
 
+    }
 
+    private Map<Block, Pair<Integer,Integer>> addNewBlockLine (List<Block> list){
+
+        Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+
+        for(Block tmp : list) {
+            tmpMap.put(tmp, new Pair<>(tmp.getPosx(), tmp.getPosy()));
+            System.out.println("value: "+tmp.getNumber()+", x: "+tmp.getPosx()+", y: "+tmp.getPosy());
+        }
+
+        for (Entry<Block, Pair<Integer, Integer>> entry : myBlock.entrySet()){
+            entry.getKey().incPosx();
+            tmpMap.put(entry.getKey(), new Pair<>(entry.getValue().getKey()+1, entry.getValue().getValue()));
+        }
+
+        return tmpMap;
+    }
+
+    private void EmptyLine(){
+
+        for(int i = 0; i<= 7; i++) {
+            Block blc = this.newBlock(0, i, 0);
+            this.addBlock(blc);
+        }
 
     }
 
