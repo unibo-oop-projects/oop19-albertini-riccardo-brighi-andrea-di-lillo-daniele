@@ -27,7 +27,10 @@ public final class BLKController {
     private Random rand = new Random();
 
     /*Max number of Block in one line*/
-    private final int maxBlockOnLine = 7;
+    private final int maxBlockOnLine = 6;
+
+    /*Standard number of lines*/
+    private final int stndLineNumber = 7;
 
     /*My Map*/
     private Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
@@ -43,9 +46,9 @@ public final class BLKController {
 
         /////////////////////////////////////
 
-        myBlock = this.addNewBlockLine(this.newBlockLine(1));
+        /*myBlock = this.addNewBlockLine(this.newBlockLine(1));
 
-        this.setGrid(myBlock);
+        this.setGrid(myBlock);*/
 
         /*      TEST
         List<Block> test = this.newBlockLine(0);
@@ -61,10 +64,10 @@ public final class BLKController {
 
         block.inizializeBlock(x, y, n);
 
-        if(n<20){ block.setStyle("-fx-border-color: red; -fx-text-fill: red; -fx-font-size: 25px;"); }
-        else if (n<40){ block.setStyle("-fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 25px;"); }
-        else if (n<60){ block.setStyle("-fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 25px;"); }
-        else block.setStyle("-fx-border-color: green; -fx-text-fill: green; -fx-font-size: 25px;");
+        if(n<20){ block.setStyle("-fx-border-color: red; -fx-text-fill: red; -fx-font-size: 25;"); }
+        else if (n<40){ block.setStyle("-fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 25;"); }
+        else if (n<60){ block.setStyle("-fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 25;"); }
+        else block.setStyle("-fx-border-color: green; -fx-text-fill: green; -fx-font-size: 25;");
 
         block.setText(Integer.toString(n));
         block.setId(x+","+y);
@@ -79,7 +82,11 @@ public final class BLKController {
 
     private void addBlock(Block blc) {
 
-        Grid.add(blc, blc.getPosy(), blc.getPosx(), 1,  1);
+        Grid.add(blc, blc.getPosy(), blc.getPosx());
+
+        /*Setup for each block*/
+        ColumnConstraints cc = new ColumnConstraints(49.7); /*non mi odiare pado ahah*/
+        Grid.getColumnConstraints().add(cc);
 
         /*Grid setup*/
         Grid.setFillWidth(blc, true);
@@ -114,7 +121,7 @@ public final class BLKController {
         /*Value of the Block*/
         int n = rand.nextInt(100);
 
-        for(int x = 1; x <= maxBlockOnLine; x++) {
+        for(int x = 1; x <= stndLineNumber; x++) {
             for (int y = 0; y <= maxBlockOnLine; y++) {
                 Block block = this.newBlock(x, y, n);
                 tmpMap.put(
@@ -136,14 +143,7 @@ public final class BLKController {
         this.EmptyLine();
 
         for (Entry<Block, Pair<Integer, Integer>> entry : map.entrySet()){
-
-            /*Setup for each block*/
-            ColumnConstraints cc = new ColumnConstraints(43.5, 100, 150);
-            Grid.getColumnConstraints().add(cc);
-            cc.setHgrow(Priority.ALWAYS);
-
             this.addBlock(entry.getKey());
-
         }
 
     }
