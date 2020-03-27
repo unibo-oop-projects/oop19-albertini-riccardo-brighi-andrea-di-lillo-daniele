@@ -19,7 +19,7 @@ public class TestCollisionsWithCorners {
     Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
 
     private Optional<CollisionDetectedImpl> generalBorderCollision(final Point2D newPos, final Vector2D newVec){
-        return Optional.of(new CollisionDetectedImpl(Optional.empty(), Optional.of(newVec), Optional.of(newPos)));
+        return Optional.of(new CollisionDetectedImpl(newVec, newPos));
     }
 
     @Test
@@ -89,7 +89,7 @@ public class TestCollisionsWithCorners {
     }
 
     private Optional<CollisionDetectedImpl> bottomCollision(final Point2D newPos){
-        return Optional.of(new CollisionDetectedImpl(Optional.empty(), Optional.empty(), Optional.of(newPos)));
+        return Optional.of(new CollisionDetectedImpl(newPos));
     }
 
     @Test
