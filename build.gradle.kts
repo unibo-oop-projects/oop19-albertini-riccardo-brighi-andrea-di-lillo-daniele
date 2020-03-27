@@ -26,6 +26,7 @@ val supportedPlatforms = listOf("linux", "mac", "win")
 dependencies {
     // Example library: Guava. Add what you need (and remove Guava if you don't use it)
     implementation("com.google.guava:guava:28.1-jre")
+    implementation("org.apache.commons:commons-configuration2:2.7")
     // JavaFX: comment out if you do not need them
     for (platform in supportedPlatforms) {
         for (module in javaFXModules) {

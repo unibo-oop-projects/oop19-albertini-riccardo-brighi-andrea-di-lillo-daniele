@@ -7,6 +7,7 @@ public class PlayersCollectionImpl implements java.io.Serializable{
 
     private static final long serialVersionUID = 1L;
     private List<PlayerImpl> players;
+
     //fare un costruttore e un metodo che accettino una lista di player
     public PlayersCollectionImpl(){
         players = new ArrayList<>();
@@ -20,14 +21,14 @@ public class PlayersCollectionImpl implements java.io.Serializable{
         players.add(player);
     }
 
-    public List<Player> getPlayers(){
-        return null;
+    public List<PlayerImpl> getPlayers(){
+        return this.players;
     }
 
     public String toString(){
         String c = "";
         for(PlayerImpl p : players){
-            c += p.getBestScore() + "-";
+            c += p.getName() + "-";
         }
         return c;
     }

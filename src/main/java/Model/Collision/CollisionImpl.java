@@ -107,10 +107,7 @@ public class CollisionImpl implements Collision {
             else if(ball.getPosition().getY() + ball.getRadius() > top){
                 pos = changeXAxis(ball, top, top - ball.getRadius());
             }
-        }
-
-        //sx dx
-        if(checkBallOutXComponent(ball)){
+        } else if(checkBallOutXComponent(ball)){ //sx dx
             if(ball.getPosition().getX() - ball.getRadius() < left){
                 pos = changeYAxis(ball, left, left + ball.getRadius());
             }
@@ -172,21 +169,21 @@ public class CollisionImpl implements Collision {
     }
 
     private Optional<CollisionDetected> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
-        Vector2D newDirection = null;
+        Vector2D newDirection = ball.getDirection();
 
         if(relocatedPosition.getY() - ball.getRadius() == bottom){
             return this.collisionWithBottomBorder(relocatedPosition);
         }
 
         if(relocatedPosition.getY() + ball.getRadius() == top){
-            newDirection = new Vector2DImpl(ball.getDirection().getXComponent(),
-                                ball.getDirection().getYComponent() * -1);
+            newDirection = new Vector2DImpl(newDirection.getXComponent(),
+                                newDirection.getYComponent() * -1);
         }
 
         if(relocatedPosition.getX() - ball.getRadius() == left ||
                 relocatedPosition.getX() + ball.getRadius() == right){
-            newDirection = new Vector2DImpl(ball.getDirection().getXComponent() * -1,
-                    ball.getDirection().getYComponent());
+            newDirection = new Vector2DImpl(newDirection.getXComponent() * -1,
+                                                        newDirection.getYComponent());
         }
         return Optional.of(new CollisionDetected(Optional.empty(), Optional.of(newDirection), Optional.of(relocatedPosition)));
     }
