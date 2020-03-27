@@ -104,7 +104,9 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                     if (ball.isStationary() && ball.getPosition().equals(this.getEndPoint().get())) {
                         ball.setDirection(this.getEndPoint().get().subtraction(ball.getPosition()));
                         ball.setDestination(this.getEndPoint().get());
-                        this.start();
+                        if(this.isOver()){
+                            this.start();
+                        }
                     }
                 }
                 if (this.areBallsStationary()) {
