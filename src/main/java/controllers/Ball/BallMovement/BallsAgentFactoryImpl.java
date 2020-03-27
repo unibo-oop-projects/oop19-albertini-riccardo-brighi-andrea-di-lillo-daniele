@@ -65,6 +65,4 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
 
         };
     }
-
-
 }

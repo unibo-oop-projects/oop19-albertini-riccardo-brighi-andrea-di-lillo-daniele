@@ -3,6 +3,12 @@ package controllers.Ball;
 import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
 import Utility.*;
+import controllers.Ball.BallMovement.BallsAgentFactory;
+import controllers.Ball.BallMovement.BallsAgentFactoryImpl;
+import controllers.Ball.BallMovement.BallsAgentThread;
+import controllers.Ball.Launch.LaunchControllerFactory;
+import controllers.Ball.Launch.LaunchControllerFactoryImpl;
+import controllers.Ball.Launch.LaunchControllerThread;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
 import elements2D.Vector2D;
@@ -34,7 +40,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(this.balls, this.timeInterval, lock);
 
-            private LaunchController ballsLaunchControllerThread = launchControllerFactory.singleThreadBallLaunchWithInterval(balls, ballsMovementThread, timeInterval * 2, lock);
+            private LaunchControllerThread ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2, lock);
 
             {
                 builder.addStopObserver((source, arg) -> {
@@ -65,8 +71,8 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                 if (!this.areBallsStationary()) {
                     throw new IllegalStateException();
                 }
-                ballsLaunchControllerThread.setVector(startVector);
-                ballsLaunchControllerThread.launch();
+                ballsLaunchController.setVector(startVector);
+                ballsLaunchController.launch();
 
             }
 
