@@ -13,7 +13,6 @@ public interface LaunchController {
     void setVector(Vector2D direction) throws IllegalArgumentException;
 
 
-
     /**
      * launch the balls
      * @throws IllegalStateException if there is no direction

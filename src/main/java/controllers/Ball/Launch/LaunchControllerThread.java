@@ -41,7 +41,7 @@ public abstract class LaunchControllerThread extends PauseThread implements Laun
      * set the end of the launch
      */
     protected void launchOver() {
-        over();
+        this.over();
         this.direction = Optional.empty();
     }
 }

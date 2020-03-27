@@ -32,4 +32,9 @@ public class BallsAgentNoPause implements BallsAgent {
     public boolean isOver() {
         return ballsAgent.isOver();
     }
+
+    @Override
+    public void start() {
+        ballsAgent.start();
+    }
 }
