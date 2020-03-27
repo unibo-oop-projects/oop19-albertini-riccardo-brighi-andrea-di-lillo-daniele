@@ -32,7 +32,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
         return new BallsController() {
             private final Set<Ball> balls = new HashSet<>();
             private final long timeInterval = 20;
-            private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(balls, startPoint, timeInterval);
+            private BallsAgentThread ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
             private LaunchControllerThread ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
 
             {
