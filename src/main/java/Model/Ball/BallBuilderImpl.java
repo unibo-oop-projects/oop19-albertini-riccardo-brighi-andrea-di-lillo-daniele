@@ -29,37 +29,37 @@ public class BallBuilderImpl implements BallBuilder {
             private Optional<Point2D> destination = Optional.empty();
 
             @Override
-            public double getRadius() {
+            synchronized public double getRadius() {
                 return radius;
             }
 
             @Override
-            public double getSpeed() {
+            synchronized public double getSpeed() {
                 return direction.isNullVector() ? 0 : speed.getValue();
             }
 
             @Override
-            public void incrementSpeed() {
+            synchronized public void incrementSpeed() {
                 this.speed.increment();
             }
 
             @Override
-            public int getDamage() {
+            synchronized public int getDamage() {
                 return damage;
             }
 
             @Override
-            public Point2D getPosition() {
+            synchronized public Point2D getPosition() {
                 return this.position;
             }
 
             @Override
-            public Vector2D getDirection() {
+            synchronized public Vector2D getDirection() {
                 return this.direction;
             }
 
             @Override
-            public void setDirection(Vector2D newDirection) throws IllegalArgumentException {
+            synchronized public void setDirection(Vector2D newDirection) throws IllegalArgumentException {
                 if (Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
@@ -75,17 +75,17 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            public boolean isStationary() {
+            synchronized public boolean isStationary() {
                 return this.direction.isNullVector();
             }
 
             @Override
-            public void moveByTime(long timeInterval) {
+            synchronized public void moveByTime(long timeInterval) {
                 this.moveByDistance(timeInterval * this.getSpeed());
             }
 
             @Override
-            public void moveByDistance(double distance) {
+            synchronized public void moveByDistance(double distance) {
                 if (destination.isPresent()) {
                     Vector2D difference = destination.get().subtraction(this.position);
                     if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
@@ -104,7 +104,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            public void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException {
+            synchronized public void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException {
                 if (Objects.isNull(centerPoint) || Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
