@@ -28,17 +28,17 @@ public class MainControllerImpl implements MainController{
             public void update(Source source, Ball arg) {
                 CollisionDetected cd = collController.checkCollision(arg).get();
 
-                if(cd.blocks.isPresent() && cd.newCenterPosition.isEmpty() && cd.newDirection.isEmpty()){
+                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                     //TODO politiche di gestione bonus
                 }
-                if(cd.blocks.isPresent() && cd.newCenterPosition.isPresent() && cd.newDirection.isPresent()){
-                    arg.collision(cd.newCenterPosition.get(), cd.newDirection.get());
-                    notifyHittedBlocks(cd.blocks.get());
+                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                    notifyHittedBlocks(cd.getBlocks().get());
                 }
-                if(cd.blocks.isEmpty() && cd.newCenterPosition.isPresent() && cd.newDirection.isPresent()){
-                    arg.collision(cd.newCenterPosition.get(), cd.newDirection.get());
+                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                 }
-                if(cd.blocks.isEmpty() && cd.newCenterPosition.isPresent() && cd.newDirection.isEmpty()){
+                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
                     arg.collision(null, null);
                     //TODO avviso bottom border colpito
                 }

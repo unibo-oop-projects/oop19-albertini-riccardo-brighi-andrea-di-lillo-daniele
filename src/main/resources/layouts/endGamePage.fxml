@@ -65,7 +65,7 @@
                            </Label>
                            <ImageView fitHeight="40.0" fitWidth="84.0" pickOnBounds="true" preserveRatio="true">
                               <image>
-                                 <Image url="@../images/InsertPlayer.png" />
+                                 <Image url="@../images/Login-button.png" />
                               </image>
                               <HBox.margin>
                                  <Insets left="20.0" />
@@ -147,7 +147,7 @@
                      </Label>
                      <ImageView fitHeight="42.0" fitWidth="106.0" pickOnBounds="true" preserveRatio="true">
                         <image>
-                           <Image url="@../images/ad-coin.png" />
+                           <Image url="@../images/getBall.png" />
                         </image>
                         <HBox.margin>
                            <Insets left="60.0" />
