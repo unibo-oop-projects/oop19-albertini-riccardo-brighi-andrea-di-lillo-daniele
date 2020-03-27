@@ -1,7 +1,7 @@
 package controllers.Ball.Launch;
 
 import Model.Ball.Ball;
-import controllers.Ball.BallMovement.BallMovement;
+import controllers.Ball.BallMovement.BallsAgent;
 
 import java.util.Set;
 
@@ -17,21 +17,21 @@ public interface LaunchControllerFactory {
 
     /**
      * @param balls        the set of ball to launch
-     * @param ballMovement the class of the ball movement
+     * @param ballsAgent the class of the ball movement
      * @param timeInterval the interval between the launch of a ball and the next one
      * @param lock         the object of the lock
      * @return a Launch based on the class Thread
      */
 
-    LaunchController standardTheadBallLaunch(Set<Ball> balls, BallMovement ballMovement, long timeInterval, Object lock);
+    LaunchController standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
 
     /**
      * @param balls        the set of ball to launch
-     * @param ballMovement the class of the ball movement
+     * @param ballsAgent the class of the ball movement
      * @param timeInterval the interval between the launch of a ball and the next one
      * @param lock         the object of the lock
      * @return a Launch based on the class Thread
      */
 
-    LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallMovement ballMovement, long timeInterval, Object lock);
+    LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock);
 }

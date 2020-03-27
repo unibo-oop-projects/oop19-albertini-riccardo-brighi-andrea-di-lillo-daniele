@@ -1,11 +1,11 @@
 package controllers.Ball.BallMovement;
 
-public class BallMovementNoPause implements BallMovement {
+public class BallsAgentNoPause implements BallsAgent {
 
-    private final BallMovement ballMovement;
+    private final BallsAgent ballsAgent;
 
-    public BallMovementNoPause(BallMovement ballMovement) {
-        this.ballMovement = ballMovement;
+    public BallsAgentNoPause(BallsAgent ballsAgent) {
+        this.ballsAgent = ballsAgent;
     }
 
     @Override
@@ -20,16 +20,16 @@ public class BallMovementNoPause implements BallMovement {
 
     @Override
     public void move() {
-        ballMovement.move();
+        ballsAgent.move();
     }
 
     @Override
     public boolean isPause() {
-        return ballMovement.isPause();
+        return ballsAgent.isPause();
     }
 
     @Override
     public boolean isOver() {
-        return ballMovement.isOver();
+        return ballsAgent.isOver();
     }
 }

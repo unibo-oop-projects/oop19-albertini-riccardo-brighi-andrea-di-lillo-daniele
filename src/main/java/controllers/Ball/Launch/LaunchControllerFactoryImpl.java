@@ -1,8 +1,7 @@
 package controllers.Ball.Launch;
 
 import Model.Ball.Ball;
-import Utility.RangeFactoryImpl;
-import controllers.Ball.BallMovement.BallMovement;
+import controllers.Ball.BallMovement.BallsAgent;
 import elements2D.Vector2D;
 
 import java.util.Optional;
@@ -60,13 +59,13 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     }
 
     @Override
-    public LaunchController standardTheadBallLaunch(Set<Ball> balls, BallMovement ballMovement, long timeInterval, Object lock) {
-        LaunchController launchController = standardThreadPauseBallLaunch(balls, ballMovement, timeInterval, lock);
+    public LaunchController standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
+        LaunchController launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval, lock);
         return new LaunchControllerNoPause(launchController);
     }
 
     @Override
-    public LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallMovement ballMovement, long timeInterval, Object lock) {
+    public LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, Object lock) {
         return new LaunchControllerThread() {
 
             private boolean fistGone = false;
@@ -89,7 +88,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                         }
                         if (!this.fistGone) {
                             this.fistGone = true;
-                            ballMovement.move();
+                            ballsAgent.move();
                         }
                         try {
                             Thread.sleep(timeInterval);
