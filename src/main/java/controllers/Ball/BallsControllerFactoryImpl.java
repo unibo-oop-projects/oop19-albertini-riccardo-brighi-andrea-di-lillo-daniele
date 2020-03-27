@@ -15,6 +15,7 @@ import java.util.Set;
 public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
     private LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
+    private BallsAgentFactory ballsAgentFactory = new BallsAgentFactoryImpl();
 
     @Override
     public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint, final Object lock) {
@@ -26,33 +27,12 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
         return new BallsController() {
 
-
             private Optional<Point2D> startLaunchPoint = Optional.of(startPoint);
             private Optional<Point2D> endLaunchPoint = Optional.empty();
-            private volatile boolean pause = false;
             private final long timeInterval = 20;
             private final Set<Ball> balls = new HashSet<>();
 
-            private Thread ballsMovementThread = new Thread(() -> {
-                long lastUpdate = System.currentTimeMillis();
-                while (!(this.pause || this.areBallsStationary())) {
-                    synchronized (lock) {
-                        final long time = System.currentTimeMillis();
-                        final long interval=(time - lastUpdate)/4;//create one with timeInterval for test
-                        System.out.println(interval);
-                        balls.stream()
-                                .filter(i -> !i.isStationary())
-                                .forEach(i -> i.moveByTime(timeInterval));
-                        lastUpdate = time;
-                    }
-                    try {
-                        Thread.sleep(timeInterval);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                }
-
-            });
+            private BallsAgentThread ballsAgentThread = ballsAgentFactory.effectiveTimeThreadBallPauseMovement(this.balls, this.timeInterval, lock);
 
             private LaunchController ballsLaunchControllerThread = launchControllerFactory.singleThreadBallLaunchWithInterval(balls, ballsMovementThread, timeInterval * 2, lock);
 
@@ -110,15 +90,14 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             @Override
             public void pause() {
-                this.pause = true;
-                ballsLaunchControllerThread.pause();
+                ballsLaunchController.pause();
+                ballsAgentThread.pause();
             }
 
             @Override
             public void restart() {
-                this.pause = false;
-                ballsMovementThread.start();
-                ballsLaunchControllerThread.restart();
+                ballsLaunchController.restart();
+                ballsAgentThread.restart();
             }
 
             @Override
