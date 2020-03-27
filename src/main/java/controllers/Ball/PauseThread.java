@@ -16,6 +16,7 @@ public abstract class PauseThread extends Thread implements Pause {
     public void restart() {
         if (!this.isOver) {
             this.pause = false;
+            this.start();
         }
     }
 
