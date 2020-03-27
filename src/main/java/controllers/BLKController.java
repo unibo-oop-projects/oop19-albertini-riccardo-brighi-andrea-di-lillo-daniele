@@ -34,10 +34,10 @@ public final class BLKController {
 
         this.createGrid(myBlock);
 
-        List<Pair<Block, Pair<Integer, Integer>>> test = this.newBlockLine(8);
+        List<Block> test = this.newBlockLine(8);
 
-        for(Pair<Block, Pair<Integer, Integer>> a : test){
-            this.addBlock(a.getKey());
+        for(Block a : test){
+            this.addBlock(a);
         }
 
         //Block tmp = getNode(this.Grid, 3, 3);
@@ -77,9 +77,9 @@ public final class BLKController {
 
     }
 
-    private List<Pair<Block, Pair<Integer, Integer>>> newBlockLine (int x){
+    private List<Block> newBlockLine (int x){
 
-        List<Pair<Block, Pair<Integer, Integer>>> tmpLine = new ArrayList<>();
+        List<Block> tmpLine = new ArrayList<>();
 
         /*Random value of Block*/
         Random rand = new Random();
@@ -88,9 +88,8 @@ public final class BLKController {
         int n = rand.nextInt(100);
 
         for(int y = 0; y <= 7; y++){
-            tmpLine.add(new Pair<>(
-                    this.newBlock(x, y, n), new Pair<>(x, y)
-            ));
+            tmpLine.add(
+                    this.newBlock(x, y, n));
         }
 
         return tmpLine;
