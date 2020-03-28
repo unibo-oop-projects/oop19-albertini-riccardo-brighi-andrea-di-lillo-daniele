@@ -89,6 +89,11 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             }
 
             @Override
+            public boolean isPaused() {
+                return this.ballsAgentThread.isPause() || this.ballsLaunchController.isPause();
+            }
+
+            @Override
             public Set<Ball> getBalls() {
                 synchronized (balls) {
                     return Set.copyOf(balls);

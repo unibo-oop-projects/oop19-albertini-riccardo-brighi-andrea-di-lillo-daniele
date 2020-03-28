@@ -35,6 +35,12 @@ public interface BallsController {
 
     /**
      *
+     * @return true if the controller is paused
+     */
+    boolean isPaused();
+
+    /**
+     *
      * @return the set of the balls
      */
 
