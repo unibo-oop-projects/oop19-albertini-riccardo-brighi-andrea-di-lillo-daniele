@@ -4,12 +4,9 @@ import Model.Ball.Ball;
 import Model.Block.Block;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
-import elements2D.Vector2D;
-import elements2D.Vector2DImpl;
 import javafx.util.Pair;
 import java.util.Map;
 import java.util.Optional;
-import static java.lang.Math.tan;
 
 /**
  * Class that implement the Collision
@@ -100,24 +97,5 @@ public class CollisionImpl implements Collision {
     protected boolean checkBallOutXComponent(final Ball ball){
         return (ball.getPosition().getX() - ball.getRadius() <= left ||
                 ball.getPosition().getX() + ball.getRadius() >= right);
-    }
-
-    //calculate X axis and fix y
-
-    private Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
-        //TODO collisionWithBlocks
-
-        //blocks.get(new Pair<>(0,0)).
-        return Optional.empty();
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBlocksNormal(final Ball ball){
-        //TODO collisionWithBlocksNormal
-        return Optional.empty();
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBlocksBonus(final Ball ball){
-        //TODO collisionWithBlocksBonus
-        return Optional.empty();
     }
 }
