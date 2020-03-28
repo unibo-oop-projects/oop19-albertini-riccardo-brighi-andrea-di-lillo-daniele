@@ -12,8 +12,8 @@ import java.util.Optional;
 
 class BordersCollision extends CollisionImpl{
 
-    protected BordersCollision(Map<Pair<Integer, Integer>, Block> blocks, Point2DImpl topLeft, Point2DImpl topRight) {
-        super(blocks, topLeft, topRight);
+    protected BordersCollision(Point2DImpl topLeft, Point2DImpl topRight) {
+        super(null, topLeft, topRight);
     }
 
     protected Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition){

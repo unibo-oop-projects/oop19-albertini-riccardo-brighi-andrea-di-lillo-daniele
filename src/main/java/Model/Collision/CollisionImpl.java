@@ -28,41 +28,37 @@ public class CollisionImpl implements Collision {
 
     /**
      *
-     * @param _blocks all the current blocks
-     * @param _topLeftField the current top left position of the field
-     * @param _bottomRightField the current bottom right position of the field
+     * @param blocks all the current blocks
+     * @param topLeftField the current top left position of the field
+     * @param bottomRightField the current bottom right position of the field
      *
      * Constructor of CollisionImpl
      */
-    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks,
-                         final Point2D _topLeftField, final Point2D _bottomRightField){
-        blocks = _blocks;
-        top = _topLeftField.getY();
-        left = _topLeftField.getX();
-        bottom = _bottomRightField.getY();
-        right = _bottomRightField.getX();
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
+                         final Point2D topLeftField, final Point2D bottomRightField){
+        this(blocks, topLeftField.getY(), topLeftField.getX(), bottomRightField.getY(), bottomRightField.getX());
     }
 
     /**
      *
-     * @param _blocks all the current blocks
-     * @param _top the current position of top of the filed
-     * @param _left the current position of left of the filed
-     * @param _bottom the current position of bottom of the filed
-     * @param _right the current position of right of the filed
+     * @param blocks all the current blocks
+     * @param top the current position of top of the filed
+     * @param left the current position of left of the filed
+     * @param bottom the current position of bottom of the filed
+     * @param right the current position of right of the filed
      */
-    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks,
-                         final double _top, final double _left, final double _bottom, final double _right){
-        blocks = _blocks;
-        top = _top;
-        left = _left;
-        bottom = _bottom;
-        right = _right;
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
+                         final double top, final double left, final double bottom, final double right){
+        this.blocks = blocks;
+        this.top = top;
+        this.left = left;
+        this.bottom = bottom;
+        this.right = right;
     }
 
     @Override
-    public void updateBlocks(final Map<Pair<Integer, Integer>, Block> _blocks){
-        blocks = _blocks;
+    public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
+        this.blocks = blocks;
     }
 
     @Override
@@ -83,7 +79,7 @@ public class CollisionImpl implements Collision {
             //reallocate the ball
             correctPosition = relocateBall(ball);
             //calculate the new direction
-            bordersCollision = new BordersCollision(blocks, new Point2DImpl(left,top) , new Point2DImpl(right,bottom));
+            bordersCollision = new BordersCollision(new Point2DImpl(left,top) , new Point2DImpl(right,bottom));
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
 
