@@ -116,9 +116,16 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public void run() {
+            synchronized public void run() {
                 long lastUpdate = System.currentTimeMillis();
-                while (!(this.isPause() || areBallsStationary())) {
+                while (!areBallsStationary()) {
+                    if(this.isPause()){
+                        try {
+                            this.wait();
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
                     final long time = System.currentTimeMillis();
                     final long interval = (time - lastUpdate);
                     balls.stream()
