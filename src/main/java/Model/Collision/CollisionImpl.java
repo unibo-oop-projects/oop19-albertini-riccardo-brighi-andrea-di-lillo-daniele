@@ -15,8 +15,9 @@ import static java.lang.Math.tan;
  * Class that implement the Collision
  */
 public class CollisionImpl implements Collision {
-    private Map<Pair<Integer, Integer>, Block> blocks;
-    private double top, left, bottom, right;
+    protected Map<Pair<Integer, Integer>, Block> blocks;
+    protected double top, left, bottom, right;
+    BordersCollision bordersCollision;
 
     /**
      *Default Constructor empty
@@ -82,7 +83,8 @@ public class CollisionImpl implements Collision {
             //reallocate the ball
             correctPosition = relocateBall(ball);
             //calculate the new direction
-            return this.collisionWithBorders(ball, correctPosition);
+            bordersCollision = new BordersCollision(blocks, new Point2DImpl(left,top) , new Point2DImpl(right,bottom));
+            return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
 
         //TODO  check block collision
@@ -178,30 +180,6 @@ public class CollisionImpl implements Collision {
 
     private double getDistancePlusRadius(final double from, final double to, final double radius){
         return (Math.abs(from - to) - radius);
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
-        Vector2D newDirection = ball.getDirection();
-
-        if(relocatedPosition.getY() - ball.getRadius() == bottom){
-            return this.collisionWithBottomBorder(relocatedPosition);
-        }
-
-        if(relocatedPosition.getY() + ball.getRadius() == top){
-            newDirection = new Vector2DImpl(newDirection.getXComponent(),
-                                newDirection.getYComponent() * -1);
-        }
-
-        if(relocatedPosition.getX() - ball.getRadius() == left ||
-                relocatedPosition.getX() + ball.getRadius() == right){
-            newDirection = new Vector2DImpl(newDirection.getXComponent() * -1,
-                                                        newDirection.getYComponent());
-        }
-        return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition){
-        return Optional.of(new CollisionDetectedImpl(newPosition));
     }
 
     private Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
