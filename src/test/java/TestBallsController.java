@@ -26,9 +26,16 @@ public class TestBallsController {
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
         assertEquals(2, controller.getBalls().size());
+
         controller.launchBalls(0, 1);
         Thread.sleep(40);
         assertFalse(controller.areBallsStationary());
+
+        controller.pause();
+        Thread.sleep(40);
+        assertTrue(controller.isPaused());
+        controller.restart();
+
         Thread.sleep(60);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());

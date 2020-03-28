@@ -13,9 +13,10 @@ public abstract class PauseThread extends Thread implements Pause {
 
 
     @Override
-    public void restart() {
+    synchronized public void restart() {
         if (!this.isOver) {
             this.pause = false;
+            this.notify();
         }
     }
 
@@ -28,7 +29,7 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     @Override
-    public boolean isPause() {
+    synchronized public boolean isPause() {
         return this.pause;
     }
 

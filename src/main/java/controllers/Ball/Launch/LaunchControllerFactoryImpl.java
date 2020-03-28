@@ -57,12 +57,16 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             }
 
             @Override
-            public void run() {
+            synchronized public void run() {
                 for (final Ball ball : balls) {
-                    if (ball.isStationary()) {
-                        if (this.isPause()) {
-                            break;
+                    if (this.isPause()) {
+                        try {
+                            this.wait();
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
                         }
+                    }
+                    if (ball.isStationary()) {
                         ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
                         if (!this.fistGone) {
                             this.fistGone = true;
