@@ -91,6 +91,7 @@ public class BallBuilderImpl implements BallBuilder {
                     if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
                         this.move(difference);
                         this.setDirection(Elements.VECTOR_NULL);
+                        this.destination=Optional.empty();
                     }
                 }
                 this.move(this.direction.scalarMultiplication(distance));
