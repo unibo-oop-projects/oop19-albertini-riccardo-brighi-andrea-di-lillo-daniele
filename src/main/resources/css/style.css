@@ -8,6 +8,11 @@
     -fx-font-size:20px;
 }
 
+.blockPageLabel{
+    -fx-font-family: "SquareFont";
+    -fx-font-size:35px;
+}
+
 .button_style{
     -fx-font-size:12px;
     -fx-background-color: rgba(80, 5, 70, 1);
