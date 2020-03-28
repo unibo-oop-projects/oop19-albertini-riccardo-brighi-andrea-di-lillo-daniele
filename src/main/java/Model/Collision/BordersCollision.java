@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import static java.lang.Math.tan;
 
-class BordersCollision extends CollisionImpl{
+final class BordersCollision extends CollisionImpl{
 
     protected BordersCollision(Point2DImpl topLeft, Point2DImpl topRight) {
         super(null, topLeft, topRight);
