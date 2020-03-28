@@ -1,8 +1,6 @@
 package Model.Player;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -11,12 +9,12 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     private static final long serialVersionUID = 1L;
     private List<Player> players;
-    private Optional<Player> currentPlayer;
+    private String currentPlayer;
 
     //fare un costruttore e un metodo che accettino una lista di player
-    public PlayersCollectionImpl(){
+    private PlayersCollectionImpl(){
         players = new ArrayList<>();
-        currentPlayer = Optional.empty();
+        currentPlayer = "";
     }
 
     public void modifyPlayersBestScore(final String namePlayer, final int bestScore){
@@ -32,7 +30,9 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public void addPlayer(String name) {
-        //TODO with Builder
+        PlayerBuilder plb = new PlayerBuilderImpl();
+        plb.setName(name);
+        this.players.add(plb.build());
     }
 
     @Override
@@ -40,17 +40,29 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         return this.players;
     }
 
-    static public Optional<PlayersCollectionImpl> getLeaderboardInformation(){
-
+    static public PlayersCollection getLeaderboardInformation() throws IOException {
+        //TODO controllare eccezioni di FileInputStream
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
-
-            Optional<PlayersCollectionImpl> coll = Optional.of((PlayersCollectionImpl)in.readObject());
-            System.out.println(coll);
+            PlayersCollection coll = (PlayersCollection)in.readObject();
             return coll;
         } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+            System.out.println("File non trovato");
+            return createNewSerialization();
         }
-        return Optional.empty();
+    }
+
+    static private PlayersCollection createNewSerialization() throws IOException {
+        try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
+            PlayersCollectionImpl list = new PlayersCollectionImpl();
+            list.addPlayer("CIAO");
+            out.writeObject(list);
+            System.out.println("File creato");
+            return list;
+        }
+        catch (IOException e1){
+            System.out.println("ERRORE");
+            throw e1;
+        }
     }
 
     @Override
@@ -71,13 +83,17 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     }
 
     @Override
-    public Player getCurrentPlayer() {
-        return null;
+    public Optional<Player> getCurrentPlayer() {
+        if(this.currentPlayer.isEmpty())
+            return Optional.empty();
+        else {
+            return Optional.of(getPlayer(currentPlayer));
+        }
     }
 
     @Override
-    public void setCurrentPlayer(Player player) {
-
+    public void setCurrentPlayer(String name) {
+        this.currentPlayer = name;
     }
 
     @Override
@@ -88,7 +104,19 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
             return false;
     }
 
+    @Override
+    public void update() {
+        //TODO serializzazione di se stesso
+        try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
+            out.writeObject(this);
+        }
+        catch (IOException e1){
+            System.out.println("ERRORE");
+        }
+    }
+
     public String toString(){
+        //TODO
         String c = "";
         for(Player p : players){
             c += p.getName() + "-";

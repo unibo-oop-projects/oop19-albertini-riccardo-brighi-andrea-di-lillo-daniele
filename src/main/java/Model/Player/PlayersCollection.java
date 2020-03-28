@@ -1,6 +1,7 @@
 package Model.Player;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface PlayersCollection {
 
@@ -25,11 +26,13 @@ public interface PlayersCollection {
 
     void addPlayer(String name);
 
-    Player getCurrentPlayer();
+    Optional<Player> getCurrentPlayer();
 
-    void setCurrentPlayer(Player player);
+    void setCurrentPlayer(String name);
 
     boolean containsPlayer(String name);
+
+    void update();
 
 
 
