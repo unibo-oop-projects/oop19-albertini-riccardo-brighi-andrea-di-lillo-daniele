@@ -205,4 +205,8 @@ public final class BLKController {
 
         /*getNode(this.Grid, 2, 2).getHit();*/
     }
+
+    public void clickHelp(MouseEvent mouseEvent) {
+
+    }
 }

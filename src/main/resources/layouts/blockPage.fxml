@@ -13,31 +13,50 @@
                 <BorderPane>
 
                     <left>
-                        <VBox alignment="TOP_LEFT">
-                            <children>
-                                <ImageView fx:id="pause" fitWidth="40.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
-                                    <image>
-                                        <Image url="@./../images/pause.png" />
-                                    </image>
-                                    <VBox.margin>
-                                        <Insets bottom="10" left="10" right="25" top="10.0" />
-                                    </VBox.margin>
-                                </ImageView>
-                            </children>
-                        </VBox>
+                        <BorderPane>
+                            <left>
+                                <VBox alignment="TOP_LEFT">
+                                    <children>
+                                        <ImageView fx:id="pause" fitWidth="60.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@./../images/pause.png" />
+                                            </image>
+                                            <VBox.margin>
+                                                <Insets bottom="10" left="10" right="25" top="10.0" />
+                                            </VBox.margin>
+                                        </ImageView>
+                                    </children>
+                                </VBox>
+                            </left>
+                            <center>
+                                <VBox alignment="TOP_LEFT">
+                                    <children>
+                                        <ImageView fx:id="help" fitWidth="35.0" onMouseClicked="#clickHelp" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@./../images/help.png" />
+                                            </image>
+                                            <VBox.margin>
+                                                <Insets bottom="10" left="-40" right="-5" top="21.5" />
+                                            </VBox.margin>
+                                        </ImageView>
+                                    </children>
+                                </VBox>
+                            </center>
+                        </BorderPane>
+
                     </left>
 
                     <center>
-                        <VBox alignment="CENTER">
+                        <VBox alignment="TOP_CENTER">
                             <children>
-                                    <Label fx:id="lblPoint" style="-fx-font-family:SquareFont;" text="2934" textFill="WHITE">
+                                    <Label fx:id="lblPoint" style="-fx-font-family:SquareFont;" text="0" textFill="WHITE">
 
                                         <font>
-                                            <Font size="25.0" />
+                                            <Font size="35.0" />
                                         </font>
 
                                         <VBox.margin>
-                                            <Insets bottom="10" top="10.0" />
+                                            <Insets bottom="10" right="-15" top="18.5"/>
                                         </VBox.margin>
 
                                     </Label>
@@ -46,16 +65,16 @@
                     </center>
 
                     <right>
-                        <VBox alignment="TOP_RIGHT">
+                        <VBox>
                             <children>
-                                    <Label fx:id="lblTopScore" style="-fx-font-family:SquareFont;" text="SCORE: 39405" textFill="WHITE">
+                                    <Label fx:id="lblTopScore" style="-fx-font-family:SquareFont;" text="SCORE: 0" textFill="WHITE">
 
                                         <font>
-                                            <Font size="15.0" />
+                                            <Font size="20.0" />
                                         </font>
 
                                         <VBox.margin>
-                                            <Insets bottom="10" right="32" top="20.0" />
+                                            <Insets bottom="10" right="75" top="27" />
                                         </VBox.margin>
 
                                     </Label>
