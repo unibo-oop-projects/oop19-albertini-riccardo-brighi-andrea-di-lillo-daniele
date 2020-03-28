@@ -118,7 +118,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             @Override
             synchronized public void run() {
                 long lastUpdate = System.currentTimeMillis();
-                while (!areBallsStationary()) {
+                while (true) {
                     if(this.isPause()){
                         try {
                             this.wait();
@@ -136,6 +136,9 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                         Thread.sleep(timeInterval);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
+                    }
+                    if(this.areBallsStationary()){
+                        this.over();
                     }
                 }
             }

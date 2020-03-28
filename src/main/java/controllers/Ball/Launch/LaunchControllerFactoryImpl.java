@@ -58,28 +58,28 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
             @Override
             synchronized public void run() {
-                for (final Ball ball : balls) {
-                    if (this.isPause()) {
-                        try {
-                            this.wait();
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
+                while (true) {
+                    for (final Ball ball : balls) {
+                        if (this.isPause()) {
+                            try {
+                                this.wait();
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                        if (ball.isStationary()) {
+                            ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
+                            if (!this.fistGone) {
+                                this.fistGone = true;
+                                ballsAgent.move();
+                            }
+                            try {
+                                Thread.sleep(timeInterval);
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
                         }
                     }
-                    if (ball.isStationary()) {
-                        ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
-                        if (!this.fistGone) {
-                            this.fistGone = true;
-                            ballsAgent.move();
-                        }
-                        try {
-                            Thread.sleep(timeInterval);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                }
-                if (!this.isPause()) {
                     this.launchOver();
                 }
             }
