@@ -39,6 +39,7 @@ class BordersCollision extends CollisionImpl{
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
 
+    //calculate X axis and fix y
     private Point2D changeXAxis(final Ball ball, final double pos, final double newY){
         double newX = getCorrectPosition(pos ,ball.getPosition().getY() , ball.getRadius(), true,
                 ball.getPosition().getX(), ball.getDirection());
