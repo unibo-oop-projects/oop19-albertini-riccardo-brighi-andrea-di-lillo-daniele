@@ -5,8 +5,10 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import java.util.Map.Entry;
 
+import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
+import javafx.scene.shape.Rectangle;
 import javafx.util.*;
 import java.util.*;
 import javafx.geometry.*;
@@ -31,8 +33,11 @@ public final class BLKController {
     /*Max number of Block in one line*/
     private final int maxBlockOnLine = 6;
 
+    /*Max value in a box*/
+    private final int maxValue = 70;
+
     /*Standard number of lines*/
-    private final int stndLineNumber = 7;
+    private final int stndLineNumber = 3;
 
     /*My Map*/
     private Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
@@ -40,13 +45,16 @@ public final class BLKController {
     public void initialize() throws InterruptedException {
         Pane root = new Pane();
 
-        Grid.setPadding(new Insets(0, 1, 1, 1));
+        Grid.setHgap(4); //horizontal gap in pixels
+        Grid.setVgap(4); //vertical gap in pixels
 
-        this.setupColumn();
+        Grid.setPadding(new Insets(4, 4, 4, 4));
 
         myBlock = this.createMap();
 
         this.setGrid(myBlock);
+
+        this.setupColumn();
 
         /////////////////////////////////////
 
@@ -64,10 +72,9 @@ public final class BLKController {
 
     private void setupColumn(){
 
-        for(int i= 0; i<stndLineNumber; i++) {
+        for(int i= 0; i<= maxBlockOnLine+1; i++) {
             /*Setup for each block*/
-            ColumnConstraints cc = new ColumnConstraints(49.7); /*non mi odiare pado ahah*/
-            //cc.setPercentWidth(50);
+            ColumnConstraints cc = new ColumnConstraints(45.5); /*non mi odiare pado ahah*/
             Grid.getColumnConstraints().add(cc);
         }
 
@@ -79,10 +86,10 @@ public final class BLKController {
 
         block.inizializeBlock(x, y, n);
 
-        if(n<20){ block.setStyle("-fx-border-color: red; -fx-text-fill: red; -fx-font-size: 25;"); }
-        else if (n<40){ block.setStyle("-fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 25;"); }
-        else if (n<60){ block.setStyle("-fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 25;"); }
-        else block.setStyle("-fx-border-color: green; -fx-text-fill: green; -fx-font-size: 25;");
+        if(n<20){ block.setStyle("-fx-border-width: 3; -fx-border-color: red; -fx-text-fill: red; -fx-font-size: 32.5;"); }
+        else if (n<40){ block.setStyle("-fx-border-width: 3; -fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 32.5;"); }
+        else if (n<60){ block.setStyle("-fx-border-width: 3; -fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 32.5;"); }
+        else block.setStyle("-fx-border-width: 3; -fx-border-color: green; -fx-text-fill: green; -fx-font-size: 32.5;");
 
         block.setText(Integer.toString(n));
         block.setId(x+","+y);
@@ -105,15 +112,14 @@ public final class BLKController {
         Grid.setHalignment(blc, HPos.RIGHT);
     }
 
-    private List<Block> newBlockLine (int x){
-
+    private List<Block> newBlockLine (int x) {
         List<Block> tmpLine = new ArrayList<>();
 
         /*Random value of Block*/
         Random rand = new Random();
 
         /*Value of the Block*/
-        int n = rand.nextInt(100);
+        int n = rand.nextInt(maxValue)+5;
 
         for(int y = 0; y <= maxBlockOnLine; y++){
             tmpLine.add(
@@ -128,7 +134,7 @@ public final class BLKController {
         Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
         /*Value of the Block*/
-        int n = rand.nextInt(100);
+        int n = rand.nextInt(maxValue)+5;
 
         for(int x = 1; x <= stndLineNumber; x++) {
             for (int y = 0; y <= maxBlockOnLine; y++) {
@@ -138,7 +144,7 @@ public final class BLKController {
                         new Pair<>(x, y));
             }
 
-            n = rand.nextInt(90)+10;
+            n = rand.nextInt(maxValue)+5;
         }
 
         return tmpMap;
@@ -157,7 +163,7 @@ public final class BLKController {
 
     }
 
-    private Map<Block, Pair<Integer,Integer>> addNewBlockLine (List<Block> list){
+    private void addNewBlockLine (List<Block> list){
 
         Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
@@ -171,12 +177,12 @@ public final class BLKController {
             tmpMap.put(entry.getKey(), new Pair<>(entry.getValue().getKey()+1, entry.getValue().getValue()));
         }
 
-        return tmpMap;
+        this.myBlock = tmpMap;
     }
 
     private void EmptyLine(){
 
-        for(int i = 0; i<= 7; i++) {
+        for(int i = 0; i<= maxBlockOnLine; i++) {
             Block blc = this.newBlock(0, i, 0);
             this.addBlock(blc);
         }
@@ -194,6 +200,9 @@ public final class BLKController {
     }
 
     public void clickPause(MouseEvent mouseEvent) {
-        /**/
+        /*this.addNewBlockLine(this.newBlockLine(1));
+        this.setGrid(this.myBlock);*/
+
+        /*getNode(this.Grid, 2, 2).getHit();*/
     }
 }
