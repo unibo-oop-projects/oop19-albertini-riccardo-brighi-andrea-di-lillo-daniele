@@ -76,10 +76,10 @@ public class CollisionImpl implements Collision {
 
         }
         else{
-            //reallocate the ball
-            correctPosition = relocateBall(ball);
-            //calculate the new direction
             bordersCollision = new BordersCollision(new Point2DImpl(left,top) , new Point2DImpl(right,bottom));
+            //reallocate the ball
+            correctPosition = bordersCollision.relocateBall(ball);
+            //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
 
@@ -92,91 +92,17 @@ public class CollisionImpl implements Collision {
         return(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball)));
     }
 
-    private boolean checkBallOutYComponent(final Ball ball){
+    protected boolean checkBallOutYComponent(final Ball ball){
         return(ball.getPosition().getY() - ball.getRadius() <= bottom ||
                 ball.getPosition().getY() + ball.getRadius() >= top);
     }
 
-    private boolean checkBallOutXComponent(final Ball ball){
+    protected boolean checkBallOutXComponent(final Ball ball){
         return (ball.getPosition().getX() - ball.getRadius() <= left ||
                 ball.getPosition().getX() + ball.getRadius() >= right);
     }
 
-    private Point2D relocateBall(final Ball ball){
-        Point2D pos = ball.getPosition();
-        //bottom top
-        if(checkBallOutYComponent(ball)){
-            if(ball.getPosition().getY() - ball.getRadius() < bottom){
-                pos = changeXAxis(ball, bottom, bottom + ball.getRadius());
-            }
-            else if(ball.getPosition().getY() + ball.getRadius() > top){
-                pos = changeXAxis(ball, top, top - ball.getRadius());
-            }
-        } else if(checkBallOutXComponent(ball)){ //sx dx
-            if(ball.getPosition().getX() - ball.getRadius() < left){
-                pos = changeYAxis(ball, left, left + ball.getRadius());
-            }
-            else if (ball.getPosition().getX() + ball.getRadius() > right){
-                pos = changeYAxis(ball, right, right - ball.getRadius());
-            }
-        }
-        return pos;
-    }
-
     //calculate X axis and fix y
-    private Point2D changeXAxis(final Ball ball, final double pos, final double newY){
-        double newX = getCorrectPosition(pos ,ball.getPosition().getY() , ball.getRadius(), true,
-                ball.getPosition().getX(), ball.getDirection());
-        return new Point2DImpl(newX, newY);
-    }
-
-    //calculate y axis and fix x
-    private Point2D changeYAxis(final Ball ball, final double pos, final double newX){
-        double newY = getCorrectPosition(pos ,ball.getPosition().getX() , ball.getRadius(), false,
-                ball.getPosition().getY(), ball.getDirection());
-        return new Point2DImpl(newX, newY);
-    }
-
-    private double getCorrectPosition(final double from, final double to,
-                                      final double radius, boolean xAxis,
-                                      final double currentPosition,  final Vector2D currentDirection){
-        double x = fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
-        //double x1 = getBadMovementWithAngle(from, to, radius, radiansAngle);
-        return currentDirection.getYComponent() >= 0 ? currentPosition + x : currentPosition - x;
-    }
-
-    /**
-     * calculate the distance with trigonometric, not good idea!!
-     *
-     * @deprecated use {@link #getDistancePlusRadius(double, double, double)} instead.
-     */
-    @Deprecated
-    private double getBadMovementWithAngle(final double from, final double to, final double radius, final double radiansAngle){
-        return getDistancePlusRadius(from, to, radius) * tan(Math.PI/2 - Math.abs(radiansAngle));
-    }
-
-    private double fixNanOrInfinityValue(final Double distance){
-        if(distance.isNaN() || distance.isInfinite()){
-            return 0;
-        }
-        return distance;
-    }
-
-    private double getBadMovementWithoutAngle(final double from, final double to, final double radius,
-                                              final boolean x, final Vector2D direction){
-        if(x){
-            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getYComponent() /
-                    direction.getNormalizedVector().getXComponent();
-        }
-        else{
-            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getXComponent() /
-                    direction.getNormalizedVector().getYComponent();
-        }
-    }
-
-    private double getDistancePlusRadius(final double from, final double to, final double radius){
-        return (Math.abs(from - to) - radius);
-    }
 
     private Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
         //TODO collisionWithBlocks
