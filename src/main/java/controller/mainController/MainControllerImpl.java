@@ -2,8 +2,8 @@ package controller.mainController;
 
 import model.ball.Ball;
 import model.Block.Block;
-import model.Collision.CollisionDetectedImpl;
-import model.Collision.CollisionImpl;
+import model.collision.CollisionDetectedImpl;
+import model.collision.CollisionImpl;
 import model.player.Player;
 import utility.Observer;
 import utility.Source;
