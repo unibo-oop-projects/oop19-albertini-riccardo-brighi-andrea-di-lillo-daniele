@@ -2,9 +2,15 @@ package Model.Collision;
 
 import Model.Ball.Ball;
 import Model.Block.Block;
+import controllers.BLKController;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -14,7 +20,12 @@ import java.util.Optional;
 public class CollisionImpl implements Collision {
     protected Map<Pair<Integer, Integer>, Block> blocks;
     protected double top, left, bottom, right;
-    BordersCollision bordersCollision;
+
+    //TODO RISISTEMA PER MODDDER!!!!
+    protected ArrayList<Rectangle> nodes;
+    protected Circle currBall;
+    protected List<Block> blocksList;
+
 
     /**
      *Default Constructor empty
@@ -53,6 +64,29 @@ public class CollisionImpl implements Collision {
         this.right = right;
     }
 
+    public CollisionImpl(final List<Block> blocksList,
+                         final double top, final double left, final double bottom, final double right){
+        this.blocksList = blocksList;
+        this.top = top;
+        this.left = left;
+        this.bottom = bottom;
+        this.right = right;
+
+        //TODO RISISTEMA PER MODDDER!!!!
+
+        System.out.println(blocksList.get(0).getWidth());
+        System.out.println(blocksList.get(0).getHeight());
+        System.out.println(blocksList.get(0).getBlockSize());
+
+        blocksList.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
+                                                        this.top - a.getPosy()*a.getBlockSize(),
+                                                        a.getBlockSize(), a.getBlockSize())));
+
+        currBall = new Circle(0,0, 1);
+
+
+    }
+
     @Override
     public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
         this.blocks = blocks;
@@ -73,7 +107,7 @@ public class CollisionImpl implements Collision {
 
         }
         else{
-            bordersCollision = new BordersCollision(new Point2DImpl(left,top) , new Point2DImpl(right,bottom));
+            BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top), new Point2DImpl(right, bottom));
             //reallocate the ball
             correctPosition = bordersCollision.relocateBall(ball);
             //calculate the new direction
