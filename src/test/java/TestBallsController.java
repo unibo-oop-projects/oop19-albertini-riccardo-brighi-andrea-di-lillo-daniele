@@ -78,11 +78,11 @@ public class TestBallsController {
         assertEquals(1, controller.getBalls().size());
 
         controller.launchBalls(0, 1);
-        Thread.sleep(100);
+        Thread.sleep(110);
         assertTrue(controller.areBallsStationary());
         controller.getBalls().forEach(i->i.setDestination(new Point2DImpl(0, 200)));
         controller.launchBalls(0, 200);
-        Thread.sleep(100);
+        Thread.sleep(110);
         assertTrue(controller.areBallsStationary());
 
     }
