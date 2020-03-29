@@ -6,21 +6,14 @@ import javafx.scene.Node;
 import java.util.Map.Entry;
 
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import javafx.scene.shape.Rectangle;
 import javafx.util.*;
 import java.util.*;
 import javafx.geometry.*;
-/*
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-*/
 
 /**
- * The Controller related to the main.fxml GUI.
+ * The Controller related to the blockPage.fxml GUI.
  *
  */
 public final class BLKController {
@@ -49,13 +42,8 @@ public final class BLKController {
     /*My Map*/
     private Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
 
-    public void initialize() throws InterruptedException {
-        Pane root = new Pane();
-
-        Grid.setHgap(4); //horizontal gap in pixels
-        Grid.setVgap(4); //vertical gap in pixels
-
-        Grid.setPadding(new Insets(4, 4, 4, 4));
+    public void initialize() {
+        //this.setSpace();
 
         myBlock = this.createMap();
 
@@ -64,12 +52,24 @@ public final class BLKController {
         this.setupColumn();
     }
 
+    public void setSpace (){
+
+        /*NB. Set BlockSize at 45.5 if use this method*/
+
+        Grid.setHgap(4); //horizontal gap in pixels
+        Grid.setVgap(4); //vertical gap in pixels
+
+        Grid.setPadding(new Insets(4, 4, 4, 4));
+    }
+
     public void setupColumn(){
 
         for(int i= 0; i<= maxBlockOnLine+1; i++) {
             /*Setup for each block*/
-            ColumnConstraints cc = new ColumnConstraints(45.5); /*non mi odiare pado ahah*/
+            ColumnConstraints cc = new ColumnConstraints(new Block().getBlockSize());
             Grid.getColumnConstraints().add(cc);
+            RowConstraints rc = new RowConstraints(new Block().getBlockSize());
+            Grid.getRowConstraints().add(rc);
         }
 
     }
@@ -200,8 +200,8 @@ public final class BLKController {
     }
 
     public void clickPause(MouseEvent mouseEvent) {
-        /*this.addNewBlockLine(this.newBlockLine(1));
-        this.setGrid(this.myBlock);*/
+        this.addNewBlockLine(this.newBlockLine(1));
+        this.setGrid(this.myBlock);
 
         //getNode(this.Grid, 2, 2).getHit();
 

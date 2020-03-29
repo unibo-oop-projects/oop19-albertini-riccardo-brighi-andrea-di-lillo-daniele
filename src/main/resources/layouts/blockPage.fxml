@@ -56,7 +56,7 @@
                                         </font>
 
                                         <VBox.margin>
-                                            <Insets bottom="10" right="-15" top="18.5"/>
+                                            <Insets bottom="10" right="-25" top="18.5"/>
                                         </VBox.margin>
 
                                     </Label>
@@ -74,7 +74,7 @@
                                         </font>
 
                                         <VBox.margin>
-                                            <Insets bottom="10" right="75" top="27" />
+                                            <Insets bottom="10" right="95" top="27" />
                                         </VBox.margin>
 
                                     </Label>

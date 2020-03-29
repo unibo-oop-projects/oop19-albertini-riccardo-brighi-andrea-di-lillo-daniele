@@ -4,12 +4,14 @@ import javafx.scene.control.Label;
 
 public class Block extends Label {
 
-    private final int BlockSize = 50;
+    private final double BlockSize = 50;
     private int posx, posy;
     private int number;
 
+    public double getBlockSize() { return this.BlockSize; }
+
     public int getPosx() {
-        return posx;
+        return this.posx;
     }
 
     /*public void setPosx(int posx) {
