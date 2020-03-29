@@ -3,12 +3,16 @@ package testCollisions;
 import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
 import Model.Ball.BallBuilderImpl;
+import Model.Block.Block;
 import Model.Collision.*;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
 import elements2D.Vector2D;
 import elements2D.Vector2DImpl;
+import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
+
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,16 +20,15 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestCollisionsWithBorders {
     private BallBuilder builder = new BallBuilderImpl();
     private static Optional NO_COLLISION = Optional.empty();
-    Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
+    Collision collisionCheck = new CollisionImpl((Map<Pair<Integer, Integer>, Block>) null, 500, 0, 0, 350);
 
     @Test
     void testWithNoSpeedBall() {
-        Collision collisionCheck1 = new CollisionImpl(null, 486, 0, 61, 350);
         Point2D position = new Point2DImpl(1, 1);
         Ball ball = builder.setStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, 0));
 
-        assertEquals(collisionCheck1.checkCollision(ball), NO_COLLISION);
+        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
     }
 
     private Optional<CollisionDetectedImpl> bottomCollision(final Point2D newPos){

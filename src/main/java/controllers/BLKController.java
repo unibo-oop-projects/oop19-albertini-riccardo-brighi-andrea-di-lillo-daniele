@@ -34,7 +34,7 @@ public final class BLKController {
     private final int maxBlockOnLine = 6;
 
     /*Max value in a box*/
-    private final int maxValue = 70;
+    private final int maxValue = 98;
 
     /*Standard number of lines*/
     private final int stndLineNumber = 3;
@@ -55,7 +55,7 @@ public final class BLKController {
 
     public void setSpace (){
 
-        /*NB. Set BlockSize at 45.5 if use this method*/
+        /*NB. Set BlockSize at 46 (just 50 - 4 of padding) if use this method*/
 
         Grid.setHgap(4); //horizontal gap in pixels
         Grid.setVgap(4); //vertical gap in pixels
@@ -69,8 +69,8 @@ public final class BLKController {
             /*Setup for each block*/
             ColumnConstraints cc = new ColumnConstraints(new Block().getBlockSize());
             Grid.getColumnConstraints().add(cc);
-            RowConstraints rc = new RowConstraints(new Block().getBlockSize());
-            Grid.getRowConstraints().add(rc);
+            /*RowConstraints rc = new RowConstraints(new Block().getBlockSize());
+            Grid.getRowConstraints().add(rc);*/
         }
 
     }
@@ -114,7 +114,7 @@ public final class BLKController {
         Random rand = new Random();
 
         /*Value of the Block*/
-        int n = rand.nextInt(maxValue)+5;
+        int n = rand.nextInt(maxValue)+1;
 
         for(int y = 0; y <= maxBlockOnLine; y++){
             tmpLine.add(
@@ -129,7 +129,7 @@ public final class BLKController {
         Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
         /*Value of the Block*/
-        int n = rand.nextInt(maxValue)+5;
+        int n = rand.nextInt(maxValue)+1;
 
         for(int x = 1; x <= stndLineNumber; x++) {
             for (int y = 0; y <= maxBlockOnLine; y++) {
@@ -139,7 +139,7 @@ public final class BLKController {
                         new Pair<>(x, y));
             }
 
-            n = rand.nextInt(maxValue)+5;
+            n = rand.nextInt(maxValue)+1;
         }
 
         return tmpMap;
@@ -185,7 +185,7 @@ public final class BLKController {
     }
 
     // Method for finding Block in Gridpane
-    public Block getNode(GridPane gridPane, int col, int row) {
+    public Block getBlock(GridPane gridPane, int col, int row) {
         for (Node node : gridPane.getChildren()) {
             if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
                 return (Block) node;
@@ -204,7 +204,7 @@ public final class BLKController {
         this.addNewBlockLine(this.newBlockLine(1));
         this.setGrid(this.myBlock);
 
-        //getNode(this.Grid, 2, 2).getHit();
+        //getBlock(this.Grid, 2, 2).getHit();
 
         //this.incrementPointLabel();
     }
