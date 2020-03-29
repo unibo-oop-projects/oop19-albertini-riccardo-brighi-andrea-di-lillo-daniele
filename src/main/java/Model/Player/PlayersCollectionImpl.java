@@ -30,8 +30,8 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public void addPlayer(String name) {
-        PlayerBuilder plb = new PlayerBuilderImpl();
-        plb.setName(name);
+        PlayerBuilder plb = new PlayerBuilderImpl(name);
+
         this.players.add(plb.build());
     }
 
