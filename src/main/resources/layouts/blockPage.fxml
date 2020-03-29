@@ -49,7 +49,7 @@
                     <center>
                         <VBox alignment="TOP_CENTER">
                             <children>
-                                    <Label fx:id="lblPoint" style="-fx-font-family:SquareFont;" text="0" textFill="WHITE">
+                                    <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="0" textFill="WHITE">
 
                                         <font>
                                             <Font size="35.0" />
@@ -67,7 +67,7 @@
                     <right>
                         <VBox>
                             <children>
-                                    <Label fx:id="lblTopScore" style="-fx-font-family:SquareFont;" text="SCORE: 0" textFill="WHITE">
+                                    <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="SCORE: 0" textFill="WHITE">
 
                                         <font>
                                             <Font size="20.0" />
