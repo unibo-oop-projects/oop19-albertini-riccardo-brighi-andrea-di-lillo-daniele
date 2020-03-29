@@ -20,12 +20,11 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
     private final B ballsAgent;
 
     protected BallsControllerAbstract(BallBuilder builder, Source<Set<? extends Ball>> endLaunch, Set<Ball> balls, L launchController, B ballsAgent, int startBalls) {
-        this.builder = builder;
         this.balls = balls;
         this.ballsStop = endLaunch;
         this.launchController = launchController;
         this.ballsAgent = ballsAgent;
-        builder.addStopObserver((source, arg) -> {
+        this.builder = builder.addStopObserver((source, arg) -> {
             ballsAgent.setEndPoint(arg.getPosition());
             ballsAgent.groupBall(arg);
             if (ballsAgent.areBallsStationary()) {
@@ -33,7 +32,7 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
             }
         });
         for (int i : new RangeFactoryImpl().standardRange(startBalls)) {
-            balls.add(builder.setStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
+            balls.add(this.builder.setStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
         }
     }
 
