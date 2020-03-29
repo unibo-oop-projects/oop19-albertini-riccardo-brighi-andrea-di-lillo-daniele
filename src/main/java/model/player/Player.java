@@ -1,4 +1,4 @@
-package model.Player;
+package model.player;
 import model.ball.Ball;
 
 import java.io.Serializable;

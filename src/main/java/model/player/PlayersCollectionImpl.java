@@ -1,9 +1,10 @@
-package model.Player;
+package model.player;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class PlayersCollectionImpl implements java.io.Serializable, PlayersCollection{
 
@@ -38,8 +39,8 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         return this.players;
     }
 
-    //Static Factory
-    static public PlayersCollection getLeaderboardInformation() throws IOException {
+    //Static Factory: gestirli con Optional
+    static public PlayersCollection getLeaderboardInformation()  {
         //TODO controllare eccezioni di FileInputStream
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
             PlayersCollection coll = (PlayersCollection)in.readObject();
@@ -50,7 +51,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         }
     }
 
-    static private PlayersCollection createNewSerialization() throws IOException {
+    static private PlayersCollection createNewSerialization() {
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
             PlayersCollectionImpl list = new PlayersCollectionImpl();
             list.addPlayer("CIAO");
@@ -60,7 +61,8 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         }
         catch (IOException e1){
             System.out.println("ERRORE");
-            throw e1;
+            e1.printStackTrace();
+            return null;
         }
     }
 
@@ -112,6 +114,11 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         catch (IOException e1){
             System.out.println("ERRORE");
         }
+    }
+
+    @Override
+    public List<Player> getPlayersInOrder() {
+        return this.players.stream().sorted((o1, o2) -> o2.getBestScore() - o1.getBestScore()).collect(Collectors.toList());
     }
 
     public String toString(){

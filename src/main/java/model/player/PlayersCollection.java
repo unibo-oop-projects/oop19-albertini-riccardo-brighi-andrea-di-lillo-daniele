@@ -1,4 +1,4 @@
-package model.Player;
+package model.player;
 
 import java.util.List;
 import java.util.Optional;
@@ -34,8 +34,5 @@ public interface PlayersCollection {
 
     void update();
 
-
-
-
-
+    List<Player> getPlayersInOrder();
 }
