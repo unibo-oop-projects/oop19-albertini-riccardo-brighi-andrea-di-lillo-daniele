@@ -125,6 +125,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
+                        lastUpdate = System.currentTimeMillis();
                     }
                     final long time = System.currentTimeMillis();
                     final long interval = (time - lastUpdate);
