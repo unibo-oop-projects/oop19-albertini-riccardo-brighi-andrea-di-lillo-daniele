@@ -29,6 +29,14 @@ public interface BallBuilder {
     BallBuilder setDamage(int damage) throws IllegalArgumentException;
 
     /**
+     * @param startSpeed the start speed of the ball
+     * @return a BallBuilder
+     * @throws IllegalArgumentException if the spped is minus or equals to 0
+     */
+
+    BallBuilder setStartSpeed(int startSpeed) throws IllegalArgumentException;
+
+    /**
      * @param startPosition the start position of the ball
      * @return a BallBuilder
      * @throws IllegalArgumentException if the start position is null

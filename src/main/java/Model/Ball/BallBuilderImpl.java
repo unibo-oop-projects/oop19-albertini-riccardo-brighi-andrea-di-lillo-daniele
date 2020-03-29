@@ -12,6 +12,7 @@ public class BallBuilderImpl implements BallBuilder {
 
     private double radius = 1;
     private int damage = 1;
+    private int startSpeed = 1;
     final private Source<Ball> movementUpdate = new SourceImpl<>();
     final private Source<Ball> stopUpdate = new SourceImpl<>();
     private Point2D startPosition;
@@ -23,7 +24,7 @@ public class BallBuilderImpl implements BallBuilder {
         }
         return new Ball() {
 
-            private Counter speed = new CounterImpl(1);
+            private Counter speed = new CounterImpl(startSpeed);
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
@@ -146,6 +147,15 @@ public class BallBuilderImpl implements BallBuilder {
             throw new IllegalArgumentException();
         }
         this.damage = damage;
+        return this;
+    }
+
+    @Override
+    public BallBuilder setStartSpeed(int startSpeed) throws IllegalArgumentException {
+        if (startSpeed <= 0) {
+            throw new IllegalArgumentException();
+        }
+        this.startSpeed = startSpeed;
         return this;
     }
 
