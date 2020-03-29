@@ -1,8 +1,8 @@
 package model.Collision;
 
 import model.Block.Block;
-import element2D.Point2D;
-import element2D.Vector2D;
+import element2d.Point2D;
+import element2d.Vector2D;
 import java.util.List;
 import java.util.Optional;
 

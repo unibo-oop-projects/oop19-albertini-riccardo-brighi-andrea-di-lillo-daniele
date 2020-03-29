@@ -1,7 +1,7 @@
 package model.ball;
 
-import element2D.Point2D;
-import element2D.Vector2D;
+import element2d.Point2D;
+import element2d.Vector2D;
 
 public interface Ball {
 

@@ -5,10 +5,10 @@ import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import model.Block.Block;
 import model.Collision.*;
-import element2D.Point2D;
-import element2D.Point2DImpl;
-import element2D.Vector2D;
-import element2D.Vector2DImpl;
+import element2d.Point2D;
+import element2d.Point2DImpl;
+import element2d.Vector2D;
+import element2d.Vector2DImpl;
 import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
 

@@ -2,8 +2,8 @@ package model.Collision;
 
 import model.ball.Ball;
 import model.Block.Block;
-import element2D.Point2D;
-import element2D.Point2DImpl;
+import element2d.Point2D;
+import element2d.Point2DImpl;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;

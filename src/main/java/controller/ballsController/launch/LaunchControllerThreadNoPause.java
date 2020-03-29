@@ -1,6 +1,6 @@
 package controller.ballsController.launch;
 
-import element2D.Vector2D;
+import element2d.Vector2D;
 
 public class LaunchControllerThreadNoPause implements LaunchControllerPause {
 

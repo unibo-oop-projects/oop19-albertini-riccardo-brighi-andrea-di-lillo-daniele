@@ -11,9 +11,9 @@ import controller.ballsController.ballsAgent.BallsAgentPause;
 import controller.ballsController.launch.LaunchControllerFactory;
 import controller.ballsController.launch.LaunchControllerFactoryImpl;
 import controller.ballsController.launch.LaunchControllerPause;
-import element2D.Point2D;
-import element2D.Point2DImpl;
-import element2D.Vector2D;
+import element2d.Point2D;
+import element2d.Point2DImpl;
+import element2d.Vector2D;
 
 import java.util.HashSet;
 import java.util.Objects;

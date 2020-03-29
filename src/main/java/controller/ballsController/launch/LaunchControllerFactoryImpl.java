@@ -2,7 +2,7 @@ package controller.ballsController.launch;
 
 import model.ball.Ball;
 import controller.ballsController.ballsAgent.BallsAgent;
-import element2D.Vector2D;
+import element2d.Vector2D;
 
 import java.util.Optional;
 import java.util.Set;

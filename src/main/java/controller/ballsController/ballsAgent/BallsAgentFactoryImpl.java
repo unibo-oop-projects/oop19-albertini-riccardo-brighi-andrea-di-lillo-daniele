@@ -1,7 +1,7 @@
 package controller.ballsController.ballsAgent;
 
 import model.ball.Ball;
-import element2D.Point2D;
+import element2d.Point2D;
 
 import java.util.Optional;
 import java.util.Set;

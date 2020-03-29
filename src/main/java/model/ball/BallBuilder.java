@@ -1,7 +1,7 @@
 package model.ball;
 
 import utility.Observer;
-import element2D.Point2D;
+import element2d.Point2D;
 
 public interface BallBuilder {
 

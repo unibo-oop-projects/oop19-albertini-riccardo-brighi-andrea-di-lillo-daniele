@@ -1,9 +1,9 @@
 package model.ball;
 
 import utility.*;
-import element2D.Point2D;
-import element2D.Vector2D;
-import element2D.Elements;
+import element2d.Point2D;
+import element2d.Vector2D;
+import element2d.Elements;
 
 import java.util.Objects;
 import java.util.Optional;
