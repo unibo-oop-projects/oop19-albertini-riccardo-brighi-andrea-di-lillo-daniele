@@ -11,6 +11,10 @@ public class PlayerImpl implements Serializable, Player{
     private int bestScore;
     private String name;
 
+    public PlayerImpl(String name){
+        this.name = name;
+    }
+
     public PlayerImpl(String name, int bestScore){
         this.name = name;
         this.bestScore = bestScore;
