@@ -2,11 +2,11 @@ package controllers.BallsController.Launch;
 
 import elements2D.Vector2D;
 
-public class LaunchControllerThreadNoPause extends LaunchControllerThread {
+public class LaunchControllerThreadNoPause implements LaunchControllerPause {
 
-    private final LaunchControllerThread thread;
+    private final LaunchControllerPause thread;
 
-    public LaunchControllerThreadNoPause(LaunchControllerThread thread) {
+    public LaunchControllerThreadNoPause(LaunchControllerPause thread) {
         this.thread = thread;
     }
 
@@ -40,8 +40,4 @@ public class LaunchControllerThreadNoPause extends LaunchControllerThread {
         return this.thread.isOver();
     }
 
-    @Override
-    public void start(){
-        this.thread.start();
-    }
 }
