@@ -1,9 +1,9 @@
 package testCollisions;
 
-import Model.Block.Block;
-import Model.Collision.Collision;
-import Model.Collision.CollisionImpl;
-import controllers.BLKController;
+import model.Block.Block;
+import model.Collision.Collision;
+import model.Collision.CollisionImpl;
+import controller.BLKController;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;

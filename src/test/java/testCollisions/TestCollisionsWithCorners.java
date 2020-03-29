@@ -1,16 +1,16 @@
 package testCollisions;
 
-import Model.Ball.Ball;
-import Model.Ball.BallBuilder;
-import Model.Ball.BallBuilderImpl;
-import Model.Block.Block;
-import Model.Collision.Collision;
-import Model.Collision.CollisionDetectedImpl;
-import Model.Collision.CollisionImpl;
-import elements2D.Point2D;
-import elements2D.Point2DImpl;
-import elements2D.Vector2D;
-import elements2D.Vector2DImpl;
+import model.ball.Ball;
+import model.ball.BallBuilder;
+import model.ball.BallBuilderImpl;
+import model.Block.Block;
+import model.Collision.Collision;
+import model.Collision.CollisionDetectedImpl;
+import model.Collision.CollisionImpl;
+import element2D.Point2D;
+import element2D.Point2DImpl;
+import element2D.Vector2D;
+import element2D.Vector2DImpl;
 import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
 

@@ -1,0 +1,22 @@
+package controller.ballsController.launch;
+
+import element2D.Vector2D;
+
+public interface LaunchController {
+
+    /**
+     *
+     * @param direction the direction of the launch
+     * @throws IllegalArgumentException if the vector is null, arithmetic null or with yComponent <=0
+     */
+
+    void setVector(Vector2D direction) throws IllegalArgumentException;
+
+
+    /**
+     * launch the balls
+     * @throws IllegalStateException if there is no direction
+     */
+    void launch() throws IllegalStateException;
+
+}

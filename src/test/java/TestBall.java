@@ -1,6 +1,9 @@
-import Model.Ball.*;
-import Utility.*;
-import elements2D.*;
+import model.ball.Ball;
+import model.ball.BallBuilder;
+import model.ball.BallBuilderImpl;
+import models.ball.*;
+import utility.*;
+import element2D.*;
 
 import org.junit.jupiter.api.Test;
 

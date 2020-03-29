@@ -1,0 +1,39 @@
+package utility;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class SourceImpl<T> implements Source<T> {
+
+    private Set<Observer<? super T>> observers = new HashSet<>();
+
+    @Override
+    public void addObserver(Observer<? super T> observer) throws NullPointerException {
+        this.observers.add(observer);
+    }
+
+    @Override
+    public void addAllObservers(Set<? extends Observer<? super T>> observers) throws NullPointerException {
+        this.observers.addAll(observers);
+    }
+
+    @Override
+    public void removeObserver(Observer<? super T> observer) throws NullPointerException {
+        this.observers.remove(observer);
+    }
+
+    @Override
+    public void removeAllObservers(Set<? extends Observer<? super T>> observers) throws NullPointerException {
+        this.observers.removeAll(observers);
+    }
+
+    @Override
+    public Set<Observer<? super T>> getObserversSet() {
+        return this.observers;
+    }
+
+    @Override
+    public void notifyObservers(T arg) {
+        observers.forEach(i -> i.update(this, arg));
+    }
+}

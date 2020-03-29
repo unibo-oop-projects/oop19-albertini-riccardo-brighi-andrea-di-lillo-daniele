@@ -1,14 +1,10 @@
 package application;
 
-import Utility.Log;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
-
-import java.util.logging.Level;
 
 /**
  * This class represent the Main class of the JavaFX-based application.

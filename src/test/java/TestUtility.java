@@ -1,4 +1,4 @@
-import Utility.*;
+import utility.*;
 
 import org.junit.jupiter.api.Test;
 

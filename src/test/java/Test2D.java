@@ -1,4 +1,4 @@
-import elements2D.*;
+import element2D.*;
 
 import org.junit.jupiter.api.Test;
 
