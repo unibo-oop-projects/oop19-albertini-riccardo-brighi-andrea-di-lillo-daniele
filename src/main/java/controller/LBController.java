@@ -1,9 +1,9 @@
 package controller;
 
 
-import model.Player.Player;
-import model.Player.PlayersCollection;
-import model.Player.PlayersCollectionImpl;
+import model.player.Player;
+import model.player.PlayersCollection;
+import model.player.PlayersCollectionImpl;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
