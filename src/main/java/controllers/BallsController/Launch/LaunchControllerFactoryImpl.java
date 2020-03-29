@@ -39,13 +39,13 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     }
 
     @Override
-    public LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
-        LaunchControllerThread launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
+    public LaunchControllerPause standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
+        LaunchControllerPause launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
         return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
+    public LaunchControllerPause standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
         return new LaunchControllerThread() {
 
             private boolean fistGone = false;

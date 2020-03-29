@@ -5,7 +5,7 @@ import elements2D.Vector2D;
 
 import java.util.Optional;
 
-public abstract class LaunchControllerThread extends PauseThread implements LaunchController {
+public abstract class LaunchControllerThread extends PauseThread implements LaunchControllerPause {
     private Optional<Vector2D> direction = Optional.empty();
 
 
