@@ -1,13 +1,16 @@
+import element2d.Elements;
+import element2d.Point2D;
+import element2d.Vector2D;
+import element2d.Vector2DImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
-import models.ball.*;
-import utility.*;
-import element2d.*;
-
 import org.junit.jupiter.api.Test;
+import utility.RangeFactory;
+import utility.RangeFactoryImpl;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class TestBall {
 

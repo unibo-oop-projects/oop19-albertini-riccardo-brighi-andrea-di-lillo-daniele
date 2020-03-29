@@ -1,11 +1,12 @@
-import model.ball.Ball;
-import model.ball.BallBuilder;
-import model.ball.BallBuilderImpl;
-import models.ball.*;
-import controller.ballscontroller.*;
+import controller.ballscontroller.BallsController;
+import controller.ballscontroller.BallsControllerFactory;
+import controller.ballscontroller.BallsControllerFactoryImpl;
 import element2d.Elements;
 import element2d.Point2D;
 import element2d.Point2DImpl;
+import model.ball.Ball;
+import model.ball.BallBuilder;
+import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
 
 import java.util.Set;
