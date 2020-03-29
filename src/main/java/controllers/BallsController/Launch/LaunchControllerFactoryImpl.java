@@ -1,7 +1,7 @@
-package controllers.Ball.Launch;
+package controllers.BallsController.Launch;
 
 import Model.Ball.Ball;
-import controllers.Ball.BallMovement.BallsAgent;
+import controllers.BallsController.BallMovement.BallsAgent;
 import elements2D.Vector2D;
 
 import java.util.Optional;

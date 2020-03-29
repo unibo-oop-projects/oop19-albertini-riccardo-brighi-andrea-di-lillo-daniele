@@ -1,4 +1,4 @@
-package controllers.Ball.BallMovement;
+package controllers.BallsController.BallMovement;
 
 import Model.Ball.Ball;
 import elements2D.Point2D;

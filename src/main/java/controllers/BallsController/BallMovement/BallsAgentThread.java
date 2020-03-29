@@ -1,6 +1,6 @@
-package controllers.Ball.BallMovement;
+package controllers.BallsController.BallMovement;
 
-import controllers.Ball.PauseThread;
+import controllers.BallsController.PauseThread;
 import elements2D.Point2D;
 
 import java.util.Optional;

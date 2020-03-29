@@ -1,5 +1,5 @@
 import Model.Ball.*;
-import controllers.Ball.*;
+import controllers.BallsController.*;
 import elements2D.Elements;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;

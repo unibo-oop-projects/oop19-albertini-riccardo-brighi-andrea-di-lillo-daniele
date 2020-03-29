@@ -1,4 +1,4 @@
-package controllers.Ball;
+package controllers.BallsController;
 
 public interface Pause {
 

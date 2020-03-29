@@ -1,14 +1,14 @@
-package controllers.Ball;
+package controllers.BallsController;
 
 import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
 import Utility.*;
-import controllers.Ball.BallMovement.BallsAgentFactory;
-import controllers.Ball.BallMovement.BallsAgentFactoryImpl;
-import controllers.Ball.BallMovement.BallsAgentThread;
-import controllers.Ball.Launch.LaunchControllerFactory;
-import controllers.Ball.Launch.LaunchControllerFactoryImpl;
-import controllers.Ball.Launch.LaunchControllerThread;
+import controllers.BallsController.BallMovement.BallsAgentFactory;
+import controllers.BallsController.BallMovement.BallsAgentFactoryImpl;
+import controllers.BallsController.BallMovement.BallsAgentThread;
+import controllers.BallsController.Launch.LaunchControllerFactory;
+import controllers.BallsController.Launch.LaunchControllerFactoryImpl;
+import controllers.BallsController.Launch.LaunchControllerThread;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
 import elements2D.Vector2D;
