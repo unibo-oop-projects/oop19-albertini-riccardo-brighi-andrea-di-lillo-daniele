@@ -1,8 +1,6 @@
 package Model.Block;
 
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 
 public class Block extends Label {
 
@@ -50,8 +48,5 @@ public class Block extends Label {
         this.setText(Integer.toString(this.number));
         this.deleteBlock();
     }
-
-    public void display()
-    { }
 
 }

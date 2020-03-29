@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import java.util.Map.Entry;
 
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
@@ -26,6 +27,12 @@ public final class BLKController {
 
     @FXML
     private GridPane Grid;
+
+    @FXML
+    private Label lblPoint;
+
+    @FXML
+    private Label lblTopScore;
 
     /*Random value of Block*/
     private Random rand = new Random();
@@ -55,22 +62,9 @@ public final class BLKController {
         this.setGrid(myBlock);
 
         this.setupColumn();
-
-        /////////////////////////////////////
-
-        /*myBlock = this.addNewBlockLine(this.newBlockLine(1));
-
-        this.setGrid(myBlock);*/
-
-        /*      TEST
-        List<Block> test = this.newBlockLine(0);
-
-        for(Block a : test){
-           myBlock.put(a, new Pair<>(a.getPosx(), a.getPosy()));
-        }*/
     }
 
-    private void setupColumn(){
+    public void setupColumn(){
 
         for(int i= 0; i<= maxBlockOnLine+1; i++) {
             /*Setup for each block*/
@@ -80,7 +74,7 @@ public final class BLKController {
 
     }
 
-    private Block newBlock(int x, int y, int n) {
+    public Block newBlock(int x, int y, int n) {
 
         final Block block = new Block();
 
@@ -102,7 +96,7 @@ public final class BLKController {
         return block;
     }
 
-    private void addBlock(Block blc) {
+    public void addBlock(Block blc) {
         Grid.add(blc, blc.getPosy(), blc.getPosx());
 
         /*Grid setup*/
@@ -112,7 +106,7 @@ public final class BLKController {
         Grid.setHalignment(blc, HPos.RIGHT);
     }
 
-    private List<Block> newBlockLine (int x) {
+    public List<Block> newBlockLine (int x) {
         List<Block> tmpLine = new ArrayList<>();
 
         /*Random value of Block*/
@@ -129,7 +123,7 @@ public final class BLKController {
         return tmpLine;
     }
 
-    private Map<Block, Pair<Integer,Integer>> createMap(){
+    public Map<Block, Pair<Integer,Integer>> createMap(){
 
         Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
@@ -150,7 +144,7 @@ public final class BLKController {
         return tmpMap;
     }
 
-    private void setGrid(Map<Block, Pair<Integer,Integer>> map){
+    public void setGrid(Map<Block, Pair<Integer,Integer>> map){
 
         /*Puliamo la Grid*/
         Grid.getChildren().clear();
@@ -163,7 +157,7 @@ public final class BLKController {
 
     }
 
-    private void addNewBlockLine (List<Block> list){
+    public void addNewBlockLine (List<Block> list){
 
         Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
@@ -180,7 +174,7 @@ public final class BLKController {
         this.myBlock = tmpMap;
     }
 
-    private void EmptyLine(){
+    public void EmptyLine(){
 
         for(int i = 0; i<= maxBlockOnLine; i++) {
             Block blc = this.newBlock(0, i, 0);
@@ -190,7 +184,7 @@ public final class BLKController {
     }
 
     // Method for finding Block in Gridpane
-    private Block getNode(GridPane gridPane, int col, int row) {
+    public Block getNode(GridPane gridPane, int col, int row) {
         for (Node node : gridPane.getChildren()) {
             if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
                 return (Block) node;
@@ -199,11 +193,19 @@ public final class BLKController {
         return null;
     }
 
+    public void incrementPointLabel(){
+        this.lblPoint.setText(
+                Integer.toString(Integer.parseInt(this.lblPoint.getText())+1)
+        );
+    }
+
     public void clickPause(MouseEvent mouseEvent) {
         /*this.addNewBlockLine(this.newBlockLine(1));
         this.setGrid(this.myBlock);*/
 
-        /*getNode(this.Grid, 2, 2).getHit();*/
+        //getNode(this.Grid, 2, 2).getHit();
+
+        //this.incrementPointLabel();
     }
 
     public void clickHelp(MouseEvent mouseEvent) {
