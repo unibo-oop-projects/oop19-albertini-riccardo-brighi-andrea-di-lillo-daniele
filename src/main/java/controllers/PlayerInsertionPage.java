@@ -3,6 +3,7 @@ package controllers;
 import Model.Player.Player;
 import Model.Player.PlayersCollection;
 import Model.Player.PlayersCollectionImpl;
+import Utility.Handler;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,7 +22,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.function.Supplier;
 
 public class PlayerInsertionPage implements Initializable {
 
@@ -43,6 +46,9 @@ public class PlayerInsertionPage implements Initializable {
     @FXML
     private BorderPane mainPageContent;
 
+    @FXML
+    private Label lblCurrentPlayer;
+
     private int paginaChiamante = 0;
 
     public PlayerInsertionPage(){}
@@ -51,21 +57,29 @@ public class PlayerInsertionPage implements Initializable {
     }
 
     @FXML
-    public void btnSelect_onClick() {
+    public void btnSelect_onClick() throws IOException {
         String name = txtTextBox.getText();
         int presente = 0;
         //lettura file di dati sui Player
 
-        PlayersCollectionImpl leaderboard = PlayersCollectionImpl.getLeaderboardInformation().get();
+        PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboardInformation();
         for(Player p:leaderboard.getPlayers()){
             if(p.getName().equals(name)){
                 presente = 1;
             }
         }
-        if(presente == 1)
+        if(presente == 1){
             System.out.println("Presente");
-        else
+            //setto il player corrente
+            leaderboard.setCurrentPlayer(name);
+        }
+        else{
             System.out.println("Assente");
+            leaderboard.addPlayer(name);
+            leaderboard.setCurrentPlayer(name);
+        }
+        lblCurrentPlayer.setText(name);
+        leaderboard.update();
     }
 
     @FXML
@@ -79,17 +93,6 @@ public class PlayerInsertionPage implements Initializable {
         }
     }
 
-    EventHandler<MouseEvent> eventHandlerOver = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.2);
-        img.setEffect(glow);
-    };
-
-    EventHandler<MouseEvent> eventHandlerExit = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.0);
-        img.setEffect(glow);
-    };
 
     public void imgPlay_onClick(){
         //TODO
@@ -102,7 +105,19 @@ public class PlayerInsertionPage implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        imgPlay.setOnMouseExited(eventHandlerExit);
-        imgPlay.setOnMouseEntered(eventHandlerOver);
+        PlayersCollection leaderboard = null;
+        try {
+            leaderboard = PlayersCollectionImpl.getLeaderboardInformation();
+            if(leaderboard.getCurrentPlayer().isPresent())
+                lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
+            else
+                lblCurrentPlayer.setText("");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
+        imgPlay.setOnMouseExited(Handler.imgMouseOver);
+        imgPlay.setOnMouseEntered(Handler.imgMouseExit);
     }
 }
