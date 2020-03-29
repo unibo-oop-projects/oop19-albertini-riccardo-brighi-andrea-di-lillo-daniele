@@ -1,7 +1,7 @@
 package controllers.BallsController.Launch;
 
 import Model.Ball.Ball;
-import controllers.BallsController.BallMovement.BallsAgent;
+import controllers.BallsController.BallsAgent.BallsAgent;
 
 import java.util.Set;
 
