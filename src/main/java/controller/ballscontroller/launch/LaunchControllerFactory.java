@@ -1,7 +1,7 @@
 package controller.ballscontroller.launch;
 
+import controller.ballscontroller.ballsagent.BallsAgentPause;
 import model.ball.Ball;
-import controller.ballscontroller.ballsagent.BallsAgent;
 
 import java.util.Set;
 
@@ -22,7 +22,7 @@ public interface LaunchControllerFactory {
      * @return a Launch based on the class Thread
      */
 
-    LaunchControllerPause standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval);
+    LaunchControllerPause standardThreadBallLaunch(Set<Ball> balls, BallsAgentPause ballsAgent, long timeInterval);
 
     /**
      * @param balls        the set of ball to launch
@@ -31,5 +31,5 @@ public interface LaunchControllerFactory {
      * @return a Launch based on the class Thread
      */
 
-    LaunchControllerPause standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval);
+    LaunchControllerPause standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgentPause ballsAgent, long timeInterval);
 }
