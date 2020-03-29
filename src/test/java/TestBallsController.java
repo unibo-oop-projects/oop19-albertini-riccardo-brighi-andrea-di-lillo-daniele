@@ -1,6 +1,6 @@
 import controller.ballscontroller.BallsController;
-import controller.ballscontroller.BallsControllerFactory;
-import controller.ballscontroller.BallsControllerFactoryImpl;
+import controller.ballscontroller.BallsControllerBuilder;
+import controller.ballscontroller.BallsControllerBuilderImpl;
 import element2d.Elements;
 import element2d.Point2D;
 import element2d.Point2DImpl;
@@ -9,13 +9,10 @@ import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
 
-import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBallsController {
 
-    private BallsControllerFactory factory = new BallsControllerFactoryImpl();
     private Point2D start = Elements.ORIGIN;
 
 
@@ -25,7 +22,16 @@ public class TestBallsController {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start);
+        BallsController controller = new BallsControllerBuilderImpl()
+                .setBallsBuilder(ballBuilder)
+                .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
+                .setStartPosition(start)
+                .setType(BallsControllerBuilder.Type.SINGLE_THREAD)
+                .setTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .setPause(BallsControllerBuilder.Pause.PAUSE)
+                .setTimeInterval(20)
+                .setNumberOfStepBetweenBalls(2)
+                .build();
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
@@ -48,7 +54,16 @@ public class TestBallsController {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start);
+        BallsController controller = new BallsControllerBuilderImpl()
+                .setBallsBuilder(ballBuilder)
+                .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
+                .setStartPosition(start)
+                .setType(BallsControllerBuilder.Type.SINGLE_THREAD)
+                .setTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .setPause(BallsControllerBuilder.Pause.PAUSE)
+                .setTimeInterval(20)
+                .setNumberOfStepBetweenBalls(2)
+                .build();
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
@@ -77,7 +92,16 @@ public class TestBallsController {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = factory.standardBallsController(ballBuilder, Set.of((source, arg) -> System.out.println("fine lancio")), start);
+        BallsController controller = new BallsControllerBuilderImpl()
+                .setBallsBuilder(ballBuilder)
+                .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
+                .setStartPosition(start)
+                .setType(BallsControllerBuilder.Type.SINGLE_THREAD)
+                .setTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .setPause(BallsControllerBuilder.Pause.PAUSE)
+                .setTimeInterval(20)
+                .setNumberOfStepBetweenBalls(2)
+                .build();
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
 
