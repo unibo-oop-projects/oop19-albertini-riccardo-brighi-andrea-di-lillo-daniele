@@ -19,6 +19,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+@Deprecated
 public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
     private LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
