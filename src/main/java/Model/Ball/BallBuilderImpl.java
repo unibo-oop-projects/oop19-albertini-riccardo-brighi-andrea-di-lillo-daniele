@@ -29,7 +29,7 @@ public class BallBuilderImpl implements BallBuilder {
             private Optional<Point2D> destination = Optional.empty();
 
             @Override
-            synchronized public double getRadius() {
+            public double getRadius() {
                 return radius;
             }
 
@@ -44,7 +44,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            synchronized public int getDamage() {
+            public int getDamage() {
                 return damage;
             }
 
@@ -121,7 +121,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            public void setDestination(Point2D destination) {
+            synchronized public void setDestination(Point2D destination) {
                 if (this.position.equals(destination)) {
                     this.setDirection(Elements.VECTOR_NULL);
                 } else {
