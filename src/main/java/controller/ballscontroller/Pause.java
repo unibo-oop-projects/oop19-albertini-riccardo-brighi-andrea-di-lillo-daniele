@@ -1,4 +1,4 @@
-package controller.ballsController;
+package controller.ballscontroller;
 
 public interface Pause {
 

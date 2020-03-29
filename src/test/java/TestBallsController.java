@@ -2,7 +2,7 @@ import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import models.ball.*;
-import controller.ballsController.*;
+import controller.ballscontroller.*;
 import element2d.Elements;
 import element2d.Point2D;
 import element2d.Point2DImpl;

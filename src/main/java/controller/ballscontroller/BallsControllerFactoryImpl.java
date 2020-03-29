@@ -1,16 +1,16 @@
-package controller.ballsController;
+package controller.ballscontroller;
 
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.Observer;
 import utility.Source;
 import utility.SourceImpl;
-import controller.ballsController.ballsAgent.BallsAgentFactory;
-import controller.ballsController.ballsAgent.BallsAgentFactoryImpl;
-import controller.ballsController.ballsAgent.BallsAgentPause;
-import controller.ballsController.launch.LaunchControllerFactory;
-import controller.ballsController.launch.LaunchControllerFactoryImpl;
-import controller.ballsController.launch.LaunchControllerPause;
+import controller.ballscontroller.ballsagent.BallsAgentFactory;
+import controller.ballscontroller.ballsagent.BallsAgentFactoryImpl;
+import controller.ballscontroller.ballsagent.BallsAgentPause;
+import controller.ballscontroller.launch.LaunchControllerFactory;
+import controller.ballscontroller.launch.LaunchControllerFactoryImpl;
+import controller.ballscontroller.launch.LaunchControllerPause;
 import element2d.Point2D;
 import element2d.Point2DImpl;
 import element2d.Vector2D;

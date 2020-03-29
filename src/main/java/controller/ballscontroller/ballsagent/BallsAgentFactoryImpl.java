@@ -1,4 +1,4 @@
-package controller.ballsController.ballsAgent;
+package controller.ballscontroller.ballsagent;
 
 import model.ball.Ball;
 import element2d.Point2D;

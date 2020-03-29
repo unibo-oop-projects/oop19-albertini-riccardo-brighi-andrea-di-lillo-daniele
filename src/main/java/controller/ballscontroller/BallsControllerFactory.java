@@ -1,4 +1,4 @@
-package controller.ballsController;
+package controller.ballscontroller;
 
 import model.ball.Ball;
 import model.ball.BallBuilder;

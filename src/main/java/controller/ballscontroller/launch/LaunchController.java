@@ -1,4 +1,4 @@
-package controller.ballsController.launch;
+package controller.ballscontroller.launch;
 
 import element2d.Vector2D;
 

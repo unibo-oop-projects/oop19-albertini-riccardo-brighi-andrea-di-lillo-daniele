@@ -1,6 +1,6 @@
-package controller.ballsController.launch;
+package controller.ballscontroller.launch;
 
-import controller.ballsController.PauseThread;
+import controller.ballscontroller.PauseThread;
 import element2d.Vector2D;
 
 import java.util.Optional;

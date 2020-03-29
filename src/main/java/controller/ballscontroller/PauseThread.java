@@ -1,4 +1,4 @@
-package controller.ballsController;
+package controller.ballscontroller;
 
 public abstract class PauseThread extends Thread implements Pause {
 
