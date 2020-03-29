@@ -63,7 +63,7 @@ public class BallBuilderImpl implements BallBuilder {
                 if (Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
-                if(!this.direction.equals(newDirection)) {
+                if (!this.direction.equals(newDirection)) {
                     this.direction = newDirection;
                     if (this.direction.isNullVector()) {
                         this.speed.reset();
@@ -91,7 +91,7 @@ public class BallBuilderImpl implements BallBuilder {
                     if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
                         this.move(difference);
                         this.setDirection(Elements.VECTOR_NULL);
-                        this.destination=Optional.empty();
+                        this.destination = Optional.empty();
                     }
                 }
                 this.move(this.direction.scalarMultiplication(distance));
