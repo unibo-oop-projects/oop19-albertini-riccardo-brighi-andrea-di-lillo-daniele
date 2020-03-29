@@ -1,54 +1,15 @@
 package model.Block;
 
-import javafx.scene.control.Label;
+public interface Block{
 
-public class Block extends Label {
+    public double getBlockSize();
 
-    private final double BlockSize = 50;
-    private int posx, posy;
-    private int number;
+    public int getPosx();
 
-    public double getBlockSize() { return this.BlockSize; }
+    public void incPosx();
 
-    public int getPosx() {
-        return this.posx;
-    }
+    public int getPosy();
 
-    /*public void setPosx(int posx) {
-        this.posx = posx;
-    }*/
-
-    public void incPosx() { this.posx++; }
-
-    public int getPosy() { return posy; }
-
-    public void incPosY() { this.posy++;}
-
-    /*public void setPosy(int posy) {
-        this.posy = posy;
-    }*/
-
-    public int getNumber() { return number; }
-
-    /*public void setNumber(int number) {
-        this.number = number;
-    }*/
-
-    public void inizializeBlock(int x, int y, int number) {
-        this.posx = x;
-        this.posy = y;
-        this.number = number;
-    }
-
-    private void deleteBlock() {
-        if(this.number == 0)
-            this.setVisible(false);
-    }
-
-    public void getHit() {
-        this.number--;
-        this.setText(Integer.toString(this.number));
-        this.deleteBlock();
-    }
+    public void incPosY();
 
 }

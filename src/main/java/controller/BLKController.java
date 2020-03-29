@@ -11,6 +11,8 @@ import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
 import javafx.geometry.*;
+import model.Block.BlockImpl;
+import model.Block.BlockView;
 
 /**
  * The Controller related to the blockPage.fxml GUI.
@@ -40,7 +42,7 @@ public final class BLKController {
     private final int stndLineNumber = 3;
 
     /*My Map*/
-    private Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
+    private Map<BlockView, Pair<Integer,Integer>> myBlock = new HashMap<>();
 
     public void initialize(){
 
@@ -67,7 +69,7 @@ public final class BLKController {
 
         for(int i= 0; i<= maxBlockOnLine+1; i++) {
             /*Setup for each block*/
-            ColumnConstraints cc = new ColumnConstraints(new Block().getBlockSize());
+            ColumnConstraints cc = new ColumnConstraints(new BlockImpl().getBlockSize());
             Grid.getColumnConstraints().add(cc);
             /*RowConstraints rc = new RowConstraints(new Block().getBlockSize());
             Grid.getRowConstraints().add(rc);*/
@@ -75,11 +77,9 @@ public final class BLKController {
 
     }
 
-    public Block newBlock(int x, int y, int n) {
+    public BlockView newBlock(int x, int y, int n) {
 
-        final Block block = new Block();
-
-        block.inizializeBlock(x, y, n);
+        final BlockView block = new BlockView(x, y, n);
 
         if(n<20){ block.setStyle("-fx-border-width: 3; -fx-border-color: red; -fx-text-fill: red; -fx-font-size: 32.5;"); }
         else if (n<40){ block.setStyle("-fx-border-width: 3; -fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 32.5;"); }
@@ -100,15 +100,15 @@ public final class BLKController {
         return block;
     }
 
-    public void addBlock(Block blc) {
-        Grid.add(blc, blc.getPosy(), blc.getPosx());
+    public void addBlock(BlockView blc) {
+        Grid.add(blc, blc.getBi().getPosy(), blc.getBi().getPosx());
 
         /*Grid setup*/
         //Grid.setFillWidth(blc, true);
     }
 
-    public List<Block> newBlockLine (int x) {
-        List<Block> tmpLine = new ArrayList<>();
+    public List<BlockView> newBlockLine (int x) {
+        List<BlockView> tmpLine = new ArrayList<>();
 
         /*Random value of Block*/
         Random rand = new Random();
@@ -124,16 +124,16 @@ public final class BLKController {
         return tmpLine;
     }
 
-    public Map<Block, Pair<Integer,Integer>> createMap(){
+    public Map<BlockView, Pair<Integer,Integer>> createMap(){
 
-        Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+        Map<BlockView, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
         /*Value of the Block*/
         int n = rand.nextInt(maxValue)+1;
 
         for(int x = 1; x <= stndLineNumber; x++) {
             for (int y = 0; y <= maxBlockOnLine; y++) {
-                Block block = this.newBlock(x, y, n);
+                BlockView block = this.newBlock(x, y, n);
                 tmpMap.put(
                         block,
                         new Pair<>(x, y));
@@ -145,30 +145,30 @@ public final class BLKController {
         return tmpMap;
     }
 
-    public void setGrid(Map<Block, Pair<Integer,Integer>> map){
+    public void setGrid(Map<BlockView, Pair<Integer,Integer>> map){
 
         /*Puliamo la Grid*/
         Grid.getChildren().clear();
 
         this.EmptyLine();
 
-        for (Entry<Block, Pair<Integer, Integer>> entry : map.entrySet()){
+        for (Entry<BlockView, Pair<Integer, Integer>> entry : map.entrySet()){
             this.addBlock(entry.getKey());
         }
 
     }
 
-    public void addNewBlockLine (List<Block> list){
+    public void addNewBlockLine (List<BlockView> list){
 
-        Map<Block, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+        Map<BlockView, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
-        for(Block tmp : list) {
-            tmpMap.put(tmp, new Pair<>(tmp.getPosx(), tmp.getPosy()));
-            System.out.println("value: "+tmp.getNumber()+", x: "+tmp.getPosx()+", y: "+tmp.getPosy());
+        for(BlockView tmp : list) {
+            tmpMap.put(tmp, new Pair<>(tmp.getBi().getPosx(), tmp.getBi().getPosy()));
+            System.out.println("value: "+tmp.getNumber()+", x: "+tmp.getBi().getPosx()+", y: "+tmp.getBi().getPosy());
         }
 
-        for (Entry<Block, Pair<Integer, Integer>> entry : myBlock.entrySet()){
-            entry.getKey().incPosx();
+        for (Entry<BlockView, Pair<Integer, Integer>> entry : myBlock.entrySet()){
+            entry.getKey().getBi().incPosx();
             tmpMap.put(entry.getKey(), new Pair<>(entry.getValue().getKey()+1, entry.getValue().getValue()));
         }
 
@@ -178,7 +178,7 @@ public final class BLKController {
     public void EmptyLine(){
 
         for(int i = 0; i<= maxBlockOnLine; i++) {
-            Block blc = this.newBlock(0, i, 0);
+            BlockView blc = this.newBlock(0, i, 0);
             this.addBlock(blc);
         }
 
