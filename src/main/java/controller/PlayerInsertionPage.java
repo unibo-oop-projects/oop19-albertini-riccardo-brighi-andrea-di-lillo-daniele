@@ -1,8 +1,8 @@
 package controller;
 
-import model.Player.Player;
-import model.Player.PlayersCollection;
-import model.Player.PlayersCollectionImpl;
+import model.player.Player;
+import model.player.PlayersCollection;
+import model.player.PlayersCollectionImpl;
 import utility.Handler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -102,15 +102,11 @@ public class PlayerInsertionPage implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         PlayersCollection leaderboard = null;
-        try {
-            leaderboard = PlayersCollectionImpl.getLeaderboardInformation();
-            if(leaderboard.getCurrentPlayer().isPresent())
-                lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
-            else
-                lblCurrentPlayer.setText("");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        leaderboard = PlayersCollectionImpl.getLeaderboardInformation();
+        if(leaderboard.getCurrentPlayer().isPresent())
+            lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
+        else
+            lblCurrentPlayer.setText("");
 
         lblControl.setText("");
 
