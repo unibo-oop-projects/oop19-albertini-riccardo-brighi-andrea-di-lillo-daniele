@@ -1,4 +1,4 @@
-package controllers.BallsController.BallMovement;
+package controllers.BallsController.BallsAgent;
 
 import controllers.BallsController.PauseThread;
 import elements2D.Point2D;

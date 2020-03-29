@@ -5,9 +5,9 @@ import Model.Ball.BallBuilder;
 import Utility.Observer;
 import Utility.Source;
 import Utility.SourceImpl;
-import controllers.BallsController.BallMovement.BallsAgentFactory;
-import controllers.BallsController.BallMovement.BallsAgentFactoryImpl;
-import controllers.BallsController.BallMovement.BallsAgentPause;
+import controllers.BallsController.BallsAgent.BallsAgentFactory;
+import controllers.BallsController.BallsAgent.BallsAgentFactoryImpl;
+import controllers.BallsController.BallsAgent.BallsAgentPause;
 import controllers.BallsController.Launch.LaunchControllerFactory;
 import controllers.BallsController.Launch.LaunchControllerFactoryImpl;
 import controllers.BallsController.Launch.LaunchControllerPause;
@@ -34,8 +34,8 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
         return new BallsController() {
             private final Set<Ball> balls = new HashSet<>();
             private final long timeInterval = 20;
-            private BallsAgentPause ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
-            private LaunchControllerPause ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
+            private final BallsAgentPause ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
+            private final LaunchControllerPause ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
 
             {
                 builder.addStopObserver((source, arg) -> {
