@@ -1,8 +1,10 @@
 package Model.Player;
 import Model.Ball.Ball;
+
+import java.io.Serializable;
 import java.util.List;
 
-public interface Player {
+public interface Player extends Serializable{
 
     /**
      *
