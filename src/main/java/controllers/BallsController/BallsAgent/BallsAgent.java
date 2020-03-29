@@ -33,4 +33,10 @@ public interface BallsAgent {
      * @param ball the ball to group with the other
      */
     void groupBall(Ball ball);
+
+    /**
+     *
+     * @return true if all the balls are stationary
+     */
+    boolean areBallsStationary();
 }

@@ -1,5 +1,6 @@
 package controllers.BallsController.BallsAgent;
 
+import Model.Ball.Ball;
 import elements2D.Point2D;
 
 import java.util.Optional;
@@ -53,8 +54,12 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     }
 
     @Override
-    public void groupBalls() {
-        ballsAgent.groupBalls();
+    public void groupBall(Ball ball) {
+        ballsAgent.groupBall(ball);
     }
 
+    @Override
+    public boolean areBallsStationary() {
+        return ballsAgent.areBallsStationary();
+    }
 }

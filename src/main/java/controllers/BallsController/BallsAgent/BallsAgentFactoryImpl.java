@@ -55,10 +55,15 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                     ball.setDirection(endPoint.get().subtraction(ball.getPosition()));
                     ball.setDestination(endPoint.get());
                 }
-                if (balls.stream().allMatch(Ball::isStationary)) {
+                if (this.areBallsStationary()) {
                     startPoint = endPoint;
                     endPoint = Optional.empty();
                 }
+            }
+
+            @Override
+            public boolean areBallsStationary() {
+                return balls.stream().allMatch(Ball::isStationary);
             }
         };
     }
@@ -140,12 +145,10 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                 }
             }
 
-            private boolean areBallsStationary() {
-                synchronized (balls) {
-                    return balls.stream().allMatch(Ball::isStationary);
-                }
+            @Override
+            public boolean areBallsStationary() {
+                return balls.stream().allMatch(Ball::isStationary);
             }
-
         };
     }
 }
