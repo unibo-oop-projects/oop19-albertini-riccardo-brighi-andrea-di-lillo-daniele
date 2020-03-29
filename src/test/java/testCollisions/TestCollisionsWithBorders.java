@@ -4,7 +4,7 @@ import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import model.Block.Block;
-import model.Collision.*;
+import model.collision.*;
 import element2d.Point2D;
 import element2d.Point2DImpl;
 import element2d.Vector2D;

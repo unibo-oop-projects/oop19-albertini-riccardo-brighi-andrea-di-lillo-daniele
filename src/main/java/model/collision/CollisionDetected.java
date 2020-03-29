@@ -1,4 +1,4 @@
-package model.Collision;
+package model.collision;
 
 import model.Block.Block;
 import element2d.Point2D;

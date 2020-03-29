@@ -1,4 +1,4 @@
-package model.Collision;
+package model.collision;
 
 import model.ball.Ball;
 import model.Block.Block;

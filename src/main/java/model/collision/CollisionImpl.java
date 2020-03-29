@@ -1,8 +1,6 @@
-package model.Collision;
+package model.collision;
 
 import javafx.scene.shape.Shape;
-import model.Block.BlockImpl;
-import model.Block.BlockView;
 import model.ball.Ball;
 import model.Block.Block;
 import element2d.Point2D;
