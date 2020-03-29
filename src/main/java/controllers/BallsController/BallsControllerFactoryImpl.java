@@ -25,30 +25,25 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
     private BallsAgentFactory ballsAgentFactory = new BallsAgentFactoryImpl();
 
     @Override
-    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint) {
+    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<Set<? extends Ball>>> endLaunch, Point2D startPoint) {
         if (Objects.isNull(builder) || Objects.isNull(endLaunch) || Objects.isNull(startPoint)) {
             throw new IllegalArgumentException();
         }
-        Source<BallsController> ballsStop = new SourceImpl<>();
+        Source<Set<? extends Ball>> ballsStop = new SourceImpl<>();
         ballsStop.addAllObservers(endLaunch);
-        return new BallsController() {
-            private final Set<Ball> balls = new HashSet<>();
-            private final long timeInterval = 20;
-            private final BallsAgentPause ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
-            private final LaunchControllerPause ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
-
-            {
-                builder.addStopObserver((source, arg) -> {
-                    ballsAgentThread.setEndPoint(arg.getPosition());
-                    ballsAgentThread.groupBall(arg);
-                    if (this.areBallsStationary()) {
-                        ballsStop.notifyObservers(this);
-                    }
-                });
-                balls.add(builder.setStartPosition(startPoint).build());
+        final Set<Ball> balls = new HashSet<>();
+        final long timeInterval = 20;
+        final BallsAgentPause ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
+        final LaunchControllerPause ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
+        builder.addStopObserver((source, arg) -> {
+            ballsAgentThread.setEndPoint(arg.getPosition());
+            ballsAgentThread.groupBall(arg);
+            if (ballsAgentThread.areBallsStationary()) {
+                ballsStop.notifyObservers(balls);
             }
-
-
+        });
+        balls.add(builder.setStartPosition(startPoint).build());
+        return new BallsController() {
             @Override
             public void launchBalls(double x, double y) throws IllegalStateException {
                 Vector2D startVector = new Point2DImpl(x, y).subtraction(ballsAgentThread.getStartPoint().orElseThrow(IllegalStateException::new));
@@ -92,7 +87,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             @Override
             public boolean isPaused() {
-                return this.ballsAgentThread.isPause() || this.ballsLaunchController.isPause();
+                return ballsAgentThread.isPause() || ballsLaunchController.isPause();
             }
 
             @Override

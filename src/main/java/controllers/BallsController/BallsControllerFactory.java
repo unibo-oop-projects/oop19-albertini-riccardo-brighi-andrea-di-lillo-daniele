@@ -1,5 +1,6 @@
 package controllers.BallsController;
 
+import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
 import Utility.Observer;
 import elements2D.Point2D;
@@ -15,5 +16,5 @@ public interface BallsControllerFactory {
      * @return a BallsController
      */
 
-    BallsController standardBallsController(BallBuilder builder, Set<Observer<BallsController>> endLaunch, Point2D startPoint);
+    BallsController standardBallsController(BallBuilder builder, Set<Observer<Set<? extends Ball>>> endLaunch, Point2D startPoint);
 }
