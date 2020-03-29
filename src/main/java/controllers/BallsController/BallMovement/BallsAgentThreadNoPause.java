@@ -1,14 +1,14 @@
-package controllers.Ball.BallMovement;
+package controllers.BallsController.BallMovement;
 
 import elements2D.Point2D;
 
 import java.util.Optional;
 
-public class BallsAgentThreadNoPause extends BallsAgentThread {
+public class BallsAgentThreadNoPause implements BallsAgentPause {
 
-    private final BallsAgentThread ballsAgent;
+    private final BallsAgentPause ballsAgent;
 
-    public BallsAgentThreadNoPause(BallsAgentThread ballsAgent) {
+    public BallsAgentThreadNoPause(BallsAgentPause ballsAgent) {
         this.ballsAgent = ballsAgent;
     }
 
@@ -38,11 +38,6 @@ public class BallsAgentThreadNoPause extends BallsAgentThread {
     }
 
     @Override
-    public void start() {
-        ballsAgent.start();
-    }
-
-    @Override
     public void setEndPoint(Point2D endPoint) {
         ballsAgent.setEndPoint(endPoint);
     }
@@ -62,8 +57,4 @@ public class BallsAgentThreadNoPause extends BallsAgentThread {
         ballsAgent.groupBalls();
     }
 
-    @Override
-    public void resetEndPoint() {
-        ballsAgent.resetEndPoint();
-    }
 }

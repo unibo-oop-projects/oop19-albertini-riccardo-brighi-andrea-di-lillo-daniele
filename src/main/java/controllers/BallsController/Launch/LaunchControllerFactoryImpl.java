@@ -1,7 +1,7 @@
-package controllers.Ball.Launch;
+package controllers.BallsController.Launch;
 
 import Model.Ball.Ball;
-import controllers.Ball.BallMovement.BallsAgent;
+import controllers.BallsController.BallMovement.BallsAgent;
 import elements2D.Vector2D;
 
 import java.util.Optional;
@@ -39,13 +39,13 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     }
 
     @Override
-    public LaunchControllerThread standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
-        LaunchControllerThread launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
+    public LaunchControllerPause standardTheadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
+        LaunchControllerPause launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
         return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public LaunchControllerThread standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
+    public LaunchControllerPause standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval) {
         return new LaunchControllerThread() {
 
             private boolean fistGone = false;
@@ -58,28 +58,28 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
             @Override
             synchronized public void run() {
-                for (final Ball ball : balls) {
-                    if (this.isPause()) {
-                        try {
-                            this.wait();
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
+                while (true) {
+                    for (final Ball ball : balls) {
+                        if (this.isPause()) {
+                            try {
+                                this.wait();
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                        if (ball.isStationary()) {
+                            ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
+                            if (!this.fistGone) {
+                                this.fistGone = true;
+                                ballsAgent.move();
+                            }
+                            try {
+                                Thread.sleep(timeInterval);
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
                         }
                     }
-                    if (ball.isStationary()) {
-                        ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
-                        if (!this.fistGone) {
-                            this.fistGone = true;
-                            ballsAgent.move();
-                        }
-                        try {
-                            Thread.sleep(timeInterval);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                }
-                if (!this.isPause()) {
                     this.launchOver();
                 }
             }

@@ -12,6 +12,7 @@ public class BallBuilderImpl implements BallBuilder {
 
     private double radius = 1;
     private int damage = 1;
+    private int startSpeed = 1;
     final private Source<Ball> movementUpdate = new SourceImpl<>();
     final private Source<Ball> stopUpdate = new SourceImpl<>();
     private Point2D startPosition;
@@ -23,13 +24,13 @@ public class BallBuilderImpl implements BallBuilder {
         }
         return new Ball() {
 
-            private Counter speed = new CounterImpl(1);
+            private Counter speed = new CounterImpl(startSpeed);
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
 
             @Override
-            synchronized public double getRadius() {
+            public double getRadius() {
                 return radius;
             }
 
@@ -44,7 +45,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            synchronized public int getDamage() {
+            public int getDamage() {
                 return damage;
             }
 
@@ -63,7 +64,7 @@ public class BallBuilderImpl implements BallBuilder {
                 if (Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
-                if(!this.direction.equals(newDirection)) {
+                if (!this.direction.equals(newDirection)) {
                     this.direction = newDirection;
                     if (this.direction.isNullVector()) {
                         this.speed.reset();
@@ -91,6 +92,7 @@ public class BallBuilderImpl implements BallBuilder {
                     if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
                         this.move(difference);
                         this.setDirection(Elements.VECTOR_NULL);
+                        this.destination = Optional.empty();
                     }
                 }
                 this.move(this.direction.scalarMultiplication(distance));
@@ -120,7 +122,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            public void setDestination(Point2D destination) {
+            synchronized public void setDestination(Point2D destination) {
                 if (this.position.equals(destination)) {
                     this.setDirection(Elements.VECTOR_NULL);
                 } else {
@@ -145,6 +147,15 @@ public class BallBuilderImpl implements BallBuilder {
             throw new IllegalArgumentException();
         }
         this.damage = damage;
+        return this;
+    }
+
+    @Override
+    public BallBuilder setStartSpeed(int startSpeed) throws IllegalArgumentException {
+        if (startSpeed <= 0) {
+            throw new IllegalArgumentException();
+        }
+        this.startSpeed = startSpeed;
         return this;
     }
 

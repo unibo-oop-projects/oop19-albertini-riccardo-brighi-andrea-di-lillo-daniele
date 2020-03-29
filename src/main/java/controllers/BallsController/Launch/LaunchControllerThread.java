@@ -1,11 +1,11 @@
-package controllers.Ball.Launch;
+package controllers.BallsController.Launch;
 
-import controllers.Ball.PauseThread;
+import controllers.BallsController.PauseThread;
 import elements2D.Vector2D;
 
 import java.util.Optional;
 
-public abstract class LaunchControllerThread extends PauseThread implements LaunchController {
+public abstract class LaunchControllerThread extends PauseThread implements LaunchControllerPause {
     private Optional<Vector2D> direction = Optional.empty();
 
 
@@ -41,7 +41,7 @@ public abstract class LaunchControllerThread extends PauseThread implements Laun
      * set the end of the launch
      */
     protected void launchOver() {
-        this.over();
         this.direction = Optional.empty();
+        this.over();
     }
 }

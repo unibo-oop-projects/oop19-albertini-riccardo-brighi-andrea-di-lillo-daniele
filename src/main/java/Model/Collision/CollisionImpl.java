@@ -4,19 +4,17 @@ import Model.Ball.Ball;
 import Model.Block.Block;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
-import elements2D.Vector2D;
-import elements2D.Vector2DImpl;
 import javafx.util.Pair;
 import java.util.Map;
 import java.util.Optional;
-import static java.lang.Math.tan;
 
 /**
  * Class that implement the Collision
  */
 public class CollisionImpl implements Collision {
-    private Map<Pair<Integer, Integer>, Block> blocks;
-    private double top, left, bottom, right;
+    protected Map<Pair<Integer, Integer>, Block> blocks;
+    protected double top, left, bottom, right;
+    BordersCollision bordersCollision;
 
     /**
      *Default Constructor empty
@@ -27,41 +25,37 @@ public class CollisionImpl implements Collision {
 
     /**
      *
-     * @param _blocks all the current blocks
-     * @param _topLeftField the current top left position of the field
-     * @param _bottomRightField the current bottom right position of the field
+     * @param blocks all the current blocks
+     * @param topLeftField the current top left position of the field
+     * @param bottomRightField the current bottom right position of the field
      *
      * Constructor of CollisionImpl
      */
-    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks,
-                         final Point2D _topLeftField, final Point2D _bottomRightField){
-        blocks = _blocks;
-        top = _topLeftField.getY();
-        left = _topLeftField.getX();
-        bottom = _bottomRightField.getY();
-        right = _bottomRightField.getX();
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
+                         final Point2D topLeftField, final Point2D bottomRightField){
+        this(blocks, topLeftField.getY(), topLeftField.getX(), bottomRightField.getY(), bottomRightField.getX());
     }
 
     /**
      *
-     * @param _blocks all the current blocks
-     * @param _top the current position of top of the filed
-     * @param _left the current position of left of the filed
-     * @param _bottom the current position of bottom of the filed
-     * @param _right the current position of right of the filed
+     * @param blocks all the current blocks
+     * @param top the current position of top of the filed
+     * @param left the current position of left of the filed
+     * @param bottom the current position of bottom of the filed
+     * @param right the current position of right of the filed
      */
-    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> _blocks,
-                         final double _top, final double _left, final double _bottom, final double _right){
-        blocks = _blocks;
-        top = _top;
-        left = _left;
-        bottom = _bottom;
-        right = _right;
+    public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
+                         final double top, final double left, final double bottom, final double right){
+        this.blocks = blocks;
+        this.top = top;
+        this.left = left;
+        this.bottom = bottom;
+        this.right = right;
     }
 
     @Override
-    public void updateBlocks(final Map<Pair<Integer, Integer>, Block> _blocks){
-        blocks = _blocks;
+    public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
+        this.blocks = blocks;
     }
 
     @Override
@@ -79,10 +73,11 @@ public class CollisionImpl implements Collision {
 
         }
         else{
+            bordersCollision = new BordersCollision(new Point2DImpl(left,top) , new Point2DImpl(right,bottom));
             //reallocate the ball
-            correctPosition = relocateBall(ball);
+            correctPosition = bordersCollision.relocateBall(ball);
             //calculate the new direction
-            return this.collisionWithBorders(ball, correctPosition);
+            return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
 
         //TODO  check block collision
@@ -94,130 +89,13 @@ public class CollisionImpl implements Collision {
         return(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball)));
     }
 
-    private boolean checkBallOutYComponent(final Ball ball){
+    protected boolean checkBallOutYComponent(final Ball ball){
         return(ball.getPosition().getY() - ball.getRadius() <= bottom ||
                 ball.getPosition().getY() + ball.getRadius() >= top);
     }
 
-    private boolean checkBallOutXComponent(final Ball ball){
+    protected boolean checkBallOutXComponent(final Ball ball){
         return (ball.getPosition().getX() - ball.getRadius() <= left ||
                 ball.getPosition().getX() + ball.getRadius() >= right);
-    }
-
-    private Point2D relocateBall(final Ball ball){
-        Point2D pos = ball.getPosition();
-        //bottom top
-        if(checkBallOutYComponent(ball)){
-            if(ball.getPosition().getY() - ball.getRadius() < bottom){
-                pos = changeXAxis(ball, bottom, bottom + ball.getRadius());
-            }
-            else if(ball.getPosition().getY() + ball.getRadius() > top){
-                pos = changeXAxis(ball, top, top - ball.getRadius());
-            }
-        } else if(checkBallOutXComponent(ball)){ //sx dx
-            if(ball.getPosition().getX() - ball.getRadius() < left){
-                pos = changeYAxis(ball, left, left + ball.getRadius());
-            }
-            else if (ball.getPosition().getX() + ball.getRadius() > right){
-                pos = changeYAxis(ball, right, right - ball.getRadius());
-            }
-        }
-        return pos;
-    }
-
-    //calculate X axis and fix y
-    private Point2D changeXAxis(final Ball ball, final double pos, final double newY){
-        double newX = getCorrectPosition(pos ,ball.getPosition().getY() , ball.getRadius(), true,
-                ball.getPosition().getX(), ball.getDirection());
-        return new Point2DImpl(newX, newY);
-    }
-
-    //calculate y axis and fix x
-    private Point2D changeYAxis(final Ball ball, final double pos, final double newX){
-        double newY = getCorrectPosition(pos ,ball.getPosition().getX() , ball.getRadius(), false,
-                ball.getPosition().getY(), ball.getDirection());
-        return new Point2DImpl(newX, newY);
-    }
-
-    private double getCorrectPosition(final double from, final double to,
-                                      final double radius, boolean xAxis,
-                                      final double currentPosition,  final Vector2D currentDirection){
-        double x = fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
-        //double x1 = getBadMovementWithAngle(from, to, radius, radiansAngle);
-        return currentDirection.getYComponent() >= 0 ? currentPosition + x : currentPosition - x;
-    }
-
-    /**
-     * calculate the distance with trigonometric, not good idea!!
-     *
-     * @deprecated use {@link #getDistancePlusRadius(double, double, double)} instead.
-     */
-    @Deprecated
-    private double getBadMovementWithAngle(final double from, final double to, final double radius, final double radiansAngle){
-        return getDistancePlusRadius(from, to, radius) * tan(Math.PI/2 - Math.abs(radiansAngle));
-    }
-
-    private double fixNanOrInfinityValue(final Double distance){
-        if(distance.isNaN() || distance.isInfinite()){
-            return 0;
-        }
-        return distance;
-    }
-
-    private double getBadMovementWithoutAngle(final double from, final double to, final double radius,
-                                              final boolean x, final Vector2D direction){
-        if(x){
-            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getYComponent() /
-                    direction.getNormalizedVector().getXComponent();
-        }
-        else{
-            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getXComponent() /
-                    direction.getNormalizedVector().getYComponent();
-        }
-    }
-
-    private double getDistancePlusRadius(final double from, final double to, final double radius){
-        return (Math.abs(from - to) - radius);
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
-        Vector2D newDirection = ball.getDirection();
-
-        if(relocatedPosition.getY() - ball.getRadius() == bottom){
-            return this.collisionWithBottomBorder(relocatedPosition);
-        }
-
-        if(relocatedPosition.getY() + ball.getRadius() == top){
-            newDirection = new Vector2DImpl(newDirection.getXComponent(),
-                                newDirection.getYComponent() * -1);
-        }
-
-        if(relocatedPosition.getX() - ball.getRadius() == left ||
-                relocatedPosition.getX() + ball.getRadius() == right){
-            newDirection = new Vector2DImpl(newDirection.getXComponent() * -1,
-                                                        newDirection.getYComponent());
-        }
-        return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition){
-        return Optional.of(new CollisionDetectedImpl(newPosition));
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
-        //TODO collisionWithBlocks
-
-        //blocks.get(new Pair<>(0,0)).
-        return Optional.empty();
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBlocksNormal(final Ball ball){
-        //TODO collisionWithBlocksNormal
-        return Optional.empty();
-    }
-
-    private Optional<CollisionDetectedImpl> collisionWithBlocksBonus(final Ball ball){
-        //TODO collisionWithBlocksBonus
-        return Optional.empty();
     }
 }

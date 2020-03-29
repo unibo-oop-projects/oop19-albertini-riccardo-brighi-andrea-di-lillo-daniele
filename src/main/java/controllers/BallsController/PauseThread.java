@@ -1,4 +1,4 @@
-package controllers.Ball;
+package controllers.BallsController;
 
 public abstract class PauseThread extends Thread implements Pause {
 
@@ -6,9 +6,14 @@ public abstract class PauseThread extends Thread implements Pause {
     private boolean isOver = true;
 
     @Override
-    public void start() {
+    synchronized public void start() {
         this.isOver = false;
-        super.start();
+        if (!this.isAlive()) {
+            super.start();
+        } else {
+            this.notify();
+        }
+
     }
 
 
@@ -38,7 +43,12 @@ public abstract class PauseThread extends Thread implements Pause {
         return isOver;
     }
 
-    protected void over() {
+    synchronized protected void over() {
         this.isOver = true;
+        try {
+            this.wait();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }

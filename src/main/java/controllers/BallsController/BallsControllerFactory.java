@@ -1,4 +1,4 @@
-package controllers.Ball;
+package controllers.BallsController;
 
 import Model.Ball.BallBuilder;
 import Utility.Observer;

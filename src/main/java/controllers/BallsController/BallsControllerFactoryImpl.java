@@ -1,14 +1,16 @@
-package controllers.Ball;
+package controllers.BallsController;
 
 import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
-import Utility.*;
-import controllers.Ball.BallMovement.BallsAgentFactory;
-import controllers.Ball.BallMovement.BallsAgentFactoryImpl;
-import controllers.Ball.BallMovement.BallsAgentThread;
-import controllers.Ball.Launch.LaunchControllerFactory;
-import controllers.Ball.Launch.LaunchControllerFactoryImpl;
-import controllers.Ball.Launch.LaunchControllerThread;
+import Utility.Observer;
+import Utility.Source;
+import Utility.SourceImpl;
+import controllers.BallsController.BallMovement.BallsAgentFactory;
+import controllers.BallsController.BallMovement.BallsAgentFactoryImpl;
+import controllers.BallsController.BallMovement.BallsAgentPause;
+import controllers.BallsController.Launch.LaunchControllerFactory;
+import controllers.BallsController.Launch.LaunchControllerFactoryImpl;
+import controllers.BallsController.Launch.LaunchControllerPause;
 import elements2D.Point2D;
 import elements2D.Point2DImpl;
 import elements2D.Vector2D;
@@ -32,8 +34,8 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
         return new BallsController() {
             private final Set<Ball> balls = new HashSet<>();
             private final long timeInterval = 20;
-            private BallsAgentThread ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
-            private LaunchControllerThread ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
+            private BallsAgentPause ballsAgentThread = ballsAgentFactory.standardThreadBallPauseMovement(balls, startPoint, timeInterval);
+            private LaunchControllerPause ballsLaunchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgentThread, timeInterval * 2);
 
             {
                 builder.addStopObserver((source, arg) -> {

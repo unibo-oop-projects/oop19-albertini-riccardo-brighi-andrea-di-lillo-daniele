@@ -1,4 +1,4 @@
-package controllers.Ball.BallMovement;
+package controllers.BallsController.BallMovement;
 
 import elements2D.Point2D;
 
@@ -32,6 +32,4 @@ public interface BallsAgent {
      * group all the ball to the end point
      */
     void groupBalls();
-
-
 }
