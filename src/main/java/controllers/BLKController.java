@@ -42,7 +42,8 @@ public final class BLKController {
     /*My Map*/
     private Map<Block, Pair<Integer,Integer>> myBlock = new HashMap<>();
 
-    public void initialize() {
+    public void initialize(){
+
         //this.setSpace();
 
         myBlock = this.createMap();
@@ -93,6 +94,9 @@ public final class BLKController {
 
         if(x == 0 || rand.nextInt(1000)%2 == 0) block.setVisible(false);
 
+        block.setMaxWidth(Double.MAX_VALUE);
+        block.setAlignment(Pos.CENTER);
+
         return block;
     }
 
@@ -100,10 +104,7 @@ public final class BLKController {
         Grid.add(blc, blc.getPosy(), blc.getPosx());
 
         /*Grid setup*/
-        Grid.setFillWidth(blc, true);
-        blc.setMaxWidth(Double.MAX_VALUE);
-        blc.setAlignment(Pos.CENTER);
-        Grid.setHalignment(blc, HPos.RIGHT);
+        //Grid.setFillWidth(blc, true);
     }
 
     public List<Block> newBlockLine (int x) {
