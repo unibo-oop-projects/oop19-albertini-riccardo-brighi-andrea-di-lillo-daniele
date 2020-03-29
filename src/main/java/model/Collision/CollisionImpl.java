@@ -1,5 +1,6 @@
 package model.Collision;
 
+import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.Block.Block;
 import element2d.Point2D;
@@ -7,7 +8,6 @@ import element2d.Point2DImpl;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -72,9 +72,6 @@ public class CollisionImpl implements Collision {
         this.right = right;
 
         //TODO RISISTEMA PER MODDDER!!!!
-
-        System.out.println(blocksList.get(0).getWidth());
-        System.out.println(blocksList.get(0).getHeight());
         System.out.println(blocksList.get(0).getBlockSize());
 
         blocksList.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
@@ -103,7 +100,17 @@ public class CollisionImpl implements Collision {
         //at the moment i check only if the ball is out of field
         if(checkBallInField(ball)){
             //check collision with blocks
-
+            var tmp = checkShapeIntersection();
+            if(tmp.isPresent()){
+                System.out.println("Collision");
+                var tmpBlockList = new ArrayList<Block>();
+                tmpBlockList.add(new Block());
+                return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
+            }
+            else{
+                System.out.println("No Collisions");
+                return Optional.empty();
+            }
         }
         else{
             BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top), new Point2DImpl(right, bottom));
@@ -112,9 +119,18 @@ public class CollisionImpl implements Collision {
             //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
+    }
 
-        //TODO  check block collision
-
+    private Optional<Rectangle> checkShapeIntersection() {
+        for (Rectangle static_bloc : nodes) {
+            if (static_bloc != null) {
+                Shape intersect = Shape.intersect(currBall, static_bloc);
+                if (intersect.getBoundsInLocal().getWidth() != -1) {
+                    return Optional.of(static_bloc);
+                }
+            }
+        }
+        System.out.println("No collisioni");
         return Optional.empty();
     }
 
