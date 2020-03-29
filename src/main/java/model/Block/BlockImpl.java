@@ -7,7 +7,7 @@ public class BlockImpl implements Block{
 
     public BlockImpl() {}
 
-    BlockImpl(int x, int y) { this.posx = x; this.posy = y; }
+    public BlockImpl(int x, int y) { this.posx = x; this.posy = y; }
 
     public double getBlockSize() { return this.BlockSize; }
 
