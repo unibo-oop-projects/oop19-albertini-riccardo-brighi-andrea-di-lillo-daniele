@@ -32,6 +32,4 @@ public interface BallsAgent {
      * group all the ball to the end point
      */
     void groupBalls();
-
-
 }

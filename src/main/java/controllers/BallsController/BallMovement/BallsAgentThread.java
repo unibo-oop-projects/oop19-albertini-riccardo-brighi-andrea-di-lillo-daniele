@@ -5,7 +5,7 @@ import elements2D.Point2D;
 
 import java.util.Optional;
 
-public abstract class BallsAgentThread extends PauseThread implements BallsAgent {
+public abstract class BallsAgentThread extends PauseThread implements BallsAgentPause {
 
     private Optional<Point2D> endPoint = Optional.empty();
 

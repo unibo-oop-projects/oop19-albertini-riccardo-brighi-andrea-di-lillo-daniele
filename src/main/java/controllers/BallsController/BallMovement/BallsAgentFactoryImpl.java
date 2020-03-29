@@ -66,26 +66,26 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
     }
 
     @Override
-    public BallsAgentThread standardThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause standardThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
         return new BallsAgentThreadNoPause(this.standardThreadBallPauseMovement(balls, startPoint, timeInterval));
     }
 
     @Override
-    public BallsAgentThread standardThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause standardThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
         return threadBallPauseMovement(balls, startPoint, timeInterval, i -> timeInterval);
     }
 
     @Override
-    public BallsAgentThread effectiveTimeThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause effectiveTimeThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
         return new BallsAgentThreadNoPause(this.effectiveTimeThreadBallPauseMovement(balls, startPoint, timeInterval));
     }
 
     @Override
-    public BallsAgentThread effectiveTimeThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause effectiveTimeThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
         return threadBallPauseMovement(balls, startPoint, timeInterval, UnaryOperator.identity());
     }
 
-    private BallsAgentThread threadBallPauseMovement(Set<Ball> balls, Point2D startPosition, long timeInterval, UnaryOperator<Long> calculateTime) {
+    private BallsAgentPause threadBallPauseMovement(Set<Ball> balls, Point2D startPosition, long timeInterval, UnaryOperator<Long> calculateTime) {
         return new BallsAgentThread() {
 
             Optional<Point2D> startPoint = Optional.of(startPosition);

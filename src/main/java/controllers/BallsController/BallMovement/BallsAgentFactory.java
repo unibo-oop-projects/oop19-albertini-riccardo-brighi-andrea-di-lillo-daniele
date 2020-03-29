@@ -25,7 +25,7 @@ public interface BallsAgentFactory {
      * @return a sequential BallAgent
      */
 
-    BallsAgentThread standardThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause standardThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
     /**
      *
@@ -35,7 +35,7 @@ public interface BallsAgentFactory {
      * @return a sequential BallAgent
      */
 
-    BallsAgentThread standardThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause standardThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
     /**
      *
@@ -45,7 +45,7 @@ public interface BallsAgentFactory {
      * @return a sequential BallAgent
      */
 
-    BallsAgentThread effectiveTimeThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause effectiveTimeThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
     /**
      *
@@ -55,5 +55,5 @@ public interface BallsAgentFactory {
      * @return a sequential BallAgent
      */
 
-    BallsAgentThread effectiveTimeThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause effectiveTimeThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
 }
