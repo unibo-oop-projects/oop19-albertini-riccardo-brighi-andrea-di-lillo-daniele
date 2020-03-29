@@ -104,7 +104,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
             @Override
             public boolean areBallsStationary() {
-                return balls.stream().allMatch(Ball::isStationary);
+                return ballsAgentThread.areBallsStationary();
             }
         };
     }
