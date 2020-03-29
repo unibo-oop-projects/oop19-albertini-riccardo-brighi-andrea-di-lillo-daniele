@@ -7,6 +7,7 @@ import element2d.Point2D;
 
 import java.util.Set;
 
+@Deprecated
 public interface BallsControllerFactory {
 
     /**
