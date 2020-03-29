@@ -40,6 +40,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         return this.players;
     }
 
+    //Static Factory
     static public PlayersCollection getLeaderboardInformation() throws IOException {
         //TODO controllare eccezioni di FileInputStream
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
