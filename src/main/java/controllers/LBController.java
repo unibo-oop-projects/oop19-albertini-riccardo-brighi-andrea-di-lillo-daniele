@@ -1,7 +1,9 @@
 package controllers;
 
 
+import Model.Player.Player;
 import Model.Player.PlayerImpl;
+import Model.Player.PlayersCollection;
 import Model.Player.PlayersCollectionImpl;
 import javafx.event.Event;
 import javafx.event.EventHandler;
@@ -95,15 +97,19 @@ public class LBController implements Initializable{
 
     private void caricaDati(String path) throws Exception{
         VBox boxLeft = new VBox();
-        Label label1 = new Label("CIAO");
-        label1.getStyleClass().add("scrollpane-text");
-        boxLeft.getChildren().add(label1);
-        leaderPane.setLeft(boxLeft);
-
         VBox boxRight = new VBox();
-        Label label2 = new Label("50");
-        label2.getStyleClass().add("scrollpane-text");
-        boxRight.getChildren().add(label2);
-        leaderPane.setRight(boxRight);
+        PlayersCollection list = PlayersCollectionImpl.getLeaderboardInformation();
+        System.out.println(list.toString());
+        for(Player p : list.getPlayers()){
+            Label label1 = new Label(p.getName());
+            label1.getStyleClass().add("scrollpane-text");
+            boxLeft.getChildren().add(label1);
+            leaderPane.setLeft(boxLeft);
+
+            Label label2 = new Label(""+p.getBestScore());
+            label2.getStyleClass().add("scrollpane-text");
+            boxRight.getChildren().add(label2);
+            leaderPane.setRight(boxRight);
+        }
     }
 }

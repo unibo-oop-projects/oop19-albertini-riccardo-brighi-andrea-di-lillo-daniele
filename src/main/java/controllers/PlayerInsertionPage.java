@@ -59,6 +59,8 @@ public class PlayerInsertionPage implements Initializable {
     @FXML
     public void btnSelect_onClick() throws IOException {
         String name = txtTextBox.getText();
+        if(name.isEmpty())
+            return;
         int presente = 0;
         //lettura file di dati sui Player
 
@@ -72,11 +74,13 @@ public class PlayerInsertionPage implements Initializable {
             System.out.println("Presente");
             //setto il player corrente
             leaderboard.setCurrentPlayer(name);
+            lblControl.setText("Hai selezionato il player "+name);
         }
         else{
             System.out.println("Assente");
             leaderboard.addPlayer(name);
             leaderboard.setCurrentPlayer(name);
+            lblControl.setText("Hai creato il tuo nuovo player, "+name);
         }
         lblCurrentPlayer.setText(name);
         leaderboard.update();
@@ -116,6 +120,7 @@ public class PlayerInsertionPage implements Initializable {
             e.printStackTrace();
         }
 
+        lblControl.setText("");
 
         imgPlay.setOnMouseExited(Handler.imgMouseOver);
         imgPlay.setOnMouseEntered(Handler.imgMouseExit);
