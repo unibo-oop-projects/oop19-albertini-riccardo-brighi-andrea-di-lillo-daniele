@@ -1,5 +1,6 @@
 package controllers.BallsController.BallsAgent;
 
+import Model.Ball.Ball;
 import elements2D.Point2D;
 
 import java.util.Optional;
@@ -29,7 +30,7 @@ public interface BallsAgent {
     Optional<Point2D> getEndPoint();
 
     /**
-     * group all the ball to the end point
+     * @param ball the ball to group with the other
      */
-    void groupBalls();
+    void groupBall(Ball ball);
 }

@@ -40,7 +40,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             {
                 builder.addStopObserver((source, arg) -> {
                     ballsAgentThread.setEndPoint(arg.getPosition());
-                    ballsAgentThread.groupBalls();
+                    ballsAgentThread.groupBall(arg);
                     if (this.areBallsStationary()) {
                         ballsStop.notifyObservers(this);
                     }

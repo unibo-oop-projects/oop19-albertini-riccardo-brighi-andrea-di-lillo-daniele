@@ -21,7 +21,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                     for (Ball ball : balls) {
                         if (ball.isStationary()) {
                             setEndPoint(ball.getPosition());
-                            this.groupBalls();
+                            this.groupBall(ball);
                         } else {
                             ball.moveByTime(timeInterval);
                         }
@@ -47,15 +47,13 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public void groupBalls() {
+            public void groupBall(Ball ball) {
                 if (endPoint.isEmpty()) {
                     throw new IllegalStateException();
                 }
-                for (Ball ball : balls) {
-                    if (ball.isStationary() && ball.getPosition().equals(endPoint.get())) {
-                        ball.setDirection(endPoint.get().subtraction(ball.getPosition()));
-                        ball.setDestination(endPoint.get());
-                    }
+                if (ball.isStationary() && !ball.getPosition().equals(endPoint.get())) {
+                    ball.setDirection(endPoint.get().subtraction(ball.getPosition()));
+                    ball.setDestination(endPoint.get());
                 }
                 if (balls.stream().allMatch(Ball::isStationary)) {
                     startPoint = endPoint;
@@ -96,17 +94,15 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public void groupBalls() {
+            public void groupBall(Ball ball) {
                 if (this.getEndPoint().isEmpty()) {
                     throw new IllegalStateException();
                 }
-                for (Ball ball : balls) {
-                    if (ball.isStationary() && ball.getPosition().equals(this.getEndPoint().get())) {
-                        ball.setDirection(this.getEndPoint().get().subtraction(ball.getPosition()));
-                        ball.setDestination(this.getEndPoint().get());
-                        if(this.isOver()){
-                            this.start();
-                        }
+                if (!ball.getPosition().equals(this.getEndPoint().get())) {
+                    ball.setDirection(this.getEndPoint().get().subtraction(ball.getPosition()));
+                    ball.setDestination(this.getEndPoint().get());
+                    if (this.isOver()) {
+                        this.start();
                     }
                 }
                 if (this.areBallsStationary()) {
@@ -119,7 +115,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             synchronized public void run() {
                 long lastUpdate = System.currentTimeMillis();
                 while (true) {
-                    if(this.isPause()){
+                    if (this.isPause()) {
                         try {
                             this.wait();
                         } catch (InterruptedException e) {
@@ -138,7 +134,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
-                    if(this.areBallsStationary()){
+                    if (this.areBallsStationary()) {
                         this.over();
                     }
                 }
