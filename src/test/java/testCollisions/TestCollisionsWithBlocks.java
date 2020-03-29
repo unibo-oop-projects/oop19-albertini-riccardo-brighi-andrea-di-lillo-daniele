@@ -1,23 +1,31 @@
 package testCollisions;
 
+import element2d.Point2D;
+import element2d.Point2DImpl;
+import element2d.Vector2DImpl;
 import model.Block.Block;
+import model.Block.BlockImpl;
 import model.Collision.Collision;
 import model.Collision.CollisionImpl;
-import controller.BLKController;
+import model.ball.Ball;
+import model.ball.BallBuilder;
+import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TestCollisionsWithBlocks {
     Collision collisionCheck;
-    BLKController blocksController = new BLKController();
+    private BallBuilder builder = new BallBuilderImpl();
 
     @Test
     void zero(){
         List<Block> blocks = new ArrayList<>();
-        //Block b = new Block();
-        //b.inizializeBlock(0,1,0);
-        blocks.add(blocksController.newBlock(1,1,1));
-        collisionCheck = new CollisionImpl(blocks, 500, 0, 0, 350);
+        blocks.add(new BlockImpl(1, 3));
+        Point2D position = new Point2DImpl(75, 540);
+        Ball ball = builder.setStartPosition(position).setRadius(50).build();
+        ball.setDirection(new Vector2DImpl(1, 1));
+        collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
+        collisionCheck.checkCollision(ball);
     }
 }
