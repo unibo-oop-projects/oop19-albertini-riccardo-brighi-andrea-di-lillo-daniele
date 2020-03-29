@@ -62,11 +62,16 @@
    <top>
       <VBox prefHeight="173.0" prefWidth="350.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="154.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/bottomScore.png" />
-               </image>
-            </ImageView>
+            <StackPane prefHeight="34.0" prefWidth="350.0">
+               <children>
+                  <ImageView fitHeight="154.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/bottomScore.png" />
+                     </image>
+                  </ImageView>
+                  <Label fx:id="lblCurrentPlayer" alignment="CENTER" styleClass="scrollpane-text" text="Label" textFill="WHITE" StackPane.alignment="CENTER" />
+               </children>
+            </StackPane>
             <ImageView fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/bodyBackgroundTop.png" />
