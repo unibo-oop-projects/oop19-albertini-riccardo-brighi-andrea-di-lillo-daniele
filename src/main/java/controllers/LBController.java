@@ -94,27 +94,6 @@ public class LBController implements Initializable{
     }
 
     private void caricaDati(String path) throws Exception{
-        //fare una classe di testing per la serializzazione e utilizzo di PlayersCollection
-        PlayerImpl p1 = new PlayerImpl("Daniele", 1);
-        PlayerImpl p2 = new PlayerImpl("Riccardo",2);
-        PlayerImpl p3 = new PlayerImpl("Giancluca",3);
-        PlayerImpl p4 = new PlayerImpl("Alex",4);
-        PlayersCollectionImpl list = new PlayersCollectionImpl();
-        list.addPlayer(p1);
-        list.addPlayer(p2);
-        list.addPlayer(p3);
-        list.addPlayer(p4);
-
-        try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
-            out.writeObject(list);
-        }
-        catch (Exception e){
-            System.out.println("ERRORE");
-        }
-
-        try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
-            System.out.println((PlayersCollectionImpl)in.readObject());
-        }
         VBox boxLeft = new VBox();
         Label label1 = new Label("CIAO");
         label1.getStyleClass().add("scrollpane-text");

@@ -1,3 +1,5 @@
+package testCollisions;
+
 import Model.Ball.Ball;
 import Model.Ball.BallBuilder;
 import Model.Ball.BallBuilderImpl;
