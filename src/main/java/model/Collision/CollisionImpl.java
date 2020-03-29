@@ -102,10 +102,10 @@ public class CollisionImpl implements Collision {
             //check collision with blocks
             var tmp = checkShapeIntersection();
             if(tmp.isPresent()){
-                System.out.println("Collision");
+                /*System.out.println("Collision");
                 var tmpBlockList = new ArrayList<Block>();
                 tmpBlockList.add(new Block());
-                return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
+                return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));*/
             }
             else{
                 System.out.println("No Collisions");
@@ -119,6 +119,7 @@ public class CollisionImpl implements Collision {
             //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
+        return Optional.empty();
     }
 
     private Optional<Rectangle> checkShapeIntersection() {
