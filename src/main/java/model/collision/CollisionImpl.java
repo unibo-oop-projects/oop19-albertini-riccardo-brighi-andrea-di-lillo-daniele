@@ -116,11 +116,23 @@ public class CollisionImpl implements Collision {
         return(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball)));
     }
 
+    /**
+     * Method to check if the ball is out of top or bottom
+     *
+     * @param ball current ball
+     * @return true or false
+     */
     protected boolean checkBallOutYComponent(final Ball ball){
         return(ball.getPosition().getY() - ball.getRadius() <= bottom ||
                 ball.getPosition().getY() + ball.getRadius() >= top);
     }
 
+    /**
+     * Method to check if the ball is out of left or right
+     *
+     * @param ball current ball
+     * @return true or false
+     */
     protected boolean checkBallOutXComponent(final Ball ball){
         return (ball.getPosition().getX() - ball.getRadius() <= left ||
                 ball.getPosition().getX() + ball.getRadius() >= right);

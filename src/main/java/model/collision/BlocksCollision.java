@@ -8,7 +8,6 @@ import model.ball.Ball;
 import model.block.Block;
 import element2d.Point2DImpl;
 import model.block.BlockImpl;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -17,12 +16,27 @@ class BlocksCollision extends CollisionImpl {
     private ArrayList<Rectangle> nodes;
     private Circle currBall;
 
+    /**
+     * Constructor of BlockCollision
+     *
+     * @param blocks all current blocks
+     * @param topLeft position of top left angle
+     * @param bottomRight position of bottom right angle
+     */
     protected BlocksCollision(final List<Block> blocks,
                                     Point2DImpl topLeft, Point2DImpl bottomRight) {
-        super(blocks, topLeft.getY(), topLeft.getX(), bottomRight.getY(), bottomRight.getX());
-        convertBlockToJavaFXRectangle(blocks);
+        this(blocks, topLeft.getY(), topLeft.getX(), bottomRight.getY(), bottomRight.getX());
     }
 
+    /**
+     * Constructor of BlockCollision
+     *
+     * @param blocks all current blocks
+     * @param top position of top
+     * @param left position of left
+     * @param bottom position of bottom
+     * @param right position of right
+     */
     protected BlocksCollision(final List<Block> blocks,
                               final double top, final double left, final double bottom, final double right) {
         super(blocks, top, left, bottom, right);
