@@ -1,6 +1,7 @@
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import controller.ballscontroller.launch.ErroneousVectorException;
 import element2d.Elements;
 import element2d.Point2D;
 import element2d.Point2DImpl;
@@ -17,7 +18,7 @@ public class TestBallsController {
 
 
     @Test
-    void TestFactory() throws InterruptedException {
+    void TestFactory() throws InterruptedException, ErroneousVectorException {
         BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
@@ -49,7 +50,7 @@ public class TestBallsController {
     }
 
     @Test
-    void TestPause() throws InterruptedException {
+    void TestPause() throws InterruptedException, ErroneousVectorException {
         BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
@@ -87,7 +88,7 @@ public class TestBallsController {
     }
 
     @Test
-    void TestBallsControllerTwice() throws InterruptedException {
+    void TestBallsControllerTwice() throws InterruptedException, ErroneousVectorException {
         BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
@@ -108,7 +109,7 @@ public class TestBallsController {
         controller.launchBalls(0, 1);
         Thread.sleep(110);
         assertTrue(controller.areBallsStationary());
-        controller.getBalls().forEach(i->i.setDestination(new Point2DImpl(0, 200)));
+        controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, 200)));
         controller.launchBalls(0, 200);
         Thread.sleep(110);
         assertTrue(controller.areBallsStationary());
