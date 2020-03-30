@@ -29,11 +29,15 @@ public interface Collision {
     Optional<CollisionDetectedImpl> checkCollision(final Ball ball);
 
     /**
+     * Method to Update all internal Blocks
+     * 
      * @param blocks all the current blocks on the field
      */
     void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks);
 
     /**
+     * Method to Update all internal Blocks
+     *
      * @param blocks all the current blocks on the field
      */
     void updateBlocks(final List<Block> blocks);
