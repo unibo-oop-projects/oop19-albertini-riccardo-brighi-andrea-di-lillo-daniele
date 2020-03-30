@@ -1,10 +1,8 @@
 package controller.mainController;
 
 import controller.ballscontroller.BallsController;
-import model.Block.BlockImpl;
-import model.Block.BlockView;
+import model.block.BlockImpl;
 import model.ball.Ball;
-import model.Block.Block;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;

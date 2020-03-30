@@ -2,7 +2,7 @@ package model.collision;
 
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
-import model.Block.Block;
+import model.block.Block;
 import element2d.Point2D;
 import element2d.Point2DImpl;
 import javafx.scene.shape.Circle;

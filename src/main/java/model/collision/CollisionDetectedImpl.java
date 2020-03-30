@@ -1,6 +1,6 @@
 package model.collision;
 
-import model.Block.Block;
+import model.block.Block;
 import element2d.Point2D;
 import element2d.Vector2D;
 import org.apache.commons.lang3.tuple.ImmutableTriple;

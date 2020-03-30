@@ -1,7 +1,7 @@
 package model.collision;
 
 import model.ball.Ball;
-import model.Block.Block;
+import model.block.Block;
 import javafx.util.Pair;
 import java.util.Map;
 import java.util.Optional;

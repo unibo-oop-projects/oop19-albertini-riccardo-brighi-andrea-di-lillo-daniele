@@ -3,7 +3,7 @@ package testCollisions;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
-import model.Block.Block;
+import model.block.Block;
 import model.collision.*;
 import element2d.Point2D;
 import element2d.Point2DImpl;
