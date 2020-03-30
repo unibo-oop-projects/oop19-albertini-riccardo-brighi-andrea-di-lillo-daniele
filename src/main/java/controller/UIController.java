@@ -103,24 +103,23 @@ public final class UIController implements Initializable  {
         startAnimationBall();
     }
 
-    //Method to animate BBTAN_bot with JAVAFX animator
+    //Method to animate BBTAN_bot
     private void startAnimationBBTAN(){
         Line direct = new Line(-BBTAN_bot.getFitWidth()*3/8, BBTAN_bot.getFitHeight()/2, BBTAN_bot.getFitWidth()*5/8, BBTAN_bot.getFitHeight()/2);
-        PathTransition transition = new PathTransition();
-        transition.setNode(BBTAN_bot);
-        transition.setDuration(Duration.seconds(4));
-        transition.setPath(direct);
-        transition.setAutoReverse(true);
-        transition.setCycleCount(PathTransition.INDEFINITE);
-        transition.play();
+        startAnimation(direct, BBTAN_bot, 4000);
     }
 
-    //Method to animate ball with JAVAFX animator
+    //Method to animate ball
     private void startAnimationBall(){
         Line direct = new Line(play.getFitWidth()*3/5, -1.0, play.getFitWidth()*3/5, (-marginOverBall.getBottom())+3);
+        startAnimation(direct, ball, 350);
+    }
+
+    //Method to animate an ImageView in Line with time with Javafx Animation
+    private void startAnimation(Line direct, ImageView image, int time){
         PathTransition transition = new PathTransition();
-        transition.setNode(ball);
-        transition.setDuration(Duration.millis(350));
+        transition.setNode(image);
+        transition.setDuration(Duration.millis(time));
         transition.setPath(direct);
         transition.setAutoReverse(true);
         transition.setCycleCount(PathTransition.INDEFINITE);
