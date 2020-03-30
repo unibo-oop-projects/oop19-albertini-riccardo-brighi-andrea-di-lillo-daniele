@@ -66,13 +66,13 @@ public class PlayerInsertionPage implements Initializable {
             System.out.println("Presente");
             //setto il player corrente
             leaderboard.setCurrentPlayer(name);
-            lblControl.setText("Hai selezionato il player "+name);
+            lblControl.setText("Bentornato "+name);
         }
         else{
             System.out.println("Assente");
             leaderboard.addPlayer(name);
             leaderboard.setCurrentPlayer(name);
-            lblControl.setText("Hai creato il tuo nuovo player, "+name);
+            lblControl.setText("Hai creato il tuo profilo");
         }
         lblCurrentPlayer.setText(name);
         leaderboard.update();
