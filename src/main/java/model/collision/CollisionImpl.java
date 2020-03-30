@@ -9,7 +9,6 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
 import model.block.BlockImpl;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -35,12 +34,11 @@ public class CollisionImpl implements Collision {
     }
 
     /**
+     *  Constructor of CollisionImpl with 2 point
      *
      * @param blocks all the current blocks
      * @param topLeftField the current top left position of the field
      * @param bottomRightField the current bottom right position of the field
-     *
-     * Constructor of CollisionImpl with 2 point
      */
     public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
                          final Point2D topLeftField, final Point2D bottomRightField){
@@ -48,14 +46,13 @@ public class CollisionImpl implements Collision {
     }
 
     /**
+     * Constructor of CollisionImpl with the 4 different location (top, left, bottom, right)
      *
      * @param blocks all the current blocks
      * @param top the current position of top of the filed
      * @param left the current position of left of the filed
      * @param bottom the current position of bottom of the filed
      * @param right the current position of right of the filed
-     *
-     *  Constructor of CollisionImpl with the 4 different location (top, left, bottom, right)
      */
     public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
                          final double top, final double left, final double bottom, final double right){
@@ -67,14 +64,13 @@ public class CollisionImpl implements Collision {
     }
 
     /**
+     * Constructor of CollisionImpl with List<Block> and the 4 different location (top, left, bottom, right)
      *
      * @param blocksList all the current blocks
      * @param top the current position of top of the filed
      * @param left the current position of left of the filed
      * @param bottom the current position of bottom of the filed
      * @param right the current position of right of the filed
-     *
-     * Constructor of CollisionImpl with List<Block> and the 4 different location (top, left, bottom, right)
      */
     public CollisionImpl(final List<Block> blocksList,
                          final double top, final double left, final double bottom, final double right){
