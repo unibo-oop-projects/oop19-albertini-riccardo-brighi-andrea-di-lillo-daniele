@@ -56,7 +56,7 @@ public class PlayerInsertionPage implements Initializable {
         int presente = 0;
         //lettura file di dati sui Player
 
-        PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboardInformation();
+        PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboard();
         for(Player p:leaderboard.getPlayers()){
             if(p.getName().equals(name)){
                 presente = 1;
@@ -102,7 +102,7 @@ public class PlayerInsertionPage implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         PlayersCollection leaderboard = null;
-        leaderboard = PlayersCollectionImpl.getLeaderboardInformation();
+        leaderboard = PlayersCollectionImpl.getLeaderboard();
         if(leaderboard.getCurrentPlayer().isPresent())
             lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
         else

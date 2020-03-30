@@ -40,7 +40,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     }
 
     //Static Factory: gestirli con Optional
-    static public PlayersCollection getLeaderboardInformation()  {
+    static public PlayersCollection getLeaderboard()  {
         //TODO controllare eccezioni di FileInputStream
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
             PlayersCollection coll = (PlayersCollection)in.readObject();
