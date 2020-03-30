@@ -10,9 +10,11 @@ public abstract class LaunchControllerThread extends PauseThread implements Laun
 
 
     @Override
-    public void setVector(Vector2D direction) throws IllegalArgumentException {
+    public void setVector(Vector2D direction) throws IllegalArgumentException, ErroneousVectorException {
         if (direction.isNullVector() || direction.getYComponent() <= 0) {
             throw new IllegalArgumentException();
+        } else if (!this.isValidVector(direction)) {
+            throw new ErroneousVectorException();
         }
         this.direction = Optional.of(direction);
     }
@@ -43,5 +45,11 @@ public abstract class LaunchControllerThread extends PauseThread implements Laun
     protected void launchOver() {
         this.direction = Optional.empty();
         this.over();
+    }
+
+    private boolean isValidVector(Vector2D vector2D) {
+        final double min = 20;
+        final double max = 180 - min;
+        return vector2D.getDegreesAngle() > min && vector2D.getDegreesAngle() < max;
     }
 }

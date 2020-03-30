@@ -10,7 +10,7 @@ public interface LaunchController {
      * @throws IllegalArgumentException if the vector is null, arithmetic null or with yComponent <=0
      */
 
-    void setVector(Vector2D direction) throws IllegalArgumentException;
+    void setVector(Vector2D direction) throws IllegalArgumentException, ErroneousVectorException;
 
 
     /**
