@@ -70,16 +70,25 @@ public class CollisionImpl implements Collision {
         this.left = left;
         this.bottom = bottom;
         this.right = right;
-        nodes = new ArrayList<>();
+        convertBlockToJavaFXRectangle(blocksList);
+    }
 
-        blocksList.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
-                                                        this.top - a.getPosy()*a.getBlockSize(),
-                                                        a.getBlockSize(), a.getBlockSize())));
+    private void convertBlockToJavaFXRectangle(List<Block> blocks){
+        nodes = new ArrayList<>();
+        blocks.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
+                this.top - a.getPosy()*a.getBlockSize(),
+                a.getBlockSize(), a.getBlockSize())));
     }
 
     @Override
     public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
         this.blocks = blocks;
+    }
+
+    @Override
+    public void updateBlocks(List<Block> blocks) {
+        this.blocksList = blocks;
+        convertBlockToJavaFXRectangle(blocks);
     }
 
     @Override

@@ -30,7 +30,7 @@ public interface Collision {
 
     /**
      * Method to Update all internal Blocks
-     * 
+     *
      * @param blocks all the current blocks on the field
      */
     void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks);
