@@ -54,7 +54,6 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     static private PlayersCollection createNewSerialization() {
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
             PlayersCollectionImpl list = new PlayersCollectionImpl();
-            list.addPlayer("CIAO");
             out.writeObject(list);
             System.out.println("File creato");
             return list;
