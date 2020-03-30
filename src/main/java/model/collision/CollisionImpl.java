@@ -106,18 +106,7 @@ public class CollisionImpl implements Collision {
         if(checkBallInField(ball)){
             //check collision with blocks
             this.blocksCollision = new BlocksCollision(blocksList, top, left, bottom, right);
-            this.blocksCollision.currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
-            var tmp = this.blocksCollision.checkShapeIntersection();
-            if(tmp.isPresent()){
-                System.out.println("Collision");
-                var tmpBlockList = new ArrayList<Block>();
-                tmpBlockList.add(new BlockImpl(((int) tmp.get().getX()), (int) tmp.get().getY()));
-                return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
-            }
-            else{
-                System.out.println("No Collisions");
-                return Optional.empty();
-            }
+            return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
         }
         else{
             BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top), new Point2DImpl(right, bottom));

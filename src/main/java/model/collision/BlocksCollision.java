@@ -1,11 +1,13 @@
 package model.collision;
 
+import element2d.Point2D;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.Block;
 import element2d.Point2DImpl;
+import model.block.BlockImpl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +15,7 @@ import java.util.Optional;
 
 class BlocksCollision extends CollisionImpl {
     private ArrayList<Rectangle> nodes;
-    protected Circle currBall;
+    private Circle currBall;
 
     protected BlocksCollision(final List<Block> blocks,
                                     Point2DImpl topLeft, Point2DImpl bottomRight) {
@@ -37,6 +39,10 @@ class BlocksCollision extends CollisionImpl {
         }
     }
 
+    private void setCurrBall(Ball ball){
+        currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
+    }
+
     //check ball intersect with a Rectangle
     protected Optional<Rectangle> checkShapeIntersection() {
         if(nodes == null || nodes.isEmpty()){
@@ -53,6 +59,21 @@ class BlocksCollision extends CollisionImpl {
         }
         System.out.println("No collisioni");
         return Optional.empty();
+    }
+
+    protected Optional<CollisionDetectedImpl> checkCollisionWithBlocks(Ball ball, Point2D correctPosition){
+        this.setCurrBall(ball);
+        var blockWithCollision = checkShapeIntersection();
+        if(blockWithCollision.isPresent()){
+            System.out.println("Collision");
+            var tmpBlockList = new ArrayList<Block>();
+            tmpBlockList.add(new BlockImpl(((int) blockWithCollision.get().getX()), (int) blockWithCollision.get().getY()));
+            return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
+        }
+        else{
+            System.out.println("No Collisions");
+            return Optional.empty();
+        }
     }
 
     protected Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){
