@@ -1,5 +1,6 @@
 package controller.ballscontroller;
 
+import controller.ballscontroller.launch.ErroneousVectorException;
 import model.ball.Ball;
 
 import java.util.Set;
@@ -13,7 +14,7 @@ public interface BallsController {
      * @throws IllegalStateException if the balls are in movement
      */
 
-    void launchBalls(double x, double y) throws IllegalStateException;
+    void launchBalls(double x, double y) throws IllegalStateException, ErroneousVectorException;
 
     /**
      * add a ball to the other

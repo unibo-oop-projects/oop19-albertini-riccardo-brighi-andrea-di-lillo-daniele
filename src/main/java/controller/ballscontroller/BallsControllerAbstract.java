@@ -1,6 +1,7 @@
 package controller.ballscontroller;
 
 import controller.ballscontroller.ballsagent.BallsAgent;
+import controller.ballscontroller.launch.ErroneousVectorException;
 import controller.ballscontroller.launch.LaunchController;
 import element2d.Point2DImpl;
 import element2d.Vector2D;
@@ -37,7 +38,7 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
     }
 
     @Override
-    public void launchBalls(double x, double y) throws IllegalStateException {
+    public void launchBalls(double x, double y) throws IllegalStateException, ErroneousVectorException {
         Vector2D startVector = new Point2DImpl(x, y).subtraction(this.ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new));
         if (!this.areBallsStationary()) {
             throw new IllegalStateException();
