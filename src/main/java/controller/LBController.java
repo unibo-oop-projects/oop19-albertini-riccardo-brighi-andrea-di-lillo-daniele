@@ -88,7 +88,7 @@ public class LBController implements Initializable{
     private void caricaDati(String path) throws Exception{
         VBox boxLeft = new VBox();
         VBox boxRight = new VBox();
-        PlayersCollection list = PlayersCollectionImpl.getLeaderboardInformation();
+        PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
         for(Player p : list.getPlayers()){
             Label label1 = new Label(p.getName());
