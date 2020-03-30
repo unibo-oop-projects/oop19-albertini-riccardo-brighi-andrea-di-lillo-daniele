@@ -43,7 +43,10 @@ class BlocksCollision extends CollisionImpl {
         convertBlockToJavaFXRectangle(blocks);
     }
 
-    //Method to help me to Convert List of Block into List of Rectangle with lambda
+    /**
+     * Method to Convert List of Block into List of Rectangle with lambda
+     * @param blocks all new current blocks
+     */
     protected void convertBlockToJavaFXRectangle(List<Block> blocks){
         nodes = new ArrayList<>();
         if(blocks != null && !blocks.isEmpty()) {
@@ -58,7 +61,7 @@ class BlocksCollision extends CollisionImpl {
     }
 
     //check ball intersect with a Rectangle
-    protected Optional<Rectangle> checkShapeIntersection() {
+    private Optional<Rectangle> checkShapeIntersection() {
         if(nodes == null || nodes.isEmpty()){
             return Optional.empty();
         }
@@ -75,6 +78,13 @@ class BlocksCollision extends CollisionImpl {
         return Optional.empty();
     }
 
+    /**
+     * Method to check if there is any collision with block
+     *
+     * @param ball current ball
+     * @param correctPosition correct position of ball
+     * @return empty if there isn't any collision or Optional<CollisionDetectedImpl> if there is one
+     */
     protected Optional<CollisionDetectedImpl> checkCollisionWithBlocks(Ball ball, Point2D correctPosition){
         this.setCurrBall(ball);
         var blockWithCollision = checkShapeIntersection();
