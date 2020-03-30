@@ -7,27 +7,27 @@ import java.util.NoSuchElementException;
 
 public class RangeFactoryImpl implements RangeFactory {
     @Override
-    public Range standardRange(int limit) throws IllegalArgumentException{
+    public Range standardRange(final int limit) throws IllegalArgumentException {
         final int start = 0;
         final int step = 1;
         return this.rangeWithStepFrom(start, limit, step);
     }
 
     @Override
-    public Range rangeWithStep(int limit, int step) throws IllegalArgumentException{
+    public Range rangeWithStep(final int limit, final int step) throws IllegalArgumentException {
         final int start = 0;
         return this.rangeWithStepFrom(start, limit, step);
     }
 
     @Override
-    public Range standardRangeFrom(int start, int limit) throws IllegalArgumentException{
+    public Range standardRangeFrom(final int start, final int limit) throws IllegalArgumentException {
         final int step = 1;
         return this.rangeWithStepFrom(start, limit, step);
     }
 
     @Override
-    public Range rangeWithStepFrom(int start, int limit, int step) throws IllegalArgumentException{
-        if(step!=0 && (limit-start)/step<0){
+    public Range rangeWithStepFrom(final int start, final int limit, final int step) throws IllegalArgumentException {
+        if (step != 0 && (limit - start) / step < 0) {
             throw new IllegalArgumentException();
         }
         return new Range() {
