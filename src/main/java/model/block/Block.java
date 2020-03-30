@@ -1,4 +1,4 @@
-package model.Block;
+package model.block;
 
 public interface Block{
 

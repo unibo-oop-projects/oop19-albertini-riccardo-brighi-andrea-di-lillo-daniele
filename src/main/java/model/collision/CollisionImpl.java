@@ -2,12 +2,13 @@ package model.collision;
 
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
-import model.Block.Block;
+import model.block.Block;
 import element2d.Point2D;
 import element2d.Point2DImpl;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
+import model.block.BlockImpl;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -20,26 +21,24 @@ public class CollisionImpl implements Collision {
     protected Map<Pair<Integer, Integer>, Block> blocks;
     protected double top, left, bottom, right;
 
-    //TODO RISISTEMA PER MODDDER!!!!
+    //TODO Fix variable
     protected ArrayList<Rectangle> nodes;
     protected Circle currBall;
     protected List<Block> blocksList;
 
-
     /**
-     *Default Constructor empty
+     *Default empty Constructor
      */
     public CollisionImpl() {
         this(null, new Point2DImpl(0,0) , new Point2DImpl(0,0) );
     }
 
     /**
+     *  Constructor of CollisionImpl with 2 point
      *
      * @param blocks all the current blocks
      * @param topLeftField the current top left position of the field
      * @param bottomRightField the current bottom right position of the field
-     *
-     * Constructor of CollisionImpl
      */
     public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
                          final Point2D topLeftField, final Point2D bottomRightField){
@@ -47,6 +46,7 @@ public class CollisionImpl implements Collision {
     }
 
     /**
+     * Constructor of CollisionImpl with the 4 different location (top, left, bottom, right)
      *
      * @param blocks all the current blocks
      * @param top the current position of top of the filed
@@ -63,6 +63,15 @@ public class CollisionImpl implements Collision {
         this.right = right;
     }
 
+    /**
+     * Constructor of CollisionImpl with List<Block> and the 4 different location (top, left, bottom, right)
+     *
+     * @param blocksList all the current blocks
+     * @param top the current position of top of the filed
+     * @param left the current position of left of the filed
+     * @param bottom the current position of bottom of the filed
+     * @param right the current position of right of the filed
+     */
     public CollisionImpl(final List<Block> blocksList,
                          final double top, final double left, final double bottom, final double right){
         this.blocksList = blocksList;
@@ -70,16 +79,26 @@ public class CollisionImpl implements Collision {
         this.left = left;
         this.bottom = bottom;
         this.right = right;
-        nodes = new ArrayList<>();
+        convertBlockToJavaFXRectangle(blocksList);
+    }
 
-        blocksList.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
-                                                        this.top - a.getPosy()*a.getBlockSize(),
-                                                        a.getBlockSize(), a.getBlockSize())));
+    //Method to help me to Convert List of Block into List of Rectangle with lambda
+    private void convertBlockToJavaFXRectangle(List<Block> blocks){
+        nodes = new ArrayList<>();
+        blocks.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
+                this.top - a.getPosy()*a.getBlockSize(),
+                a.getBlockSize(), a.getBlockSize())));
     }
 
     @Override
     public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
         this.blocks = blocks;
+    }
+
+    @Override
+    public void updateBlocks(List<Block> blocks) {
+        this.blocksList = blocks;
+        convertBlockToJavaFXRectangle(blocks);
     }
 
     @Override
@@ -95,7 +114,7 @@ public class CollisionImpl implements Collision {
         if(checkBallInField(ball)){
             //check collision with blocks
             //TODO remove comment but fix tests
-            /*currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
+            currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
             var tmp = checkShapeIntersection();
             if(tmp.isPresent()){
                 System.out.println("Collision");
@@ -107,7 +126,6 @@ public class CollisionImpl implements Collision {
                 System.out.println("No Collisions");
                 return Optional.empty();
             }
-            */
         }
         else{
             BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top), new Point2DImpl(right, bottom));
@@ -116,10 +134,13 @@ public class CollisionImpl implements Collision {
             //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
-        return Optional.empty();
     }
 
+    //temporary method to check in a ball intersect with a Rectangle
     private Optional<Rectangle> checkShapeIntersection() {
+        if(nodes == null || nodes.isEmpty()){
+            return Optional.empty();
+        }
         for (Rectangle static_bloc : nodes) {
             if (static_bloc != null) {
                 Shape intersect = Shape.intersect(currBall, static_bloc);

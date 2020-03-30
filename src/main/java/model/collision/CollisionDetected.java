@@ -1,11 +1,15 @@
 package model.collision;
 
-import model.Block.Block;
+import model.block.Block;
 import element2d.Point2D;
 import element2d.Vector2D;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * This is the interface that allows me to create a class
+ * that allows me to return multiple parameter from one method
+ */
 public interface CollisionDetected {
 
     /**

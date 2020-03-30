@@ -1,8 +1,10 @@
 package model.collision;
 
 import model.ball.Ball;
-import model.Block.Block;
+import model.block.Block;
 import javafx.util.Pair;
+
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -27,7 +29,16 @@ public interface Collision {
     Optional<CollisionDetectedImpl> checkCollision(final Ball ball);
 
     /**
-     * @param _blocks all the current blocks on the field
+     * Method to Update all internal Blocks
+     *
+     * @param blocks all the current blocks on the field
      */
-    void updateBlocks(final Map<Pair<Integer, Integer>, Block> _blocks);
+    void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks);
+
+    /**
+     * Method to Update all internal Blocks
+     *
+     * @param blocks all the current blocks on the field
+     */
+    void updateBlocks(final List<Block> blocks);
 }

@@ -1,7 +1,7 @@
 package controller.mainController;
 
 import model.ball.Ball;
-import model.Block.*;
+import model.block.*;
 
 import java.util.List;
 

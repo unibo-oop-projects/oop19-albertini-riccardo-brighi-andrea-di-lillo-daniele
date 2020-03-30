@@ -1,6 +1,6 @@
 package controller;
 
-import model.Block.Block;
+import model.block.Block;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import java.util.Map.Entry;
@@ -11,8 +11,8 @@ import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
 import javafx.geometry.*;
-import model.Block.BlockImpl;
-import model.Block.BlockView;
+import model.block.BlockImpl;
+import model.block.BlockView;
 
 /**
  * The Controller related to the blockPage.fxml GUI.
@@ -101,6 +101,15 @@ public final class BLKController {
     }
 
     public void addBlock(BlockView blc) {
+        /*Button btn = new Button();
+
+        btn.setStyle("-fx-border-width: 3;-fx-background-color: transparent; -fx-border-color: red; -fx-text-fill: red; -fx-font-size: 20;");
+
+        btn.setText(Integer.toString(5));
+
+        btn.setMaxWidth(Double.MAX_VALUE);
+        btn.setAlignment(Pos.CENTER);*/
+
         Grid.add(blc, blc.getBi().getPosy(), blc.getBi().getPosx());
 
         /*Grid setup*/
