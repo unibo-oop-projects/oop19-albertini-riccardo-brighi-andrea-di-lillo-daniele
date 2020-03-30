@@ -1,18 +1,58 @@
 package model.collision;
 
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.Block;
 import element2d.Point2DImpl;
-import javafx.util.Pair;
 
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 class BlocksCollision extends CollisionImpl {
+    private ArrayList<Rectangle> nodes;
+    protected Circle currBall;
 
-    protected BlocksCollision(final Map<Pair<Integer, Integer>, Block> blocks,
-                                    Point2DImpl topLeft, Point2DImpl topRight) {
-        super(blocks, topLeft, topRight);
+    protected BlocksCollision(final List<Block> blocks,
+                                    Point2DImpl topLeft, Point2DImpl bottomRight) {
+        super(blocks, topLeft.getY(), topLeft.getX(), bottomRight.getY(), bottomRight.getX());
+        convertBlockToJavaFXRectangle(blocks);
+    }
+
+    protected BlocksCollision(final List<Block> blocks,
+                              final double top, final double left, final double bottom, final double right) {
+        super(blocks, top, left, bottom, right);
+        convertBlockToJavaFXRectangle(blocks);
+    }
+
+    //Method to help me to Convert List of Block into List of Rectangle with lambda
+    protected void convertBlockToJavaFXRectangle(List<Block> blocks){
+        nodes = new ArrayList<>();
+        if(blocks != null && !blocks.isEmpty()) {
+            blocks.forEach(a -> nodes.add(new Rectangle(a.getPosx() * a.getBlockSize(),
+                    this.top - a.getPosy() * a.getBlockSize(),
+                    a.getBlockSize(), a.getBlockSize())));
+        }
+    }
+
+    //check ball intersect with a Rectangle
+    protected Optional<Rectangle> checkShapeIntersection() {
+        if(nodes == null || nodes.isEmpty()){
+            return Optional.empty();
+        }
+        for (Rectangle static_bloc : nodes) {
+            if (static_bloc != null) {
+                Shape intersect = Shape.intersect(currBall, static_bloc);
+                if (intersect.getBoundsInLocal().getWidth() != -1) {
+                    System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
+                    return Optional.of(static_bloc);
+                }
+            }
+        }
+        System.out.println("No collisioni");
+        return Optional.empty();
     }
 
     protected Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball){

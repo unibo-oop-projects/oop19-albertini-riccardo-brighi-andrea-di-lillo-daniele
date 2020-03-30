@@ -20,17 +20,16 @@ import java.util.Optional;
 public class CollisionImpl implements Collision {
     protected Map<Pair<Integer, Integer>, Block> blocks;
     protected double top, left, bottom, right;
+    private BlocksCollision blocksCollision;
 
     //TODO Fix variable
-    protected ArrayList<Rectangle> nodes;
-    protected Circle currBall;
     protected List<Block> blocksList;
 
     /**
      *Default empty Constructor
      */
     public CollisionImpl() {
-        this(null, new Point2DImpl(0,0) , new Point2DImpl(0,0) );
+        this((List<Block>) null, 0d,0d,0d,0d);
     }
 
     /**
@@ -61,6 +60,7 @@ public class CollisionImpl implements Collision {
         this.left = left;
         this.bottom = bottom;
         this.right = right;
+        //TODO blocksCollision = new BlocksCollision(blocksList, top, left, bottom, right);
     }
 
     /**
@@ -79,26 +79,18 @@ public class CollisionImpl implements Collision {
         this.left = left;
         this.bottom = bottom;
         this.right = right;
-        convertBlockToJavaFXRectangle(blocksList);
-    }
-
-    //Method to help me to Convert List of Block into List of Rectangle with lambda
-    private void convertBlockToJavaFXRectangle(List<Block> blocks){
-        nodes = new ArrayList<>();
-        blocks.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
-                this.top - a.getPosy()*a.getBlockSize(),
-                a.getBlockSize(), a.getBlockSize())));
     }
 
     @Override
     public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
         this.blocks = blocks;
+        //TODO this.blocksCollision.convertBlockToJavaFXRectangle(blocks);
     }
 
     @Override
     public void updateBlocks(List<Block> blocks) {
         this.blocksList = blocks;
-        convertBlockToJavaFXRectangle(blocks);
+        this.blocksCollision.convertBlockToJavaFXRectangle(blocks);
     }
 
     @Override
@@ -113,9 +105,9 @@ public class CollisionImpl implements Collision {
         //at the moment i check only if the ball is out of field
         if(checkBallInField(ball)){
             //check collision with blocks
-            //TODO remove comment but fix tests
-            currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
-            var tmp = checkShapeIntersection();
+            this.blocksCollision = new BlocksCollision(blocksList, top, left, bottom, right);
+            this.blocksCollision.currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
+            var tmp = this.blocksCollision.checkShapeIntersection();
             if(tmp.isPresent()){
                 System.out.println("Collision");
                 var tmpBlockList = new ArrayList<Block>();
@@ -134,24 +126,6 @@ public class CollisionImpl implements Collision {
             //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
-    }
-
-    //temporary method to check in a ball intersect with a Rectangle
-    private Optional<Rectangle> checkShapeIntersection() {
-        if(nodes == null || nodes.isEmpty()){
-            return Optional.empty();
-        }
-        for (Rectangle static_bloc : nodes) {
-            if (static_bloc != null) {
-                Shape intersect = Shape.intersect(currBall, static_bloc);
-                if (intersect.getBoundsInLocal().getWidth() != -1) {
-                    System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
-                    return Optional.of(static_bloc);
-                }
-            }
-        }
-        System.out.println("No collisioni");
-        return Optional.empty();
     }
 
     private boolean checkBallInField(final Ball ball){
