@@ -14,8 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class TestBall {
 
-    private BallBuilder builder = new BallBuilderImpl();
-    private RangeFactory rangeFactory = new RangeFactoryImpl();
+    private final BallBuilder builder = new BallBuilderImpl();
+    private final RangeFactory rangeFactory = new RangeFactoryImpl();
 
     @Test
     void testBuilder() {
@@ -40,7 +40,7 @@ public class TestBall {
         final Vector2D direction = new Vector2DImpl(1, 1);
         Point2D position =  Elements.ORIGIN;
 
-        Ball ball = builder.setStartPosition(position).build();
+        final Ball ball = builder.setStartPosition(position).build();
         ball.setDirection(direction);
 
         final long timeInterval = 20;
@@ -64,7 +64,7 @@ public class TestBall {
         ball.setDirection(direction);
 
         final double distance = 40;
-        for (int i : rangeFactory.standardRange(6)) {
+        for (final int i : rangeFactory.standardRange(6)) {
             ball.moveByDistance(distance);
             assertEquals(position.sum(ball.getDirection().scalarMultiplication(distance)), ball.getPosition());
             position = ball.getPosition();
@@ -76,9 +76,9 @@ public class TestBall {
     void testBallCollision() {
         final Vector2D direction = new Vector2DImpl(1, 0);
         final Vector2D newDirection = Elements.VECTOR_NULL;
-        Point2D position =  Elements.ORIGIN;
+        final Point2D position =  Elements.ORIGIN;
 
-        Ball ball = builder.setStartPosition(position).build();
+        final Ball ball = builder.setStartPosition(position).build();
         ball.setDirection(direction);
         ball.moveByDistance(2);
 

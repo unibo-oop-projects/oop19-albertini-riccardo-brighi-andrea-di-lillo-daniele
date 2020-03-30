@@ -12,16 +12,16 @@ public class Test2D {
 
     @Test
     void testDistancePoint2D() {
-        Point2D p0 = Elements.ORIGIN;
-        Point2D p1 = new Point2DImpl(0, 1);
+        final Point2D p0 = Elements.ORIGIN;
+        final Point2D p1 = new Point2DImpl(0, 1);
 
         assertEquals(1, p0.distance(p1), DOUBLE_PRECISION);
     }
 
     @Test
     void testSubtractionPoint2D() {
-        Point2D p0 = new Point2DImpl(0, 1);
-        Point2D p1 = new Point2DImpl(1, 2);
+        final Point2D p0 = new Point2DImpl(0, 1);
+        final Point2D p1 = new Point2DImpl(1, 2);
 
         assertEquals(new Vector2DImpl(1, 1), p1.subtraction(p0));
         assertEquals(new Vector2DImpl(-1, -1), p0.subtraction(p1));
@@ -29,8 +29,8 @@ public class Test2D {
 
     @Test
     void testSumVector2D() {
-        Point2D p = new Point2DImpl(0, 1);
-        Vector2D v = new Vector2DImpl(1, 0);
+        final Point2D p = new Point2DImpl(0, 1);
+        final Vector2D v = new Vector2DImpl(1, 0);
 
         assertEquals(1.0, v.getModulus(), DOUBLE_PRECISION);
         assertEquals(0, v.getRadiansAngle(), RADIANS_PRECISION);
@@ -40,7 +40,7 @@ public class Test2D {
 
     @Test
     void testNormalizedVector2D() {
-        Vector2D v = new Vector2DImpl(3, 4);
+        final Vector2D v = new Vector2DImpl(3, 4);
         assertEquals(new Vector2DImpl(3 / 5.0, 4 / 5.0), v.getNormalizedVector());
         assertEquals(5.0, v.getModulus(), DOUBLE_PRECISION);
     }
@@ -75,7 +75,7 @@ public class Test2D {
 
     @Test
     void testNullVector2D() {
-        Vector2D v = Elements.VECTOR_NULL;
+        final Vector2D v = Elements.VECTOR_NULL;
         assertEquals(Math.sqrt(0.0), v.getModulus(), DOUBLE_PRECISION);
         assertTrue(v.isNullVector());
         assertThrows(IllegalStateException.class, v::getRadiansAngle);
