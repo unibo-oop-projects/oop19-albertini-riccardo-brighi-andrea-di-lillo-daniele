@@ -9,7 +9,7 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
 
     private final BallsAgentPause ballsAgent;
 
-    public BallsAgentThreadNoPause(BallsAgentPause ballsAgent) {
+    public BallsAgentThreadNoPause(final BallsAgentPause ballsAgent) {
         this.ballsAgent = ballsAgent;
     }
 
@@ -39,7 +39,7 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     }
 
     @Override
-    public void setEndPoint(Point2D endPoint) {
+    public void setEndPoint(final Point2D endPoint) {
         ballsAgent.setEndPoint(endPoint);
     }
 
@@ -54,7 +54,7 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     }
 
     @Override
-    public void groupBall(Ball ball) {
+    public void groupBall(final Ball ball) {
         ballsAgent.groupBall(ball);
     }
 

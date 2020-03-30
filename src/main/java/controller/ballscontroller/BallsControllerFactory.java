@@ -17,5 +17,5 @@ public interface BallsControllerFactory {
      * @return a BallsController
      */
 
-    BallsController standardBallsController(BallBuilder builder, Set<Observer<Set<? extends Ball>>> endLaunch, Point2D startPoint);
+    BallsController standardBallsController(final BallBuilder builder, final Set<Observer<Set<? extends Ball>>> endLaunch, final Point2D startPoint);
 }

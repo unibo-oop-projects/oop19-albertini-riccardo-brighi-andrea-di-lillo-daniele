@@ -20,7 +20,7 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
     private final L launchController;
     private final B ballsAgent;
 
-    protected BallsControllerAbstract(BallBuilder builder, Source<Set<? extends Ball>> endLaunch, Set<Ball> balls, L launchController, B ballsAgent, int startBalls) {
+    protected BallsControllerAbstract(final BallBuilder builder, final Source<Set<? extends Ball>> endLaunch, final Set<Ball> balls, final L launchController, final B ballsAgent, final int startBalls) {
         this.balls = balls;
         this.ballsStop = endLaunch;
         this.launchController = launchController;
@@ -32,20 +32,19 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
                 ballsStop.notifyObservers(balls);
             }
         });
-        for (int i : new RangeFactoryImpl().standardRange(startBalls)) {
+        for (final int i : new RangeFactoryImpl().standardRange(startBalls)) {
             balls.add(this.builder.setStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
         }
     }
 
     @Override
-    public void launchBalls(double x, double y) throws IllegalStateException, ErroneousVectorException {
-        Vector2D startVector = new Point2DImpl(x, y).subtraction(this.ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new));
+    public void launchBalls(final double x, final double y) throws IllegalStateException, ErroneousVectorException {
+        final Vector2D startVector = new Point2DImpl(x, y).subtraction(this.ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new));
         if (!this.areBallsStationary()) {
             throw new IllegalStateException();
         }
         this.launchController.setVector(startVector);
         this.launchController.launch();
-
     }
 
     private void addBallImpl() {
@@ -68,11 +67,15 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
 
     @Override
     public Set<Ball> getBalls() {
-        return Set.copyOf(balls);
+        synchronized (balls) {
+            return Set.copyOf(balls);
+        }
     }
 
     @Override
     public boolean areBallsStationary() {
-        return this.ballsAgent.areBallsStationary();
+        synchronized (balls) {
+            return this.ballsAgent.areBallsStationary();
+        }
     }
 }

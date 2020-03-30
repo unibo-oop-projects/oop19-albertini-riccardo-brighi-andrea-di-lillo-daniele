@@ -1,5 +1,6 @@
 package controller.ballscontroller;
 
+import controller.ballscontroller.launch.ErroneousVectorException;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.Observer;
@@ -22,15 +23,15 @@ import java.util.Set;
 @Deprecated
 public class BallsControllerFactoryImpl implements BallsControllerFactory {
 
-    private LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
-    private BallsAgentFactory ballsAgentFactory = new BallsAgentFactoryImpl();
+    private final LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
+    private final BallsAgentFactory ballsAgentFactory = new BallsAgentFactoryImpl();
 
     @Override
     public BallsController standardBallsController(final BallBuilder builder, Set<Observer<Set<? extends Ball>>> endLaunch, Point2D startPoint) {
         if (Objects.isNull(builder) || Objects.isNull(endLaunch) || Objects.isNull(startPoint)) {
             throw new IllegalArgumentException();
         }
-        Source<Set<? extends Ball>> ballsStop = new SourceImpl<>();
+        final Source<Set<? extends Ball>> ballsStop = new SourceImpl<>();
         ballsStop.addAllObservers(endLaunch);
         final Set<Ball> balls = new HashSet<>();
         final long timeInterval = 20;
@@ -46,8 +47,8 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
         balls.add(builder.setStartPosition(startPoint).build());
         return new BallsController() {
             @Override
-            public void launchBalls(double x, double y) throws IllegalStateException {
-                Vector2D startVector = new Point2DImpl(x, y).subtraction(ballsAgentThread.getStartPoint().orElseThrow(IllegalStateException::new));
+            public void launchBalls(final double x, final double y) throws IllegalStateException, ErroneousVectorException {
+                final Vector2D startVector = new Point2DImpl(x, y).subtraction(ballsAgentThread.getStartPoint().orElseThrow(IllegalStateException::new));
                 if (!this.areBallsStationary()) {
                     throw new IllegalStateException();
                 }

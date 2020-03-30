@@ -15,7 +15,7 @@ public abstract class BallsAgentThread extends PauseThread implements BallsAgent
     }
 
     @Override
-    synchronized public void setEndPoint(Point2D endPoint) {
+    synchronized public void setEndPoint(final Point2D endPoint) {
         if (this.endPoint.isEmpty()) {
             this.endPoint = Optional.of(endPoint);
         }

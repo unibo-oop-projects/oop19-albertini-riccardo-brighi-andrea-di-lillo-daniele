@@ -9,7 +9,7 @@ import java.util.function.UnaryOperator;
 
 public class BallsAgentFactoryImpl implements BallsAgentFactory {
     @Override
-    public BallsAgent standardBallMovement(Set<Ball> balls, Point2D startPosition, long timeInterval) {
+    public BallsAgent standardBallMovement(final Set<Ball> balls, final Point2D startPosition, final long timeInterval) {
         return new BallsAgent() {
 
             Optional<Point2D> startPoint = Optional.of(startPosition);
@@ -30,7 +30,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public void setEndPoint(Point2D endPoint) {
+            public void setEndPoint(final Point2D endPoint) {
                 if (this.endPoint.isEmpty()) {
                     this.endPoint = Optional.of(endPoint);
                 }
@@ -47,7 +47,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public void groupBall(Ball ball) {
+            public void groupBall(final Ball ball) {
                 if (endPoint.isEmpty()) {
                     throw new IllegalStateException();
                 }
@@ -69,26 +69,26 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
     }
 
     @Override
-    public BallsAgentPause standardThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause standardThreadBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval) {
         return new BallsAgentThreadNoPause(this.standardThreadBallPauseMovement(balls, startPoint, timeInterval));
     }
 
     @Override
-    public BallsAgentPause standardThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause standardThreadBallPauseMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval) {
         return threadBallPauseMovement(balls, startPoint, timeInterval, i -> timeInterval);
     }
 
     @Override
-    public BallsAgentPause effectiveTimeThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause effectiveTimeThreadBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval) {
         return new BallsAgentThreadNoPause(this.effectiveTimeThreadBallPauseMovement(balls, startPoint, timeInterval));
     }
 
     @Override
-    public BallsAgentPause effectiveTimeThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval) {
+    public BallsAgentPause effectiveTimeThreadBallPauseMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval) {
         return threadBallPauseMovement(balls, startPoint, timeInterval, UnaryOperator.identity());
     }
 
-    private BallsAgentPause threadBallPauseMovement(Set<Ball> balls, Point2D startPosition, long timeInterval, UnaryOperator<Long> calculateTime) {
+    private BallsAgentPause threadBallPauseMovement(final Set<Ball> balls, final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
         return new BallsAgentThread() {
 
             Optional<Point2D> startPoint = Optional.of(startPosition);
@@ -99,7 +99,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public void groupBall(Ball ball) {
+            public void groupBall(final Ball ball) {
                 if (this.getEndPoint().isEmpty()) {
                     throw new IllegalStateException();
                 }

@@ -8,52 +8,47 @@ import java.util.Set;
 public interface BallsAgentFactory {
 
     /**
-     *
-     * @param balls the set of balls to move
-     * @param startPoint the start point
+     * @param balls        the set of balls to move
+     * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
      * @return a sequential BallAgent
      */
 
-    BallsAgent standardBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgent standardBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
 
     /**
-     *
-     * @param balls the set of balls to move
-     * @param startPoint the start point
+     * @param balls        the set of balls to move
+     * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
      * @return a sequential BallAgent
      */
 
-    BallsAgentPause standardThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause standardThreadBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
 
     /**
-     *
-     * @param balls the set of balls to move
-     * @param startPoint the start point
+     * @param balls        the set of balls to move
+     * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
      * @return a sequential BallAgent
      */
 
-    BallsAgentPause standardThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause standardThreadBallPauseMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
 
     /**
-     *
-     * @param balls the set of balls to move
-     * @param startPoint the start point
+     * @param balls        the set of balls to move
+     * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
      * @return a sequential BallAgent
      */
 
-    BallsAgentPause effectiveTimeThreadBallMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause effectiveTimeThreadBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
 
     /**
-     *
-     * @param balls the set of balls to move
-     * @param startPoint the start point
+     * @param balls        the set of balls to move
+     * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
      * @return a sequential BallAgent
      */
 
-    BallsAgentPause effectiveTimeThreadBallPauseMovement(Set<Ball> balls, Point2D startPoint, long timeInterval);
+    BallsAgentPause effectiveTimeThreadBallPauseMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
 }

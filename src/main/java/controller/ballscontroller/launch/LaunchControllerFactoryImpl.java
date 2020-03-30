@@ -10,16 +10,16 @@ import java.util.Set;
 public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
     @Override
-    public LaunchController standardBallLaunch(Set<Ball> balls, double movementInterval) {
+    public LaunchController standardBallLaunch(final Set<Ball> balls, double movementInterval) {
         return new LaunchController() {
 
             Optional<Vector2D> direction = Optional.empty();
 
             @Override
-            public void setVector(Vector2D direction) throws IllegalArgumentException, ErroneousVectorException {
+            public void setVector(final Vector2D direction) throws IllegalArgumentException, ErroneousVectorException {
                 if (direction.isNullVector() || direction.getYComponent() <= 0) {
                     throw new IllegalArgumentException();
-                }else if(!this.isValidVector(direction)){
+                } else if (!this.isValidVector(direction)) {
                     throw new ErroneousVectorException();
                 }
                 this.direction = Optional.of(direction);
@@ -38,7 +38,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                 }
             }
 
-            private boolean isValidVector(Vector2D vector2D) {
+            private boolean isValidVector(final Vector2D vector2D) {
                 final double min = 20;
                 final double max = 180 - min;
                 return vector2D.getDegreesAngle() > min && vector2D.getDegreesAngle() < max;
@@ -47,13 +47,13 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     }
 
     @Override
-    public LaunchControllerPause standardThreadBallLaunch(Set<Ball> balls, BallsAgentPause ballsAgent, long timeInterval) {
+    public LaunchControllerPause standardThreadBallLaunch(final Set<Ball> balls, final BallsAgentPause ballsAgent, final long timeInterval) {
         LaunchControllerPause launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
         return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public LaunchControllerPause standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgentPause ballsAgent, long timeInterval) {
+    public LaunchControllerPause standardThreadPauseBallLaunch(final Set<Ball> balls, final BallsAgentPause ballsAgent, final long timeInterval) {
         return new LaunchControllerThread() {
 
             private boolean fistGone = false;

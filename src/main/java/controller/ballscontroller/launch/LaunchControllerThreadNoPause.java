@@ -6,12 +6,12 @@ public class LaunchControllerThreadNoPause implements LaunchControllerPause {
 
     private final LaunchControllerPause thread;
 
-    public LaunchControllerThreadNoPause(LaunchControllerPause thread) {
+    public LaunchControllerThreadNoPause(final LaunchControllerPause thread) {
         this.thread = thread;
     }
 
     @Override
-    public void setVector(Vector2D direction) throws IllegalArgumentException {
+    public void setVector(final Vector2D direction) throws IllegalArgumentException, ErroneousVectorException {
         this.thread.setVector(direction);
     }
 
