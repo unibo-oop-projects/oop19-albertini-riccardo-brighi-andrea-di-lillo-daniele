@@ -1,6 +1,7 @@
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import controller.ballscontroller.launch.ErroneousVectorException;
 import element2d.Elements;
 import element2d.Point2D;
 import element2d.Point2DImpl;
@@ -13,16 +14,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBallsController {
 
-    private Point2D start = Elements.ORIGIN;
+    private final Point2D start = Elements.ORIGIN;
 
 
     @Test
-    void TestFactory() throws InterruptedException {
-        BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
+    void TestFactory() throws InterruptedException, ErroneousVectorException {
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = new BallsControllerBuilderImpl()
+        final BallsController controller = new BallsControllerBuilderImpl()
                 .setBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
                 .setStartPosition(start)
@@ -49,12 +50,12 @@ public class TestBallsController {
     }
 
     @Test
-    void TestPause() throws InterruptedException {
-        BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
+    void TestPause() throws InterruptedException, ErroneousVectorException {
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = new BallsControllerBuilderImpl()
+        final BallsController controller = new BallsControllerBuilderImpl()
                 .setBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
                 .setStartPosition(start)
@@ -87,12 +88,12 @@ public class TestBallsController {
     }
 
     @Test
-    void TestBallsControllerTwice() throws InterruptedException {
-        BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
+    void TestBallsControllerTwice() throws InterruptedException, ErroneousVectorException {
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
-        BallsController controller = new BallsControllerBuilderImpl()
+        final BallsController controller = new BallsControllerBuilderImpl()
                 .setBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
                 .setStartPosition(start)
@@ -108,7 +109,7 @@ public class TestBallsController {
         controller.launchBalls(0, 1);
         Thread.sleep(110);
         assertTrue(controller.areBallsStationary());
-        controller.getBalls().forEach(i->i.setDestination(new Point2DImpl(0, 200)));
+        controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, 200)));
         controller.launchBalls(0, 200);
         Thread.sleep(110);
         assertTrue(controller.areBallsStationary());
