@@ -16,9 +16,11 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             Optional<Vector2D> direction = Optional.empty();
 
             @Override
-            public void setVector(Vector2D direction) throws IllegalArgumentException {
+            public void setVector(Vector2D direction) throws IllegalArgumentException, ErroneousVectorException {
                 if (direction.isNullVector() || direction.getYComponent() <= 0) {
                     throw new IllegalArgumentException();
+                }else if(!this.isValidVector(direction)){
+                    throw new ErroneousVectorException();
                 }
                 this.direction = Optional.of(direction);
             }
@@ -34,6 +36,12 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                         balls.stream().filter(i -> !i.isStationary()).forEach(i -> i.moveByDistance(movementInterval));
                     }
                 }
+            }
+
+            private boolean isValidVector(Vector2D vector2D) {
+                final double min = 20;
+                final double max = 180 - min;
+                return vector2D.getDegreesAngle() > min && vector2D.getDegreesAngle() < max;
             }
         };
     }
