@@ -86,6 +86,7 @@ public class CollisionImpl implements Collision {
         convertBlockToJavaFXRectangle(blocksList);
     }
 
+    //Method to help me to Convert List of Block into List of Rectangle with lambda
     private void convertBlockToJavaFXRectangle(List<Block> blocks){
         nodes = new ArrayList<>();
         blocks.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
@@ -139,6 +140,7 @@ public class CollisionImpl implements Collision {
         }
     }
 
+    //temporary method to check in a ball intersect with a Rectangle
     private Optional<Rectangle> checkShapeIntersection() {
         if(nodes == null || nodes.isEmpty()){
             return Optional.empty();
