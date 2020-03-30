@@ -49,7 +49,7 @@ public interface Ball {
      *                                  </p>
      */
 
-    void setDirection(Vector2D newDirection) throws IllegalArgumentException;
+    void setDirection(final Vector2D newDirection) throws IllegalArgumentException;
 
     /**
      * @return true if the ball is stationary, false otherwise
@@ -64,7 +64,7 @@ public interface Ball {
      *                     </p>
      */
 
-    void moveByTime(long timeInterval);
+    void moveByTime(final long timeInterval);
 
     /**
      * @param distance the distance of the movement
@@ -73,7 +73,7 @@ public interface Ball {
      *                 </p>
      */
 
-    void moveByDistance(double distance);
+    void moveByDistance(final double distance);
 
     /**
      * @param centerPoint  the point of the ball's center when collides with other elements that influence is direction
@@ -84,11 +84,10 @@ public interface Ball {
      *                                  </p>
      */
 
-    void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException;
+    void collision(final Point2D centerPoint, final Vector2D newDirection) throws IllegalArgumentException;
 
     /**
-     *
      * @param destination the destination to reach
      */
-    void setDestination(Point2D destination);
+    void setDestination(final Point2D destination);
 }
