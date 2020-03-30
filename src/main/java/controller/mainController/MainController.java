@@ -74,12 +74,6 @@ public interface MainController {
 
     /**
      *
-     * @param name name of the user that play the game
-     */
-    void selectUser(String name);
-
-    /**
-     *
      * @return the balls list
      */
     List<Ball> getBalls();
@@ -93,5 +87,11 @@ public interface MainController {
     void allBallsBackToHome();
 
     void setBallsObservers();
+
+    void pauseGame();
+
+    void restartGame();
+
+    boolean isPaused();
 
 }

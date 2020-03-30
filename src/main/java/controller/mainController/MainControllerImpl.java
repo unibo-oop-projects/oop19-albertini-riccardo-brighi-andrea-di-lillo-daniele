@@ -21,14 +21,14 @@ public class MainControllerImpl implements MainController{
     enum GameState{
         PAUSED,
         WAIT_END_LAUNCH,
-        LAUNCH
+        READY
     }
 
     private Optional<Player> player;
     private int currentScore;
     private Map<Pair<Integer, Integer>, BlockImpl> blocks;
     private BallsController ballsController;
-
+    private GameState gameState;
 
     public MainControllerImpl(){
 
@@ -93,11 +93,6 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void selectUser(String name) {
-
-    }
-
-    @Override
     public List<Ball> getBalls() {
         return null;
     }
@@ -147,5 +142,20 @@ public class MainControllerImpl implements MainController{
                 allBallsBackToHome();
             }
         };
+    }
+
+    @Override
+    public void pauseGame() {
+
+    }
+
+    @Override
+    public void restartGame() {
+
+    }
+
+    @Override
+    public boolean isPaused() {
+        return false;
     }
 }
