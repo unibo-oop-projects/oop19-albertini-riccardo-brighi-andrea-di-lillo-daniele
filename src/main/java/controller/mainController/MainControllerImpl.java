@@ -1,6 +1,7 @@
 package controller.mainController;
 
 import controller.ballscontroller.BallsController;
+import model.Block.BlockImpl;
 import model.Block.BlockView;
 import model.ball.Ball;
 import model.Block.Block;
@@ -25,7 +26,7 @@ public class MainControllerImpl implements MainController{
 
     private Optional<Player> player;
     private int currentScore;
-    private Map<Pair<Integer, Integer>, BlockView> blocks;
+    private Map<Pair<Integer, Integer>, BlockImpl> blocks;
     private BallsController ballsController;
 
 
@@ -41,7 +42,7 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void notifyHittedBlocks(List<BlockView> blocks) {
+    public void notifyHittedBlocks(List<BlockImpl> blocks) {
 
     }
 
@@ -76,18 +77,18 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void updateGridBlocks(List<BlockView> newRow) {
+    public void updateGridBlocks(List<BlockImpl> newRow) {
 
     }
 
 
     @Override
-    public List<BlockView> getColumnOfBlocks(int colIndex) {
+    public List<BlockImpl> getColumnOfBlocks(int colIndex) {
         return null;
     }
 
     @Override
-    public List<BlockView> getRowOfBlocks(int rowIndex) {
+    public List<BlockImpl> getRowOfBlocks(int rowIndex) {
         return null;
     }
 
@@ -102,7 +103,7 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public List<BlockView> getBlocks() {
+    public List<BlockImpl> getBlocks() {
         return null;
     }
 
