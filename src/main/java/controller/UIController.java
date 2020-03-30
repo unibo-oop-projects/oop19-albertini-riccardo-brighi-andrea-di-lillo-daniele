@@ -5,11 +5,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import model.player.PlayersCollectionImpl;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -23,6 +27,9 @@ public final class UIController implements Initializable  {
 
     @FXML
     private BorderPane container;
+
+    @FXML
+    private Label top_score;
 
     @FXML
     private ImageView BBTAN_bot;
@@ -101,6 +108,26 @@ public final class UIController implements Initializable  {
         System.out.println("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
+
+        Label bestScore = new Label("My Label");
+        Label name = new Label("My Label");
+
+        var players = PlayersCollectionImpl.getLeaderboard();
+        if(players.getCurrentPlayer().isPresent()){
+            bestScore.setText(""+players.getCurrentPlayer().get().getBestScore());
+            name.setText(players.getCurrentPlayer().get().getName());
+        }
+        else{
+            bestScore.setText(""+players.getBestPlayer().getBestScore());
+            name.setText("Sign Up");
+        }
+
+        bestScore.setContentDisplay(ContentDisplay.TOP);
+        name.setContentDisplay(ContentDisplay.RIGHT);
+
+
+        top_score.setText(""+players.getBestPlayer().getBestScore());
+
     }
 
     //Method to animate BBTAN_bot
