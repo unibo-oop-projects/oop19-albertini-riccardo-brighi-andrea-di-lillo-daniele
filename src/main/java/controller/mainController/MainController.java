@@ -92,4 +92,6 @@ public interface MainController {
 
     void allBallsBackToHome();
 
+    void setBallsObservers();
+
 }

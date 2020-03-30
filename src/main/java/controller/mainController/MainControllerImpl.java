@@ -1,5 +1,6 @@
 package controller.mainController;
 
+import controller.ballscontroller.BallsController;
 import model.Block.BlockView;
 import model.ball.Ball;
 import model.Block.Block;
@@ -16,45 +17,23 @@ import java.util.Optional;
 
 public class MainControllerImpl implements MainController{
 
+    enum GameState{
+        PAUSED,
+        WAIT_END_LAUNCH,
+        LAUNCH
+    }
+
     private Optional<Player> player;
     private int currentScore;
-    private Map<Pair<Integer, Integer>, Block> blocks;
+    private Map<Pair<Integer, Integer>, BlockView> blocks;
+    private BallsController ballsController;
 
 
     public MainControllerImpl(){
-        CollisionImpl collController = new CollisionImpl(blocks, 0,0,0,0);
-
-        Observer checkCollision = new Observer<Ball>() {
-            @Override
-            public void update(Source source, Ball arg) {
-                CollisionDetectedImpl cd = collController.checkCollision(arg).get();
-
-                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
-                    //TODO politiche di gestione bonus
-                }
-                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    //cambiare con BloxkView
-                    //notifyHittedBlocks(cd.getBlocks().get());
-                }
-                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                }
-                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
-                    arg.collision(null, null);
-                    //TODO avviso bottom border colpito
-                }
-            }
-        };
-
-        Observer endLaunchControl = new Observer<Ball>() {
-            @Override
-            public void update(Source source, Ball argument) {
-                //TODO gestire l'endLaunch
-            }
-        };
 
     }
+
+
 
     @Override
     public boolean isLaunchPossible() {
@@ -130,5 +109,42 @@ public class MainControllerImpl implements MainController{
     @Override
     public void allBallsBackToHome() {
 
+    }
+
+
+    @Override
+    public void setBallsObservers() {
+        //TODO modificare e aggiornare
+        CollisionImpl collController = new CollisionImpl();
+
+        Observer checkCollision = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball arg) {
+                CollisionDetectedImpl cd = collController.checkCollision(arg).get();
+
+                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
+                    //TODO politiche di gestione bonus
+                }
+                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                    //cambiare con BloxkView
+                    //notifyHittedBlocks(cd.getBlocks().get());
+                }
+                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                }
+                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
+                    arg.collision(null, null);
+                    //TODO avviso bottom border colpito
+                }
+            }
+        };
+
+        Observer endLaunchControl = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball argument) {
+                allBallsBackToHome();
+            }
+        };
     }
 }
