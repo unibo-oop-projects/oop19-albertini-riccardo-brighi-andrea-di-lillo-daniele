@@ -123,7 +123,7 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public List<Block> getBlocks() {
+    public List<BlockView> getBlocks() {
         return null;
     }
 
