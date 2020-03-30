@@ -116,4 +116,9 @@ public class MainControllerImpl implements MainController{
     public List<Block> getBlocks() {
         return null;
     }
+
+    @Override
+    public void allBallsBackToHome() {
+
+    }
 }

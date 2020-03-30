@@ -90,4 +90,6 @@ public interface MainController {
      */
     List<Block> getBlocks();
 
+    void allBallsBackToHome();
+
 }
