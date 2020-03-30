@@ -8,6 +8,8 @@ import element2d.Point2DImpl;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Pair;
+import model.block.BlockImpl;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -104,7 +106,7 @@ public class CollisionImpl implements Collision {
         if(checkBallInField(ball)){
             //check collision with blocks
             //TODO remove comment but fix tests
-            /*currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
+            currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
             var tmp = checkShapeIntersection();
             if(tmp.isPresent()){
                 System.out.println("Collision");
@@ -116,7 +118,6 @@ public class CollisionImpl implements Collision {
                 System.out.println("No Collisions");
                 return Optional.empty();
             }
-            */
         }
         else{
             BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top), new Point2DImpl(right, bottom));
@@ -125,10 +126,12 @@ public class CollisionImpl implements Collision {
             //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
-        return Optional.empty();
     }
 
     private Optional<Rectangle> checkShapeIntersection() {
+        if(nodes == null || nodes.isEmpty()){
+            return Optional.empty();
+        }
         for (Rectangle static_bloc : nodes) {
             if (static_bloc != null) {
                 Shape intersect = Shape.intersect(currBall, static_bloc);
