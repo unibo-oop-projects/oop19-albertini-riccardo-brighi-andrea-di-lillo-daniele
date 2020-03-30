@@ -1,5 +1,6 @@
 package controller.mainController;
 
+import model.Block.BlockView;
 import model.ball.Ball;
 import model.Block.Block;
 import model.collision.CollisionDetectedImpl;
@@ -33,7 +34,8 @@ public class MainControllerImpl implements MainController{
                 }
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    notifyHittedBlocks(cd.getBlocks().get());
+                    //cambiare con BloxkView
+                    //notifyHittedBlocks(cd.getBlocks().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -45,6 +47,13 @@ public class MainControllerImpl implements MainController{
             }
         };
 
+        Observer endLaunchControl = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball argument) {
+                //TODO gestire l'endLaunch
+            }
+        };
+
     }
 
     @Override
@@ -53,7 +62,7 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void notifyHittedBlocks(List<Block> blocks) {
+    public void notifyHittedBlocks(List<BlockView> blocks) {
 
     }
 
@@ -88,17 +97,18 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void updateGridBlocks(List<Block> newRow) {
+    public void updateGridBlocks(List<BlockView> newRow) {
 
     }
 
+
     @Override
-    public List<Block> getColumnOfBlocks(int colIndex) {
+    public List<BlockView> getColumnOfBlocks(int colIndex) {
         return null;
     }
 
     @Override
-    public List<Block> getRowOfBlocks(int rowIndex) {
+    public List<BlockView> getRowOfBlocks(int rowIndex) {
         return null;
     }
 

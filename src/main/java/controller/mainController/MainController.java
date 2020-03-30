@@ -16,7 +16,7 @@ public interface MainController {
      *
      * @param blocks hitted blocks to be notified
      */
-    void notifyHittedBlocks(List<Block> blocks);
+    void notifyHittedBlocks(List<BlockView> blocks);
 
     /**
      *
@@ -56,21 +56,21 @@ public interface MainController {
      *
      * @param newRow new row to be added to the block grid
      */
-    void updateGridBlocks(List<Block> newRow);
+    void updateGridBlocks(List<BlockView> newRow);
 
     /**
      *
      * @param colIndex column index
      * @return the column with index specified
      */
-    List<Block> getColumnOfBlocks(int colIndex);
+    List<BlockView> getColumnOfBlocks(int colIndex);
 
     /**
      *
      * @param rowIndex row index
      * @return the row with index specified
      */
-    List<Block> getRowOfBlocks(int rowIndex);
+    List<BlockView> getRowOfBlocks(int rowIndex);
 
     /**
      *
@@ -88,7 +88,7 @@ public interface MainController {
      *
      * @return the blocks list
      */
-    List<Block> getBlocks();
+    List<BlockView> getBlocks();
 
     void allBallsBackToHome();
 
