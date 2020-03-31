@@ -63,7 +63,7 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickStats() throws IOException{
+    public void clickStats() throws IOException {
         System.out.println("Stats!!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
         container.getChildren().setAll(pane);
@@ -75,7 +75,7 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickPlayer() throws  IOException{
+    public void clickPlayer() throws  IOException {
         System.out.println("Player!!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
         container.getChildren().setAll(pane);
@@ -100,13 +100,13 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickShop() throws IOException{
+    public void clickShop() throws IOException {
         System.out.println("SHOP!!!");
         //re-direct to the future shop page
     }
 
     @Override
-    public void initialize(URL location, ResourceBundle resources) {
+    public void initialize(final URL location, final ResourceBundle resources) {
         System.out.println("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
@@ -114,39 +114,39 @@ public final class UIController implements Initializable  {
         printPlayerNameScore();
     }
 
-    private void printPlayerNameScore(){
-        lblCurrentPlayer.setPadding(new Insets(0,0,0,10));
-        lblBestScore.setPadding(new Insets(0,10,0,0));
+    private void printPlayerNameScore() {
+        lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
+        lblBestScore.setPadding(new Insets(0, 10, 0, 0));
         PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
-        if(manageLeader.getCurrentPlayer().isPresent()) {
+        if (manageLeader.getCurrentPlayer().isPresent()) {
             lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
             lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
-        }
-        else{
+        } else {
             lblCurrentPlayer.setText("Sign Up");
-            if(manageLeader.getBestPlayer() != null) {
+            if (manageLeader.getBestPlayer() != null) {
                 lblBestScore.setText("Game Best Score: " + manageLeader.getBestPlayer().getBestScore());
-            }
-            else{
+            } else {
                 lblBestScore.setText("Game Best Score: 0");
             }
         }
     }
 
     //Method to animate bbTANBot
-    private void startAnimationBBTAN(){
-        Line direct = new Line(-bbTANBot.getFitWidth()*3/8, bbTANBot.getFitHeight()/2, bbTANBot.getFitWidth()*5/8, bbTANBot.getFitHeight()/2);
+    private void startAnimationBBTAN() {
+        Line direct = new Line(-bbTANBot.getFitWidth() * 3 / 8, bbTANBot.getFitHeight() / 2,
+                bbTANBot.getFitWidth() * 5 / 8, bbTANBot.getFitHeight() / 2);
         startAnimation(direct, bbTANBot, 4000);
     }
 
     //Method to animate ball
-    private void startAnimationBall(){
-        Line direct = new Line(play.getFitWidth()*3/5, -1.0, play.getFitWidth()*3/5, (-marginOverBall.getBottom())+3);
+    private void startAnimationBall() {
+        Line direct = new Line(play.getFitWidth() * 3 / 5, -1.0, play.getFitWidth() * 3 / 5,
+                (-marginOverBall.getBottom()) + 3);
         startAnimation(direct, ball, 350);
     }
 
     //Method to animate an ImageView in Line with time with Javafx Animation
-    private void startAnimation(Line direct, ImageView image, int time){
+    private void startAnimation(final Line direct, final ImageView image, final int time) {
         PathTransition transition = new PathTransition();
         transition.setNode(image);
         transition.setDuration(Duration.millis(time));
