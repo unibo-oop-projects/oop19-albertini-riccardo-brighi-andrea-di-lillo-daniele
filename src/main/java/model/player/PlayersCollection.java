@@ -37,4 +37,6 @@ public interface PlayersCollection {
     List<Player> getPlayersInOrder();
 
     void logout();
+
+    String getCurrentPlayerName();
 }
