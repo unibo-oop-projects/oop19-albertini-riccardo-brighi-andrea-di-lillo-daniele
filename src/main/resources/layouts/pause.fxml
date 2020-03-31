@@ -4,26 +4,26 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="layouts.Pause">
+<Pane fx:id="mainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PauseController">
    <children>
-       <BorderPane fx:id="contenitore" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: transparent;">
+       <BorderPane fx:id="contenitore" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: rgba(0, 0, 0, 0.6);">
          <top>
-             <VBox>
-                <ImageView fx:id="pauseIcon" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+             <HBox>
+                <ImageView fx:id="pauseIcon" onMouseClicked="#closePause" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@./../images/pause.png" />
                     </image>
                 </ImageView>
-               <ImageView fx:id="homeIcon" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="homeIcon" onMouseClicked="#backHome" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                    <image>
                        <Image url="@./../images/home.png" />
                    </image>
                </ImageView>
 
-             </VBox>
+             </HBox>
          </top>
          <center>
-            <Label text="PAUSA" BorderPane.alignment="CENTER" />
+            <Label text="PAUSA" stylesheets="@../css/style.css" alignment="CENTER" />
          </center>
        </BorderPane>
    </children>

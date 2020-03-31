@@ -13,8 +13,8 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final int sceneWidth = 350;//(int)(Screen.getPrimary().getBounds().getWidth()*0.182291);
-        final int sceneHeight = 600;//(int)(Screen.getPrimary().getBounds().getHeight()*5/9);
+        final int sceneWidth = 350; //(int)(Screen.getPrimary().getBounds().getWidth()*0.182291);
+        final int sceneHeight = 600; //(int)(Screen.getPrimary().getBounds().getHeight()*5/9);
 
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         final Scene scene = new Scene(root, sceneWidth, sceneHeight);

@@ -2,7 +2,7 @@ package controller.ballscontroller;
 
 public abstract class PauseThread extends Thread implements Pause {
 
-    private volatile boolean pause;
+    private volatile boolean pause = false;
     private volatile boolean isOver = true;
 
     @Override
@@ -13,7 +13,6 @@ public abstract class PauseThread extends Thread implements Pause {
         } else {
             this.notifyAll();
         }
-
     }
 
 

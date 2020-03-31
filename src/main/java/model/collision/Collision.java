@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Interface to checking the collisions
+ * Interface to checking the collisions.
  */
 public interface Collision {
     /**
@@ -26,19 +26,19 @@ public interface Collision {
      *     </ul>
      * </ul>
      */
-    Optional<CollisionDetectedImpl> checkCollision(final Ball ball);
+    Optional<CollisionDetectedImpl> checkCollision(Ball ball);
 
     /**
-     * Method to Update all internal Blocks
+     * Method to Update all internal Blocks.
      *
      * @param blocks all the current blocks on the field
      */
-    void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks);
+    void updateBlocks(Map<Pair<Integer, Integer>, Block> blocks);
 
     /**
-     * Method to Update all internal Blocks
+     * Method to Update all internal Blocks.
      *
      * @param blocks all the current blocks on the field
      */
-    void updateBlocks(final List<Block> blocks);
+    void updateBlocks(List<Block> blocks);
 }
