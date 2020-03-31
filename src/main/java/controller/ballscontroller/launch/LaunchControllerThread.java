@@ -5,16 +5,20 @@ import element.Vector2D;
 
 import java.util.Optional;
 
-public abstract class LaunchControllerThread extends PauseThread implements LaunchControllerPause {
+public class LaunchControllerThread extends PauseThread implements LaunchControllerPause {
     private Optional<Vector2D> direction = Optional.empty();
 
+    @Override
+    public boolean isValidVector(final Vector2D vector2D) {
+        final double min = 20;
+        final double max = 180 - min;
+        return vector2D.getDegreesAngle() > min && vector2D.getDegreesAngle() < max;
+    }
 
     @Override
-    public void setVector(final Vector2D direction) throws IllegalArgumentException, ErroneousVectorException {
-        if (direction.isNullVector() || direction.getYComponent() <= 0) {
+    public void setVector(final Vector2D direction) {
+        if (direction.isNullVector() || direction.getYComponent() <= 0 || this.isValidVector(direction)) {
             throw new IllegalArgumentException();
-        } else if (!this.isValidVector(direction)) {
-            throw new ErroneousVectorException();
         }
         this.direction = Optional.of(direction);
     }
@@ -27,7 +31,7 @@ public abstract class LaunchControllerThread extends PauseThread implements Laun
     }
 
     @Override
-    public void launch() throws IllegalStateException {
+    public void launch() {
         this.start();
     }
 
@@ -45,11 +49,5 @@ public abstract class LaunchControllerThread extends PauseThread implements Laun
     protected void launchOver() {
         this.direction = Optional.empty();
         this.over();
-    }
-
-    private boolean isValidVector(final Vector2D vector2D) {
-        final double min = 20;
-        final double max = 180 - min;
-        return vector2D.getDegreesAngle() > min && vector2D.getDegreesAngle() < max;
     }
 }
