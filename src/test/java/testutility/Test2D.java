@@ -1,5 +1,6 @@
-import element.*;
+package testutility;
 
+import element.*;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -85,8 +86,8 @@ public class Test2D {
 
     @Test
     void testRound() {
-        assertEquals(13.000005, Elements.round(13.0000049, 6));
+        assertEquals(13.000_005, Elements.round(13.000_004_9, 6));
 
-        assertEquals(213.000004, Elements.round(213.0000044, 6));
+        assertEquals(213.000_004, Elements.round(213.000_004_4, 6));
     }
 }

@@ -1,3 +1,5 @@
+package testutility;
+
 import utility.*;
 
 import org.junit.jupiter.api.Test;
@@ -37,7 +39,7 @@ public class TestUtility {
     void testCountFrom0() {
         final Counter counter = new CounterImpl();
         assertEquals(0, counter.getValue());
-        for (int i : factory.standardRange(3)) {
+        for (final int i : factory.standardRange(3)) {
             counter.increment();
         }
         assertEquals(3, counter.getValue());
@@ -63,7 +65,7 @@ public class TestUtility {
         final Source<Integer> s2 = new SourceImpl<>();
         final Integer integer = 2;
 
-        Observer<Integer> observer = (source, argument) -> {
+        final Observer<Integer> observer = (source, argument) -> {
             assertEquals(s2, source);
             assertEquals(integer, argument);
         };

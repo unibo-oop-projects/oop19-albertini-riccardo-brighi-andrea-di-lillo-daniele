@@ -1,7 +1,8 @@
+package testball;
+
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
-import controller.ballscontroller.launch.ErroneousVectorException;
 import element.Elements;
 import element.Point2D;
 import element.Point2DImpl;
@@ -18,20 +19,20 @@ public class TestBallsController {
 
 
     @Test
-    void testBuilder() throws InterruptedException, ErroneousVectorException {
+    void testBuilder() throws InterruptedException {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
         final BallsController controller = new BallsControllerBuilderImpl()
-                .setBallsBuilder(ballBuilder)
+                .addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
-                .setStartPosition(start)
-                .setType(BallsControllerBuilder.Type.SINGLE_THREAD)
-                .setTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
-                .setPause(BallsControllerBuilder.Pause.PAUSE)
-                .setTimeInterval(20)
-                .setNumberOfStepBetweenBalls(2)
+                .addStartPosition(start)
+                .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
+                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .addPause(BallsControllerBuilder.Pause.PAUSE)
+                .addTimeInterval(20)
+                .addNumberOfStepBetweenBalls(2)
                 .build();
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
@@ -50,20 +51,20 @@ public class TestBallsController {
     }
 
     @Test
-    void testPause() throws InterruptedException, ErroneousVectorException {
+    void testPause() throws InterruptedException {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
         final BallsController controller = new BallsControllerBuilderImpl()
-                .setBallsBuilder(ballBuilder)
+                .addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
-                .setStartPosition(start)
-                .setType(BallsControllerBuilder.Type.SINGLE_THREAD)
-                .setTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
-                .setPause(BallsControllerBuilder.Pause.PAUSE)
-                .setTimeInterval(20)
-                .setNumberOfStepBetweenBalls(2)
+                .addStartPosition(start)
+                .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
+                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .addPause(BallsControllerBuilder.Pause.PAUSE)
+                .addTimeInterval(20)
+                .addNumberOfStepBetweenBalls(2)
                 .build();
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
@@ -88,20 +89,20 @@ public class TestBallsController {
     }
 
     @Test
-    void testBallsControllerTwice() throws InterruptedException, ErroneousVectorException {
+    void testBallsControllerTwice() throws InterruptedException {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
         });
         final BallsController controller = new BallsControllerBuilderImpl()
-                .setBallsBuilder(ballBuilder)
+                .addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
-                .setStartPosition(start)
-                .setType(BallsControllerBuilder.Type.SINGLE_THREAD)
-                .setTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
-                .setPause(BallsControllerBuilder.Pause.PAUSE)
-                .setTimeInterval(20)
-                .setNumberOfStepBetweenBalls(2)
+                .addStartPosition(start)
+                .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
+                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .addPause(BallsControllerBuilder.Pause.PAUSE)
+                .addTimeInterval(20)
+                .addNumberOfStepBetweenBalls(2)
                 .build();
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
