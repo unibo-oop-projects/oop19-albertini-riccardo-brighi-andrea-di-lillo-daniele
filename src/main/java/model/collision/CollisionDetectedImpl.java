@@ -23,7 +23,7 @@ public final class CollisionDetectedImpl implements CollisionDetected {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        CollisionDetectedImpl that = (CollisionDetectedImpl) o;
+        final CollisionDetectedImpl that = (CollisionDetectedImpl) o;
         return Objects.equals(collisionElements, that.collisionElements);
     }
 

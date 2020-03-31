@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 class BlocksCollision extends CollisionImpl {
-    private ArrayList<Rectangle> nodes;
+    private List<Rectangle> nodes;
     private Circle currBall;
 
     /**
@@ -65,9 +65,9 @@ class BlocksCollision extends CollisionImpl {
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
-        for (Rectangle staticBloc : nodes) {
+        for (final Rectangle staticBloc : nodes) {
             if (staticBloc != null) {
-                Shape intersect = Shape.intersect(currBall, staticBloc);
+                final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
                     System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
                     return Optional.of(staticBloc);
@@ -87,11 +87,12 @@ class BlocksCollision extends CollisionImpl {
      */
     protected Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball, final Point2D correctPosition) {
         this.setCurrBall(ball);
-        var blockWithCollision = checkShapeIntersection();
+        final var blockWithCollision = checkShapeIntersection();
         if (blockWithCollision.isPresent()) {
             System.out.println("Collision");
-            var tmpBlockList = new ArrayList<Block>();
-            tmpBlockList.add(new BlockImpl(((int) blockWithCollision.get().getX()), (int) blockWithCollision.get().getY()));
+            List<Block> tmpBlockList = new ArrayList<>();
+            tmpBlockList.add(new BlockImpl((int) blockWithCollision.get().getX(),
+                    (int) blockWithCollision.get().getY()));
             return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
         } else {
             System.out.println("No Collisions");

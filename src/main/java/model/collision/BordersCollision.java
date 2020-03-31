@@ -56,21 +56,21 @@ final class BordersCollision extends CollisionImpl {
 
     //calculate X axis and fix y
     private Point2D changeXAxis(final Ball ball, final double pos, final double newY) {
-        double newX = getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), true,
+        final double newX = getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), true,
                 ball.getPosition().getX(), ball.getDirection());
         return new Point2DImpl(newX, newY);
     }
 
     //calculate y axis and fix x
     private Point2D changeYAxis(final Ball ball, final double pos, final double newX) {
-        double newY = getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), false,
+        final double newY = getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), false,
                 ball.getPosition().getY(), ball.getDirection());
         return new Point2DImpl(newX, newY);
     }
 
     private double getCorrectPosition(final double from, final double to, final double radius, final boolean xAxis,
                                       final double currentPosition,  final Vector2D currentDirection) {
-        double x = fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
+        final double x = fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
         //double x1 = getBadMovementWithAngle(from, to, radius, radiansAngle);
         return currentDirection.getYComponent() >= 0 ? currentPosition + x : currentPosition - x;
     }
@@ -103,7 +103,7 @@ final class BordersCollision extends CollisionImpl {
     }
 
     private double getDistancePlusRadius(final double from, final double to, final double radius) {
-        return (Math.abs(from - to) - radius);
+        return Math.abs(from - to) - radius;
     }
 
     /**
