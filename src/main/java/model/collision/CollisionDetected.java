@@ -8,7 +8,7 @@ import java.util.Optional;
 
 /**
  * This is the interface that allows me to create a class
- * that allows me to return multiple parameter from one method
+ * that allows me to return multiple parameter from one method.
  */
 public interface CollisionDetected {
 
