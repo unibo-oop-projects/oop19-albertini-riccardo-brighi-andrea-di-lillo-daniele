@@ -13,7 +13,6 @@ import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
-
 import java.util.Map;
 import java.util.Optional;
 
@@ -21,10 +20,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestCollisionsWithCorners {
     private BallBuilder builder = new BallBuilderImpl();
-    private static Optional NO_COLLISION = Optional.empty();
+    private final static Optional NO_COLLISION = Optional.empty();
     Collision collisionCheck = new CollisionImpl((Map<Pair<Integer, Integer>, Block>) null, 500, 0, 0, 350);
 
-    private Optional<CollisionDetectedImpl> generalBorderCollision(final Point2D newPos, final Vector2D newVec){
+    private Optional<CollisionDetectedImpl> generalBorderCollision(final Point2D newPos, final Vector2D newVec) {
         return Optional.of(new CollisionDetectedImpl(newVec, newPos));
     }
 
@@ -94,7 +93,7 @@ public class TestCollisionsWithCorners {
                         collisionCheck.checkCollision(ball).get().getNewDirection().get());
     }
 
-    private Optional<CollisionDetectedImpl> bottomCollision(final Point2D newPos){
+    private Optional<CollisionDetectedImpl> bottomCollision(final Point2D newPos) {
         return Optional.of(new CollisionDetectedImpl(newPos));
     }
 
