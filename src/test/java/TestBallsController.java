@@ -18,7 +18,7 @@ public class TestBallsController {
 
 
     @Test
-    void TestFactory() throws InterruptedException, ErroneousVectorException {
+    void testBuilder() throws InterruptedException, ErroneousVectorException {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
@@ -50,7 +50,7 @@ public class TestBallsController {
     }
 
     @Test
-    void TestPause() throws InterruptedException, ErroneousVectorException {
+    void testPause() throws InterruptedException, ErroneousVectorException {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
@@ -88,7 +88,7 @@ public class TestBallsController {
     }
 
     @Test
-    void TestBallsControllerTwice() throws InterruptedException, ErroneousVectorException {
+    void testBallsControllerTwice() throws InterruptedException, ErroneousVectorException {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
             arg.setDestination(new Point2DImpl(0, 100));
