@@ -19,7 +19,7 @@ public class TestCollisionsWithBlocks {
     private BallBuilder builder = new BallBuilderImpl();
 
     @Test
-    void zero(){
+    void zero() {
         List<Block> blocks = new ArrayList<>();
         blocks.add(new BlockImpl(1, 3));
         Point2D position = new Point2DImpl(75, 540);
