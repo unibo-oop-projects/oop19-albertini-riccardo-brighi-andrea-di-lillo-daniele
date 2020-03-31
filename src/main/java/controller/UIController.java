@@ -53,7 +53,7 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickHelp() throws IOException {
         System.out.println("HELP!!!!");
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
         container.getChildren().setAll(pane);
     }
 
@@ -65,7 +65,7 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickStats() throws IOException {
         System.out.println("Stats!!!!");
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
+        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
         container.getChildren().setAll(pane);
     }
 
@@ -77,7 +77,7 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickPlayer() throws  IOException {
         System.out.println("Player!!!!");
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
         container.getChildren().setAll(pane);
     }
 
@@ -89,7 +89,7 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickPlay() throws IOException {
         System.out.println("PLAY!!!");
-        BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
+        final BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
         container.setTop(pane.getTop());
         container.setCenter(pane.getCenter());
     }
@@ -117,7 +117,7 @@ public final class UIController implements Initializable  {
     private void printPlayerNameScore() {
         lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
         lblBestScore.setPadding(new Insets(0, 10, 0, 0));
-        PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
+        final PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
         if (manageLeader.getCurrentPlayer().isPresent()) {
             lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
             lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
@@ -134,7 +134,7 @@ public final class UIController implements Initializable  {
     //Method to animate bbTANBot
     private void startAnimationBBTAN() {
         final int timeAnimationBot = 4000;
-        Line direct = new Line(-bbTANBot.getFitWidth() * 3 / 8, bbTANBot.getFitHeight() / 2,
+        final Line direct = new Line(-bbTANBot.getFitWidth() * 3 / 8, bbTANBot.getFitHeight() / 2,
                 bbTANBot.getFitWidth() * 5 / 8, bbTANBot.getFitHeight() / 2);
         startAnimation(direct, bbTANBot, timeAnimationBot);
     }
@@ -142,14 +142,14 @@ public final class UIController implements Initializable  {
     //Method to animate ball
     private void startAnimationBall() {
         final int timeAnimationBall = 350;
-        Line direct = new Line(play.getFitWidth() * 3 / 5, -1.0, play.getFitWidth() * 3 / 5,
-                (-marginOverBall.getBottom()) + 3);
+        final Line direct = new Line(play.getFitWidth() * 3 / 5, -1.0, play.getFitWidth() * 3 / 5,
+                -marginOverBall.getBottom() + 3);
         startAnimation(direct, ball, timeAnimationBall);
     }
 
     //Method to animate an ImageView in Line with time with Javafx Animation
     private void startAnimation(final Line direct, final ImageView image, final int time) {
-        PathTransition transition = new PathTransition();
+        final PathTransition transition = new PathTransition();
         transition.setNode(image);
         transition.setDuration(Duration.millis(time));
         transition.setPath(direct);
