@@ -1,7 +1,7 @@
 package controller.ballscontroller.ballsagent;
 
 import model.ball.Ball;
-import element2d.Point2D;
+import element.Point2D;
 
 import java.util.Optional;
 
@@ -9,17 +9,17 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
 
     private final BallsAgentPause ballsAgent;
 
-    public BallsAgentThreadNoPause(BallsAgentPause ballsAgent) {
+    public BallsAgentThreadNoPause(final BallsAgentPause ballsAgent) {
         this.ballsAgent = ballsAgent;
     }
 
     @Override
-    public void restart() throws UnsupportedOperationException {
+    public void restart() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public void pause() throws UnsupportedOperationException {
+    public void pause() {
         throw new UnsupportedOperationException();
     }
 
@@ -39,22 +39,22 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     }
 
     @Override
-    public void setEndPoint(Point2D endPoint) {
+    public void setEndPoint(final Point2D endPoint) {
         ballsAgent.setEndPoint(endPoint);
     }
 
     @Override
-    public Optional<Point2D> getStartPoint() throws IllegalStateException {
+    public Optional<Point2D> getStartPoint() {
         return ballsAgent.getStartPoint();
     }
 
     @Override
-    public Optional<Point2D> getEndPoint() throws IllegalStateException {
+    public Optional<Point2D> getEndPoint() {
         return ballsAgent.getEndPoint();
     }
 
     @Override
-    public void groupBall(Ball ball) {
+    public void groupBall(final Ball ball) {
         ballsAgent.groupBall(ball);
     }
 

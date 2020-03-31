@@ -5,7 +5,7 @@ import javafx.scene.effect.Glow;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 
-public class Handler {
+public class ImageEffects {
 
     public static EventHandler<MouseEvent> imgMouseOver = mouseEvent -> {
         ImageView img = (ImageView)mouseEvent.getSource();

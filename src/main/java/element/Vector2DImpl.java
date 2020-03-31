@@ -1,11 +1,11 @@
-package element2d;
+package element;
 
 public class Vector2DImpl implements Vector2D {
 
     private final double xComponent;
     private final double yComponent;
 
-    public Vector2DImpl(double xComponent, double yComponent) {
+    public Vector2DImpl(final double xComponent, final double yComponent) {
         final int precision = 8;
         this.xComponent = Elements.round(xComponent, precision);
         this.yComponent = Elements.round(yComponent, precision);
@@ -57,17 +57,17 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public Vector2D scalarMultiplication(double scalar) {
+    public Vector2D scalarMultiplication(final double scalar) {
         return new Vector2DImpl(this.getXComponent() * scalar, this.getYComponent() * scalar);
     }
 
     @Override
-    public boolean hasSameNormalizedVector(Vector2D vector2D) throws IllegalStateException {
+    public boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
         return this.hasSameNormalizedVector(vector2D, 4);
     }
 
     @Override
-    public boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException {
+    public boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException {
         double delta = Math.pow(10, precision);
         if (this.isNullVector() || vector2D.isNullVector()) {
             throw new IllegalStateException();
@@ -84,11 +84,11 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (!(o instanceof Vector2DImpl)) return false;
 
-        Vector2DImpl vector2D = (Vector2DImpl) o;
+        final Vector2DImpl vector2D = (Vector2DImpl) o;
 
         if (Double.compare(vector2D.getXComponent(), this.getXComponent()) != 0) return false;
         return Double.compare(vector2D.getYComponent(), this.getYComponent()) == 0;

@@ -1,14 +1,10 @@
 package model.collision;
 
-import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.Block;
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
+import element.Point2D;
+import element.Point2DImpl;
 import javafx.util.Pair;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -19,27 +15,24 @@ import java.util.Optional;
 public class CollisionImpl implements Collision {
     protected Map<Pair<Integer, Integer>, Block> blocks;
     protected double top, left, bottom, right;
+    private BlocksCollision blocksCollision;
 
-    //TODO RISISTEMA PER MODDDER!!!!
-    protected ArrayList<Rectangle> nodes;
-    protected Circle currBall;
+    //TODO Fix variable
     protected List<Block> blocksList;
 
-
     /**
-     *Default Constructor empty
+     *Default empty Constructor
      */
     public CollisionImpl() {
-        this(null, new Point2DImpl(0,0) , new Point2DImpl(0,0) );
+        this((List<Block>) null, 0d,0d,0d,0d);
     }
 
     /**
+     *  Constructor of CollisionImpl with 2 point
      *
      * @param blocks all the current blocks
      * @param topLeftField the current top left position of the field
      * @param bottomRightField the current bottom right position of the field
-     *
-     * Constructor of CollisionImpl
      */
     public CollisionImpl(final Map<Pair<Integer, Integer>, Block> blocks,
                          final Point2D topLeftField, final Point2D bottomRightField){
@@ -47,6 +40,7 @@ public class CollisionImpl implements Collision {
     }
 
     /**
+     * Constructor of CollisionImpl with the 4 different location (top, left, bottom, right)
      *
      * @param blocks all the current blocks
      * @param top the current position of top of the filed
@@ -61,8 +55,18 @@ public class CollisionImpl implements Collision {
         this.left = left;
         this.bottom = bottom;
         this.right = right;
+        //TODO blocksCollision = new BlocksCollision(blocksList, top, left, bottom, right);
     }
 
+    /**
+     * Constructor of CollisionImpl with List<Block> and the 4 different location (top, left, bottom, right)
+     *
+     * @param blocksList all the current blocks
+     * @param top the current position of top of the filed
+     * @param left the current position of left of the filed
+     * @param bottom the current position of bottom of the filed
+     * @param right the current position of right of the filed
+     */
     public CollisionImpl(final List<Block> blocksList,
                          final double top, final double left, final double bottom, final double right){
         this.blocksList = blocksList;
@@ -70,16 +74,18 @@ public class CollisionImpl implements Collision {
         this.left = left;
         this.bottom = bottom;
         this.right = right;
-        nodes = new ArrayList<>();
-
-        blocksList.forEach(a->nodes.add(new Rectangle(a.getPosx()*a.getBlockSize(),
-                                                        this.top - a.getPosy()*a.getBlockSize(),
-                                                        a.getBlockSize(), a.getBlockSize())));
     }
 
     @Override
     public void updateBlocks(final Map<Pair<Integer, Integer>, Block> blocks){
         this.blocks = blocks;
+        //TODO this.blocksCollision.convertBlockToJavaFXRectangle(blocks);
+    }
+
+    @Override
+    public void updateBlocks(List<Block> blocks) {
+        this.blocksList = blocks;
+        this.blocksCollision.convertBlockToJavaFXRectangle(blocks);
     }
 
     @Override
@@ -94,20 +100,8 @@ public class CollisionImpl implements Collision {
         //at the moment i check only if the ball is out of field
         if(checkBallInField(ball)){
             //check collision with blocks
-            //TODO remove comment but fix tests
-            /*currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
-            var tmp = checkShapeIntersection();
-            if(tmp.isPresent()){
-                System.out.println("Collision");
-                var tmpBlockList = new ArrayList<Block>();
-                tmpBlockList.add(new BlockImpl(((int) tmp.get().getX()), (int) tmp.get().getY()));
-                return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
-            }
-            else{
-                System.out.println("No Collisions");
-                return Optional.empty();
-            }
-            */
+            this.blocksCollision = new BlocksCollision(blocksList, top, left, bottom, right);
+            return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
         }
         else{
             BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top), new Point2DImpl(right, bottom));
@@ -116,32 +110,29 @@ public class CollisionImpl implements Collision {
             //calculate the new direction
             return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
-        return Optional.empty();
-    }
-
-    private Optional<Rectangle> checkShapeIntersection() {
-        for (Rectangle static_bloc : nodes) {
-            if (static_bloc != null) {
-                Shape intersect = Shape.intersect(currBall, static_bloc);
-                if (intersect.getBoundsInLocal().getWidth() != -1) {
-                    System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
-                    return Optional.of(static_bloc);
-                }
-            }
-        }
-        System.out.println("No collisioni");
-        return Optional.empty();
     }
 
     private boolean checkBallInField(final Ball ball){
         return(!(checkBallOutYComponent(ball) || checkBallOutXComponent(ball)));
     }
 
+    /**
+     * Method to check if the ball is out of top or bottom
+     *
+     * @param ball current ball
+     * @return true or false
+     */
     protected boolean checkBallOutYComponent(final Ball ball){
         return(ball.getPosition().getY() - ball.getRadius() <= bottom ||
                 ball.getPosition().getY() + ball.getRadius() >= top);
     }
 
+    /**
+     * Method to check if the ball is out of left or right
+     *
+     * @param ball current ball
+     * @return true or false
+     */
     protected boolean checkBallOutXComponent(final Ball ball){
         return (ball.getPosition().getX() - ball.getRadius() <= left ||
                 ball.getPosition().getX() + ball.getRadius() >= right);

@@ -1,7 +1,7 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.PauseThread;
-import element2d.Point2D;
+import element.Point2D;
 
 import java.util.Optional;
 
@@ -15,21 +15,21 @@ public abstract class BallsAgentThread extends PauseThread implements BallsAgent
     }
 
     @Override
-    synchronized public void setEndPoint(Point2D endPoint) {
+    public synchronized void setEndPoint(final Point2D endPoint) {
         if (this.endPoint.isEmpty()) {
             this.endPoint = Optional.of(endPoint);
         }
     }
 
     @Override
-    public Optional<Point2D> getEndPoint() throws IllegalStateException {
+    public synchronized Optional<Point2D> getEndPoint() {
         return endPoint;
     }
 
     /**
      * reset the endPoint
      */
-    synchronized protected void resetEndPoint() {
+    protected synchronized void resetEndPoint() {
         this.endPoint = Optional.empty();
     }
 }

@@ -4,17 +4,15 @@ package controller;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
-import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.effect.Glow;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import utility.ImageEffects;
 
 import java.io.*;
 import java.net.URL;
@@ -59,24 +57,11 @@ public class LBController implements Initializable{
         System.out.println("Data="+this.paginaChiamante);
     }
 
-
-    EventHandler<MouseEvent> eventHandlerOver = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.2);
-        img.setEffect(glow);
-    };
-
-    EventHandler<MouseEvent> eventHandlerExit = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.0);
-        img.setEffect(glow);
-    };
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Data="+paginaChiamante);
-        restartButton.setOnMouseEntered(eventHandlerOver);
-        restartButton.setOnMouseExited(eventHandlerExit);
+        restartButton.setOnMouseEntered(ImageEffects.imgMouseOver);
+        restartButton.setOnMouseExited(ImageEffects.imgMouseExit);
 
         try {
             caricaDati("");
@@ -88,7 +73,7 @@ public class LBController implements Initializable{
     private void caricaDati(String path) throws Exception{
         VBox boxLeft = new VBox();
         VBox boxRight = new VBox();
-        PlayersCollection list = PlayersCollectionImpl.getLeaderboardInformation();
+        PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
         for(Player p : list.getPlayers()){
             Label label1 = new Label(p.getName());

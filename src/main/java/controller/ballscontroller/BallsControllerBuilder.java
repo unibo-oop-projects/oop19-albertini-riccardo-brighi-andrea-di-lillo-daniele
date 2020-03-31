@@ -1,6 +1,6 @@
 package controller.ballscontroller;
 
-import element2d.Point2D;
+import element.Point2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.Observer;
@@ -26,91 +26,81 @@ public interface BallsControllerBuilder {
     }
 
     /**
-     *
      * @return a BallsController
      * @throws IllegalStateException if the parameter are incompatible
      */
-    BallsController build() throws IllegalStateException;
+    BallsController build();
 
     /**
-     *
      * @param type the type of the BallsController
      * @return the BallsControllerBuilder
      */
 
-    BallsControllerBuilder setType(Type type);
+    BallsControllerBuilder addType(Type type);
 
     /**
-     *
      * @param pause the type of pause
      * @return the BallsControllerBuilder
      * @throws IllegalStateException if the @param pause is incompatible
      */
 
-    BallsControllerBuilder setPause(Pause pause) throws IllegalStateException;
+    BallsControllerBuilder addPause(Pause pause);
 
     /**
-     *
      * @param time the type of time
      * @return the BallsControllerBuilder
      * @throws IllegalStateException if the @param time is incompatible
      */
 
-    BallsControllerBuilder setTime(Time time) throws IllegalStateException;
+    BallsControllerBuilder addTime(Time time);
 
     /**
-     *
      * @param initialBalls the initial balls
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param initialBalls is minus of 1
      */
 
-    BallsControllerBuilder setInitialBalls(int initialBalls) throws IllegalArgumentException;
+    BallsControllerBuilder addInitialBalls(int initialBalls);
 
     /**
-     *
      * @param ballsBuilder the builder of the balls
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param ballsBuilder is null
      */
 
-    BallsControllerBuilder setBallsBuilder(BallBuilder ballsBuilder) throws IllegalArgumentException;
+    BallsControllerBuilder addBallsBuilder(BallBuilder ballsBuilder);
 
     /**
-     *
      * @param startPoint the point of start
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param startPoint is null
      */
 
-    BallsControllerBuilder setStartPosition(Point2D startPoint) throws IllegalArgumentException;
+    BallsControllerBuilder addStartPosition(Point2D startPoint);
 
     /**
-     *
      * @param timeInterval the time interval
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param timeInterval is minus of 1
      */
 
-    BallsControllerBuilder setTimeInterval(long timeInterval) throws IllegalArgumentException;
+    BallsControllerBuilder addTimeInterval(long timeInterval);
 
     /**
-     *
      * @param stepBetweenBalls the step between the balls
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param timeInterval is minus of 0
      */
 
-    BallsControllerBuilder setNumberOfStepBetweenBalls(int stepBetweenBalls) throws IllegalArgumentException;
+    BallsControllerBuilder addNumberOfStepBetweenBalls(int stepBetweenBalls);
 
     /**
-     *
      * @param endLaunch the observer of the end launch
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param endLaunch is null
      */
 
-    BallsControllerBuilder addEndLaunchObserver(Observer<Set<? extends Ball>> endLaunch) throws IllegalArgumentException;
+    BallsControllerBuilder addEndLaunchObserver(Observer<Set<? extends Ball>> endLaunch);
 
 
 }

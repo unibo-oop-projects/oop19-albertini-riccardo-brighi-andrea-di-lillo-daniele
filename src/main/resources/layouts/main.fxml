@@ -4,13 +4,19 @@
 <?import javafx.scene.image.*?>
 <?import javafx.geometry.Insets?>
 
-<Pane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="controller.UIController">
+<?import javafx.scene.control.Label?>
+<Pane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UIController">
 	<BorderPane fx:id="container" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;" >
 		<top>
 			<VBox>
-				<ImageView preserveRatio="true">
-					<Image url="@./../images/bottomScore.png"/>
-				</ImageView>
+				<Label fx:id="top_score" contentDisplay="TOP" text="Roast Beef">
+					<graphic>
+						<ImageView preserveRatio="true">
+							<Image url="@./../images/bottomScore.png"/>
+						</ImageView>
+					</graphic>
+				</Label>
+
 				<ImageView preserveRatio="true">
 					<Image url="@./../images/bodyBackgroundTop.png"/>
 				</ImageView>

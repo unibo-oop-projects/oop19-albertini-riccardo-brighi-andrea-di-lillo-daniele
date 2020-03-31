@@ -1,48 +1,43 @@
 package model.ball;
 
 import utility.Observer;
-import element2d.Point2D;
+import element.Point2D;
 
 public interface BallBuilder {
 
     /**
      * @return the ball build with the param add
-     * @throws IllegalStateException if there isn't any start position
      */
 
-    Ball build() throws IllegalStateException;
+    Ball build();
 
     /**
      * @param radius the radius of the ball
      * @return a BallBuilder
-     * @throws IllegalArgumentException if the radius is minus or equals to 0
      */
 
-    BallBuilder setRadius(double radius) throws IllegalArgumentException;
+    BallBuilder setRadius(double radius);
 
     /**
      * @param damage the damage of the ball
      * @return a BallBuilder
-     * @throws IllegalArgumentException if the damage is minus or equals to 0
      */
 
-    BallBuilder setDamage(int damage) throws IllegalArgumentException;
+    BallBuilder addDamage(int damage);
 
     /**
      * @param startSpeed the start speed of the ball
      * @return a BallBuilder
-     * @throws IllegalArgumentException if the spped is minus or equals to 0
      */
 
-    BallBuilder setStartSpeed(int startSpeed) throws IllegalArgumentException;
+    BallBuilder addStartSpeed(int startSpeed);
 
     /**
      * @param startPosition the start position of the ball
      * @return a BallBuilder
-     * @throws IllegalArgumentException if the start position is null
      */
 
-    BallBuilder setStartPosition(Point2D startPosition) throws IllegalArgumentException;
+    BallBuilder addStartPosition(Point2D startPosition);
 
     /**
      * @param observer the observer to add

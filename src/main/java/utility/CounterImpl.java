@@ -19,9 +19,9 @@ public class CounterImpl implements Counter {
      *              </p>
      */
 
-    public CounterImpl(int start) {
+    public CounterImpl(final int start) {
         this.start = start;
-        this.reset();
+        this.resetImpl();
     }
 
     @Override
@@ -36,6 +36,10 @@ public class CounterImpl implements Counter {
 
     @Override
     public void reset() {
+        this.resetImpl();
+    }
+
+    private void resetImpl() {
         this.value = this.start;
     }
 }

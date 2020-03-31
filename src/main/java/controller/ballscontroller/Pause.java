@@ -10,7 +10,7 @@ public interface Pause {
      *                                       </p>
      */
 
-    void restart() throws UnsupportedOperationException;
+    void restart();
 
     /**
      * @throws UnsupportedOperationException if the class doesn't support pause
@@ -19,7 +19,7 @@ public interface Pause {
      *                                       </p>
      */
 
-    void pause() throws UnsupportedOperationException;
+    void pause();
 
 
     /**

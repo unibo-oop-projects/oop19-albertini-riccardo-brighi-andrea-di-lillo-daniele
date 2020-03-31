@@ -1,7 +1,7 @@
 package controller.ballscontroller.launch;
 
 import controller.ballscontroller.ballsagent.BallsAgentPause;
-import element2d.Vector2D;
+import element.Vector2D;
 import model.ball.Ball;
 
 import java.util.Optional;
@@ -10,21 +10,28 @@ import java.util.Set;
 public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
     @Override
-    public LaunchController standardBallLaunch(Set<Ball> balls, double movementInterval) {
+    public LaunchController standardBallLaunch(final Set<Ball> balls, final double movementInterval) {
         return new LaunchController() {
 
-            Optional<Vector2D> direction = Optional.empty();
+            private Optional<Vector2D> direction = Optional.empty();
 
             @Override
-            public void setVector(Vector2D direction) throws IllegalArgumentException {
-                if (direction.isNullVector() || direction.getYComponent() <= 0) {
+            public boolean isValidVector(final Vector2D vector2D) {
+                final double min = 20;
+                final double max = 180 - min;
+                return vector2D.getDegreesAngle() > min && vector2D.getDegreesAngle() < max;
+            }
+
+            @Override
+            public void setVector(final Vector2D direction) {
+                if (direction.isNullVector() || direction.getYComponent() <= 0 || !this.isValidVector(direction)) {
                     throw new IllegalArgumentException();
                 }
                 this.direction = Optional.of(direction);
             }
 
             @Override
-            public void launch() throws IllegalStateException {
+            public void launch() {
                 if (direction.isEmpty()) {
                     throw new IllegalStateException();
                 }
@@ -39,32 +46,34 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     }
 
     @Override
-    public LaunchControllerPause standardThreadBallLaunch(Set<Ball> balls, BallsAgentPause ballsAgent, long timeInterval) {
-        LaunchControllerPause launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
+    public LaunchControllerPause standardThreadBallLaunch(final Set<Ball> balls, final BallsAgentPause ballsAgent, final long timeInterval) {
+        final LaunchControllerPause launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval);
         return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public LaunchControllerPause standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgentPause ballsAgent, long timeInterval) {
+    public LaunchControllerPause standardThreadPauseBallLaunch(final Set<Ball> balls, final BallsAgentPause ballsAgent, final long timeInterval) {
         return new LaunchControllerThread() {
 
-            private boolean fistGone = false;
+            private boolean fistGone;
 
             @Override
-            public void start() throws IllegalStateException {
+            public void start() {
                 this.fistGone = false;
                 super.start();
             }
 
             @Override
-            synchronized public void run() {
+            public void run() {
                 while (true) {
                     for (final Ball ball : balls) {
-                        if (this.isPause()) {
-                            try {
-                                this.wait();
-                            } catch (InterruptedException e) {
-                                e.printStackTrace();
+                        synchronized (this) {
+                            if (this.isPause()) {
+                                try {
+                                    this.wait();
+                                } catch (InterruptedException e) {
+                                    e.printStackTrace();
+                                }
                             }
                         }
                         if (ball.isStationary()) {

@@ -1,4 +1,4 @@
-package element2d;
+package element;
 
 public interface Vector2D {
 

@@ -1,3 +1,5 @@
+package testutility;
+
 import utility.*;
 
 import org.junit.jupiter.api.Test;
@@ -9,12 +11,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestUtility {
 
-    RangeFactory factory = new RangeFactoryImpl();
+    private final RangeFactory factory = new RangeFactoryImpl();
 
     @Test
     void testRangeIterator() {
 
-        Iterator<Integer> range = factory.standardRange(2).iterator();
+        final Iterator<Integer> range = factory.standardRange(2).iterator();
 
         assertTrue(range.hasNext());
         assertEquals(0, range.next());
@@ -35,9 +37,9 @@ public class TestUtility {
 
     @Test
     void testCountFrom0() {
-        Counter counter = new CounterImpl();
+        final Counter counter = new CounterImpl();
         assertEquals(0, counter.getValue());
-        for (int i : factory.standardRange(3)) {
+        for (final int i : factory.standardRange(3)) {
             counter.increment();
         }
         assertEquals(3, counter.getValue());
@@ -47,9 +49,9 @@ public class TestUtility {
 
     @Test
     void testCountFromN() {
-        Counter counter = new CounterImpl(3);
+        final Counter counter = new CounterImpl(3);
         assertEquals(3, counter.getValue());
-        for (int i : factory.standardRange(3)) {
+        for (final int i : factory.standardRange(3)) {
             counter.increment();
         }
         assertEquals(6, counter.getValue());
@@ -63,7 +65,7 @@ public class TestUtility {
         final Source<Integer> s2 = new SourceImpl<>();
         final Integer integer = 2;
 
-        Observer<Integer> observer = (source, argument) -> {
+        final Observer<Integer> observer = (source, argument) -> {
             assertEquals(s2, source);
             assertEquals(integer, argument);
         };

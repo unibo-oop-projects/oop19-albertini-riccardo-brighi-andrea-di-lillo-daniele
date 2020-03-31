@@ -1,32 +1,37 @@
 package controller.ballscontroller.launch;
 
-import element2d.Vector2D;
+import element.Vector2D;
 
 public class LaunchControllerThreadNoPause implements LaunchControllerPause {
 
     private final LaunchControllerPause thread;
 
-    public LaunchControllerThreadNoPause(LaunchControllerPause thread) {
+    public LaunchControllerThreadNoPause(final LaunchControllerPause thread) {
         this.thread = thread;
     }
 
     @Override
-    public void setVector(Vector2D direction) throws IllegalArgumentException {
+    public boolean isValidVector(final Vector2D v) {
+        return this.thread.isValidVector(v);
+    }
+
+    @Override
+    public void setVector(final Vector2D direction) {
         this.thread.setVector(direction);
     }
 
     @Override
-    public void launch() throws IllegalStateException {
+    public void launch() {
         this.thread.launch();
     }
 
     @Override
-    public void restart() throws UnsupportedOperationException {
+    public void restart() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public void pause() throws UnsupportedOperationException {
+    public void pause() {
         throw new UnsupportedOperationException();
     }
 

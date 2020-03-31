@@ -3,7 +3,7 @@ package controller;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
-import utility.Handler;
+import utility.ImageEffects;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -109,8 +109,8 @@ public class PlayerInsertionPage implements Initializable {
             lblCurrentPlayer.setText("");
 
         lblControl.setText("");
-
-        imgPlay.setOnMouseExited(Handler.imgMouseOver);
-        imgPlay.setOnMouseEntered(Handler.imgMouseExit);
+        System.out.println(this.paginaChiamante);
+        imgPlay.setOnMouseExited(ImageEffects.imgMouseOver);
+        imgPlay.setOnMouseEntered(ImageEffects.imgMouseExit);
     }
 }

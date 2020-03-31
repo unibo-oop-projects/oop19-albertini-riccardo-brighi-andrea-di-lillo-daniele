@@ -12,7 +12,7 @@ public interface Source<T> {
      *                              </p>
      */
 
-    void addObserver(Observer<? super T> observer) throws NullPointerException;
+    void addObserver(Observer<? super T> observer);
 
     /**
      * @param observers the observers to add
@@ -22,7 +22,7 @@ public interface Source<T> {
      *                              </p>
      */
 
-    void addAllObservers(Set<? extends Observer<? super T>> observers) throws NullPointerException;
+    void addAllObservers(Set<? extends Observer<? super T>> observers);
 
     /**
      * @param observer the observer to remove
@@ -32,7 +32,7 @@ public interface Source<T> {
      *                              </p>
      */
 
-    void removeObserver(Observer<? super T> observer) throws NullPointerException;
+    void removeObserver(Observer<? super T> observer);
 
     /**
      * @param observers the observers to remove
@@ -42,7 +42,7 @@ public interface Source<T> {
      *                              </p>
      */
 
-    void removeAllObservers(Set<? extends Observer<? super T>> observers) throws NullPointerException;
+    void removeAllObservers(Set<? extends Observer<? super T>> observers);
 
     /**
      * @return all the Observer of the source

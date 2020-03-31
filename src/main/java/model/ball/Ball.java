@@ -1,7 +1,7 @@
 package model.ball;
 
-import element2d.Point2D;
-import element2d.Vector2D;
+import element.Point2D;
+import element.Vector2D;
 
 public interface Ball {
 
@@ -49,7 +49,7 @@ public interface Ball {
      *                                  </p>
      */
 
-    void setDirection(Vector2D newDirection) throws IllegalArgumentException;
+    void setDirection(Vector2D newDirection);
 
     /**
      * @return true if the ball is stationary, false otherwise
@@ -78,16 +78,14 @@ public interface Ball {
     /**
      * @param centerPoint  the point of the ball's center when collides with other elements that influence is direction
      * @param newDirection the new direction of the ball
-     * @throws IllegalArgumentException if @param centerPoint doesn't match with the current values or is null
-     *                                  <p>
-     *                                  update the ball position based on @param centerPoint and @param newDirection
-     *                                  </p>
+     *                     <p>
+     *                     update the ball position based on @param centerPoint and @param newDirection
+     *                     </p>
      */
 
-    void collision(Point2D centerPoint, Vector2D newDirection) throws IllegalArgumentException;
+    void collision(Point2D centerPoint, Vector2D newDirection);
 
     /**
-     *
      * @param destination the destination to reach
      */
     void setDestination(Point2D destination);

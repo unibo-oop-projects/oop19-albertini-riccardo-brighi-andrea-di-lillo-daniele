@@ -2,10 +2,12 @@ package controller.ballscontroller;
 
 import controller.ballscontroller.ballsagent.BallsAgent;
 import controller.ballscontroller.launch.LaunchController;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
+import utility.Observer;
 import utility.RangeFactoryImpl;
 import utility.Source;
 
@@ -19,7 +21,7 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
     private final L launchController;
     private final B ballsAgent;
 
-    protected BallsControllerAbstract(BallBuilder builder, Source<Set<? extends Ball>> endLaunch, Set<Ball> balls, L launchController, B ballsAgent, int startBalls) {
+    protected BallsControllerAbstract(final BallBuilder builder, final Source<Set<? extends Ball>> endLaunch, final Set<Ball> balls, final L launchController, final B ballsAgent, final int startBalls) {
         this.balls = balls;
         this.ballsStop = endLaunch;
         this.launchController = launchController;
@@ -27,30 +29,46 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
         this.builder = builder.addStopObserver((source, arg) -> {
             ballsAgent.setEndPoint(arg.getPosition());
             ballsAgent.groupBall(arg);
-            if (ballsAgent.areBallsStationary()) {
+            if (ballsAgent.areBallsStationary() && this.areAllBallsInPlace(arg.getPosition())) {
                 ballsStop.notifyObservers(balls);
             }
         });
-        for (int i : new RangeFactoryImpl().standardRange(startBalls)) {
-            balls.add(this.builder.setStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
+        for (final int i : new RangeFactoryImpl().standardRange(startBalls)) {
+            balls.add(this.builder
+                    .addStartPosition(ballsAgent.getStartPoint()
+                            .orElseThrow(IllegalStateException::new))
+                    .build());
         }
     }
 
+    private boolean areAllBallsInPlace(final Point2D point2D) {
+        return balls.stream().allMatch(i -> i.getPosition().equals(point2D));
+    }
+
     @Override
-    public void launchBalls(double x, double y) throws IllegalStateException {
-        Vector2D startVector = new Point2DImpl(x, y).subtraction(this.ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new));
-        if (!this.areBallsStationary()) {
+    public boolean isValidLaunch(final double x, final double y) {
+        final Vector2D startVector = new Point2DImpl(x, y)
+                .subtraction(this.ballsAgent.getStartPoint()
+                        .orElseThrow(IllegalStateException::new));
+        return launchController.isValidVector(startVector);
+    }
+
+    @Override
+    public void launchBalls(final double x, final double y) {
+        if (!this.areBallsStationary() || this.isValidLaunch(x, y)) {
             throw new IllegalStateException();
         }
+        final Vector2D startVector = new Point2DImpl(x, y)
+                .subtraction(this.ballsAgent.getStartPoint()
+                        .orElseThrow(IllegalStateException::new));
         this.launchController.setVector(startVector);
         this.launchController.launch();
-
     }
 
     private void addBallImpl() {
         synchronized (balls) {
             balls.add(builder
-                    .setStartPosition(this.ballsAgent.getStartPoint()
+                    .addStartPosition(this.ballsAgent.getStartPoint()
                             .orElseThrow(IllegalStateException::new))
                     .build());
         }
@@ -61,17 +79,27 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
         if (this.areBallsStationary()) {
             this.addBallImpl();
         } else {
-            ballsStop.addObserver((source, arg) -> this.addBallImpl());
+            ballsStop.addObserver(new Observer<>() {
+                @Override
+                public void update(final Source<? extends Set<? extends Ball>> source, final Set<? extends Ball> argument) {
+                    addBallImpl();
+                    source.removeObserver(this);
+                }
+            });
         }
     }
 
     @Override
     public Set<Ball> getBalls() {
-        return Set.copyOf(balls);
+        synchronized (balls) {
+            return Set.copyOf(balls);
+        }
     }
 
     @Override
     public boolean areBallsStationary() {
-        return this.ballsAgent.areBallsStationary();
+        synchronized (balls) {
+            return this.ballsAgent.areBallsStationary();
+        }
     }
 }

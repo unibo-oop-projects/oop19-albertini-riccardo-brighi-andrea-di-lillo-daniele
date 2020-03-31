@@ -1,24 +1,40 @@
 package model.collision;
 
 import model.ball.Ball;
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
-import element2d.Vector2DImpl;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
+import element.Vector2DImpl;
 import java.util.Optional;
 
 import static java.lang.Math.tan;
 
+/**
+ * class that helps me deal with edge collisions
+ */
 final class BordersCollision extends CollisionImpl{
 
-    protected BordersCollision(Point2DImpl topLeft, Point2DImpl topRight) {
-        super(null, topLeft, topRight);
+    /**
+     * Constructor of BorderCollision
+     *
+     * @param topLeft the point that represent top left angle
+     * @param bottomRight the point that represent bottom right angle
+     */
+    protected BordersCollision(Point2DImpl topLeft, Point2DImpl bottomRight) {
+        super(null, topLeft, bottomRight);
     }
 
     private Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition){
         return Optional.of(new CollisionDetectedImpl(newPosition));
     }
 
+    /**
+     * Method to return the collision
+     *
+     * @param ball current ball
+     * @param relocatedPosition new position of ball (where was the collision)
+     * @return the collision if is present or empty
+     */
     protected Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition){
         Vector2D newDirection = ball.getDirection();
 
@@ -94,6 +110,12 @@ final class BordersCollision extends CollisionImpl{
         return (Math.abs(from - to) - radius);
     }
 
+    /**
+     * Relocate the ball if is out of bounds
+     *
+     * @param ball current ball
+     * @return the new position (where was the collision) or the his position
+     */
     protected Point2D relocateBall(final Ball ball){
         Point2D pos = ball.getPosition();
         //bottom top

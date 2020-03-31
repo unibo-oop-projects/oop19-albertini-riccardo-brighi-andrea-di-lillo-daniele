@@ -23,6 +23,5 @@ public class HelpController {
         System.out.println("Home!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(pane);
-        //reindirizza alla pagina Home
     }
 }

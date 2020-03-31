@@ -1,9 +1,9 @@
-package element2d;
+package element;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public class Elements {
+public final class Elements {
 
     /**
      * the arithmetic null vector
@@ -15,18 +15,21 @@ public class Elements {
      */
     public static final Point2D ORIGIN = new Point2DImpl(0, 0);
 
+    private Elements() {
+    }
+
     /**
-     * @param value     the value to round
+     * @param value  the value to round
      * @param places the number of digit after the ,
-     * @throws IllegalArgumentException if the place is minus of 0
      * @return the value rounded
+     * @throws IllegalArgumentException if the place is minus of 0
      */
-    public static double round(double value, int places) throws IllegalArgumentException {
+    public static double round(final double value, final int places) throws IllegalArgumentException {
         if (places < 0) {
             throw new IllegalArgumentException();
         }
-        BigDecimal bd = BigDecimal.valueOf(value);
-        bd = bd.setScale(places, RoundingMode.HALF_UP);
-        return bd.doubleValue();
+        BigDecimal bigDecimal = BigDecimal.valueOf(value);
+        bigDecimal = bigDecimal.setScale(places, RoundingMode.HALF_UP);
+        return bigDecimal.doubleValue();
     }
 }
