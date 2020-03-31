@@ -1,6 +1,7 @@
 package controller.ballscontroller;
 
 import controller.ballscontroller.ballsagent.BallsAgentFactory;
+import controller.ballscontroller.ballsagent.BallsAgentFactoryMultiThread;
 import controller.ballscontroller.ballsagent.BallsAgentFactorySingleThread;
 import controller.ballscontroller.ballsagent.BallsAgentPause;
 import controller.ballscontroller.launch.LaunchControllerFactory;
@@ -122,7 +123,8 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                 ballsAgentFactory = new BallsAgentFactorySingleThread();
                 break;
             case MULTI_THREAD:
-                throw new UnsupportedOperationException();
+                ballsAgentFactory = new BallsAgentFactoryMultiThread();
+                break;
             default:
                 throw new IllegalStateException("Unexpected value: " + this.type);
         }
