@@ -12,6 +12,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 
 import java.io.IOException;
@@ -29,7 +30,10 @@ public final class UIController implements Initializable  {
     private BorderPane container;
 
     @FXML
-    private Label top_score;
+    private Label lblCurrentPlayer;
+
+    @FXML
+    private Label lblBestScore;
 
     @FXML
     private ImageView BBTAN_bot;
@@ -109,26 +113,26 @@ public final class UIController implements Initializable  {
         startAnimationBBTAN();
         startAnimationBall();
 
-        /*
-        Label bestScore = new Label("My Label");
-        Label name = new Label("My Label");
+        printPlayerNameScore();
+    }
 
-        var players = PlayersCollectionImpl.getLeaderboard();
-        if(players.getCurrentPlayer().isPresent()){
-            bestScore.setText(""+players.getCurrentPlayer().get().getBestScore());
-            name.setText(players.getCurrentPlayer().get().getName());
+    private void printPlayerNameScore(){
+        lblCurrentPlayer.setPadding(new Insets(0,0,0,10));
+        lblBestScore.setPadding(new Insets(0,10,0,0));
+        PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
+        if(manageLeader.getCurrentPlayer().isPresent()) {
+            lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
+            lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
         }
         else{
-            bestScore.setText(""+players.getBestPlayer().getBestScore());
-            name.setText("Sign Up");
+            lblCurrentPlayer.setText("Sign Up");
+            if(manageLeader.getBestPlayer() != null) {
+                lblBestScore.setText("Game Best Score: " + manageLeader.getBestPlayer().getBestScore());
+            }
+            else{
+                lblBestScore.setText("Game Best Score: 0");
+            }
         }
-
-        bestScore.setContentDisplay(ContentDisplay.TOP);
-        name.setContentDisplay(ContentDisplay.RIGHT);
-
-
-        top_score.setText(""+players.getBestPlayer().getBestScore());*/
-
     }
 
     //Method to animate BBTAN_bot
