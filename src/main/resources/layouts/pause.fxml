@@ -6,9 +6,9 @@
 
 <Pane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="layouts.Pause">
    <children>
-       <BorderPane fx:id="contenitore" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: transparent;">
+       <BorderPane fx:id="contenitore" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: rgba(0, 0, 0, 0.6);">
          <top>
-             <VBox>
+             <HBox>
                 <ImageView fx:id="pauseIcon" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@./../images/pause.png" />
@@ -20,10 +20,10 @@
                    </image>
                </ImageView>
 
-             </VBox>
+             </HBox>
          </top>
          <center>
-            <Label text="PAUSA" BorderPane.alignment="CENTER" />
+            <Label text="PAUSA" stylesheets="@../css/style.css" alignment="CENTER" />
          </center>
        </BorderPane>
    </children>
