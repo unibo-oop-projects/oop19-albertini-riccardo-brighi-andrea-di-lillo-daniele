@@ -123,11 +123,11 @@ public final class UIController implements Initializable  {
             lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
         } else {
             lblCurrentPlayer.setText("Sign Up");
-            if (manageLeader.getBestPlayer() != null) {
+            /*if (manageLeader.getBestPlayer() != null) {
                 lblBestScore.setText("Game Best Score: " + manageLeader.getBestPlayer().getBestScore());
             } else {
                 lblBestScore.setText("Game Best Score: 0");
-            }
+            }*/
         }
     }
 
