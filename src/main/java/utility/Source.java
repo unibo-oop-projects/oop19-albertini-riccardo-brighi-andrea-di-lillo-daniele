@@ -6,28 +6,50 @@ public interface Source<T> {
 
     /**
      * @param observer the observer to add
-     *                 <p>
-     *                 add the observer
-     *                 </p>
+     * @throws NullPointerException if @param observer is null
+     *                              <p>
+     *                              add the observer
+     *                              </p>
      */
 
     void addObserver(Observer<? super T> observer);
 
     /**
      * @param observers the observers to add
-     *                  <p>
-     *                  add all the observers
-     *                  </p>
+     * @throws NullPointerException if @param observers is null
+     *                              <p>
+     *                              add all the observers
+     *                              </p>
      */
 
     void addAllObservers(Set<? extends Observer<? super T>> observers);
 
+    /**
+     * @param observer the observer to remove
+     * @throws NullPointerException if @param observer is null
+     *                              <p>
+     *                              remove the observer
+     *                              </p>
+     */
+
+    void removeObserver(Observer<? super T> observer);
+
+    /**
+     * @param observers the observers to remove
+     * @throws NullPointerException if @param observer is null
+     *                              <p>
+     *                              remove all the observers
+     *                              </p>
+     */
+
+    void removeAllObservers(Set<? extends Observer<? super T>> observers);
 
     /**
      * @return all the Observer of the source
      */
 
     Set<Observer<? super T>> getObserversSet();
+
 
     /**
      * @param arg the change to notify
