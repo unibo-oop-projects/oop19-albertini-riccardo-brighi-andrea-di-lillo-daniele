@@ -115,9 +115,9 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     @Override
     public BallsController build() {
         final Set<Ball> balls = new HashSet<>();
-        BallsAgentPause ballsAgent = null;
-        LaunchControllerPause launchController = null;
-        BallsAgentFactory ballsAgentFactory = null;
+        BallsAgentPause ballsAgent;
+        LaunchControllerPause launchController;
+        BallsAgentFactory ballsAgentFactory;
         switch (type) {
             case SINGLE_THREAD:
                 ballsAgentFactory = new BallsAgentFactorySingleThread();
