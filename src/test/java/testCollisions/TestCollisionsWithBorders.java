@@ -5,10 +5,10 @@ import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import model.block.Block;
 import model.collision.*;
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
-import element2d.Vector2DImpl;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
+import element.Vector2DImpl;
 import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +25,7 @@ public class TestCollisionsWithBorders {
     @Test
     void testWithNoSpeedBall() {
         Point2D position = new Point2DImpl(1, 1);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, 0));
 
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -40,7 +40,7 @@ public class TestCollisionsWithBorders {
     void testBottomVerticalCollision() {
         int x = 5;
         Point2D position = new Point2DImpl(x, 5);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, -1));
         //4
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -78,7 +78,7 @@ public class TestCollisionsWithBorders {
     void testBottomCollisionNotVerticalDirectionFromLeft() {
         int x = 5;
         Point2D position = new Point2DImpl(x, 5);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, -1));
         //4
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -114,7 +114,7 @@ public class TestCollisionsWithBorders {
     void testBottomCollisionNotVerticalDirectionFromRight() {
         int x = 10;
         Point2D position = new Point2DImpl(x, 5);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, -1));
         //4
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -155,7 +155,7 @@ public class TestCollisionsWithBorders {
     void testTopVerticalCollision() {
         int x = 5, y= 496;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, 1));
         //497
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -196,7 +196,7 @@ public class TestCollisionsWithBorders {
     void testTopCollisionNotVerticalDirectionFromLeft() {
         int x = 5, y= 496;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 1));
         //497
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -229,7 +229,7 @@ public class TestCollisionsWithBorders {
     void testTopCollisionNotVerticalDirectionFromRight() {
         int x = 10, y= 496;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 1));
         //497
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -264,7 +264,7 @@ public class TestCollisionsWithBorders {
     void testRightHorizontalCollision() {
         int x = 347, y= 10;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 0));
         //348
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -292,7 +292,7 @@ public class TestCollisionsWithBorders {
     void testRightCollisionNotHorizontalDirectionFromTop() {
         int x = 347, y= 15;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, -1));
         //348
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -317,7 +317,7 @@ public class TestCollisionsWithBorders {
     void testRightCollisionNotHorizontalDirectionFromBottom() {
         int x = 347, y= 15;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 1));
         //348
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -344,7 +344,7 @@ public class TestCollisionsWithBorders {
     void testLeftHorizontalCollision() {
         int x = 3, y= 10;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 0));
         //2
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -372,7 +372,7 @@ public class TestCollisionsWithBorders {
     void testLeftCollisionNotHorizontalDirectionFromTop() {
         int x = 3, y= 15;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, -1));
         //2
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -397,7 +397,7 @@ public class TestCollisionsWithBorders {
     void testLeftCollisionNotHorizontalDirectionFromBottom() {
         int x = 3, y= 15;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 1));
         //2
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);

@@ -6,7 +6,7 @@ public abstract class PauseThread extends Thread implements Pause {
     private boolean isOver = true;
 
     @Override
-    synchronized public void start() {
+    public synchronized void start() {
         this.isOver = false;
         if (!this.isAlive()) {
             super.start();
@@ -18,7 +18,7 @@ public abstract class PauseThread extends Thread implements Pause {
 
 
     @Override
-    synchronized public void restart() {
+    public synchronized void restart() {
         if (!this.isOver) {
             this.pause = false;
             this.notify();
@@ -34,7 +34,7 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     @Override
-    synchronized public boolean isPause() {
+    public synchronized boolean isPause() {
         return this.pause;
     }
 
@@ -43,7 +43,10 @@ public abstract class PauseThread extends Thread implements Pause {
         return isOver;
     }
 
-    synchronized protected void over() {
+    /**
+     * set the params for the end (not definitive) for the thread, put it in pause until start
+     */
+    protected synchronized void over() {
         this.isOver = true;
         try {
             this.wait();

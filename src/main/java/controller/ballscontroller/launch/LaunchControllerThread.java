@@ -1,7 +1,7 @@
 package controller.ballscontroller.launch;
 
 import controller.ballscontroller.PauseThread;
-import element2d.Vector2D;
+import element.Vector2D;
 
 import java.util.Optional;
 

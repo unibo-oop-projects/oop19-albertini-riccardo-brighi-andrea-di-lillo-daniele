@@ -1,4 +1,4 @@
-package element2d;
+package element;
 
 public class Vector2DImpl implements Vector2D {
 

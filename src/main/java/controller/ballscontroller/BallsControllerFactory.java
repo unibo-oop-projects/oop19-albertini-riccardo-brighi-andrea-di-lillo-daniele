@@ -3,7 +3,7 @@ package controller.ballscontroller;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.Observer;
-import element2d.Point2D;
+import element.Point2D;
 
 import java.util.Set;
 
@@ -17,5 +17,5 @@ public interface BallsControllerFactory {
      * @return a BallsController
      */
 
-    BallsController standardBallsController(final BallBuilder builder, final Set<Observer<Set<? extends Ball>>> endLaunch, final Point2D startPoint);
+    BallsController standardBallsController(BallBuilder builder, Set<Observer<Set<? extends Ball>>> endLaunch, Point2D startPoint);
 }

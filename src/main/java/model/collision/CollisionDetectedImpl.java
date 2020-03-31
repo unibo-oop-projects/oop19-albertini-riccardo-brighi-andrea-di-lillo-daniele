@@ -1,8 +1,8 @@
 package model.collision;
 
 import model.block.Block;
-import element2d.Point2D;
-import element2d.Vector2D;
+import element.Point2D;
+import element.Vector2D;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
 import org.apache.commons.lang3.tuple.Triple;
 import java.util.List;

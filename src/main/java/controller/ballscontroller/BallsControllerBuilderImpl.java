@@ -6,7 +6,7 @@ import controller.ballscontroller.ballsagent.BallsAgentPause;
 import controller.ballscontroller.launch.LaunchControllerFactory;
 import controller.ballscontroller.launch.LaunchControllerFactoryImpl;
 import controller.ballscontroller.launch.LaunchControllerPause;
-import element2d.Point2D;
+import element.Point2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.Observer;
@@ -38,7 +38,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setPause(final Pause pause) throws IllegalStateException {
+    public BallsControllerBuilder setPause(final Pause pause) {
         if (Objects.isNull(this.type) || this.type.equals(Type.SEQUENTIAL)) {
             throw new IllegalStateException();
         }
@@ -47,7 +47,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setTime(final Time time) throws IllegalStateException {
+    public BallsControllerBuilder setTime(final Time time) {
         if (Objects.isNull(this.type) || this.type.equals(Type.SEQUENTIAL)) {
             throw new IllegalStateException();
         }
@@ -56,7 +56,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setInitialBalls(final int initialBalls) throws IllegalArgumentException {
+    public BallsControllerBuilder setInitialBalls(final int initialBalls) {
         if (initialBalls <= 0) {
             throw new IllegalArgumentException();
         }
@@ -65,7 +65,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setBallsBuilder(final BallBuilder ballsBuilder) throws IllegalArgumentException {
+    public BallsControllerBuilder setBallsBuilder(final BallBuilder ballsBuilder) {
         if (Objects.isNull(ballsBuilder)) {
             throw new IllegalStateException();
         }
@@ -74,7 +74,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setStartPosition(final Point2D startPoint) throws IllegalArgumentException {
+    public BallsControllerBuilder setStartPosition(final Point2D startPoint) {
         if (Objects.isNull(startPoint)) {
             throw new IllegalStateException();
         }
@@ -83,7 +83,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setTimeInterval(final long timeInterval) throws IllegalArgumentException {
+    public BallsControllerBuilder setTimeInterval(final long timeInterval) {
         if (timeInterval <= 0) {
             throw new IllegalArgumentException();
         }
@@ -92,7 +92,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder setNumberOfStepBetweenBalls(final int stepBetweenBalls) throws IllegalArgumentException {
+    public BallsControllerBuilder setNumberOfStepBetweenBalls(final int stepBetweenBalls) {
         if (stepBetweenBalls < 0) {
             throw new IllegalArgumentException();
         }
@@ -101,7 +101,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder addEndLaunchObserver(final Observer<Set<? extends Ball>> endLaunch) throws IllegalArgumentException {
+    public BallsControllerBuilder addEndLaunchObserver(final Observer<Set<? extends Ball>> endLaunch) {
         if (Objects.isNull(endLaunch)) {
             throw new IllegalArgumentException();
         }
@@ -110,7 +110,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsController build() throws IllegalStateException {
+    public BallsController build() {
         final Set<Ball> balls = new HashSet<>();
         if (this.type.equals(Type.SEQUENTIAL)) {
             return this.sequential(balls);
@@ -130,6 +130,8 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                                     ballsAgent = ballsAgentFactory.standardThreadBallMovement(balls, startPoint, timeInterval);
                                     launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls);
                                     break;
+                                default:
+                                    throw new IllegalStateException("Unexpected value: " + this.pause);
                             }
                             break;
                         case EFFECTIVE_TIME:
@@ -142,8 +144,12 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                                     ballsAgent = ballsAgentFactory.effectiveTimeThreadBallMovement(balls, startPoint, timeInterval);
                                     launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls);
                                     break;
+                                default:
+                                    throw new IllegalStateException("Unexpected value: " + this.pause);
                             }
                             break;
+                        default:
+                            throw new IllegalStateException("Unexpected value: " + this.time);
                     }
                     break;
                 case MULTI_THREAD:

@@ -7,7 +7,7 @@ public interface RangeFactory {
      * @return a range with step 1, start 0 and limit @param limit
      */
 
-    Range standardRange(final int limit);
+    Range standardRange(int limit);
 
     /**
      * @param limit the limit of the range
@@ -15,7 +15,7 @@ public interface RangeFactory {
      * @return a range with step @param step, start 0 and limit @param limit
      */
 
-    Range rangeWithStep(final int limit, final int step);
+    Range rangeWithStep(int limit, int step);
 
     /**
      * @param start the start of the range
@@ -23,7 +23,7 @@ public interface RangeFactory {
      * @return a range with step 1, start @param start and limit @param limit
      */
 
-    Range standardRangeFrom(final int start, final int limit);
+    Range standardRangeFrom(int start, int limit);
 
     /**
      * @param start the start of the range
@@ -33,5 +33,5 @@ public interface RangeFactory {
      * limit
      */
 
-    Range rangeWithStepFrom(final int start, final int limit, final int step);
+    Range rangeWithStepFrom(int start, int limit, int step);
 }

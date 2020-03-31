@@ -3,8 +3,8 @@ package controller.ballscontroller;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import controller.ballscontroller.launch.ErroneousVectorException;
 import controller.ballscontroller.launch.LaunchController;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
+import element.Point2DImpl;
+import element.Vector2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.RangeFactoryImpl;
@@ -33,12 +33,12 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
             }
         });
         for (final int i : new RangeFactoryImpl().standardRange(startBalls)) {
-            balls.add(this.builder.setStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
+            balls.add(this.builder.addStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
         }
     }
 
     @Override
-    public void launchBalls(final double x, final double y) throws IllegalStateException, ErroneousVectorException {
+    public void launchBalls(final double x, final double y) throws ErroneousVectorException {
         final Vector2D startVector = new Point2DImpl(x, y).subtraction(this.ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new));
         if (!this.areBallsStationary()) {
             throw new IllegalStateException();
@@ -50,7 +50,7 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
     private void addBallImpl() {
         synchronized (balls) {
             balls.add(builder
-                    .setStartPosition(this.ballsAgent.getStartPoint()
+                    .addStartPosition(this.ballsAgent.getStartPoint()
                             .orElseThrow(IllegalStateException::new))
                     .build());
         }

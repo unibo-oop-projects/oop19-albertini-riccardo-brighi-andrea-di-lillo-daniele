@@ -1,8 +1,8 @@
 package testCollisions;
 
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import element2d.Vector2DImpl;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2DImpl;
 import model.block.Block;
 import model.block.BlockImpl;
 import model.collision.Collision;
@@ -23,7 +23,7 @@ public class TestCollisionsWithBlocks {
         List<Block> blocks = new ArrayList<>();
         blocks.add(new BlockImpl(1, 3));
         Point2D position = new Point2DImpl(75, 540);
-        Ball ball = builder.setStartPosition(position).setRadius(50).build();
+        Ball ball = builder.addStartPosition(position).setRadius(50).build();
         ball.setDirection(new Vector2DImpl(1, 1));
         collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
         collisionCheck.checkCollision(ball);

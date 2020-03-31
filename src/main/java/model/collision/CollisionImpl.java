@@ -2,8 +2,8 @@ package model.collision;
 
 import model.ball.Ball;
 import model.block.Block;
-import element2d.Point2D;
-import element2d.Point2DImpl;
+import element.Point2D;
+import element.Point2DImpl;
 import javafx.util.Pair;
 import java.util.List;
 import java.util.Map;

@@ -12,9 +12,9 @@ import controller.ballscontroller.ballsagent.BallsAgentPause;
 import controller.ballscontroller.launch.LaunchControllerFactory;
 import controller.ballscontroller.launch.LaunchControllerFactoryImpl;
 import controller.ballscontroller.launch.LaunchControllerPause;
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -27,7 +27,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
     private final BallsAgentFactory ballsAgentFactory = new BallsAgentFactoryImpl();
 
     @Override
-    public BallsController standardBallsController(final BallBuilder builder, Set<Observer<Set<? extends Ball>>> endLaunch, Point2D startPoint) {
+    public BallsController standardBallsController(final BallBuilder builder, final Set<Observer<Set<? extends Ball>>> endLaunch, final Point2D startPoint) {
         if (Objects.isNull(builder) || Objects.isNull(endLaunch) || Objects.isNull(startPoint)) {
             throw new IllegalArgumentException();
         }
@@ -44,7 +44,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
                 ballsStop.notifyObservers(balls);
             }
         });
-        balls.add(builder.setStartPosition(startPoint).build());
+        balls.add(builder.addStartPosition(startPoint).build());
         return new BallsController() {
             @Override
             public void launchBalls(final double x, final double y) throws IllegalStateException, ErroneousVectorException {
@@ -60,7 +60,7 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
             private void addBallImpl() {
                 synchronized (balls) {
                     balls.add(builder
-                            .setStartPosition(ballsAgentThread.getStartPoint()
+                            .addStartPosition(ballsAgentThread.getStartPoint()
                                     .orElseThrow(IllegalStateException::new))
                             .build());
                 }

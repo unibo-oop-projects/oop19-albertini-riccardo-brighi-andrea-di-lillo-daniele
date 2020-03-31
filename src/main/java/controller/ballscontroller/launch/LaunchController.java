@@ -1,6 +1,6 @@
 package controller.ballscontroller.launch;
 
-import element2d.Vector2D;
+import element.Vector2D;
 
 public interface LaunchController {
 

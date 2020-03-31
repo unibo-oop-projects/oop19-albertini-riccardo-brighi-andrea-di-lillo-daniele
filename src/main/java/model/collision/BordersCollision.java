@@ -1,10 +1,10 @@
 package model.collision;
 
 import model.ball.Ball;
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
-import element2d.Vector2DImpl;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
+import element.Vector2DImpl;
 import java.util.Optional;
 
 import static java.lang.Math.tan;

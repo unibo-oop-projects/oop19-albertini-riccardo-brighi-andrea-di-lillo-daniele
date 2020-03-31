@@ -7,10 +7,10 @@ import model.block.Block;
 import model.collision.Collision;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
-import element2d.Point2D;
-import element2d.Point2DImpl;
-import element2d.Vector2D;
-import element2d.Vector2DImpl;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
+import element.Vector2DImpl;
 import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +32,7 @@ public class TestCollisionsWithCorners {
     void testCornerTopLeft() {
         int x = 4, y= 496;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 1));
         //3
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -65,7 +65,7 @@ public class TestCollisionsWithCorners {
     void testCornerTopRight() {
         int x = 346, y= 496;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 1));
         //3
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -102,7 +102,7 @@ public class TestCollisionsWithCorners {
     void testCornerBottomLeft() {
         int x = 4, y= 4;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, -1));
         //3
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
@@ -134,7 +134,7 @@ public class TestCollisionsWithCorners {
     void testCornerBottomRight() {
         int x = 346, y= 4;
         Point2D position = new Point2DImpl(x, y);
-        Ball ball = builder.setStartPosition(position).setRadius(1).build();
+        Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, -1));
         //3
         assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);

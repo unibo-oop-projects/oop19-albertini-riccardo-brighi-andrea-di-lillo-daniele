@@ -1,4 +1,4 @@
-package element2d;
+package element;
 
 public class Point2DImpl implements Point2D {
 

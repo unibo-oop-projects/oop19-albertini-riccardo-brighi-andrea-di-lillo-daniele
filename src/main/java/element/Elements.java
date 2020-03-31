@@ -1,4 +1,4 @@
-package element2d;
+package element;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

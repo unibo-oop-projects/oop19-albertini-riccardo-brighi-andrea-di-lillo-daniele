@@ -1,7 +1,7 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.PauseThread;
-import element2d.Point2D;
+import element.Point2D;
 
 import java.util.Optional;
 

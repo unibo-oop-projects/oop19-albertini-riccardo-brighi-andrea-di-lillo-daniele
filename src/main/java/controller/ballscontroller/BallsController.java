@@ -10,10 +10,11 @@ public interface BallsController {
     /**
      * @param x the x of the point selected
      * @param y the y of the point selected
-     * @throws IllegalStateException if the balls are in movement
+     * @throws IllegalStateException    if the balls are in movement
+     * @throws ErroneousVectorException if the launch is in wrong direction
      */
 
-    void launchBalls(final double x, final double y) throws IllegalStateException, ErroneousVectorException;
+    void launchBalls(double x, double y) throws ErroneousVectorException;
 
     /**
      * add a ball to the other

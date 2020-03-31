@@ -1,7 +1,7 @@
-import element2d.Elements;
-import element2d.Point2D;
-import element2d.Vector2D;
-import element2d.Vector2DImpl;
+import element.Elements;
+import element.Point2D;
+import element.Vector2D;
+import element.Vector2DImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
@@ -24,13 +24,13 @@ public class TestBall {
 
         assertThrows(IllegalArgumentException.class, () -> builder.setRadius(-2));
 
-        assertThrows(IllegalArgumentException.class, () -> builder.setDamage(-2));
+        assertThrows(IllegalArgumentException.class, () -> builder.addDamage(-2));
 
         assertThrows(IllegalArgumentException.class, () -> builder.addMovementObserver(null));
 
         assertThrows(IllegalArgumentException.class, () -> builder.addStopObserver(null));
 
-        assertThrows(IllegalArgumentException.class, () -> builder.setStartPosition(null));
+        assertThrows(IllegalArgumentException.class, () -> builder.addStartPosition(null));
     }
 
 
@@ -40,7 +40,7 @@ public class TestBall {
         final Vector2D direction = new Vector2DImpl(1, 1);
         Point2D position =  Elements.ORIGIN;
 
-        final Ball ball = builder.setStartPosition(position).build();
+        final Ball ball = builder.addStartPosition(position).build();
         ball.setDirection(direction);
 
         final long timeInterval = 20;
@@ -57,7 +57,7 @@ public class TestBall {
         final Vector2D direction = new Vector2DImpl(1, 1);
         Point2D position =  Elements.ORIGIN;
 
-        Ball ball = builder.setStartPosition(position)
+        Ball ball = builder.addStartPosition(position)
                 .addMovementObserver((source, arg) -> System.out.println("test"))
                 .addStopObserver((source, arg) -> System.out.println("stop"))
                 .build();
@@ -78,7 +78,7 @@ public class TestBall {
         final Vector2D newDirection = Elements.VECTOR_NULL;
         final Point2D position =  Elements.ORIGIN;
 
-        final Ball ball = builder.setStartPosition(position).build();
+        final Ball ball = builder.addStartPosition(position).build();
         ball.setDirection(direction);
         ball.moveByDistance(2);
 

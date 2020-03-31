@@ -81,8 +81,6 @@ public class TestUtility {
 
         assertEquals(Set.of(observer), s2.getObserversSet());
 
-        s2.removeObserver(observer);
-
         assertEquals(Set.of(), s2.getObserversSet());
     }
 }

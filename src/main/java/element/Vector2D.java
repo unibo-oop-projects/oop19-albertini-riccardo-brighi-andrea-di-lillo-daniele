@@ -1,4 +1,4 @@
-package element2d;
+package element;
 
 public interface Vector2D {
 
@@ -52,7 +52,7 @@ public interface Vector2D {
      * @return a new vector with module of the actual vector multiplied by scalar
      */
 
-    Vector2D scalarMultiplication(final double scalar);
+    Vector2D scalarMultiplication(double scalar);
 
     /**
      * @param vector2D the vector to compare
@@ -60,7 +60,7 @@ public interface Vector2D {
      * @throws IllegalStateException if either of them is arithmetic null
      */
 
-    boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException;
+    boolean hasSameNormalizedVector(Vector2D vector2D) throws IllegalStateException;
 
     /**
      * @param vector2D  the vector to compare
@@ -68,5 +68,5 @@ public interface Vector2D {
      * @return true if the normalized vectors are equals with precision @param precision
      * @throws IllegalStateException if either of them is arithmetic null
      */
-    boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException;
+    boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException;
 }
