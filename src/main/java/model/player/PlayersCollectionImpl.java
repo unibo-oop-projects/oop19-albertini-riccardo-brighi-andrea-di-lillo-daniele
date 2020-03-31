@@ -109,6 +109,13 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     }
 
     @Override
+    public String getCurrentPlayerName() {
+        if(this.currentPlayer.isEmpty())
+            return "";
+        return currentPlayer;
+    }
+
+    @Override
     public void update() {
         //TODO serializzazione di se stesso
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
