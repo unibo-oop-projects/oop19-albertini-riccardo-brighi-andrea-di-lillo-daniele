@@ -35,4 +35,6 @@ public interface PlayersCollection {
     void update();
 
     List<Player> getPlayersInOrder();
+
+    void logout();
 }

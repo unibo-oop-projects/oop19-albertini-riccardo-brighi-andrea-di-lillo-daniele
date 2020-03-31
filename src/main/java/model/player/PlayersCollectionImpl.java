@@ -104,6 +104,10 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
             return false;
     }
 
+    public void logout(){
+        this.currentPlayer = "";
+    }
+
     @Override
     public void update() {
         //TODO serializzazione di se stesso
