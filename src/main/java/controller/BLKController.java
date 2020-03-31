@@ -1,5 +1,6 @@
 package controller;
 
+import javafx.scene.control.Button;
 import model.block.Block;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -194,8 +195,8 @@ public final class BLKController {
     }
 
     // Method for finding Block in Gridpane
-    public Block getBlock(GridPane gridPane, int col, int row) {
-        for (Node node : gridPane.getChildren()) {
+    public Block getBlock(int col, int row) {
+        for (Node node : Grid.getChildren()) {
             if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
                 return (Block) node;
             }
