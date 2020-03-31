@@ -89,8 +89,6 @@ public class TestUtility {
 
     s1.notifyObservers(integer);
 
-    s2.addAllObservers(Set.of(observer));
-
     s2.notifyObservers(integer);
 
     assertEquals(Set.of(observer), s2.getObserversSet());
