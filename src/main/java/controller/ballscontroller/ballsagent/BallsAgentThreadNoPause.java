@@ -62,4 +62,9 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     public boolean areBallsStationary() {
         return ballsAgent.areBallsStationary();
     }
+
+    @Override
+    public boolean areBallsGrouped() {
+        return this.ballsAgent.areBallsGrouped();
+    }
 }
