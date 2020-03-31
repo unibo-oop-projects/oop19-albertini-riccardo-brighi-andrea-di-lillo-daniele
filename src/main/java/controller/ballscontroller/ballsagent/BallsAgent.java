@@ -15,7 +15,7 @@ public interface BallsAgent {
     /**
      * @param endPoint the point to set like end of the movement
      */
-    void setEndPoint(final Point2D endPoint);
+    void setEndPoint(Point2D endPoint);
 
     /**
      * @return the start point
@@ -32,10 +32,16 @@ public interface BallsAgent {
     /**
      * @param ball the ball to group with the other
      */
-    void groupBall(final Ball ball);
+    void groupBall(Ball ball);
 
     /**
      * @return true if all the balls are stationary
      */
     boolean areBallsStationary();
+
+    /**
+     *
+     * @return true if the ball are all in the same position
+     */
+    boolean areBallsGrouped();
 }

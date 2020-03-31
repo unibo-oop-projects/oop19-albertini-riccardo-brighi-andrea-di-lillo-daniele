@@ -11,44 +11,36 @@ public interface BallsAgentFactory {
      * @param balls        the set of balls to move
      * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
-     * @return a sequential BallAgent
+     * @return a BallAgent
      */
 
-    BallsAgent standardBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
+    BallsAgentPause standardBallAgent(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
     /**
      * @param balls        the set of balls to move
      * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
-     * @return a sequential BallAgent
+     * @return a BallAgent with pause
      */
 
-    BallsAgentPause standardThreadBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
+    BallsAgentPause standardPauseBallAgent(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
     /**
      * @param balls        the set of balls to move
      * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
-     * @return a sequential BallAgent
+     * @return a BallAgent with effective time
      */
 
-    BallsAgentPause standardThreadBallPauseMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
+    BallsAgentPause effectiveBallAgent(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
     /**
      * @param balls        the set of balls to move
      * @param startPoint   the start point
      * @param timeInterval the time to wait for a movement
-     * @return a sequential BallAgent
+     * @return a BallAgent with pause and effective
      */
 
-    BallsAgentPause effectiveTimeThreadBallMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
+    BallsAgentPause effectiveTimePauseBallAgent(Set<Ball> balls, Point2D startPoint, long timeInterval);
 
-    /**
-     * @param balls        the set of balls to move
-     * @param startPoint   the start point
-     * @param timeInterval the time to wait for a movement
-     * @return a sequential BallAgent
-     */
-
-    BallsAgentPause effectiveTimeThreadBallPauseMovement(final Set<Ball> balls, final Point2D startPoint, final long timeInterval);
 }
