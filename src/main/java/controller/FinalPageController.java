@@ -11,6 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import utility.ImageEffects;
 
@@ -38,7 +39,7 @@ public class FinalPageController implements Initializable {
     @FXML
     public HBox hbLogin;
 
-    private int score = 0;
+    private int score = 10;
 
     @FXML
     public void clickHandler() throws IOException {
@@ -67,7 +68,9 @@ public class FinalPageController implements Initializable {
 
 
         MainPageContent.getChildren().setAll(pane1);
-        controller.setGameOverPageCaller();
+        controller.setGameOverPageCaller(this.score);
+
+        System.out.println("fatto");
     }
 
     @FXML
@@ -83,13 +86,11 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public void mouseOver() {
-
         restartButtonnn.setImage(new Image("images/play-again_mouseOver.png"));
     }
 
     @FXML
     public void mouseExit() {
-        System.out.println("CiAO");
         restartButtonnn.setImage(new Image("images/play-again.png"));
     }
 
@@ -110,10 +111,16 @@ public class FinalPageController implements Initializable {
         if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isPresent()){
             PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().setNewScore(score);
         }
+        lblPunteggio.setText(""+this.score);
     }
+
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
+        list.logout();
+        list.update();
         restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
         restartButtonnn.setOnMouseExited(eventHandlerExit);
         stats.setOnMouseEntered(eventHandlerOver);

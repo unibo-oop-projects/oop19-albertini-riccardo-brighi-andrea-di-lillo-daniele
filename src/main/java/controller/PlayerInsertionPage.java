@@ -42,6 +42,7 @@ public class PlayerInsertionPage implements Initializable {
     private Label lblCurrentPlayer;
 
     private int paginaChiamante = 0;
+    private int score = 0;
 
     public PlayerInsertionPage(){}
     public PlayerInsertionPage(int data){
@@ -75,6 +76,9 @@ public class PlayerInsertionPage implements Initializable {
             lblControl.setText("Hai creato il tuo profilo");
         }
         lblCurrentPlayer.setText(name);
+        if(paginaChiamante == 1){
+            leaderboard.getCurrentPlayer().get().setNewScore(this.score);
+        }
         leaderboard.update();
     }
 
@@ -94,8 +98,9 @@ public class PlayerInsertionPage implements Initializable {
         //TODO
     }
 
-    public void setGameOverPageCaller(){
-        paginaChiamante = 1;
+    public void setGameOverPageCaller(int score){
+        this.paginaChiamante = 1;
+        this.score = score;
         System.out.println("Gameover called");
     }
 
