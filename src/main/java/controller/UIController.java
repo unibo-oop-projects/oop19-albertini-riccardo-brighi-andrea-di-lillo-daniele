@@ -109,6 +109,7 @@ public final class UIController implements Initializable  {
         startAnimationBBTAN();
         startAnimationBall();
 
+        /*
         Label bestScore = new Label("My Label");
         Label name = new Label("My Label");
 
@@ -126,7 +127,7 @@ public final class UIController implements Initializable  {
         name.setContentDisplay(ContentDisplay.RIGHT);
 
 
-        top_score.setText(""+players.getBestPlayer().getBestScore());
+        top_score.setText(""+players.getBestPlayer().getBestScore());*/
 
     }
 
