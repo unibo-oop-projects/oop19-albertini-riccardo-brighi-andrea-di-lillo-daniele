@@ -133,16 +133,18 @@ public final class UIController implements Initializable  {
 
     //Method to animate bbTANBot
     private void startAnimationBBTAN() {
+        final int timeAnimationBot = 4000;
         Line direct = new Line(-bbTANBot.getFitWidth() * 3 / 8, bbTANBot.getFitHeight() / 2,
                 bbTANBot.getFitWidth() * 5 / 8, bbTANBot.getFitHeight() / 2);
-        startAnimation(direct, bbTANBot, 4000);
+        startAnimation(direct, bbTANBot, timeAnimationBot);
     }
 
     //Method to animate ball
     private void startAnimationBall() {
+        final int timeAnimationBall = 350;
         Line direct = new Line(play.getFitWidth() * 3 / 5, -1.0, play.getFitWidth() * 3 / 5,
                 (-marginOverBall.getBottom()) + 3);
-        startAnimation(direct, ball, 350);
+        startAnimation(direct, ball, timeAnimationBall);
     }
 
     //Method to animate an ImageView in Line with time with Javafx Animation
