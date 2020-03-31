@@ -14,12 +14,12 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     }
 
     @Override
-    public void restart() throws UnsupportedOperationException {
+    public void restart() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public void pause() throws UnsupportedOperationException {
+    public void pause() {
         throw new UnsupportedOperationException();
     }
 
@@ -44,12 +44,12 @@ public class BallsAgentThreadNoPause implements BallsAgentPause {
     }
 
     @Override
-    public Optional<Point2D> getStartPoint() throws IllegalStateException {
+    public Optional<Point2D> getStartPoint() {
         return ballsAgent.getStartPoint();
     }
 
     @Override
-    public Optional<Point2D> getEndPoint() throws IllegalStateException {
+    public Optional<Point2D> getEndPoint() {
         return ballsAgent.getEndPoint();
     }
 

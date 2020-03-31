@@ -1,12 +1,12 @@
 package controller.ballscontroller;
 
 import controller.ballscontroller.ballsagent.BallsAgent;
-import controller.ballscontroller.launch.ErroneousVectorException;
 import controller.ballscontroller.launch.LaunchController;
 import element.Point2DImpl;
 import element.Vector2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
+import utility.Observer;
 import utility.RangeFactoryImpl;
 import utility.Source;
 
@@ -33,16 +33,29 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
             }
         });
         for (final int i : new RangeFactoryImpl().standardRange(startBalls)) {
-            balls.add(this.builder.addStartPosition(ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new)).build());
+            balls.add(this.builder
+                    .addStartPosition(ballsAgent.getStartPoint()
+                            .orElseThrow(IllegalStateException::new))
+                    .build());
         }
     }
 
     @Override
-    public void launchBalls(final double x, final double y) throws ErroneousVectorException {
-        final Vector2D startVector = new Point2DImpl(x, y).subtraction(this.ballsAgent.getStartPoint().orElseThrow(IllegalStateException::new));
-        if (!this.areBallsStationary()) {
+    public boolean isValidLaunch(final double x, final double y) {
+        final Vector2D startVector = new Point2DImpl(x, y)
+                .subtraction(this.ballsAgent.getStartPoint()
+                        .orElseThrow(IllegalStateException::new));
+        return launchController.isValidVector(startVector);
+    }
+
+    @Override
+    public void launchBalls(final double x, final double y) {
+        if (!this.areBallsStationary() || this.isValidLaunch(x, y)) {
             throw new IllegalStateException();
         }
+        final Vector2D startVector = new Point2DImpl(x, y)
+                .subtraction(this.ballsAgent.getStartPoint()
+                        .orElseThrow(IllegalStateException::new));
         this.launchController.setVector(startVector);
         this.launchController.launch();
     }
@@ -61,7 +74,13 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
         if (this.areBallsStationary()) {
             this.addBallImpl();
         } else {
-            ballsStop.addObserver((source, arg) -> this.addBallImpl());
+            ballsStop.addObserver(new Observer<>() {
+                @Override
+                public void update(final Source<? extends Set<? extends Ball>> source, final Set<? extends Ball> argument) {
+                    addBallImpl();
+                    source.removeObserver(this);
+                }
+            });
         }
     }
 

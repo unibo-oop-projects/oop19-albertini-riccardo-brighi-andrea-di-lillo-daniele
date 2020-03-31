@@ -36,7 +36,7 @@ public interface BallsControllerBuilder {
      * @return the BallsControllerBuilder
      */
 
-    BallsControllerBuilder setType(Type type);
+    BallsControllerBuilder addType(Type type);
 
     /**
      * @param pause the type of pause
@@ -44,7 +44,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalStateException if the @param pause is incompatible
      */
 
-    BallsControllerBuilder setPause(Pause pause);
+    BallsControllerBuilder addPause(Pause pause);
 
     /**
      * @param time the type of time
@@ -52,7 +52,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalStateException if the @param time is incompatible
      */
 
-    BallsControllerBuilder setTime(Time time);
+    BallsControllerBuilder addTime(Time time);
 
     /**
      * @param initialBalls the initial balls
@@ -60,7 +60,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalArgumentException if the @param initialBalls is minus of 1
      */
 
-    BallsControllerBuilder setInitialBalls(int initialBalls);
+    BallsControllerBuilder addInitialBalls(int initialBalls);
 
     /**
      * @param ballsBuilder the builder of the balls
@@ -68,7 +68,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalArgumentException if the @param ballsBuilder is null
      */
 
-    BallsControllerBuilder setBallsBuilder(BallBuilder ballsBuilder);
+    BallsControllerBuilder addBallsBuilder(BallBuilder ballsBuilder);
 
     /**
      * @param startPoint the point of start
@@ -76,7 +76,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalArgumentException if the @param startPoint is null
      */
 
-    BallsControllerBuilder setStartPosition(Point2D startPoint);
+    BallsControllerBuilder addStartPosition(Point2D startPoint);
 
     /**
      * @param timeInterval the time interval
@@ -84,7 +84,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalArgumentException if the @param timeInterval is minus of 1
      */
 
-    BallsControllerBuilder setTimeInterval(long timeInterval);
+    BallsControllerBuilder addTimeInterval(long timeInterval);
 
     /**
      * @param stepBetweenBalls the step between the balls
@@ -92,7 +92,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalArgumentException if the @param timeInterval is minus of 0
      */
 
-    BallsControllerBuilder setNumberOfStepBetweenBalls(int stepBetweenBalls);
+    BallsControllerBuilder addNumberOfStepBetweenBalls(int stepBetweenBalls);
 
     /**
      * @param endLaunch the observer of the end launch

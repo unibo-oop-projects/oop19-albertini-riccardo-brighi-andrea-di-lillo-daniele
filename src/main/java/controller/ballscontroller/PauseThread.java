@@ -2,8 +2,8 @@ package controller.ballscontroller;
 
 public abstract class PauseThread extends Thread implements Pause {
 
-    private volatile boolean pause = false;
-    private boolean isOver = true;
+    private volatile boolean pause;
+    private volatile boolean isOver = true;
 
     @Override
     public synchronized void start() {
@@ -11,7 +11,7 @@ public abstract class PauseThread extends Thread implements Pause {
         if (!this.isAlive()) {
             super.start();
         } else {
-            this.notify();
+            this.notifyAll();
         }
 
     }
@@ -21,7 +21,7 @@ public abstract class PauseThread extends Thread implements Pause {
     public synchronized void restart() {
         if (!this.isOver) {
             this.pause = false;
-            this.notify();
+            this.notifyAll();
         }
     }
 
@@ -48,10 +48,12 @@ public abstract class PauseThread extends Thread implements Pause {
      */
     protected synchronized void over() {
         this.isOver = true;
-        try {
-            this.wait();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        while (this.isOver) {
+            try {
+                this.wait();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

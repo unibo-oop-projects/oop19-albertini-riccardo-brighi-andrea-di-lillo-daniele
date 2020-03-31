@@ -1,6 +1,5 @@
 package controller.ballscontroller;
 
-import controller.ballscontroller.launch.ErroneousVectorException;
 import model.ball.Ball;
 
 import java.util.Set;
@@ -10,11 +9,18 @@ public interface BallsController {
     /**
      * @param x the x of the point selected
      * @param y the y of the point selected
-     * @throws IllegalStateException    if the balls are in movement
-     * @throws ErroneousVectorException if the launch is in wrong direction
+     * @return true direction is valid else false
      */
 
-    void launchBalls(double x, double y) throws ErroneousVectorException;
+    boolean isValidLaunch(double x, double y);
+
+    /**
+     * @param x the x of the point selected
+     * @param y the y of the point selected
+     * @throws IllegalStateException    if the balls are in movement
+     */
+
+    void launchBalls(double x, double y);
 
     /**
      * add a ball to the other

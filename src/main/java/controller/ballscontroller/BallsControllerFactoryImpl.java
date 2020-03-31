@@ -1,11 +1,5 @@
 package controller.ballscontroller;
 
-import controller.ballscontroller.launch.ErroneousVectorException;
-import model.ball.Ball;
-import model.ball.BallBuilder;
-import utility.Observer;
-import utility.Source;
-import utility.SourceImpl;
 import controller.ballscontroller.ballsagent.BallsAgentFactory;
 import controller.ballscontroller.ballsagent.BallsAgentFactoryImpl;
 import controller.ballscontroller.ballsagent.BallsAgentPause;
@@ -15,6 +9,11 @@ import controller.ballscontroller.launch.LaunchControllerPause;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
+import model.ball.Ball;
+import model.ball.BallBuilder;
+import utility.Observer;
+import utility.Source;
+import utility.SourceImpl;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -47,11 +46,17 @@ public class BallsControllerFactoryImpl implements BallsControllerFactory {
         balls.add(builder.addStartPosition(startPoint).build());
         return new BallsController() {
             @Override
-            public void launchBalls(final double x, final double y) throws IllegalStateException, ErroneousVectorException {
+            public boolean isValidLaunch(final double x, final double y) {
                 final Vector2D startVector = new Point2DImpl(x, y).subtraction(ballsAgentThread.getStartPoint().orElseThrow(IllegalStateException::new));
-                if (!this.areBallsStationary()) {
+                return ballsLaunchController.isValidVector(startVector);
+            }
+
+            @Override
+            public void launchBalls(final double x, final double y) {
+                if (!this.areBallsStationary() || this.isValidLaunch(x, y)) {
                     throw new IllegalStateException();
                 }
+                final Vector2D startVector = new Point2DImpl(x, y).subtraction(ballsAgentThread.getStartPoint().orElseThrow(IllegalStateException::new));
                 ballsLaunchController.setVector(startVector);
                 ballsLaunchController.launch();
 
