@@ -2,6 +2,7 @@ package controller.ballscontroller;
 
 import controller.ballscontroller.ballsagent.BallsAgent;
 import controller.ballscontroller.launch.LaunchController;
+import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
 import model.ball.Ball;
@@ -28,7 +29,7 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
         this.builder = builder.addStopObserver((source, arg) -> {
             ballsAgent.setEndPoint(arg.getPosition());
             ballsAgent.groupBall(arg);
-            if (ballsAgent.areBallsStationary()) {
+            if (ballsAgent.areBallsStationary() && this.areAllBallsInPlace(arg.getPosition())) {
                 ballsStop.notifyObservers(balls);
             }
         });
@@ -38,6 +39,10 @@ public abstract class BallsControllerAbstract<L extends LaunchController, B exte
                             .orElseThrow(IllegalStateException::new))
                     .build());
         }
+    }
+
+    private boolean areAllBallsInPlace(final Point2D point2D) {
+        return balls.stream().allMatch(i -> i.getPosition().equals(point2D));
     }
 
     @Override
