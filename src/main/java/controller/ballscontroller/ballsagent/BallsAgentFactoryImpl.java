@@ -99,7 +99,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public synchronized void groupBall(final Ball ball) {
+            public void groupBall(final Ball ball) {
                 if (this.getEndPoint().isEmpty()) {
                     throw new IllegalStateException();
                 }
@@ -110,7 +110,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
                         this.start();
                     }
                 }
-                if (this.areBallsStationary()) {
+                if (this.areBallsStationary() && startPoint.isEmpty()) {
                     startPoint = this.getEndPoint();
                     this.resetEndPoint();
                 }
