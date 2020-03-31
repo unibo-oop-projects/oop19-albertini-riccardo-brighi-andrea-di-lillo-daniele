@@ -4,18 +4,15 @@ package controller;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
-import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.effect.Glow;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import utility.Handler;
+import utility.ImageEffects;
 
 import java.io.*;
 import java.net.URL;
@@ -63,8 +60,8 @@ public class LBController implements Initializable{
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Data="+paginaChiamante);
-        restartButton.setOnMouseEntered(Handler.imgMouseOver);
-        restartButton.setOnMouseExited(Handler.imgMouseExit);
+        restartButton.setOnMouseEntered(ImageEffects.imgMouseOver);
+        restartButton.setOnMouseExited(ImageEffects.imgMouseExit);
 
         try {
             caricaDati("");

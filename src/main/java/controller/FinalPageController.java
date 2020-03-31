@@ -9,7 +9,10 @@ import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import model.player.PlayersCollectionImpl;
+import utility.ImageEffects;
 
 import java.io.IOException;
 import java.net.URL;
@@ -31,6 +34,11 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public ImageView imgLogin;
+
+    @FXML
+    public HBox hbLogin;
+
+    private int score = 0;
 
     @FXML
     public void clickHandler() throws IOException {
@@ -97,16 +105,26 @@ public class FinalPageController implements Initializable {
         img.setEffect(glow);
     };
 
-
+    public void setPlayerScore(int score) {
+        this.score = score;
+        if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isPresent()){
+            PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().setNewScore(score);
+        }
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        restartButtonnn.setOnMouseEntered(eventHandlerOver);
+        restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
         restartButtonnn.setOnMouseExited(eventHandlerExit);
         stats.setOnMouseEntered(eventHandlerOver);
         stats.setOnMouseExited(eventHandlerExit);
         btnHome.setOnMouseEntered(eventHandlerOver);
         btnHome.setOnMouseExited(eventHandlerExit);
-
+        imgLogin.setOnMouseEntered(eventHandlerOver);
+        imgLogin.setOnMouseExited(eventHandlerExit);
+        if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty())
+            hbLogin.setVisible(true);
+        else
+            hbLogin.setVisible(false);
     }
 }
