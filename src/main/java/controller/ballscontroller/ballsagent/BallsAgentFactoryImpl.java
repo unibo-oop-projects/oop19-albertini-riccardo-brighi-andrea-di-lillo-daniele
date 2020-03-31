@@ -18,7 +18,7 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             @Override
             public void move() {
                 while (balls.stream().noneMatch(Ball::isStationary)) {
-                    for (Ball ball : balls) {
+                    for (final Ball ball : balls) {
                         if (ball.isStationary()) {
                             setEndPoint(ball.getPosition());
                             this.groupBall(ball);
@@ -37,12 +37,12 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            public Optional<Point2D> getStartPoint() throws IllegalStateException {
+            public Optional<Point2D> getStartPoint() {
                 return this.startPoint;
             }
 
             @Override
-            public Optional<Point2D> getEndPoint() throws IllegalStateException {
+            public Optional<Point2D> getEndPoint() {
                 return this.endPoint;
             }
 
@@ -91,15 +91,15 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
     private BallsAgentPause threadBallPauseMovement(final Set<Ball> balls, final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
         return new BallsAgentThread() {
 
-            Optional<Point2D> startPoint = Optional.of(startPosition);
+            private Optional<Point2D> startPoint = Optional.of(startPosition);
 
             @Override
-            public Optional<Point2D> getStartPoint() throws IllegalStateException {
+            public Optional<Point2D> getStartPoint() {
                 return this.startPoint;
             }
 
             @Override
-            public void groupBall(final Ball ball) {
+            public synchronized void groupBall(final Ball ball) {
                 if (this.getEndPoint().isEmpty()) {
                     throw new IllegalStateException();
                 }
@@ -117,22 +117,26 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
             }
 
             @Override
-            synchronized public void run() {
+            public void run() {
                 long lastUpdate = System.currentTimeMillis();
                 while (true) {
-                    if (this.isPause()) {
-                        try {
-                            this.wait();
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
+                    synchronized (this) {
+                        if (this.isPause()) {
+                            try {
+                                this.wait();
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                            lastUpdate = System.currentTimeMillis();
                         }
-                        lastUpdate = System.currentTimeMillis();
                     }
                     final long time = System.currentTimeMillis();
-                    final long interval = (time - lastUpdate);
-                    balls.stream()
-                            .filter(i -> !i.isStationary())
-                            .forEach(i -> i.moveByTime(calculateTime.apply(interval)));
+                    final long interval = time - lastUpdate;
+                    synchronized (balls) {
+                        balls.stream()
+                                .filter(i -> !i.isStationary())
+                                .forEach(i -> i.moveByTime(calculateTime.apply(interval)));
+                    }
                     lastUpdate = time;
                     try {
                         Thread.sleep(timeInterval);
@@ -147,7 +151,9 @@ public class BallsAgentFactoryImpl implements BallsAgentFactory {
 
             @Override
             public boolean areBallsStationary() {
-                return balls.stream().allMatch(Ball::isStationary);
+                synchronized (balls) {
+                    return balls.stream().allMatch(Ball::isStationary);
+                }
             }
         };
     }
