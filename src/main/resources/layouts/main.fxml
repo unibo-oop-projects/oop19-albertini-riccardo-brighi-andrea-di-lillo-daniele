@@ -62,7 +62,7 @@
 					<padding>
 						<Insets bottom="25.0" top="10.0"/>
 					</padding>
-					<ImageView fx:id="bbTAN_bot" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true"
+					<ImageView fx:id="bbTANBot" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true"
 							   preserveRatio="true">
 						<Image url="@./../images/BBTAN-bot-start-menu.png"/>
 					</ImageView>
