@@ -15,6 +15,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import utility.Handler;
 
 import java.io.*;
 import java.net.URL;
@@ -59,24 +60,11 @@ public class LBController implements Initializable{
         System.out.println("Data="+this.paginaChiamante);
     }
 
-
-    EventHandler<MouseEvent> eventHandlerOver = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.2);
-        img.setEffect(glow);
-    };
-
-    EventHandler<MouseEvent> eventHandlerExit = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.0);
-        img.setEffect(glow);
-    };
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Data="+paginaChiamante);
-        restartButton.setOnMouseEntered(eventHandlerOver);
-        restartButton.setOnMouseExited(eventHandlerExit);
+        restartButton.setOnMouseEntered(Handler.imgMouseOver);
+        restartButton.setOnMouseExited(Handler.imgMouseExit);
 
         try {
             caricaDati("");
