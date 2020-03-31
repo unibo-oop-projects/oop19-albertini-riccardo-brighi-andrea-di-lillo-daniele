@@ -9,14 +9,13 @@
 	<BorderPane fx:id="container" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;" >
 		<top>
 			<VBox>
-				<Label fx:id="top_score" contentDisplay="TOP" text="Roast Beef">
-					<graphic>
-						<ImageView preserveRatio="true">
-							<Image url="@./../images/bottomScore.png"/>
-						</ImageView>
-					</graphic>
-				</Label>
-
+				<StackPane prefHeight="34.0" prefWidth="350.0">
+					<ImageView preserveRatio="true">
+						<Image url="@./../images/bottomScore.png"/>
+					</ImageView>
+					<Label fx:id="lblCurrentPlayer" text="Label" styleClass="scrollpane-text" textFill="WHITE" StackPane.alignment="CENTER_LEFT"/>
+					<Label fx:id="lblBestScore" text="Label" styleClass="scrollpane-text" textFill="WHITE" StackPane.alignment="CENTER_RIGHT"/>
+				</StackPane>
 				<ImageView preserveRatio="true">
 					<Image url="@./../images/bodyBackgroundTop.png"/>
 				</ImageView>
