@@ -6,7 +6,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
 /**
- * This is the controller for the help page
+ * This is the controller for the help page.
  */
 public class HelpController {
 
@@ -19,7 +19,7 @@ public class HelpController {
      * @throws Exception only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void backHome() throws Exception{
+    public void backHome() throws Exception {
         System.out.println("Home!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(pane);

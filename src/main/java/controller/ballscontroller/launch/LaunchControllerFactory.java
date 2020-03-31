@@ -8,14 +8,6 @@ import java.util.Set;
 public interface LaunchControllerFactory {
 
     /**
-     * @param balls            the set of ball to launch
-     * @param movementInterval the interval between the launch of a ball and the next one
-     * @return a LaunchController
-     */
-
-    LaunchController standardBallLaunch(Set<Ball> balls, double movementInterval);
-
-    /**
      * @param balls        the set of ball to launch
      * @param ballsAgent   the class of the ball movement
      * @param timeInterval the interval between the launch of a ball and the next one

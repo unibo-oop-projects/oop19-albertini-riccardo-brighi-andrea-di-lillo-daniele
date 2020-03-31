@@ -5,15 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
-import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -29,10 +28,13 @@ public final class UIController implements Initializable  {
     private BorderPane container;
 
     @FXML
-    private Label top_score;
+    private Label lblCurrentPlayer;
 
     @FXML
-    private ImageView BBTAN_bot;
+    private Label lblBestScore;
+
+    @FXML
+    private ImageView bbTANBot;
 
     @FXML
     private Insets marginOverBall;
@@ -61,7 +63,7 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickStats() throws IOException{
+    public void clickStats() throws IOException {
         System.out.println("Stats!!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
         container.getChildren().setAll(pane);
@@ -73,7 +75,7 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickPlayer() throws  IOException{
+    public void clickPlayer() throws  IOException {
         System.out.println("Player!!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
         container.getChildren().setAll(pane);
@@ -98,53 +100,55 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickShop() throws IOException{
+    public void clickShop() throws IOException {
         System.out.println("SHOP!!!");
         //re-direct to the future shop page
     }
 
     @Override
-    public void initialize(URL location, ResourceBundle resources) {
+    public void initialize(final URL location, final ResourceBundle resources) {
         System.out.println("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
 
-        /*
-        Label bestScore = new Label("My Label");
-        Label name = new Label("My Label");
-
-        var players = PlayersCollectionImpl.getLeaderboard();
-        if(players.getCurrentPlayer().isPresent()){
-            bestScore.setText(""+players.getCurrentPlayer().get().getBestScore());
-            name.setText(players.getCurrentPlayer().get().getName());
-        }
-        else{
-            bestScore.setText(""+players.getBestPlayer().getBestScore());
-            name.setText("Sign Up");
-        }
-
-        bestScore.setContentDisplay(ContentDisplay.TOP);
-        name.setContentDisplay(ContentDisplay.RIGHT);
-
-
-        top_score.setText(""+players.getBestPlayer().getBestScore());*/
-
+        printPlayerNameScore();
     }
 
-    //Method to animate BBTAN_bot
-    private void startAnimationBBTAN(){
-        Line direct = new Line(-BBTAN_bot.getFitWidth()*3/8, BBTAN_bot.getFitHeight()/2, BBTAN_bot.getFitWidth()*5/8, BBTAN_bot.getFitHeight()/2);
-        startAnimation(direct, BBTAN_bot, 4000);
+    private void printPlayerNameScore() {
+        lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
+        lblBestScore.setPadding(new Insets(0, 10, 0, 0));
+        PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
+        if (manageLeader.getCurrentPlayer().isPresent()) {
+            lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
+            lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
+        } else {
+            lblCurrentPlayer.setText("Sign Up");
+            if (manageLeader.getBestPlayer() != null) {
+                lblBestScore.setText("Game Best Score: " + manageLeader.getBestPlayer().getBestScore());
+            } else {
+                lblBestScore.setText("Game Best Score: 0");
+            }
+        }
+    }
+
+    //Method to animate bbTANBot
+    private void startAnimationBBTAN() {
+        final int timeAnimationBot = 4000;
+        Line direct = new Line(-bbTANBot.getFitWidth() * 3 / 8, bbTANBot.getFitHeight() / 2,
+                bbTANBot.getFitWidth() * 5 / 8, bbTANBot.getFitHeight() / 2);
+        startAnimation(direct, bbTANBot, timeAnimationBot);
     }
 
     //Method to animate ball
-    private void startAnimationBall(){
-        Line direct = new Line(play.getFitWidth()*3/5, -1.0, play.getFitWidth()*3/5, (-marginOverBall.getBottom())+3);
-        startAnimation(direct, ball, 350);
+    private void startAnimationBall() {
+        final int timeAnimationBall = 350;
+        Line direct = new Line(play.getFitWidth() * 3 / 5, -1.0, play.getFitWidth() * 3 / 5,
+                (-marginOverBall.getBottom()) + 3);
+        startAnimation(direct, ball, timeAnimationBall);
     }
 
     //Method to animate an ImageView in Line with time with Javafx Animation
-    private void startAnimation(Line direct, ImageView image, int time){
+    private void startAnimation(final Line direct, final ImageView image, final int time) {
         PathTransition transition = new PathTransition();
         transition.setNode(image);
         transition.setDuration(Duration.millis(time));
