@@ -10,7 +10,6 @@ import java.util.Set;
 public interface BallsControllerBuilder {
 
     enum Type {
-        SEQUENTIAL,
         SINGLE_THREAD,
         MULTI_THREAD
     }
