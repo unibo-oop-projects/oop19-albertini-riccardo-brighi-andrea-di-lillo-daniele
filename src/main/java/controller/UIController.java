@@ -34,7 +34,7 @@ public final class UIController implements Initializable  {
     private Label lblBestScore;
 
     @FXML
-    private ImageView BBTAN_bot;
+    private ImageView bbTAN_bot;
 
     @FXML
     private Insets marginOverBall;
@@ -135,8 +135,8 @@ public final class UIController implements Initializable  {
 
     //Method to animate BBTAN_bot
     private void startAnimationBBTAN(){
-        Line direct = new Line(-BBTAN_bot.getFitWidth()*3/8, BBTAN_bot.getFitHeight()/2, BBTAN_bot.getFitWidth()*5/8, BBTAN_bot.getFitHeight()/2);
-        startAnimation(direct, BBTAN_bot, 4000);
+        Line direct = new Line(-bbTAN_bot.getFitWidth()*3/8, bbTAN_bot.getFitHeight()/2, bbTAN_bot.getFitWidth()*5/8, bbTAN_bot.getFitHeight()/2);
+        startAnimation(direct, bbTAN_bot, 4000);
     }
 
     //Method to animate ball
