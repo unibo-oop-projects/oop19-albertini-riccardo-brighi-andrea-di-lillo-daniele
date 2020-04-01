@@ -1,5 +1,7 @@
 package controller;
 
+import controller.mainController.MainController;
+import controller.mainController.MainControllerImpl;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
@@ -40,6 +42,9 @@ public final class BLKController {
     /*Pause Controller*/
     PauseController pauseController;
 
+    /*Main Controller*/
+    MainController mainController;
+
     /*Random value of Block*/
     private Random rand = new Random();
 
@@ -62,6 +67,10 @@ public final class BLKController {
         Pane panePause = (Pane)loader.load();
         pauseController = loader.<PauseController>getController();
         BlockPane.getChildren().add(panePause);
+
+        /* Send main controller to Pause Controller*/
+        this.mainController = new MainControllerImpl();
+        this.pauseController.setMainController(this.mainController);
 
         //this.setSpace();
 
