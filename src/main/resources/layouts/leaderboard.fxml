@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
@@ -35,12 +36,12 @@
                         </font></Label>
                     <StackPane prefHeight="150.0" prefWidth="200.0" style="-fx-background: #500546;">
                         <children>
-                            <ImageView fitHeight="342.0" fitWidth="351.0" pickOnBounds="true" preserveRatio="true">
+                            <ImageView fitHeight="342.0" fitWidth="351.0" pickOnBounds="true" preserveRatio="true" visible="false">
                                 <image>
                                     <Image url="@../images/leaderboard.png" />
                                 </image>
                             </ImageView>
-                            <ScrollPane maxHeight="299.0" maxWidth="304.0" minHeight="80.0" minWidth="60.0" prefHeight="299.0" prefWidth="304.0" style="-fx-background-color: #500546;" vbarPolicy="NEVER">
+                            <ScrollPane maxHeight="322.0" maxWidth="341.0" minHeight="80.0" minWidth="60.0" prefHeight="322.0" prefWidth="341.0" style="-fx-background-color: #500546; -fx-border-color: #e62580; -fx-border-width: 11;" vbarPolicy="NEVER">
                                 <cursor>
                                     <Cursor fx:constant="S_RESIZE" />
                                 </cursor>
@@ -146,6 +147,12 @@
                                                             <font>
                                                                 <Font size="20.0" />
                                                             </font></Label>
+                                          <opaqueInsets>
+                                             <Insets />
+                                          </opaqueInsets>
+                                          <BorderPane.margin>
+                                             <Insets left="10.0" />
+                                          </BorderPane.margin>
                                                     </VBox>
 
                                                 </left>
