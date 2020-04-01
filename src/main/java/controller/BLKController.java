@@ -3,13 +3,23 @@ package controller;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
 import model.block.Block;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 
+import java.awt.*;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map.Entry;
 
 import javafx.scene.control.Label;
@@ -58,7 +68,7 @@ public final class BLKController {
     private final int stndLineNumber = 3;
 
     /*My Map*/
-    private Map<BlockView, Pair<Integer,Integer>> myBlock = new HashMap<>();
+    private Map<Pair<BlockView, Text>, Pair<Integer,Integer>> myBlock = new HashMap<>();
 
     public void initialize() throws IOException {
 
@@ -78,97 +88,81 @@ public final class BLKController {
 
         this.setGrid(myBlock);
 
-        this.setupColumn();
+        //this.setupColumn();
     }
 
-    public void setSpace (){
+    public void setSpace () {
 
         /*NB. Set BlockSize at 46 (just 50 - 4 of padding) if use this method*/
 
-        Grid.setHgap(4); //horizontal gap in pixels
-        Grid.setVgap(4); //vertical gap in pixels
+        //Grid.setHgap(4); //horizontal gap in pixels
+        //Grid.setVgap(4); //vertical gap in pixels
 
-        Grid.setPadding(new Insets(4, 4, 4, 4));
+        //Grid.setPadding(new Insets(4, 4, 4, 4));
     }
 
-    public void setupColumn(){
+    public void setupColumn() {
 
         for(int i= 0; i<= maxBlockOnLine+1; i++) {
             /*Setup for each block*/
-            ColumnConstraints cc = new ColumnConstraints(new BlockImpl().getBlockSize());
-            Grid.getColumnConstraints().add(cc);
+            //ColumnConstraints cc = new ColumnConstraints(new BlockImpl().getBlockSize());
+            //Grid.getColumnConstraints().add(cc);
             /*RowConstraints rc = new RowConstraints(new Block().getBlockSize());
             Grid.getRowConstraints().add(rc);*/
         }
 
     }
 
-    public BlockView newBlock(int x, int y, int n) {
+    public Pair<BlockView, Text> newBlock(int x, int y, int n) {
 
         final BlockView block = new BlockView(x, y, n);
 
-        if(n<20){ block.setStyle("-fx-border-width: 3; -fx-border-color: red; -fx-text-fill: red; -fx-font-size: 32.5;"); }
-        else if (n<40){ block.setStyle("-fx-border-width: 3; -fx-border-color: yellow; -fx-text-fill: yellow; -fx-font-size: 32.5;"); }
-        else if (n<60){ block.setStyle("-fx-border-width: 3; -fx-border-color: blue; -fx-text-fill: blue; -fx-font-size: 32.5;"); }
-        else block.setStyle("-fx-border-width: 3; -fx-border-color: green; -fx-text-fill: green; -fx-font-size: 32.5;");
+        block.setWidth(50);
+        block.setHeight(50);
 
-        block.setText(Integer.toString(n));
+        String color = "verde";
+
+        if(n<20) color = "rosso";
+        else if (n<40) color = "giallo";
+        else if (n<60) color = "blu";
+
+        block.setFill(new ImagePattern(new Image("./images/bottone_"+color+".png")));
+
+        Text value = new Text(Integer.toString(n));
+        value.setFill(Color.WHITE);
+        value.setStyle("-fx-font: 24 arial;");
+
         block.setId(x+","+y);
 
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
         * e mettere random i blocchi in una riga*/
 
-        if(x == 0 || rand.nextInt(1000)%2 == 0) block.setVisible(false);
+        if(x/50 == 0) { block.setVisible(false); value.setVisible(false); }
 
-        block.setMaxWidth(Double.MAX_VALUE);
-        block.setAlignment(Pos.CENTER);
-
-        return block;
+        return new Pair<>(block, value);
     }
 
-    public void addBlock(BlockView blc) {
-        /*Button btn = new Button();
+    public void addBlock(Pair<BlockView, Text> myPair, int x, int y) {
 
-        btn.setStyle("-fx-border-width: 3;-fx-background-color: transparent; -fx-border-color: red; -fx-text-fill: red; -fx-font-size: 20;");
+        StackPane sp = new StackPane();
+        sp.getChildren().addAll(myPair.getKey(), myPair.getValue());
 
-        btn.setText(Integer.toString(5));
-
-        btn.setMaxWidth(Double.MAX_VALUE);
-        btn.setAlignment(Pos.CENTER);*/
-
-        Grid.add(blc, blc.getBi().getPosy(), blc.getBi().getPosx());
+        Grid.add(sp, y, x);
 
         /*Grid setup*/
-        Grid.setFillWidth(blc, true);
+        Grid.setFillWidth(sp, true);
     }
 
-    public List<BlockView> newBlockLine (int x) {
-        List<BlockView> tmpLine = new ArrayList<>();
+    public Map<Pair<BlockView, Text>, Pair<Integer,Integer>> createMap() {
 
-        /*Random value of Block*/
-        Random rand = new Random();
-
-        /*Value of the Block*/
-        int n = rand.nextInt(maxValue)+1;
-
-        for(int y = 0; y <= maxBlockOnLine; y++){
-            tmpLine.add(
-                    this.newBlock(x, y, n));
-        }
-
-        return tmpLine;
-    }
-
-    public Map<BlockView, Pair<Integer,Integer>> createMap(){
-
-        Map<BlockView, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+        Map<Pair<BlockView, Text>, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
         /*Value of the Block*/
         int n = rand.nextInt(maxValue)+1;
 
         for(int x = 1; x <= stndLineNumber; x++) {
             for (int y = 0; y <= maxBlockOnLine; y++) {
-                BlockView block = this.newBlock(x, y, n);
+                Pair<BlockView, Text> block = this.newBlock(x*50, y*50, n);
                 tmpMap.put(
                         block,
                         new Pair<>(x, y));
@@ -180,56 +174,81 @@ public final class BLKController {
         return tmpMap;
     }
 
-    public void setGrid(Map<BlockView, Pair<Integer,Integer>> map){
+    public void setGrid(Map<Pair<BlockView, Text>, Pair<Integer,Integer>> map) {
 
         /*Puliamo la Grid*/
         Grid.getChildren().clear();
 
         this.EmptyLine();
 
-        for (Entry<BlockView, Pair<Integer, Integer>> entry : map.entrySet()){
-            this.addBlock(entry.getKey());
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : map.entrySet()){
+            this.addBlock(entry.getKey(), entry.getValue().getKey(), entry.getValue().getValue());
         }
 
     }
 
-    public void addNewBlockLine (List<BlockView> list){
+    public List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> newBlockLine (int x) {
 
-        Map<BlockView, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+        List<Pair
+                <Pair<BlockView, Text>, Pair<Integer, Integer>>
+                > tmpLine = new ArrayList<>();
 
-        for(BlockView tmp : list) {
-            tmpMap.put(tmp, new Pair<>(tmp.getBi().getPosx(), tmp.getBi().getPosy()));
-            System.out.println("value: "+tmp.getNumber()+", x: "+tmp.getBi().getPosx()+", y: "+tmp.getBi().getPosy());
+        /*Random value of Block*/
+        Random rand = new Random();
+
+        /*Value of the Block*/
+        int n = rand.nextInt(maxValue)+1;
+
+        for(int y = 0; y <= maxBlockOnLine; y++){
+            tmpLine.add(
+                    new Pair<>(this.newBlock(x*50, y*50, n), new Pair<>(x, y)));
         }
 
-        for (Entry<BlockView, Pair<Integer, Integer>> entry : myBlock.entrySet()){
-            entry.getKey().getBi().incPosx();
+        return tmpLine;
+    }
+
+    public void addNewBlockLine (List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> list) {
+
+        Map<Pair<BlockView, Text>, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+
+        for(Pair<Pair<BlockView, Text>, Pair<Integer, Integer>> tmp : list) {
+            tmpMap.put(tmp.getKey(), new Pair<>(tmp.getValue().getKey(), tmp.getValue().getValue()));
+        }
+
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : myBlock.entrySet()){
+
+            entry.getKey().getKey().setX((entry.getKey().getKey().getX()+1)*50);
             tmpMap.put(entry.getKey(), new Pair<>(entry.getValue().getKey()+1, entry.getValue().getValue()));
         }
 
         this.myBlock = tmpMap;
     }
 
-    public void EmptyLine(){
+    public void EmptyLine() {
 
         for(int i = 0; i<= maxBlockOnLine; i++) {
-            BlockView blc = this.newBlock(0, i, 0);
-            this.addBlock(blc);
+            Pair<BlockView, Text> blc = this.newBlock(0, i*50, 0);
+            this.addBlock(blc, 0, i);
         }
 
     }
 
-    // Method for finding Block in Gridpane
-    public Block getBlock(int col, int row) {
-        for (Node node : Grid.getChildren()) {
-            if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
-                return (Block) node;
+    // Method for hit a Block in Gridpane
+    public void blockHit(int col, int row) {
+
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : myBlock.entrySet()){
+            if(entry.getValue().getKey().equals(col) &&
+                entry.getValue().getValue().equals(row)){
+
+                entry.getKey().getKey().getHit();
+                if(entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
+                else entry.getKey().getValue().setText(Integer.toString(entry.getKey().getKey().getNumber()));
+
             }
         }
-        return null;
     }
 
-    public void incrementPointLabel(){
+    public void incrementPointLabel() {
         this.lblPoint.setText(
                 Integer.toString(Integer.parseInt(this.lblPoint.getText())+1)
         );
@@ -241,11 +260,13 @@ public final class BLKController {
 }
 
     public void clickHelp(MouseEvent mouseEvent) {
-        this.addNewBlockLine(this.newBlockLine(1));
-        this.setGrid(this.myBlock);
+        /*this.addNewBlockLine(this.newBlockLine(1));
+        this.setGrid(this.myBlock);*/
 
-        //getBlock(this.Grid, 2, 2).getHit();
+        /*this.blockHit(2, 2);
+        this.setGrid(this.myBlock);*/
 
         //this.incrementPointLabel();
     }
+
 }

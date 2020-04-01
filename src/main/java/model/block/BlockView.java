@@ -1,8 +1,8 @@
 package model.block;
 
-import javafx.scene.control.Label;
+import javafx.scene.shape.Rectangle;
 
-public class BlockView extends Label {
+public class BlockView extends Rectangle {
 
     private int number;
     private BlockImpl bi;
@@ -22,7 +22,6 @@ public class BlockView extends Label {
 
     public void getHit() {
         this.number--;
-        this.setText(Integer.toString(this.number));
         this.deleteBlock();
     }
 

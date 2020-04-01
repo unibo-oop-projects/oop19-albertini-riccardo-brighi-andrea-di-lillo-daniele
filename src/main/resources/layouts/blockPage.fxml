@@ -75,7 +75,7 @@
                                             </font>
 
                                             <VBox.margin>
-                                                <Insets bottom="10" right="95" top="27" />
+                                                <Insets bottom="10" right="35" top="27" />
                                             </VBox.margin>
 
                                         </Label>
