@@ -12,37 +12,37 @@ public class Point2DImpl implements Point2D {
     }
 
     @Override
-    public double getX() {
+    public final double getX() {
         return this.x;
     }
 
     @Override
-    public double getY() {
+    public final double getY() {
         return this.y;
     }
 
     @Override
-    public Point2D sum(final Vector2D v) {
+    public final Point2D sum(final Vector2D v) {
         return new Point2DImpl(this.getX() + v.getXComponent(), this.getY() + v.getYComponent());
     }
 
     @Override
-    public Vector2D subtraction(final Point2D p) {
+    public final Vector2D subtraction(final Point2D p) {
         return new Vector2DImpl(this.getX() - p.getX(), this.getY() - p.getY());
     }
 
     @Override
-    public double distance(final Point2D p) {
+    public final double distance(final Point2D p) {
         return this.subtraction(p).getModulus();
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return "Point2D ( " + this.x + ", " + this.y + " )";
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public final boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -59,7 +59,7 @@ public class Point2DImpl implements Point2D {
     }
 
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         int result;
         long temp;
         temp = Double.doubleToLongBits(this.getX());

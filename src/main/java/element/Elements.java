@@ -6,12 +6,12 @@ import java.math.RoundingMode;
 public final class Elements {
 
     /**
-     * the arithmetic null vector
+     * the arithmetic null vector.
      */
     public static final Vector2D VECTOR_NULL = new Vector2DImpl(0, 0);
 
     /**
-     * the origin point
+     * the origin point.
      */
     public static final Point2D ORIGIN = new Point2DImpl(0, 0);
 

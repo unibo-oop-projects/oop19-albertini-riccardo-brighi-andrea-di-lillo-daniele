@@ -2,21 +2,21 @@ package utility;
 
 public interface Range extends Iterable<Integer> {
 
-  /**
-   * @return the start of the range
-   */
-  int getStart();
+    /**
+     * @return the start of the range
+     */
+    int getStart();
 
-  /**
-   * @return the limit of the range
-   */
+    /**
+     * @return the limit of the range
+     */
 
-  int getLimit();
+    int getLimit();
 
-  /**
-   * @return the step of the range
-   */
+    /**
+     * @return the step of the range
+     */
 
-  int getStep();
+    int getStep();
 
 }
