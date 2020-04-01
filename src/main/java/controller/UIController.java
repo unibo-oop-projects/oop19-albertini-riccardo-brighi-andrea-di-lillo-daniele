@@ -89,9 +89,10 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickPlay() throws IOException {
         System.out.println("PLAY!!!");
-        final BorderPane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
-        container.setTop(pane.getTop());
-        container.setCenter(pane.getCenter());
+        final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
+        final Pane paneNotVisible = FXMLLoader.load(ClassLoader.getSystemResource("layouts/pause.fxml"));
+        container.getChildren().set(0, paneGame);
+        container.getChildren().set(1, paneNotVisible);
     }
 
     /**
