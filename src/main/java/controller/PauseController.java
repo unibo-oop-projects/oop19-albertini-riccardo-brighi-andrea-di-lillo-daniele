@@ -23,10 +23,13 @@ public class PauseController implements Initializable{
     @FXML
     private ImageView homeIcon;
 
-    public void apriPause(MainController c){
+    public void setMainController(MainController c){
+        this.c = c;
+    }
+
+    public void apriPause(){
         this.mainPane.setVisible(true);
         c.pauseGame();
-        this.c = c;
     }
 
     @Override
