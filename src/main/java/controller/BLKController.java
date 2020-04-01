@@ -26,7 +26,7 @@ import model.block.BlockView;
 public final class BLKController {
 
     @FXML
-    private BorderPane BlockPane;
+    private Pane BlockPane;
 
     @FXML
     private GridPane Grid;
