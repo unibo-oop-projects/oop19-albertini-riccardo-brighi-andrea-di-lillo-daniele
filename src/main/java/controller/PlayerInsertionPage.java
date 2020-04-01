@@ -58,7 +58,7 @@ public class PlayerInsertionPage implements Initializable {
         //lettura file di dati sui Player
 
         PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboard();
-        for(Player p:leaderboard.getPlayers()){
+        for(Player p:leaderboard.getPlayers().get()){
             if(p.getName().equals(name)){
                 presente = 1;
             }

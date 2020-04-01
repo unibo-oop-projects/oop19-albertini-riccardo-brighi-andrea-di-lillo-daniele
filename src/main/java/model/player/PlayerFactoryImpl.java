@@ -1,4 +1,83 @@
 package model.player;
 
-public class PlayerFactoryImpl {
+import model.ball.Ball;
+
+import java.io.Serializable;
+import java.util.List;
+
+public class PlayerFactoryImpl implements PlayerFactory, Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    public Player playerWithoutScore(String name) {
+        return completePlayer(name, 0);
+    }
+
+    @Override
+    public Player completePlayer(String pName, int score) {
+        return new Player(){
+
+            private static final long serialVersionUID = 2L;
+            private int bestScore = score;
+            private String name = pName;
+            private int money = 0;
+
+            @Override
+            public Ball getCurrentBall() {
+                return null;
+            }
+
+            @Override
+            public void setCurrentBall(Ball ball) {
+
+            }
+
+            @Override
+            public List<Ball> getUnlockedBalls() {
+                return null;
+            }
+
+            @Override
+            public void addUnlockedBall(Ball ball) {
+
+            }
+
+            @Override
+            public int getCurrentMoney() {
+                return this.money;
+            }
+
+            @Override
+            public int getBestScore() {
+                return this.bestScore;
+            }
+
+            @Override
+            public String getName() {
+                return this.name;
+            }
+
+            @Override
+            public void setName(String name) {
+                this.name = name;
+            }
+
+            @Override
+            public void addMoney(int money) {
+                this.money += money;
+            }
+
+            @Override
+            public void useMoney(int money) {
+                this.money -= money;
+            }
+
+            @Override
+            public void setNewScore(int newScore) {
+                if(this.bestScore < newScore)
+                    this.bestScore = newScore;
+            }
+        };
+    }
 }

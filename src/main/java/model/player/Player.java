@@ -68,12 +68,6 @@ public interface Player extends Serializable{
 
     /**
      *
-     * @param bestScore the new best score to be saved/overwritten
-     */
-    void setNewBestScore(int bestScore);
-
-    /**
-     *
      * @param newScore the new score to be saved/overwritten if > of current best score
      */
     void setNewScore(int newScore);

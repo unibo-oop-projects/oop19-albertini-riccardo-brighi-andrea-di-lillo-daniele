@@ -9,18 +9,16 @@ public interface PlayersCollection {
      *
      * @return the player with the best score
      */
-    Player getBestPlayer();
+    Optional<Player> getBestPlayer();
 
     /**
      *
      * @param name the name of the player to be returned
      * @return the player with that name
      */
-    Player getPlayer(String name);
+    Optional<Player> getPlayer(String name);
 
-    List<Player> getPlayers();
-
-    void modifyPlayerBestScore(String name, int score);
+    Optional<List<Player>> getPlayers();
 
     void addPlayer(Player player);
 
@@ -34,7 +32,7 @@ public interface PlayersCollection {
 
     void update();
 
-    List<Player> getPlayersInOrder();
+    Optional<List<Player>> getPlayersInOrder();
 
     void logout();
 
