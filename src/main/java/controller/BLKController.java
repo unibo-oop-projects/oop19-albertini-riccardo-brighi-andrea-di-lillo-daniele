@@ -1,9 +1,13 @@
 package controller;
 
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
+import javafx.scene.shape.Rectangle;
 import model.block.Block;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+
+import java.io.IOException;
 import java.util.Map.Entry;
 
 import javafx.scene.control.Label;
@@ -20,6 +24,9 @@ import model.block.BlockView;
  *
  */
 public final class BLKController {
+
+    @FXML
+    private BorderPane BlockPane;
 
     @FXML
     private GridPane Grid;
@@ -114,7 +121,7 @@ public final class BLKController {
         Grid.add(blc, blc.getBi().getPosy(), blc.getBi().getPosx());
 
         /*Grid setup*/
-        //Grid.setFillWidth(blc, true);
+        Grid.setFillWidth(blc, true);
     }
 
     public List<BlockView> newBlockLine (int x) {
@@ -210,16 +217,18 @@ public final class BLKController {
         );
     }
 
-    public void clickPause(MouseEvent mouseEvent) {
+    public void clickPause(MouseEvent mouseEvent) throws IOException {
+        System.out.println("Pause.");
+        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/pause.fxml"));
+        BlockPane.getChildren().setAll(pane);
+    }
+
+    public void clickHelp(MouseEvent mouseEvent) {
         this.addNewBlockLine(this.newBlockLine(1));
         this.setGrid(this.myBlock);
 
         //getBlock(this.Grid, 2, 2).getHit();
 
         //this.incrementPointLabel();
-    }
-
-    public void clickHelp(MouseEvent mouseEvent) {
-
     }
 }
