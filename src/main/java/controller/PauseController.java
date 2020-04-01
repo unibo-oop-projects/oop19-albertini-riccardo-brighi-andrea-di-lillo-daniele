@@ -1,5 +1,6 @@
 package controller;
 
+import controller.mainController.MainController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -12,6 +13,7 @@ import java.util.ResourceBundle;
 
 public class PauseController implements Initializable{
 
+    MainController c;
     @FXML
     private Pane mainPane;
 
@@ -21,8 +23,10 @@ public class PauseController implements Initializable{
     @FXML
     private ImageView homeIcon;
 
-    public void apriPause(){
+    public void apriPause(MainController c){
         this.mainPane.setVisible(true);
+        c.pauseGame();
+        this.c = c;
     }
 
     @Override
@@ -49,14 +53,8 @@ public class PauseController implements Initializable{
     */
     @FXML
     private void closePause(){
-        /*// get a handle to the stage
-        Stage stage = (Stage) pauseIcon.getScene().getWindow();
-        // do what you have to do
-        stage.close();
-        */
-
+        c.restartGame();
         this.mainPane.setVisible(false);
-        //pauseGame();
     }
 
 
