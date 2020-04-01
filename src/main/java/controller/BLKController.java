@@ -3,21 +3,12 @@ package controller;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Group;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.image.Image;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.FontPosture;
-import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import model.block.Block;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map.Entry;
@@ -27,8 +18,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
-import javafx.geometry.*;
-import model.block.BlockImpl;
 import model.block.BlockView;
 
 /**
@@ -82,35 +71,9 @@ public final class BLKController {
         this.mainController = new MainControllerImpl();
         this.pauseController.setMainController(this.mainController);
 
-        //this.setSpace();
-
         myBlock = this.createMap();
 
         this.setGrid(myBlock);
-
-        //this.setupColumn();
-    }
-
-    public void setSpace () {
-
-        /*NB. Set BlockSize at 46 (just 50 - 4 of padding) if use this method*/
-
-        //Grid.setHgap(4); //horizontal gap in pixels
-        //Grid.setVgap(4); //vertical gap in pixels
-
-        //Grid.setPadding(new Insets(4, 4, 4, 4));
-    }
-
-    public void setupColumn() {
-
-        for(int i= 0; i<= maxBlockOnLine+1; i++) {
-            /*Setup for each block*/
-            //ColumnConstraints cc = new ColumnConstraints(new BlockImpl().getBlockSize());
-            //Grid.getColumnConstraints().add(cc);
-            /*RowConstraints rc = new RowConstraints(new Block().getBlockSize());
-            Grid.getRowConstraints().add(rc);*/
-        }
-
     }
 
     public Pair<BlockView, Text> newBlock(int x, int y, int n) {
@@ -137,7 +100,7 @@ public final class BLKController {
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
         * e mettere random i blocchi in una riga*/
 
-        if(x/50 == 0) { block.setVisible(false); value.setVisible(false); }
+        if(x/50 == 0 || rand.nextInt(1000)%2 == 0) { block.setVisible(false); value.setVisible(false); }
 
         return new Pair<>(block, value);
     }
