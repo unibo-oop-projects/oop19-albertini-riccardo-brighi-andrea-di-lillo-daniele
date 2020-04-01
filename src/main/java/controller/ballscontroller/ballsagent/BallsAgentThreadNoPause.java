@@ -7,64 +7,64 @@ import java.util.Optional;
 
 public class BallsAgentThreadNoPause implements BallsAgent {
 
-  private final BallsAgent ballsAgent;
+    private final BallsAgent ballsAgent;
 
-  public BallsAgentThreadNoPause(final BallsAgent ballsAgent) {
-    this.ballsAgent = ballsAgent;
-  }
+    public BallsAgentThreadNoPause(final BallsAgent ballsAgent) {
+        this.ballsAgent = ballsAgent;
+    }
 
-  @Override
-  public void restart() {
-    throw new UnsupportedOperationException();
-  }
+    @Override
+    public final void restart() {
+        throw new UnsupportedOperationException();
+    }
 
-  @Override
-  public void pause() {
-    throw new UnsupportedOperationException();
-  }
+    @Override
+    public final void pause() {
+        throw new UnsupportedOperationException();
+    }
 
-  @Override
-  public void move() {
-    ballsAgent.move();
-  }
+    @Override
+    public final void move() {
+        ballsAgent.move();
+    }
 
-  @Override
-  public boolean isPause() {
-    return ballsAgent.isPause();
-  }
+    @Override
+    public final boolean isPause() {
+        return ballsAgent.isPause();
+    }
 
-  @Override
-  public boolean isOver() {
-    return ballsAgent.isOver();
-  }
+    @Override
+    public final boolean isOver() {
+        return ballsAgent.isOver();
+    }
 
-  @Override
-  public void setEndPoint(final Point2D endPoint) {
-    ballsAgent.setEndPoint(endPoint);
-  }
+    @Override
+    public final void setEndPoint(final Point2D endPoint) {
+        ballsAgent.setEndPoint(endPoint);
+    }
 
-  @Override
-  public Optional<Point2D> getStartPoint() {
-    return ballsAgent.getStartPoint();
-  }
+    @Override
+    public final Optional<Point2D> getStartPoint() {
+        return ballsAgent.getStartPoint();
+    }
 
-  @Override
-  public Optional<Point2D> getEndPoint() {
-    return ballsAgent.getEndPoint();
-  }
+    @Override
+    public final Optional<Point2D> getEndPoint() {
+        return ballsAgent.getEndPoint();
+    }
 
-  @Override
-  public void groupBall(final Ball ball) {
-    ballsAgent.groupBall(ball);
-  }
+    @Override
+    public final void groupBall(final Ball ball) {
+        ballsAgent.groupBall(ball);
+    }
 
-  @Override
-  public boolean areBallsStationary() {
-    return ballsAgent.areBallsStationary();
-  }
+    @Override
+    public final boolean areBallsStationary() {
+        return ballsAgent.areBallsStationary();
+    }
 
-  @Override
-  public boolean areBallsGrouped() {
-    return this.ballsAgent.areBallsGrouped();
-  }
+    @Override
+    public final boolean areBallsGrouped() {
+        return this.ballsAgent.areBallsGrouped();
+    }
 }
