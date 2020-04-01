@@ -3,6 +3,7 @@ package controller;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.image.Image;
@@ -51,7 +52,7 @@ public final class BLKController {
     private final int maxBlockOnLine = 6;
 
     /*Max value in a box*/
-    private final int maxValue = 98;
+    private final int maxValue = 99;
 
     /*Standard number of lines*/
     private final int stndLineNumber = 3;
@@ -74,26 +75,39 @@ public final class BLKController {
         myBlock = this.createMap();
 
         this.setGrid(myBlock);
+
+        //this.setSpace();
+    }
+
+    public void setSpace () {
+
+        /*SET BLOCK SIZE AT 45.5 x 45.5*/
+        Grid.setHgap(4); //horizontal gap in pixels
+        Grid.setVgap(4); //vertical gap in pixels
+
+        Grid.setPadding(new Insets(4, 4, 4, 4));
+
     }
 
     public Pair<BlockView, Text> newBlock(int x, int y, int n) {
 
         final BlockView block = new BlockView(x, y, n);
 
-        block.setWidth(50);
-        block.setHeight(50);
+        block.setWidth(block.getBi().getBlockSize());
+        block.setHeight(block.getBi().getBlockSize());
 
         String color = "verde";
+        String colorValue = "40BC01";
 
-        if(n<20) color = "rosso";
-        else if (n<40) color = "giallo";
-        else if (n<60) color = "blu";
+        if(n<20){ color = "rosso"; colorValue = "FF0000"; }
+        else if (n<40){ color = "giallo"; colorValue = "F2FF00"; }
+        else if (n<60){ color = "blu"; colorValue = "0062FF"; }
 
         block.setFill(new ImagePattern(new Image("./images/bottone_"+color+".png")));
 
         Text value = new Text(Integer.toString(n));
-        value.setFill(Color.WHITE);
-        value.setStyle("-fx-font: 24 arial;");
+        value.setFill(Color.valueOf(colorValue));
+        value.setStyle("-fx-font: 16 arial;");
 
         block.setId(x+","+y);
 
@@ -223,8 +237,8 @@ public final class BLKController {
 }
 
     public void clickHelp(MouseEvent mouseEvent) {
-        /*this.addNewBlockLine(this.newBlockLine(1));
-        this.setGrid(this.myBlock);*/
+        this.addNewBlockLine(this.newBlockLine(1));
+        this.setGrid(this.myBlock);
 
         /*this.blockHit(2, 2);
         this.setGrid(this.myBlock);*/
