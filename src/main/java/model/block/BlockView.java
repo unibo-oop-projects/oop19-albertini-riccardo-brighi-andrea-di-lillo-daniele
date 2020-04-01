@@ -7,6 +7,8 @@ public class BlockView extends Rectangle {
     private int number;
     private BlockImpl bi;
 
+    public BlockView() {}
+
     public BlockView(int x, int y, int number) { bi = new BlockImpl(x, y); this.number = number; }
 
     public BlockImpl getBi() { return this.bi; }
