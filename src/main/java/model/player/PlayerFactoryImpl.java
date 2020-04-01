@@ -2,9 +2,12 @@ package model.player;
 
 import model.ball.Ball;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class PlayerFactoryImpl implements PlayerFactory{
+public class PlayerFactoryImpl implements PlayerFactory, Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Override
     public Player playerWithoutScore(String name) {

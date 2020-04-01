@@ -59,8 +59,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public Optional<List<Player>> getPlayers(){
-        if(this.players.isEmpty())
-            return Optional.empty();
+
         return Optional.of(this.players);
     }
 
