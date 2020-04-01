@@ -75,7 +75,7 @@ public class LBController implements Initializable{
         VBox boxRight = new VBox();
         PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
-        for(Player p : list.getPlayers()){
+        for(Player p : list.getPlayers().get()){
             Label label1 = new Label(p.getName());
             label1.getStyleClass().add("scrollpane-text");
             boxLeft.getChildren().add(label1);
