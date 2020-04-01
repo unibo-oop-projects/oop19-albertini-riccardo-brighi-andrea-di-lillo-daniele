@@ -7,21 +7,23 @@ import java.util.Set;
 
 public interface LaunchControllerFactory {
 
-  /**
-   * @param balls        the set of ball to launch
-   * @param ballsAgent   the class of the ball movement
-   * @param timeInterval the interval between the launch of a ball and the next one
-   * @return a Launch based on the class Thread
-   */
+    /**
+     * @param balls        the set of ball to launch
+     * @param ballsAgent   the class of the ball movement
+     * @param timeInterval the interval between the launch of a ball and the next one
+     * @param minAngle     the minimum angle of the launch ( in degrees)
+     * @return a Launch based on the class Thread
+     */
 
-  LaunchController standardThreadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval);
+    LaunchController standardThreadBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, double minAngle);
 
-  /**
-   * @param balls        the set of ball to launch
-   * @param ballsAgent   the class of the ball movement
-   * @param timeInterval the interval between the launch of a ball and the next one
-   * @return a Launch based on the class Thread
-   */
+    /**
+     * @param balls        the set of ball to launch
+     * @param ballsAgent   the class of the ball movement
+     * @param timeInterval the interval between the launch of a ball and the next one
+     * @param minAngle     the minimum angle of the launch ( in degrees)
+     * @return a Launch based on the class Thread
+     */
 
-  LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval);
+    LaunchController standardThreadPauseBallLaunch(Set<Ball> balls, BallsAgent ballsAgent, long timeInterval, double minAngle);
 }
