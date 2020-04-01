@@ -2,11 +2,15 @@ package controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
+import java.net.URL;
+import java.util.ResourceBundle;
 
-public class PauseController {
+
+public class PauseController implements Initializable{
 
     @FXML
     private Pane mainPane;
@@ -17,7 +21,8 @@ public class PauseController {
     @FXML
     private ImageView homeIcon;
 
-    public void init(){
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
         this.mainPane.setVisible(false);
     }
 
@@ -49,4 +54,6 @@ public class PauseController {
         this.mainPane.setVisible(false);
         //pauseGame();
     }
+
+
 }
