@@ -1,5 +1,7 @@
 package controller;
 
+import controller.mainController.MainController;
+import controller.mainController.MainControllerImpl;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
@@ -37,6 +39,12 @@ public final class BLKController {
     @FXML
     private Label lblTopScore;
 
+    /*Pause Controller*/
+    PauseController pauseController;
+
+    /*Main Controller*/
+    MainController mainController;
+
     /*Random value of Block*/
     private Random rand = new Random();
 
@@ -52,7 +60,17 @@ public final class BLKController {
     /*My Map*/
     private Map<BlockView, Pair<Integer,Integer>> myBlock = new HashMap<>();
 
-    public void initialize(){
+    public void initialize() throws IOException {
+
+        /* Aggiungiamo pagina Pause */
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
+        Pane panePause = (Pane)loader.load();
+        pauseController = loader.<PauseController>getController();
+        BlockPane.getChildren().add(panePause);
+
+        /* Send main controller to Pause Controller*/
+        this.mainController = new MainControllerImpl();
+        this.pauseController.setMainController(this.mainController);
 
         //this.setSpace();
 
@@ -219,9 +237,8 @@ public final class BLKController {
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
         System.out.println("Pause.");
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/pause.fxml"));
-        BlockPane.getChildren().setAll(pane);
-    }
+        this.pauseController.apriPause();
+}
 
     public void clickHelp(MouseEvent mouseEvent) {
         this.addNewBlockLine(this.newBlockLine(1));
