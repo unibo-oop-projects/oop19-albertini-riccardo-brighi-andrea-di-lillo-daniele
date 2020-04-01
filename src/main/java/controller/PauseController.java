@@ -21,6 +21,10 @@ public class PauseController implements Initializable{
     @FXML
     private ImageView homeIcon;
 
+    public void apriPause(){
+        this.mainPane.setVisible(true);
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         this.mainPane.setVisible(false);
@@ -32,7 +36,7 @@ public class PauseController implements Initializable{
      * @throws Exception only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void backHome() throws Exception {
+    private void backHome() throws Exception {
         System.out.println("Home!!!");
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         mainPane.getChildren().setAll(pane);
