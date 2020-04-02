@@ -20,6 +20,7 @@ import utility.SourceImpl;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
@@ -182,11 +183,15 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     private BallsController thread(final Set<Ball> balls, final BallsAgent ballsAgent, final LaunchController launchController) {
+        AtomicBoolean notify = new AtomicBoolean(false);
         this.ballsBuilder = ballsBuilder.addStopObserver((source, arg) -> {
             ballsAgent.setEndPoint(arg.getPosition());
             ballsAgent.groupBall(arg);
-            if (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped()) {
-                ballsStop.notifyObservers(balls);
+            synchronized (notify) {
+                if (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped() && !notify.get()) {
+                    ballsStop.notifyObservers(balls);
+                    notify.set(true);
+                }
             }
         });
         for (final int ignored : new RangeFactoryImpl().standardRange(this.initialBalls)) {
@@ -215,6 +220,9 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                                 .orElseThrow(IllegalStateException::new));
                 launchController.setVector(startVector);
                 launchController.launch();
+                synchronized (notify) {
+                    notify.set(true);
+                }
             }
 
             private void addBallImpl() {
@@ -251,7 +259,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             @Override
             public boolean areBallsStationary() {
                 synchronized (balls) {
-                    return ballsAgent.areBallsStationary();
+                    return ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped();
                 }
             }
 
@@ -262,14 +270,31 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             }
 
             @Override
-            public void restart() {
-                ballsAgent.restart();
-                launchController.restart();
+            public void endGame() {
+                ballsAgent.endGame();
+                launchController.endGame();
+                balls.clear();
             }
 
             @Override
-            public boolean isPaused() {
+            public boolean isPause() {
                 return ballsAgent.isPause() || launchController.isPause();
+            }
+
+            @Override
+            public boolean isOver() {
+                return ballsAgent.isOver() || launchController.isOver();
+            }
+
+            @Override
+            public boolean isEndGame() {
+                return ballsAgent.isEndGame() || launchController.isEndGame();
+            }
+
+            @Override
+            public void restart() {
+                ballsAgent.restart();
+                launchController.restart();
             }
         };
     }
