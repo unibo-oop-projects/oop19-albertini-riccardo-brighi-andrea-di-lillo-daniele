@@ -221,6 +221,7 @@ public final class BLKController {
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
         System.out.println("Pause.");
+
         this.pauseController.apriPause();
 }
 

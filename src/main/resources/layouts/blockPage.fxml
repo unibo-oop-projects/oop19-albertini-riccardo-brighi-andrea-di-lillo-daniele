@@ -11,87 +11,63 @@
         <top>
             <VBox>
                 <children>
-                    <BorderPane>
+                    <BorderPane prefHeight="60.0" prefWidth="350.0">
 
-                        <left>
-                            <BorderPane>
-                                <left>
-                                    <VBox alignment="TOP_LEFT">
-                                        <children>
-                                            <ImageView fx:id="pause" fitWidth="60.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@./../images/pause.png" />
-                                                </image>
-                                                <VBox.margin>
-                                                    <Insets bottom="10" left="10" right="25" top="10.0" />
-                                                </VBox.margin>
-                                            </ImageView>
-                                        </children>
-                                    </VBox>
-                                </left>
-                                <center>
-                                    <VBox alignment="TOP_LEFT">
-                                        <children>
-                                            <ImageView fx:id="help" fitWidth="35.0" onMouseClicked="#clickHelp" pickOnBounds="true" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@./../images/help.png" />
-                                                </image>
-                                                <VBox.margin>
-                                                    <Insets bottom="10" left="-40" right="-5" top="21.5" />
-                                                </VBox.margin>
-                                            </ImageView>
-                                        </children>
-                                    </VBox>
-                                </center>
-                            </BorderPane>
+                        <ImageView preserveRatio="true">
+                            <Image url="@./../images/bottomScore.png"/>
+                        </ImageView>
 
-                        </left>
-
-                        <center>
-                            <VBox alignment="TOP_CENTER">
-                                <children>
-                                        <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="0" textFill="WHITE">
-
-                                            <font>
-                                                <Font size="35.0" />
-                                            </font>
-
-                                            <VBox.margin>
-                                                <Insets bottom="10" right="-18" top="18.5"/>
-                                            </VBox.margin>
-
-                                        </Label>
-                                </children>
-                            </VBox>
-                        </center>
-
-                        <right>
-                            <VBox>
-                                <children>
-                                        <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="SCORE: 0" textFill="WHITE">
-
-                                            <font>
-                                                <Font size="20.0" />
-                                            </font>
-
-                                            <VBox.margin>
-                                                <Insets bottom="10" right="35" top="27" />
-                                            </VBox.margin>
-
-                                        </Label>
-                                </children>
-                            </VBox>
-                        </right>
-
-                        <bottom>
-                            <ImageView fx:id="header_image">
+                        <HBox>
+                            <ImageView fx:id="pause" onMouseClicked="#clickPause" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
                                 <image>
-                                    <Image url="@./../images/bodyBackgroundTop.png" />
+                                    <Image url="@./../images/pause.png" />
                                 </image>
+                                <HBox.margin>
+                                    <Insets left="10" right="25" top="1"/>
+                                </HBox.margin>
                             </ImageView>
-                        </bottom>
+
+                            <ImageView fx:id="help"  onMouseClicked="#clickHelp" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@./../images/help.png" />
+                                </image>
+                                <HBox.margin>
+                                    <Insets left="-40" top="11.5" />
+                                </HBox.margin>
+                            </ImageView>
+
+                            <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="0" textFill="WHITE">
+
+                                <font>
+                                    <Font size="35.0" />
+                                </font>
+
+                                <HBox.margin>
+                                    <Insets left="85" right="50" top="6.5"/>
+                                </HBox.margin>
+
+                            </Label>
+
+                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="SCORE: 0" textFill="WHITE">
+
+                                <font>
+                                    <Font size="20.0" />
+                                </font>
+
+                                <HBox.margin>
+                                    <Insets right="-400" top="15" />
+                                </HBox.margin>
+
+                            </Label>
+                        </HBox>
+
 
                     </BorderPane>
+
+                    <ImageView preserveRatio="true">
+                        <Image url="@./../images/bodyBackgroundTop.png" />
+                    </ImageView>
+
                 </children>
             </VBox>
         </top>
@@ -105,11 +81,15 @@
         </center>
 
         <bottom>
-            <ImageView fx:id="footer_image" preserveRatio="true">
-                <image>
-                    <Image url="@./../images/bodyBackgroundBot.png" />
-                </image>
-            </ImageView>
+            <VBox>
+                <children>
+                    <ImageView fx:id="footer_image" preserveRatio="true">
+                        <image>
+                            <Image url="@./../images/bodyBackgroundBot.png" />
+                        </image>
+                    </ImageView>
+                </children>
+            </VBox>
         </bottom>
     </BorderPane>
 </Pane>
