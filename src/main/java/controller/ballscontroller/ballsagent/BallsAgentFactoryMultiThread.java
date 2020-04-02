@@ -20,7 +20,6 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             private Optional<Point2D> startPoint = Optional.of(startPosition);
             private Optional<Point2D> endPoint = Optional.empty();
             private final Map<Ball, PauseThread> mapping = new HashMap<>();
-            private volatile boolean notify = true;
 
             @Override
             public void restart() {
@@ -41,6 +40,11 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
+            public void endGame() {
+                mapping.values().forEach(PauseThread::endGame);
+            }
+
+            @Override
             public boolean isPause() {
                 return mapping.values().stream().allMatch(PauseThread::isPause);
             }
@@ -51,16 +55,20 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
+            public boolean isEndGame() {
+                return mapping.values().stream().allMatch(PauseThread::isEndGame);
+            }
+
+            @Override
             public synchronized void move() {
                 if (!(this.isOver() || this.isPause())) {
-                    this.notify = true;
                     balls.stream().filter(Ball::isStationary).forEach(ball -> {
                         if (!mapping.containsKey(ball)) {
                             mapping.put(ball, new PauseThread() {
                                 @Override
                                 public void run() {
                                     long lastUpdate = System.currentTimeMillis();
-                                    while (true) {
+                                    while (!this.isEndGame()) {
                                         synchronized (this) {
                                             if (isPause()) {
                                                 try {
@@ -122,12 +130,9 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                         pauseThread.start();
                     }
                 }
-                synchronized (this) {
-                    if (this.areBallsStationary() && startPoint.isEmpty() && this.notify) {
-                        startPoint = this.getEndPoint();
-                        this.endPoint = Optional.empty();
-                        this.notify = false;
-                    }
+                if (this.areBallsStationary() && startPoint.isEmpty()) {
+                    startPoint = this.getEndPoint();
+                    this.endPoint = Optional.empty();
                 }
             }
 

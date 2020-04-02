@@ -38,7 +38,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
             @Override
             public void run() {
-                while (true) {
+                while (!this.isEndGame()) {
                     for (final Ball ball : balls) {
                         synchronized (this) {
                             if (this.isPause()) {
