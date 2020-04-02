@@ -4,7 +4,7 @@ import model.ball.Ball;
 
 import java.util.Set;
 
-public interface BallsController {
+public interface BallsController extends Pause {
 
     /**
      * @param x the x of the point selected
@@ -27,23 +27,6 @@ public interface BallsController {
      */
 
     void addBall();
-
-    /**
-     * pause the movement of the balls.
-     */
-
-    void pause();
-
-    /**
-     * restart the movement of the balls.
-     */
-
-    void restart();
-
-    /**
-     * @return true if the controller is paused
-     */
-    boolean isPaused();
 
     /**
      * @return the set of the balls

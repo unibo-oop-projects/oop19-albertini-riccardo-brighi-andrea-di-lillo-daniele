@@ -40,6 +40,11 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
+            public void endGame() {
+                mapping.values().forEach(PauseThread::endGame);
+            }
+
+            @Override
             public boolean isPause() {
                 return mapping.values().stream().allMatch(PauseThread::isPause);
             }
@@ -47,6 +52,11 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             @Override
             public boolean isOver() {
                 return mapping.values().stream().allMatch(PauseThread::isOver);
+            }
+
+            @Override
+            public boolean isEndGame() {
+                return mapping.values().stream().allMatch(PauseThread::isEndGame);
             }
 
             @Override
@@ -58,7 +68,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                                 @Override
                                 public void run() {
                                     long lastUpdate = System.currentTimeMillis();
-                                    while (true) {
+                                    while (!this.isEndGame()) {
                                         synchronized (this) {
                                             if (isPause()) {
                                                 try {

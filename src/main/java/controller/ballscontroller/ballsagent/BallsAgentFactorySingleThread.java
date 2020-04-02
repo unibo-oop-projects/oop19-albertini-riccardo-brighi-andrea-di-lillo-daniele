@@ -41,7 +41,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
             @Override
             public void run() {
                 long lastUpdate = System.currentTimeMillis();
-                while (true) {
+                while (!this.isEndGame()) {
                     synchronized (this) {
                         if (this.isPause()) {
                             try {

@@ -109,24 +109,28 @@ public final class UIController implements Initializable  {
         System.out.println("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
-
         printPlayerNameScore();
     }
 
     private void printPlayerNameScore() {
         lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
         lblBestScore.setPadding(new Insets(0, 10, 0, 0));
-        final PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
-        if (manageLeader.getCurrentPlayer().isPresent()) {
-            lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
-            lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
-        } else {
-            lblCurrentPlayer.setText("Sign Up");
-            /*if (manageLeader.getBestPlayer() != null) {
-                lblBestScore.setText("Game Best Score: " + manageLeader.getBestPlayer().getBestScore());
+        try {
+            final PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
+            if (manageLeader.getCurrentPlayer().isPresent()) {
+                lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
+                lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
             } else {
-                lblBestScore.setText("Game Best Score: 0");
-            }*/
+                lblCurrentPlayer.setText("Sign Up");
+                if (manageLeader.getBestPlayer().isPresent()) {
+                    lblBestScore.setText("Best Game Score: " + manageLeader.getBestPlayer().get().getBestScore());
+                } else {
+                    lblBestScore.setText("Best Game Score: 0");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println(e.toString());
+            System.exit(1);
         }
     }
 

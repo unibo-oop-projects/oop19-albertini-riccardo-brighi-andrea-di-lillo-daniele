@@ -106,7 +106,7 @@ public class FinalPageController implements Initializable {
         img.setEffect(glow);
     };
 
-    public void setPlayerScore(int score) {
+    public void setPlayerScore(int score) throws IOException {
         this.score = score;
         if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isPresent()){
             PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().setNewScore(score);
@@ -118,9 +118,10 @@ public class FinalPageController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
-        list.logout();
-        list.update();
+        //TODO togliere logout e update
+
+        //list.logout();
+        //list.update();
         restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
         restartButtonnn.setOnMouseExited(eventHandlerExit);
         stats.setOnMouseEntered(eventHandlerOver);
@@ -129,9 +130,13 @@ public class FinalPageController implements Initializable {
         btnHome.setOnMouseExited(eventHandlerExit);
         imgLogin.setOnMouseEntered(eventHandlerOver);
         imgLogin.setOnMouseExited(eventHandlerExit);
-        if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty())
-            hbLogin.setVisible(true);
-        else
-            hbLogin.setVisible(false);
+        try {
+            if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty())
+                hbLogin.setVisible(true);
+            else
+                hbLogin.setVisible(false);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

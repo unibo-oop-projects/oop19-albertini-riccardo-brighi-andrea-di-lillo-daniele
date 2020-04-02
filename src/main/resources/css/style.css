@@ -29,3 +29,13 @@
     -fx-border-color: #d9157b;
     -fx-border-width: 3;
 }
+
+.gold_text{
+    -fx-text-fill: #feff43;
+}
+.silver_text{
+    -fx-text-fill: rgb(163, 165, 164);
+}
+.bronze_text{
+    -fx-text-fill: #8e5c2c;
+}
