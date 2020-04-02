@@ -1,6 +1,5 @@
 package controller;
 
-import com.sun.glass.ui.Application;
 import javafx.animation.PathTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
