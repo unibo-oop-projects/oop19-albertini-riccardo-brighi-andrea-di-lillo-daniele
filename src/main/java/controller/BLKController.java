@@ -40,13 +40,13 @@ public final class BLKController {
     private Label lblTopScore;
 
     /*Pause Controller*/
-    PauseController pauseController;
+    private PauseController pauseController;
 
     /*Main Controller*/
-    MainController mainController;
+    private MainController mainController;
 
     /*Random value of Block*/
-    private Random rand = new Random();
+    private final Random rand = new Random();
 
     /*Max number of Block in one line*/
     private final int maxBlockOnLine = 6;
@@ -184,6 +184,8 @@ public final class BLKController {
 
         this.myBlock = tmpMap;
         this.setGrid();
+
+        if(this.checkLose()) System.out.println("Hai perso.");
     }
 
     public void EmptyLine() {
@@ -217,6 +219,16 @@ public final class BLKController {
         this.lblPoint.setText(
                 Integer.toString(Integer.parseInt(this.lblPoint.getText())+1)
         );
+    }
+
+    public boolean checkLose() {
+
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
+            if(entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible())
+                return true;
+        }
+
+        return false;
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
