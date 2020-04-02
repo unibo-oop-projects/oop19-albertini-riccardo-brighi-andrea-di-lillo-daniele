@@ -71,20 +71,35 @@ public class LBController implements Initializable{
     }
 
     private void caricaDati(String path) throws Exception{
+        int cont = 1;
+        String styleClass = "";
         VBox boxLeft = new VBox();
         VBox boxRight = new VBox();
         PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
-        for(Player p : list.getPlayers().get()){
+        for(Player p : list.getPlayersInOrder().get()){
+            styleClass = "";
+            if(cont == 1)
+                styleClass = "gold_text";
+            else
+                if(cont == 2)
+                    styleClass = "silver_text";
+                else
+                    if(cont == 3)
+                        styleClass = "bronze_text";
+
             Label label1 = new Label(p.getName());
             label1.getStyleClass().add("scrollpane-text");
+            label1.getStyleClass().add(styleClass);
             boxLeft.getChildren().add(label1);
             leaderPane.setLeft(boxLeft);
 
             Label label2 = new Label(""+p.getBestScore());
             label2.getStyleClass().add("scrollpane-text");
+            label2.getStyleClass().add(styleClass);
             boxRight.getChildren().add(label2);
             leaderPane.setRight(boxRight);
+            cont ++;
         }
     }
 }
