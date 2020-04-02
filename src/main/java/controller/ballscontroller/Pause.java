@@ -21,6 +21,11 @@ public interface Pause {
 
     void pause();
 
+    /**
+     * end the actions.
+     */
+    void endGame();
+
 
     /**
      * @return true if it's in pause else false
@@ -33,4 +38,9 @@ public interface Pause {
      */
 
     boolean isOver();
+
+    /**
+     * @return true if the execution is end else false
+     */
+    boolean isEndGame();
 }
