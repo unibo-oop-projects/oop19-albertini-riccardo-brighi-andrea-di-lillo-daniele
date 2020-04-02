@@ -37,4 +37,6 @@ public interface PlayersCollection {
     void logout();
 
     String getCurrentPlayerName();
+
+    void reset();
 }
