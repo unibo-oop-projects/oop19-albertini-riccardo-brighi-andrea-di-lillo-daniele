@@ -83,7 +83,7 @@ public class TestBallsController {
 
         controller.pause();
         Thread.sleep(2 * interval);
-        assertTrue(controller.isPaused());
+        assertTrue(controller.isPause());
         controller.restart();
 
         Thread.sleep(3 * interval);

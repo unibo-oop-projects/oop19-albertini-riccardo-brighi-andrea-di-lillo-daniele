@@ -36,6 +36,11 @@ public class LaunchControllerThreadNoPause implements LaunchController {
     }
 
     @Override
+    public void endGame() {
+        this.thread.endGame();
+    }
+
+    @Override
     public final boolean isPause() {
         return this.thread.isPause();
     }
@@ -43,6 +48,11 @@ public class LaunchControllerThreadNoPause implements LaunchController {
     @Override
     public final boolean isOver() {
         return this.thread.isOver();
+    }
+
+    @Override
+    public boolean isEndGame() {
+        return this.thread.isEndGame();
     }
 
 }
