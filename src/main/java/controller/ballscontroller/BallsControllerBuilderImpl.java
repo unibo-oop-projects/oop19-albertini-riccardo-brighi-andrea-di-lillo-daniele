@@ -220,9 +220,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                                 .orElseThrow(IllegalStateException::new));
                 launchController.setVector(startVector);
                 launchController.launch();
-                synchronized (notify) {
-                    notify.set(true);
-                }
+                notify.set(true);
             }
 
             private void addBallImpl() {
