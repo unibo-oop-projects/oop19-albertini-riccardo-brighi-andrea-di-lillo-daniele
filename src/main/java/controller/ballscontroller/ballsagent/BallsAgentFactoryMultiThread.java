@@ -20,6 +20,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             private Optional<Point2D> startPoint = Optional.of(startPosition);
             private Optional<Point2D> endPoint = Optional.empty();
             private final Map<Ball, PauseThread> mapping = new HashMap<>();
+            private volatile boolean notify = true;
 
             @Override
             public void restart() {
@@ -52,6 +53,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             @Override
             public synchronized void move() {
                 if (!(this.isOver() || this.isPause())) {
+                    this.notify = true;
                     balls.stream().filter(Ball::isStationary).forEach(ball -> {
                         if (!mapping.containsKey(ball)) {
                             mapping.put(ball, new PauseThread() {
@@ -120,9 +122,12 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                         pauseThread.start();
                     }
                 }
-                if (this.areBallsStationary() && startPoint.isEmpty()) {
-                    startPoint = this.getEndPoint();
-                    this.endPoint = Optional.empty();
+                synchronized (this) {
+                    if (this.areBallsStationary() && startPoint.isEmpty() && this.notify) {
+                        startPoint = this.getEndPoint();
+                        this.endPoint = Optional.empty();
+                        this.notify = false;
+                    }
                 }
             }
 
