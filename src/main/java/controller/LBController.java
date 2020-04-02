@@ -77,6 +77,7 @@ public class LBController implements Initializable{
         VBox boxRight = new VBox();
         PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
+        //TODO controllare che la lista non sia vuota
         for(Player p : list.getPlayersInOrder().get()){
             styleClass = "";
             if(cont == 1)
