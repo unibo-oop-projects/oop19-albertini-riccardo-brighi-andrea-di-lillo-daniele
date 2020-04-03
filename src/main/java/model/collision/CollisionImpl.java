@@ -2,19 +2,16 @@ package model.collision;
 
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
-import model.block.Block;
 import element.Point2D;
 import element.Point2DImpl;
-import javafx.util.Pair;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 /**
  * Class that implement the Collision.
  */
 public class CollisionImpl implements Collision {
-    protected double top, left, bottom, right;
+    private double top, left, bottom, right;
     private BlocksCollision blocksCollision;
 
     /**
@@ -51,6 +48,22 @@ public class CollisionImpl implements Collision {
         this.bottom = bottom;
         this.right = right;
         blocksCollision = new BlocksCollision(blocks);
+    }
+
+    protected final double getTop() {
+        return top;
+    }
+
+    protected final double getLeft() {
+        return left;
+    }
+
+    protected final double getBottom() {
+        return bottom;
+    }
+
+    protected final double getRight() {
+        return right;
     }
 
     @Override

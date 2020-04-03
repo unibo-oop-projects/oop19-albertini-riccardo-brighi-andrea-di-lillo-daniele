@@ -38,18 +38,16 @@ final class BordersCollisionWrong extends CollisionImpl {
     protected Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition) {
         Vector2D newDirection = ball.getDirection();
 
-        if (relocatedPosition.getY() - ball.getRadius() == bottom) {
+        if (relocatedPosition.getY() - ball.getRadius() == super.getBottom()) {
             return this.collisionWithBottomBorder(relocatedPosition);
         }
 
-        if (relocatedPosition.getY() + ball.getRadius() == top) {
-            newDirection = new Vector2DImpl(newDirection.getXComponent(),
-                    newDirection.getYComponent() * -1);
+        if (relocatedPosition.getY() + ball.getRadius() == super.getTop()) {
+            newDirection = new Vector2DImpl(newDirection.getXComponent(), newDirection.getYComponent() * -1);
         }
 
-        if (relocatedPosition.getX() - ball.getRadius() == left || relocatedPosition.getX() + ball.getRadius() == right) {
-            newDirection = new Vector2DImpl(newDirection.getXComponent() * -1,
-                    newDirection.getYComponent());
+        if (relocatedPosition.getX() - ball.getRadius() == super.getLeft() || relocatedPosition.getX() + ball.getRadius() == super.getRight()) {
+            newDirection = new Vector2DImpl(newDirection.getXComponent() * -1, newDirection.getYComponent());
         }
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
@@ -116,16 +114,16 @@ final class BordersCollisionWrong extends CollisionImpl {
         Point2D pos = ball.getPosition();
         //bottom top
         if (checkBallOutYComponent(ball)) {
-            if (ball.getPosition().getY() - ball.getRadius() < bottom) {
-                pos = changeXAxis(ball, bottom, bottom + ball.getRadius());
-            } else if (ball.getPosition().getY() + ball.getRadius() > top) {
-                pos = changeXAxis(ball, top, top - ball.getRadius());
+            if (ball.getPosition().getY() - ball.getRadius() < super.getBottom()) {
+                pos = changeXAxis(ball, super.getBottom(), super.getBottom() + ball.getRadius());
+            } else if (ball.getPosition().getY() + ball.getRadius() > super.getTop()) {
+                pos = changeXAxis(ball, super.getTop(), super.getTop() - ball.getRadius());
             }
         } else if (checkBallOutXComponent(ball)) { //sx dx
-            if (ball.getPosition().getX() - ball.getRadius() < left) {
-                pos = changeYAxis(ball, left, left + ball.getRadius());
-            } else if (ball.getPosition().getX() + ball.getRadius() > right) {
-                pos = changeYAxis(ball, right, right - ball.getRadius());
+            if (ball.getPosition().getX() - ball.getRadius() < super.getLeft()) {
+                pos = changeYAxis(ball, super.getLeft(), super.getLeft() + ball.getRadius());
+            } else if (ball.getPosition().getX() + ball.getRadius() > super.getRight()) {
+                pos = changeYAxis(ball, super.getRight(), super.getRight() - ball.getRadius());
             }
         }
         return pos;
