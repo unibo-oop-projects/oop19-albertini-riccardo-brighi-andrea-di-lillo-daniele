@@ -169,7 +169,7 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void restartGame() {
-        this.ballsController.restart();
+        //this.ballsController.restart();
     }
 
     @Override
