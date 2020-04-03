@@ -93,7 +93,43 @@ public class CollisionImpl implements Collision {
 
     @Override
     public final Optional<CollisionDetectedImpl> checkCollision(final Ball ball) {
+        if (ball.getSpeed() == 0) {
+            return Optional.empty();
+        }
 
+        Point2D correctPosition = ball.getPosition();
+
+        //at the moment i check only if the ball is out of field
+        if (checkBallInField(ball)) {
+            //check collision with blocks
+            return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
+        } else {
+            final BordersCollisionWrong bordersCollisionWrong = new BordersCollisionWrong(new Point2DImpl(left, top),
+                    new Point2DImpl(right, bottom));
+            //reallocate the ball
+            correctPosition = bordersCollisionWrong.relocateBall(ball);
+            //calculate the new direction
+            return bordersCollisionWrong.collisionWithBorders(ball, correctPosition);
+        }
+    }
+
+    /**
+     * temporary method to check the border and corner collision in test (0,0 bottom left).
+     *
+     * @param ball current ball
+     * @return CollisionDetectedImpl with different cases:
+     * <ul>
+     *     <li>Empty if there isn't any collision</li>
+     *     <li>If the collision is present there are 4 types of return CollisionDetectedImpl</li>
+     *     <ul>
+     *         <li>BONUS, list<block> contains the blocks and Vector2D and Point 2D are empty.</li>
+     *         <li>BLOCKS, list<block> contains the blocks, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
+     *         <li>BOTTOM BORDER, list<block> empty, Vector2D empty, Point 2D that contain the center of the ball where was the collision.</li>
+     *         <li>OTHER BORDERS, list<block> empty, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
+     *     </ul>
+     * </ul>
+     */
+    public final Optional<CollisionDetectedImpl> checkCollisionBottomLeft00(final Ball ball) {
         if (ball.getSpeed() == 0) {
             return Optional.empty();
         }
