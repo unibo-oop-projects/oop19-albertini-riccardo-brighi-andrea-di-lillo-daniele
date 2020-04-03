@@ -104,7 +104,7 @@ public class CollisionImpl implements Collision {
             //check collision with blocks
             return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
         } else {
-            final BordersCollisionWrong bordersCollisionWrong = new BordersCollisionWrong(new Point2DImpl(left, top),
+            final BordersCollision bordersCollisionWrong = new BordersCollision(new Point2DImpl(left, top),
                     new Point2DImpl(right, bottom));
             //reallocate the ball
             correctPosition = bordersCollisionWrong.relocateBall(ball);
@@ -171,6 +171,8 @@ public class CollisionImpl implements Collision {
      * @return true or false
      */
     protected boolean checkBallOutXComponent(final Ball ball) {
-        return ball.getPosition().getX() - ball.getRadius() <= left || ball.getPosition().getX() + ball.getRadius() >= right;
+        return left < right
+                ? ball.getPosition().getX() - ball.getRadius() <= left || ball.getPosition().getX() + ball.getRadius() >= right
+                : ball.getPosition().getX() - ball.getRadius() <= right || ball.getPosition().getX() + ball.getRadius() >= left;
     }
 }
