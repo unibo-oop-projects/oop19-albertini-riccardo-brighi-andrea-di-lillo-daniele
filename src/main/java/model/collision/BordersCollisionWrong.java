@@ -12,6 +12,7 @@ import static java.lang.Math.tan;
 /**
  * class that helps me deal with edge collisions.
  */
+@Deprecated
 final class BordersCollisionWrong extends CollisionImpl {
 
     /**
