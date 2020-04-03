@@ -47,7 +47,7 @@ public class MainControllerImpl implements MainController{
         //TODO fillare con argomenti corretti
         this.collisionManager = new CollisionImpl();
         this.gameController = gameController;
-        ballsController = new BallsControllerBuilderImpl().build();
+        //ballsController = new BallsControllerBuilderImpl().build();
     }
 
     @Override
