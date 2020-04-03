@@ -1,5 +1,6 @@
 package model.collision;
 
+import javafx.scene.shape.Shape;
 import model.block.Block;
 import element.Point2D;
 import element.Vector2D;
@@ -13,7 +14,7 @@ import java.util.Optional;
  * Class that permit to return multiple arguments at the same time in a method.
  */
 public final class CollisionDetectedImpl implements CollisionDetected {
-    private Triple<Optional<List<Block>>, Optional<Vector2D>, Optional<Point2D>> collisionElements;
+    private Triple<Optional<List<Shape>>, Optional<Vector2D>, Optional<Point2D>> collisionElements;
 
     @Override
     public boolean equals(final Object o) {
@@ -39,7 +40,7 @@ public final class CollisionDetectedImpl implements CollisionDetected {
      * @param newDirection new direction of the ball.
      * @param newCenterPosition new position of the ball (where was the collision).
      */
-    public CollisionDetectedImpl(final List<Block> blocks, final Vector2D newDirection,
+    public CollisionDetectedImpl(final List<Shape> blocks, final Vector2D newDirection,
                                  final Point2D newCenterPosition) {
         collisionElements = new  ImmutableTriple<>(Optional.ofNullable(blocks), Optional.ofNullable(newDirection),
                                                     Optional.ofNullable(newCenterPosition));
@@ -65,7 +66,7 @@ public final class CollisionDetectedImpl implements CollisionDetected {
     }
 
     @Override
-    public Optional<List<Block>> getBlocks() {
+    public Optional<List<Shape>> getBlocks() {
         return collisionElements.getLeft();
     }
 
