@@ -112,7 +112,11 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public List<Block> getBlocks() {
-        return null;
+        var blocks = this.gameController.getMyBlock();
+        this.collisionManager.updateBlocks(blocks.entrySet().stream()
+                                            .map(i -> i.getKey().getKey()).collect(Collectors.toList()));
+        return blocks.entrySet().stream()
+                .map(i -> i.getKey().getKey().getBi()).collect(Collectors.toList());
     }
 
     @Override
