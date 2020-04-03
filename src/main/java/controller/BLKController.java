@@ -69,7 +69,7 @@ public final class BLKController {
         this.BlockPane.getChildren().add(panePause);
 
         /* Send main controller to Pause Controller*/
-        this.mainController = new MainControllerImpl();
+        this.mainController = new MainControllerImpl(this);
         this.pauseController.setMainController(this.mainController);
 
         this.createMap();
