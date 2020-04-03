@@ -242,7 +242,7 @@ public final class BLKController {
 
         //this.blockHit(2, 2);
 
-        //this.incrementPointLabel();
+        this.incrementPointLabel();
     }
 
 }
