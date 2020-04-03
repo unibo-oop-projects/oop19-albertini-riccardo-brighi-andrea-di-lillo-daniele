@@ -50,18 +50,38 @@ public class CollisionImpl implements Collision {
         blocksCollision = new BlocksCollision(blocks);
     }
 
+    /**
+     * Getter for top field.
+     *
+     * @return top field
+     */
     protected final double getTop() {
         return top;
     }
 
+    /**
+     * Getter for left field.
+     *
+     * @return left field
+     */
     protected final double getLeft() {
         return left;
     }
 
+    /**
+     * Getter for bottom field.
+     *
+     * @return bottom field
+     */
     protected final double getBottom() {
         return bottom;
     }
 
+    /**
+     * Getter for right field.
+     *
+     * @return right field
+     */
     protected final double getRight() {
         return right;
     }
