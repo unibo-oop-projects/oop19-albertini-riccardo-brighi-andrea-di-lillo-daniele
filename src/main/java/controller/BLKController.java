@@ -78,7 +78,7 @@ public final class BLKController {
 
         //this.setSpace();
     }
-
+    
     public void setSpace () {
 
         /*SET BLOCK SIZE AT 45.5 x 45.5*/
@@ -88,6 +88,8 @@ public final class BLKController {
         this.Grid.setPadding(new Insets(4, 4, 4, 4));
 
     }
+
+    public Map<Pair<BlockView, Text>, Pair<Integer,Integer>> getMyBlock () { return this.myBlock; }
 
     public Pair<BlockView, Text> newBlock(int x, int y, int n) {
 
