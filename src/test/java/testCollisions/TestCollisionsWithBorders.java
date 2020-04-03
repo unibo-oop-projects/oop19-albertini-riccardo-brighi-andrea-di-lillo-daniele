@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestCollisionsWithBorders {
     private BallBuilder builder = new BallBuilderImpl();
     private final static Optional NO_COLLISION = Optional.empty();
-    Collision collisionCheck = new CollisionImpl((Map<Pair<Integer, Integer>, Block>) null, 500, 0, 0, 350);
+    Collision collisionCheck = new CollisionImpl(null, 500, 0, 0, 350);
 
     @Test
     void testWithNoSpeedBall() {
