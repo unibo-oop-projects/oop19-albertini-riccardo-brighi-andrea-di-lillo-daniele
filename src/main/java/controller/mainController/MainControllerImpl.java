@@ -3,6 +3,8 @@ package controller.mainController;
 import controller.BLKController;
 import controller.PlayerInsertionPage;
 import controller.ballscontroller.BallsController;
+import controller.ballscontroller.BallsControllerBuilder;
+import controller.ballscontroller.BallsControllerBuilderImpl;
 import model.block.Block;
 import model.block.BlockImpl;
 import model.ball.Ball;
@@ -45,6 +47,7 @@ public class MainControllerImpl implements MainController{
         //TODO fillare con argomenti corretti
         this.collisionManager = new CollisionImpl();
         this.gameController = gameController;
+        ballsController = new BallsControllerBuilderImpl().build();
     }
 
     @Override
