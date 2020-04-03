@@ -12,48 +12,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-class BlocksCollision extends CollisionImpl {
-    private List<Rectangle> nodes;
+class BlocksCollision {
+    private List<Shape> nodes;
     private Circle currBall;
 
     /**
-     * Constructor of BlockCollision.
+     * Constructor of Blocks collision.
      *
      * @param blocks all current blocks
-     * @param topLeft position of top left angle
-     * @param bottomRight position of bottom right angle
      */
-    protected BlocksCollision(final List<Block> blocks, final Point2DImpl topLeft, final Point2DImpl bottomRight) {
-        this(blocks, topLeft.getY(), topLeft.getX(), bottomRight.getY(), bottomRight.getX());
+    protected BlocksCollision(final List<Shape> blocks) {
+        this.updateBlocks(blocks);
     }
 
     /**
-     * Constructor of BlockCollision.
-     *
-     * @param blocks all current blocks
-     * @param top position of top
-     * @param left position of left
-     * @param bottom position of bottom
-     * @param right position of right
-     */
-    protected BlocksCollision(final List<Block> blocks, final double top, final double left, final double bottom,
-                              final double right) {
-        super(blocks, top, left, bottom, right);
-        convertBlockToJavaFXRectangle(blocks);
-    }
-
-    /**
-     * Method to Convert List of Block into List of Rectangle with lambda.
+     * Method to update all current Blocks.
      *
      * @param blocks all new current blocks
      */
-    protected void convertBlockToJavaFXRectangle(final List<Block> blocks) {
-        nodes = new ArrayList<>();
-        if (blocks != null && !blocks.isEmpty()) {
-            blocks.forEach(a -> nodes.add(new Rectangle(a.getPosx() * a.getBlockSize(),
-                    this.top - a.getPosy() * a.getBlockSize(),
-                    a.getBlockSize(), a.getBlockSize())));
-        }
+    protected void updateBlocks(final List<Shape> blocks) {
+        nodes = new ArrayList<>(blocks);
     }
 
     private void setCurrBall(final Ball ball) {
@@ -61,16 +39,17 @@ class BlocksCollision extends CollisionImpl {
     }
 
     //check ball intersect with a Rectangle
-    private Optional<Rectangle> checkShapeIntersection() {
+    private Optional<Shape> checkShapeIntersection() {
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
-        for (final Rectangle staticBloc : nodes) {
+        for (final Shape staticBloc : nodes) {
             if (staticBloc != null) {
                 final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
                     System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
                     return Optional.of(staticBloc);
+                    //return only one block, change if are more than one at the same time
                 }
             }
         }
@@ -90,9 +69,8 @@ class BlocksCollision extends CollisionImpl {
         final var blockWithCollision = checkShapeIntersection();
         if (blockWithCollision.isPresent()) {
             System.out.println("Collision");
-            List<Block> tmpBlockList = new ArrayList<>();
-            tmpBlockList.add(new BlockImpl((int) blockWithCollision.get().getX(),
-                    (int) blockWithCollision.get().getY()));
+            List<Shape> tmpBlockList = new ArrayList<>();
+            tmpBlockList.add(blockWithCollision.get());
             return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
         } else {
             System.out.println("No Collisions");
