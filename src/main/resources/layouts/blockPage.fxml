@@ -41,9 +41,8 @@
                                 <font>
                                     <Font size="35.0" />
                                 </font>
-
                                 <HBox.margin>
-                                    <Insets left="85" right="50" top="6.5"/>
+                                    <Insets left="80" right="50" top="6.5"/>
                                 </HBox.margin>
 
                             </Label>
@@ -53,14 +52,11 @@
                                 <font>
                                     <Font size="20.0" />
                                 </font>
-
                                 <HBox.margin>
                                     <Insets right="-400" top="15" />
                                 </HBox.margin>
-
                             </Label>
                         </HBox>
-
 
                     </BorderPane>
 
