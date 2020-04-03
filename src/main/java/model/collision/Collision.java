@@ -2,11 +2,7 @@ package model.collision;
 
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
-import model.block.Block;
-import javafx.util.Pair;
-
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 /**
