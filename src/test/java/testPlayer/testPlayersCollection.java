@@ -79,6 +79,19 @@ public class testPlayersCollection {
         assertEquals(this.playersList.getPlayer("Alex").get().getBestScore(), 10);
     }
 
+    @Test
+    void testContainsPlayer() throws IOException {
+        PlayerFactory plFactory = new PlayerFactoryImpl();
+        this.playersList.reset();
+        this.playersList.addPlayer(plFactory.completePlayer("Daniele", 50));
+        this.playersList.addPlayer(plFactory.completePlayer("Andrea", 40));
+        this.playersList.addPlayer(plFactory.completePlayer("Riccardo", 30));
+        this.playersList.addPlayer(plFactory.completePlayer("Gianluca", 20));
+        this.playersList.addPlayer(plFactory.completePlayer("Alex", 10));
+        assertTrue(this.playersList.containsPlayer("Daniele"));
+        assertFalse(this.playersList.containsPlayer("Gianfrancioschio"));
+        assertTrue(this.playersList.containsPlayer("Riccardo"));
+    }
 
 
 }
