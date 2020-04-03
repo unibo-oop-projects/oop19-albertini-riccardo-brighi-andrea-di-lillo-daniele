@@ -27,7 +27,9 @@ class BlocksCollision {
      * @param blocks all new current blocks
      */
     protected void updateBlocks(final List<Shape> blocks) {
-        nodes = new ArrayList<>(blocks);
+        if (blocks != null) {
+            nodes = new ArrayList<>(blocks);
+        }
     }
 
     private void setCurrBall(final Ball ball) {
