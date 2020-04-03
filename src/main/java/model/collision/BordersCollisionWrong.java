@@ -12,7 +12,7 @@ import static java.lang.Math.tan;
 /**
  * class that helps me deal with edge collisions.
  */
-final class BordersCollision extends CollisionImpl {
+final class BordersCollisionWrong extends CollisionImpl {
 
     /**
      * Constructor of BorderCollision.
@@ -20,7 +20,7 @@ final class BordersCollision extends CollisionImpl {
      * @param topLeft the point that represent top left angle
      * @param bottomRight the point that represent bottom right angle
      */
-    protected BordersCollision(final Point2DImpl topLeft, final Point2DImpl bottomRight) {
+    protected BordersCollisionWrong(final Point2DImpl topLeft, final Point2DImpl bottomRight) {
         super(null, topLeft, bottomRight);
     }
 
