@@ -1,5 +1,8 @@
 package controller;
 
+import javafx.animation.Animation;
+import javafx.animation.PathTransition;
+import javafx.animation.RotateTransition;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.util.Duration;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import utility.ImageEffects;
@@ -38,6 +42,9 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public HBox hbLogin;
+
+    @FXML
+    public ImageView btnAddBall;
 
     private int score = 10;
 
@@ -119,6 +126,17 @@ public class FinalPageController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         //TODO togliere logout e update
+
+        RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1), this.btnAddBall);
+        rotateTransition.setFromAngle(-10);
+        rotateTransition.setToAngle(10);
+        rotateTransition.setAutoReverse(true);
+        rotateTransition.setCycleCount(PathTransition.INDEFINITE);
+
+        if(rotateTransition.getStatus() == Animation.Status.RUNNING)
+            rotateTransition.pause();
+        else
+            rotateTransition.play();
 
         //list.logout();
         //list.update();
