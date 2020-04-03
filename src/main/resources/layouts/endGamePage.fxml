@@ -7,7 +7,7 @@
 <?import javafx.scene.text.*?>
 
 <Pane fx:id="MainPageContent" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FinalPageController">
-   <AnchorPane maxHeight="600.0" maxWidth="350.0" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;">
+   <AnchorPane maxHeight="600.0" maxWidth="350.0" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: rgba(0,0,0,0.6);">
       <children>
          <GridPane prefHeight="600.0" prefWidth="350.0" vgap="10.0">
             <columnConstraints>
@@ -145,7 +145,7 @@
                            <Insets left="30.0" />
                         </HBox.margin>
                      </Label>
-                     <ImageView fitHeight="42.0" fitWidth="106.0" pickOnBounds="true" preserveRatio="true">
+                     <ImageView fx:id="btnAddBall" fitHeight="42.0" fitWidth="106.0" pickOnBounds="true" preserveRatio="true">
                         <image>
                            <Image url="@../images/getBall.png" />
                         </image>
