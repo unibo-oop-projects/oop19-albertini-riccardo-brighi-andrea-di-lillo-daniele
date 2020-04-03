@@ -1,6 +1,7 @@
 package controller.mainController;
 
 import controller.BLKController;
+import controller.PlayerInsertionPage;
 import controller.ballscontroller.BallsController;
 import model.block.Block;
 import model.block.BlockImpl;
@@ -8,6 +9,7 @@ import model.ball.Ball;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
+import model.player.PlayersCollection;
 import utility.Observer;
 import utility.Source;
 import javafx.util.Pair;
@@ -33,12 +35,15 @@ public class MainControllerImpl implements MainController{
     private GameState gameState;
     private BLKController gameController;
     private Supplier<MainController> sup;
+    private CollisionImpl collisionManager;
 
-    public MainControllerImpl(){
+    private MainControllerImpl(){
 
     }
 
     public MainControllerImpl(BLKController gameController){
+        //TODO fillare con argomenti corretti
+        this.collisionManager = new CollisionImpl();
         this.gameController = gameController;
     }
 
@@ -65,8 +70,8 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void addScore() {
-
+    public void incrementScore() {
+        this.gameController.incrementPointLabel();
     }
 
     @Override
@@ -86,7 +91,7 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void updateGridBlocks(List<Block> newRow) {
-
+        //TODO aggiornare i blocchi in collisionManager
     }
 
 
@@ -119,19 +124,18 @@ public class MainControllerImpl implements MainController{
     @Override
     public void setBallsObservers() {
         //TODO modificare e aggiornare
-        CollisionImpl collController = new CollisionImpl();
 
         Observer checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionDetectedImpl cd = collController.checkCollision(arg).get();
+                CollisionDetectedImpl cd = collisionManager.checkCollision(arg).get();
 
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                     //TODO politiche di gestione bonus
                 }
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    notifyHittedBlocks(cd.getBlocks().get());
+                    //notifyHittedBlocks(cd.getBlocks().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -168,6 +172,6 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void updateBlocks() {
-
+        //TODO gestione blocchi
     }
 }

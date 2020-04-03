@@ -33,7 +33,7 @@ public interface MainController {
     /**
      * add one score unity to the current score
      */
-    void addScore();
+    void incrementScore();
 
     /**
      *
