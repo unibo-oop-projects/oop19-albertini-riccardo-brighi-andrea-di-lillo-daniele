@@ -45,7 +45,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     @Override
     public final BallsControllerBuilder addPause(final Pause pause) {
         if (Objects.isNull(this.type)) {
-            throw new IllegalStateException();
+            throw new IllegalArgumentException();
         }
         this.pause = pause;
         return this;
@@ -54,7 +54,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     @Override
     public final BallsControllerBuilder addTime(final Time time) {
         if (Objects.isNull(this.type)) {
-            throw new IllegalStateException();
+            throw new IllegalArgumentException();
         }
         this.time = time;
         return this;
@@ -88,7 +88,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     @Override
     public final BallsControllerBuilder addBallsBuilder(final BallBuilder ballsBuilder) {
         if (Objects.isNull(ballsBuilder)) {
-            throw new IllegalStateException();
+            throw new IllegalArgumentException();
         }
         this.ballsBuilder = ballsBuilder;
         return this;
@@ -97,7 +97,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     @Override
     public final BallsControllerBuilder addStartPosition(final Point2D startPoint) {
         if (Objects.isNull(startPoint)) {
-            throw new IllegalStateException();
+            throw new IllegalArgumentException();
         }
         this.startPoint = startPoint;
         return this;
