@@ -136,6 +136,9 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         BallsAgent ballsAgent;
         LaunchController launchController;
         BallsAgentFactory ballsAgentFactory;
+        if (Objects.isNull(type) || Objects.isNull(time) || Objects.isNull(pause)) {
+            throw new IllegalStateException();
+        }
         switch (type) {
             case SINGLE_THREAD:
                 ballsAgentFactory = new BallsAgentFactorySingleThread();
