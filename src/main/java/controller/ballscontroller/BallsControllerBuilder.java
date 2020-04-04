@@ -40,7 +40,7 @@ public interface BallsControllerBuilder {
     /**
      * @param pause the type of pause
      * @return the BallsControllerBuilder
-     * @throws IllegalStateException if the @param pause is incompatible
+     * @throws IllegalArgumentException if the @param pause is incompatible
      */
 
     BallsControllerBuilder addPause(Pause pause);
@@ -48,7 +48,7 @@ public interface BallsControllerBuilder {
     /**
      * @param time the type of time
      * @return the BallsControllerBuilder
-     * @throws IllegalStateException if the @param time is incompatible
+     * @throws IllegalArgumentException if the @param time is incompatible
      */
 
     BallsControllerBuilder addTime(Time time);
