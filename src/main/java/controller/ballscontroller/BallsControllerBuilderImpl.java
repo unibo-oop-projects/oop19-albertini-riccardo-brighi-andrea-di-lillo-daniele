@@ -38,13 +38,16 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
     @Override
     public final BallsControllerBuilder addType(final Type type) {
+        if (Objects.isNull(type)) {
+            throw new IllegalArgumentException();
+        }
         this.type = type;
         return this;
     }
 
     @Override
     public final BallsControllerBuilder addPause(final Pause pause) {
-        if (Objects.isNull(this.type)) {
+        if (Objects.isNull(this.type) || Objects.isNull(pause)) {
             throw new IllegalArgumentException();
         }
         this.pause = pause;
@@ -53,7 +56,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
     @Override
     public final BallsControllerBuilder addTime(final Time time) {
-        if (Objects.isNull(this.type)) {
+        if (Objects.isNull(this.type) || Objects.isNull(time)) {
             throw new IllegalArgumentException();
         }
         this.time = time;
