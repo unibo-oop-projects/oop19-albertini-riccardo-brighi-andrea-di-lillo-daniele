@@ -1,17 +1,19 @@
 package view.ball;
 
 import element.Point2D;
+import javafx.scene.Node;
 
-public interface BallView {
+public abstract class BallView extends Node {
 
     /**
      * @return the radius of the ball
      */
-    double getRadius();
+    abstract double getRadius();
 
     /**
      * @return the position of hte ball
      */
 
-    Point2D getPosition();
+    abstract Point2D getPosition();
+
 }
