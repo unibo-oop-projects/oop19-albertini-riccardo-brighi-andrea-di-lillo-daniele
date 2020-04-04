@@ -145,7 +145,7 @@
                            <Insets left="30.0" />
                         </HBox.margin>
                      </Label>
-                     <ImageView fx:id="btnAddBall" fitHeight="42.0" fitWidth="106.0" pickOnBounds="true" preserveRatio="true">
+                     <ImageView fx:id="btnAddBall" fitHeight="43.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                         <image>
                            <Image url="@../images/getBall.png" />
                         </image>
