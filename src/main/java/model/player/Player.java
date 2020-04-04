@@ -1,5 +1,6 @@
 package model.player;
 import model.ball.Ball;
+import view.ball.BallViewFactory;
 
 import java.io.Serializable;
 import java.util.List;
@@ -11,6 +12,8 @@ public interface Player extends Serializable{
      * @return the current ball selected by the user
      */
     Ball getCurrentBall();
+
+    List<BallViewFactory.Color> getColors();
 
     /**
      *
