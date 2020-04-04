@@ -21,7 +21,7 @@ public class TestBallsController {
 
 
     @Test
-    void testBuilder() throws InterruptedException {
+    void testBallsController() throws InterruptedException {
         final int max = 100;
         final int interval = 20;
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
