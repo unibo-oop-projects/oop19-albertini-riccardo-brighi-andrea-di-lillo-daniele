@@ -140,6 +140,9 @@ public class FinalPageController implements Initializable {
 
         //list.logout();
         //list.update();
+
+        btnAddBall.setOnMouseEntered(ImageEffects.imgMouseOver);
+        btnAddBall.setOnMouseExited(eventHandlerExit);
         restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
         restartButtonnn.setOnMouseExited(eventHandlerExit);
         stats.setOnMouseEntered(eventHandlerOver);
