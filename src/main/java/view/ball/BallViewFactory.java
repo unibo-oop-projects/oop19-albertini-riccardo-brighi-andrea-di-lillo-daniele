@@ -1,7 +1,6 @@
-package view;
+package view.ball;
 
 import element.Point2D;
-import javafx.scene.shape.Circle;
 
 public interface BallViewFactory {
 
@@ -17,7 +16,7 @@ public interface BallViewFactory {
      * @param radius   the radius of the ball
      * @return a set of circle that represents a Ball
      */
-    Circle standardBall(Point2D position, double radius);
+    BallView standardBall(Point2D position, double radius);
 
     /**
      * @param position the position of the ball
@@ -26,7 +25,7 @@ public interface BallViewFactory {
      * @return a circle that represents a Ball
      */
 
-    Circle standardBallsWithColor(Point2D position, double radius, Color color);
+    BallView standardBallsWithColor(Point2D position, double radius, Color color);
 
 }
 
