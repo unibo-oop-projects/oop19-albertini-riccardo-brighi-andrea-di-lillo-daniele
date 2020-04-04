@@ -16,7 +16,7 @@ public interface BallViewFactory {
      * @param radius   the radius of the ball
      * @return a set of circle that represents a Ball
      */
-    BallView standardBall(Point2D position, double radius);
+    BallViewCircle standardBall(Point2D position, double radius);
 
     /**
      * @param position the position of the ball
@@ -25,7 +25,7 @@ public interface BallViewFactory {
      * @return a circle that represents a Ball
      */
 
-    BallView standardBallsWithColor(Point2D position, double radius, Color color);
+    BallViewCircle standardBallsWithColor(Point2D position, double radius, Color color);
 
 }
 
