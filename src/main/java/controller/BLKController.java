@@ -213,11 +213,8 @@ public final class BLKController {
 
         this.myBlock = tmpMap;
 
-        this.setGrid();
-
-        this.incrementPointLabel();
-
         if(this.checkLose()) this.addLosePage();
+        else { this.setGrid(); this.incrementPointLabel();}
     }
 
     private void EmptyLine() {
@@ -263,7 +260,7 @@ public final class BLKController {
     public boolean checkLose() {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
-            if(entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible())
+            if(entry.getValue().getKey().equals(8) && entry.getKey().getKey().isVisible())
                 return true;
         }
 

@@ -69,9 +69,7 @@
         </top>
 
         <center>
-            <GridPane fx:id="Grid">
-
-            </GridPane>
+            <GridPane fx:id="Grid" />
         </center>
 
         <bottom>
