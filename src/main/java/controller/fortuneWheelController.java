@@ -15,10 +15,12 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.util.Pair;
+import utility.BallColor;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
@@ -51,12 +53,14 @@ public class fortuneWheelController implements Initializable {
     void rotate() throws InterruptedException {
         int casuale = (int)(Math.random()*12);
         System.out.println(casuale);
-        int value;
-        value = this.colors.get(casuale).getValue();
+        BallColor color = BallColor.getColorByIndex(casuale);
+        String name = color.getName();
+        int degree = color.getDegreeValue();
+        System.out.println(BallColor.getColorByIndex(casuale));
         //TODO scrivere risultato dopo che la ruota ha finito di girare
         RotateTransition rotateTransition = new RotateTransition(Duration.seconds(3), this.imgWheel);
         rotateTransition.setFromAngle(0);
-        rotateTransition.setToAngle(720+value-90);
+        rotateTransition.setToAngle(720+degree-90);
         rotateTransition.setAutoReverse(false);
         rotateTransition.setCycleCount(1);
 
@@ -68,7 +72,7 @@ public class fortuneWheelController implements Initializable {
         ev.setValue(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                lblColor.setText("Colore: "+colors.get(casuale).getKey());
+                lblColor.setText("Colore: "+ name);
             }
         });
     }

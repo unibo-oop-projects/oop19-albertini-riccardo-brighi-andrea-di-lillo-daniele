@@ -1,5 +1,6 @@
 package model.player;
 import model.ball.Ball;
+import utility.BallColor;
 import view.ball.BallViewFactory;
 
 import java.io.Serializable;
@@ -13,7 +14,7 @@ public interface Player extends Serializable{
      */
     Ball getCurrentBall();
 
-    List<BallViewFactory.Color> getColors();
+    List<BallColor> getColors();
 
     /**
      *
