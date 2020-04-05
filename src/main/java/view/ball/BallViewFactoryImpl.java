@@ -1,54 +1,33 @@
 package view.ball;
 
 import element.Point2D;
+import element.Point2DImpl;
+import javafx.scene.Node;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import utility.BallColor;
+
+import java.util.Objects;
 
 public class BallViewFactoryImpl implements BallViewFactory {
 
-    @Override
-    public final BallViewCircle standardBalls(final Point2D position, final double radius, final BallColor color) {
-        Color paint;
-        switch (color) {
-            case RED:
-                paint = Color.RED;
-                break;
-            case BLUE:
-                paint = Color.BLUE;
-                break;
-            case YELLOW:
-                paint = Color.YELLOW;
-                break;
-            case GREEN:
-                paint = Color.GREEN;
-                break;
-            case FUCSIA:
-                paint = Color.FUCHSIA;
-                break;
-            case ORANGE:
-                paint = Color.ORANGE;
-                break;
-            case PURPLE:
-                paint = Color.PURPLE;
-                break;
-            case VIOLET:
-                paint = Color.VIOLET;
-                break;
-            case LIGHT_BLUE:
-                paint = Color.LIGHTBLUE;
-                break;
-            case AQUA_MARINE:
-                paint = Color.AQUAMARINE;
-                break;
-            case DARK_PURPLE:
-                paint = Color.DARKVIOLET;
-                break;
-            case LIGHT_GREEN:
-                paint = Color.LIGHTGREEN;
-                break;
-            default:
-                throw new IllegalArgumentException();
+    public static class BallViewCircle extends Circle implements BallView {
+
+        BallViewCircle(final Point2D point2D, final double radius, final Color color) {
+            super(point2D.getX(), point2D.getY(), radius, color);
         }
-        return new BallViewCircle(position, radius, paint);
+
+        @Override
+        public final Point2D getPosition() {
+            return new Point2DImpl(this.getCenterX(), this.getCenterY());
+        }
+    }
+
+    @Override
+    public final Node standardBalls(final Point2D position, final double radius, final BallColor color) {
+        if (Objects.isNull(position) || radius <= 0 || Objects.isNull(color)) {
+            throw new IllegalArgumentException();
+        }
+        return new BallViewCircle(position, radius, color.getColor());
     }
 }
