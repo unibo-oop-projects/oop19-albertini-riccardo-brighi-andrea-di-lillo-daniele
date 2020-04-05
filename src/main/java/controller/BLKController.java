@@ -69,11 +69,7 @@ public final class BLKController {
 
     public void initialize() throws IOException {
 
-        /* Aggiungiamo pagina Pause */
-        FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
-        Pane panePause = (Pane)loaderPause.load();
-        this.pauseController = loaderPause.<PauseController>getController();
-        this.BlockPane.getChildren().add(panePause);
+        this.addPausePage();
 
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
@@ -84,6 +80,14 @@ public final class BLKController {
         this.setGrid();
 
         //this.setSpace();
+    }
+
+    private void addPausePage() throws IOException {
+        /* Aggiungiamo pagina Pause */
+        FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
+        Pane panePause = (Pane)loaderPause.load();
+        this.pauseController = loaderPause.<PauseController>getController();
+        this.BlockPane.getChildren().add(panePause);
     }
 
     private void setSpace () {
