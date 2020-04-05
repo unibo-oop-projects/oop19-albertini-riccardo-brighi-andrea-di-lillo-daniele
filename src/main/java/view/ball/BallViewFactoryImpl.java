@@ -2,7 +2,6 @@ package view.ball;
 
 import element.Point2D;
 import element.Point2DImpl;
-import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import utility.BallColor;
@@ -24,7 +23,7 @@ public class BallViewFactoryImpl implements BallViewFactory {
     }
 
     @Override
-    public final Node standardBalls(final Point2D position, final double radius, final BallColor color) {
+    public final BallViewCircle standardBalls(final Point2D position, final double radius, final BallColor color) {
         if (Objects.isNull(position) || radius <= 0 || Objects.isNull(color)) {
             throw new IllegalArgumentException();
         }
