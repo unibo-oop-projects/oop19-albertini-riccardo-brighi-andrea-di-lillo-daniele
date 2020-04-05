@@ -6,12 +6,17 @@ import javafx.animation.RotateTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.util.Pair;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
@@ -66,6 +71,16 @@ public class fortuneWheelController implements Initializable {
                 lblColor.setText("Colore: "+colors.get(casuale).getKey());
             }
         });
+    }
+
+    @FXML
+    public void getBack() throws IOException {
+        Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/endGamePage.fxml"));
+        Scene wheelViewScene = new Scene(wheelViewParent);
+        Stage window =(Stage)imgWheel.getScene().getWindow();
+        window.setScene(wheelViewScene);
+        window.show();
+        System.out.println("Page cambiata");
     }
 
 
