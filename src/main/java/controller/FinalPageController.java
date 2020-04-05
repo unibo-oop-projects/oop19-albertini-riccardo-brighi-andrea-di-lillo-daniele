@@ -3,10 +3,14 @@ package controller;
 import javafx.animation.Animation;
 import javafx.animation.PathTransition;
 import javafx.animation.RotateTransition;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
@@ -14,6 +18,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
@@ -68,16 +73,16 @@ public class FinalPageController implements Initializable {
     public void imgLogin_onClick() throws IOException{
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("./../layouts/playerInsertionPage.fxml"));
-        Pane pane1 = (Pane)loader.load();
+        Parent pane1 = (Parent)loader.load();
+        Scene tableViewpParent = new Scene(pane1);
         PlayerInsertionPage controller = loader.<PlayerInsertionPage>getController();
-
+        controller.setGameOverPageCaller(this.score, this);
         System.out.println(controller);
 
-
-        MainPageContent.getChildren().setAll(pane1);
-        controller.setGameOverPageCaller(this.score);
-
-        System.out.println("fatto");
+        Stage window =(Stage)MainPageContent.getScene().getWindow();
+        window.setScene(tableViewpParent);
+        window.show();
+        System.out.println("Page cambiata");
     }
 
     @FXML
@@ -114,14 +119,22 @@ public class FinalPageController implements Initializable {
     };
 
     public void setPlayerScore(int score) throws IOException {
-        this.score = score;
+        this.score = 40;
         if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isPresent()){
             PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().setNewScore(score);
         }
         lblPunteggio.setText(""+this.score);
     }
 
-
+    @FXML
+    public void newColor() throws IOException {
+        Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/fortuneWheelPage.fxml"));
+        Scene wheelViewScene = new Scene(wheelViewParent);
+        Stage window =(Stage)imgLogin.getScene().getWindow();
+        window.setScene(wheelViewScene);
+        window.show();
+        System.out.println("Page cambiata");
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -152,12 +165,18 @@ public class FinalPageController implements Initializable {
         imgLogin.setOnMouseEntered(eventHandlerOver);
         imgLogin.setOnMouseExited(eventHandlerExit);
         try {
+            //TODO problema logout
+            PlayersCollectionImpl.getLeaderboard().logout();
+            PlayersCollectionImpl.getLeaderboard().update();
             if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty())
                 hbLogin.setVisible(true);
-            else
-                hbLogin.setVisible(false);
+            //else
+                //hbLogin.setVisible(false);
         } catch (IOException e) {
             e.printStackTrace();
+            System.out.println("FFF");
         }
+
+        System.out.println(this.score);
     }
 }
