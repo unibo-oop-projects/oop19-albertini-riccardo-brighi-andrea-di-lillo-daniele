@@ -9,8 +9,6 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.ImagePattern;
-import javafx.scene.image.Image;
 import javafx.scene.text.Text;
 import javafx.fxml.FXML;
 
@@ -25,7 +23,6 @@ import javafx.stage.Stage;
 import javafx.util.*;
 import java.util.*;
 
-import model.block.Block;
 import model.block.BlockView;
 
 /**
@@ -88,6 +85,21 @@ public final class BLKController {
         Pane panePause = (Pane)loaderPause.load();
         this.pauseController = loaderPause.<PauseController>getController();
         this.BlockPane.getChildren().add(panePause);
+    }
+
+    private void addLosePage() throws IOException {
+
+        FXMLLoader loaderEndGame = new FXMLLoader(getClass().getResource("./../layouts/endGamePage.fxml"));
+        Parent pane = (Parent)loaderEndGame.load();
+        Scene paneViewParent = new Scene(pane);
+        FinalPageController controller = loaderEndGame.<FinalPageController >getController();
+        controller.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
+        System.out.println(controller);
+
+        Stage window =(Stage)this.BlockPane.getScene().getWindow();
+        window.setScene(paneViewParent);
+        window.show();
+
     }
 
     private void setSpace () {
@@ -183,7 +195,7 @@ public final class BLKController {
         return tmpLine;
     }
 
-    public void addNewBlockLine (List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> list) {
+    public void addNewBlockLine (List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> list) throws IOException {
 
         Map<Pair<BlockView, Text>, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
@@ -205,7 +217,7 @@ public final class BLKController {
 
         this.incrementPointLabel();
 
-        if(this.checkLose()) System.out.println("Hai perso.");
+        if(this.checkLose()) this.addLosePage();
     }
 
     private void EmptyLine() {
@@ -258,14 +270,14 @@ public final class BLKController {
         return false;
     }
 
-    private void clickPause(MouseEvent mouseEvent) throws IOException {
+    public void clickPause(MouseEvent mouseEvent) throws IOException {
         System.out.println("Pause.");
 
         this.pauseController.apriPause();
 }
 
-    private void clickHelp(MouseEvent mouseEvent) throws IOException {
-        //this.addNewBlockLine(this.newBlockLine(1));
+    public void clickHelp(MouseEvent mouseEvent) throws IOException {
+        this.addNewBlockLine(this.newBlockLine(1));
 
         /*this.blockHit(1, 1);
         this.blockHit(2, 1);
