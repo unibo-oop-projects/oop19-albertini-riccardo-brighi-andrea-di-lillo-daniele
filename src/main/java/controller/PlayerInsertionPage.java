@@ -51,7 +51,6 @@ public class PlayerInsertionPage implements Initializable {
 
     @FXML
     public void btnSelect_onClick() throws IOException {
-        fp.test();
         String name = txtTextBox.getText();
         if(name.isEmpty())
             return;
