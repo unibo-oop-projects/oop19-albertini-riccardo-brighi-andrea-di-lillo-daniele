@@ -1,31 +1,34 @@
 package utility;
 
 import controller.fortuneWheelController;
+import javafx.scene.paint.Color;
 import javafx.util.Pair;
 
 public enum BallColor {
 
-    RED(0, 165, "Rosso"),
-    BLUE(1, 315, "Blu"),
-    LIGHT_BLUE(2, 345, "Azzurro"),
-    GREEN(3, 45, "Verde"),
-    LIGHT_GREEN(4, 80, "Verde chiaro"),
-    AQUA_MARINE(5, 15, "Verde acqua"),
-    DARK_PURPLE(6, 285, "Viola scuro"),
-    PURPLE(7, 255, "Viola"),
-    VIOLET(8, 220, "Violetto"),
-    FUCSIA(9, 195, "Fucsia"),
-    YELLOW(10, 105, "Giallo"),
-    ORANGE(11, 135, "Arancione");
+    RED(0, 165, "Rosso", Color.RED),
+    BLUE(1, 315, "Blu", Color.BLUE),
+    LIGHT_BLUE(2, 345, "Azzurro", Color.LIGHTBLUE),
+    GREEN(3, 45, "Verde", Color.GREEN),
+    LIGHT_GREEN(4, 80, "Verde chiaro", Color.LIGHTGREEN),
+    AQUA_MARINE(5, 15, "Verde acqua", Color.SEAGREEN),
+    DARK_PURPLE(6, 285, "Viola scuro", Color.PURPLE),
+    PURPLE(7, 255, "Viola", Color.MEDIUMPURPLE),
+    VIOLET(8, 220, "Violetto", Color.VIOLET),
+    FUCSIA(9, 195, "Fucsia", Color.FUCHSIA),
+    YELLOW(10, 105, "Giallo", Color.YELLOW),
+    ORANGE(11, 135, "Arancione", Color.ORANGE);
 
     private int index;
     private int degree;
     private String name;
+    private Color color;
 
-    private BallColor(final int index, final int degree, final String name){
+    private BallColor(final int index, final int degree, final String name, final Color color){
         this.index = index;
         this.degree = degree;
         this.name = name;
+        this.color = color;
     }
 
     public static BallColor getColorByIndex(final int index){
@@ -68,6 +71,10 @@ public enum BallColor {
             }
         }
         throw new IllegalStateException();
+    }
+
+    public Color getColor(){
+        return this.color;
     }
 
     public String getName(){

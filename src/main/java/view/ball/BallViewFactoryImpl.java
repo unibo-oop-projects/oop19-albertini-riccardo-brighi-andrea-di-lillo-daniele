@@ -1,29 +1,50 @@
 package view.ball;
 
 import element.Point2D;
+import javafx.scene.paint.Color;
+import utility.BallColor;
 
 public class BallViewFactoryImpl implements BallViewFactory {
 
     @Override
-    public final BallViewCircle standardBall(final Point2D position, final double radius) {
-        return this.standardBallsWithColor(position, radius, Color.WHITE);
-    }
-
-    @Override
-    public final BallViewCircle standardBallsWithColor(final Point2D position, final double radius, final Color color) {
-        javafx.scene.paint.Color paint;
+    public final BallViewCircle standardBalls(final Point2D position, final double radius, final BallColor color) {
+        Color paint;
         switch (color) {
-            case WHITE:
-                paint = javafx.scene.paint.Color.WHITE;
-                break;
             case RED:
-                paint = javafx.scene.paint.Color.RED;
+                paint = Color.RED;
                 break;
             case BLUE:
-                paint = javafx.scene.paint.Color.BLUE;
+                paint = Color.BLUE;
                 break;
             case YELLOW:
-                paint = javafx.scene.paint.Color.YELLOW;
+                paint = Color.YELLOW;
+                break;
+            case GREEN:
+                paint = Color.GREEN;
+                break;
+            case FUCSIA:
+                paint = Color.FUCHSIA;
+                break;
+            case ORANGE:
+                paint = Color.ORANGE;
+                break;
+            case PURPLE:
+                paint = Color.PURPLE;
+                break;
+            case VIOLET:
+                paint = Color.VIOLET;
+                break;
+            case LIGHT_BLUE:
+                paint = Color.LIGHTBLUE;
+                break;
+            case AQUA_MARINE:
+                paint = Color.AQUAMARINE;
+                break;
+            case DARK_PURPLE:
+                paint = Color.DARKVIOLET;
+                break;
+            case LIGHT_GREEN:
+                paint = Color.LIGHTGREEN;
                 break;
             default:
                 throw new IllegalArgumentException();

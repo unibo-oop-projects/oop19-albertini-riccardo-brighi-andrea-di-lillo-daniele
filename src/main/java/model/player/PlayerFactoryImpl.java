@@ -1,6 +1,7 @@
 package model.player;
 
 import model.ball.Ball;
+import utility.BallColor;
 import view.ball.BallViewFactory;
 
 import java.awt.*;
@@ -24,7 +25,7 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             private int bestScore = score;
             private String name = pName;
             private int money = 0;
-            private List<BallViewFactory.Color> colors;
+            private List<BallColor> colors;
 
             @Override
             public Ball getCurrentBall() {
@@ -32,7 +33,7 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             }
 
             @Override
-            public List<BallViewFactory.Color> getColors(){
+            public List<BallColor> getColors(){
                 return this.colors;
             }
 
