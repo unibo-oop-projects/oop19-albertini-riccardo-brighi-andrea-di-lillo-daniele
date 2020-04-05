@@ -46,6 +46,7 @@ public class BlockView extends Rectangle {
 
     public void getHit() {
         this.number--;
+        this.setColor();
         this.deleteBlock();
     }
 

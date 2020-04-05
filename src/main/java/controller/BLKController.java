@@ -56,7 +56,7 @@ public final class BLKController {
     private final int maxBlockOnLine = 6;
 
     /*Max value in a box*/
-    private final int maxValue = 99;
+    private final int maxValue = 98;
 
     /*Standard number of lines*/
     private final int stndLineNumber = 1;
@@ -99,12 +99,11 @@ public final class BLKController {
 
         final BlockView block = new BlockView(x, y, n);
 
-        Text value = new Text(Integer.toString(n));
-        value.setFill(Color.valueOf(block.getColorValue()));
-        value.setStyle("-fx-font: 16 arial;");
-
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
         * e mettere random i blocchi in una riga*/
+
+        Text value = new Text();
+        this.setTextFormat(value, block.getColorValue(), n);
 
         if(x/50 == 0 || this.rand.nextInt(1000)%2 == 0) { block.setVisible(false); value.setVisible(false); }
 
@@ -153,6 +152,14 @@ public final class BLKController {
 
     }
 
+    public void setTextFormat(Text txt, String color, int value) {
+
+        txt.setText(Integer.toString(value));
+        txt.setFill(Color.valueOf(color));
+        txt.setStyle("-fx-font: 16 arial;");
+
+    }
+
     public List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> newBlockLine (int x) {
 
         List<Pair
@@ -189,6 +196,8 @@ public final class BLKController {
 
         this.setGrid();
 
+        this.incrementPointLabel();
+
         if(this.checkLose()) System.out.println("Hai perso.");
     }
 
@@ -204,12 +213,18 @@ public final class BLKController {
     public void blockHit(int col, int row) {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
-            if(entry.getValue().getKey().equals(col) &&
-                entry.getValue().getValue().equals(row)){
+            if(entry.getValue().getKey().equals(row) &&
+                entry.getValue().getValue().equals(col)){
 
                 entry.getKey().getKey().getHit();
                 if(entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
-                else entry.getKey().getValue().setText(Integer.toString(entry.getKey().getKey().getNumber()));
+                else {
+                    this.setTextFormat(
+                            entry.getKey().getValue(),
+                            entry.getKey().getKey().getColorValue(),
+                            entry.getKey().getKey().getNumber()
+                    );
+                }
 
                 this.setGrid();
                 break;
@@ -243,11 +258,12 @@ public final class BLKController {
 }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        this.addNewBlockLine(this.newBlockLine(1));
+        //this.addNewBlockLine(this.newBlockLine(1));
 
-        //this.blockHit(2, 2);
-
-        this.incrementPointLabel();
+        /*this.blockHit(1, 1);
+        this.blockHit(2, 1);
+        this.blockHit(3, 1);
+        this.blockHit(4, 1);*/
     }
 
 }
