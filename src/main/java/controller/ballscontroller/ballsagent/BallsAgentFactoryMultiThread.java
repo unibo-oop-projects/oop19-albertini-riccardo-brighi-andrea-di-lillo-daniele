@@ -15,14 +15,14 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
     @Override
     protected final BallsAgent ballPauseAgent(final Set<Ball> balls, final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
-        return new BallsAgent() {
+        return new BallsAgentThread() {
 
             private Optional<Point2D> startPoint = Optional.of(startPosition);
-            private Optional<Point2D> endPoint = Optional.empty();
             private final Map<Ball, PauseThread> mapping = new HashMap<>();
 
             @Override
             public void restart() {
+                super.restart();
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.restart();
@@ -32,6 +32,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
             @Override
             public void pause() {
+                super.pause();
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.pause();
@@ -60,7 +61,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
-            public synchronized void move() {
+            public synchronized void run() {
                 if (!(this.isOver() || this.isPause())) {
                     balls.stream().filter(Ball::isStationary).forEach(ball -> {
                         if (!mapping.containsKey(ball)) {
@@ -95,26 +96,32 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                                 }
                             });
                         }
-                        mapping.get(ball).start();
-                    });
-                }
-            }
+                        if (mapping.get(ball).isOver()) {
+                            mapping.get(ball).start();
+                        }
 
-            @Override
-            public synchronized void setEndPoint(final Point2D endPoint) {
-                if (this.endPoint.isEmpty()) {
-                    this.endPoint = Optional.of(endPoint);
+                        if (mapping.values().stream().noneMatch(PauseThread::isOver)) {
+                            synchronized (this) {
+                                try {
+                                    this.wait();
+                                } catch (InterruptedException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                        } else {
+                            try {
+                                Thread.sleep(timeInterval);
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                    });
                 }
             }
 
             @Override
             public Optional<Point2D> getStartPoint() {
                 return this.startPoint;
-            }
-
-            @Override
-            public Optional<Point2D> getEndPoint() {
-                return this.endPoint;
             }
 
             @Override
@@ -130,9 +137,11 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                         pauseThread.start();
                     }
                 }
-                if (this.areBallsStationary() && startPoint.isEmpty()) {
-                    startPoint = this.getEndPoint();
-                    this.endPoint = Optional.empty();
+                synchronized (this) {
+                    if (this.areBallsStationary() && startPoint.isEmpty()) {
+                        startPoint = this.getEndPoint();
+                        this.resetEndPoint();
+                    }
                 }
             }
 

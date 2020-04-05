@@ -21,7 +21,7 @@ public abstract class PauseThread extends Thread implements Pause {
 
 
     @Override
-    public final synchronized void restart() {
+    public synchronized void restart() {
         if (!this.isOver) {
             this.isPause = false;
             this.notifyAll();
@@ -29,7 +29,7 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     @Override
-    public final void pause() {
+    public void pause() {
         if (!this.isOver) {
             this.isPause = true;
             this.interrupt();
@@ -37,17 +37,17 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     @Override
-    public final synchronized boolean isPause() {
+    public synchronized boolean isPause() {
         return this.isPause;
     }
 
     @Override
-    public final synchronized boolean isOver() {
+    public synchronized boolean isOver() {
         return this.isOver;
     }
 
 
-    public final synchronized boolean isEndGame() {
+    public synchronized boolean isEndGame() {
         return this.isEndGame;
     }
 
@@ -69,7 +69,7 @@ public abstract class PauseThread extends Thread implements Pause {
      * set the params for the define end of the thread.
      */
     @Override
-    public final synchronized void endGame() {
+    public synchronized void endGame() {
         this.isEndGame = true;
         this.interrupt();
         this.notifyAll();
