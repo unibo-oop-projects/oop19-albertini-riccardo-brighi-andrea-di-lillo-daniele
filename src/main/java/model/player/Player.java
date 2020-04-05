@@ -1,5 +1,7 @@
 package model.player;
 import model.ball.Ball;
+import utility.BallColor;
+import view.ball.BallViewFactory;
 
 import java.io.Serializable;
 import java.util.List;
@@ -11,6 +13,8 @@ public interface Player extends Serializable{
      * @return the current ball selected by the user
      */
     Ball getCurrentBall();
+
+    List<BallColor> getColors();
 
     /**
      *
@@ -65,12 +69,6 @@ public interface Player extends Serializable{
      * @param money money to be taken to the users wallet for some shop
      */
     void useMoney(int money);
-
-    /**
-     *
-     * @param bestScore the new best score to be saved/overwritten
-     */
-    void setNewBestScore(int bestScore);
 
     /**
      *

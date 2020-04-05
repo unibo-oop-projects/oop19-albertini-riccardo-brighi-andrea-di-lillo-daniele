@@ -19,17 +19,17 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public double getXComponent() {
+    public final double getXComponent() {
         return this.xComponent;
     }
 
     @Override
-    public double getYComponent() {
+    public final double getYComponent() {
         return this.yComponent;
     }
 
     @Override
-    public double getRadiansAngle() throws IllegalStateException {
+    public final double getRadiansAngle() throws IllegalStateException {
         this.nullVectorCheck();
         return Math.atan2(this.getYComponent(), this.getXComponent());
     }
@@ -40,34 +40,34 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public boolean isNullVector() {
+    public final boolean isNullVector() {
         return this.getXComponent() == 0 && this.getYComponent() == 0;
     }
 
     @Override
-    public double getModulus() {
+    public final double getModulus() {
         return Math.sqrt(Math.pow(this.getXComponent(), 2) + Math.pow(this.getYComponent(), 2));
     }
 
     @Override
-    public Vector2D getNormalizedVector() throws ArithmeticException {
+    public final Vector2D getNormalizedVector() throws ArithmeticException {
         this.nullVectorCheck();
         double modulus = this.getModulus();
         return new Vector2DImpl(this.getXComponent() / modulus, this.getYComponent() / modulus);
     }
 
     @Override
-    public Vector2D scalarMultiplication(final double scalar) {
+    public final Vector2D scalarMultiplication(final double scalar) {
         return new Vector2DImpl(this.getXComponent() * scalar, this.getYComponent() * scalar);
     }
 
     @Override
-    public boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
+    public final boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
         return this.hasSameNormalizedVector(vector2D, 4);
     }
 
     @Override
-    public boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException {
+    public final boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException {
         double delta = Math.pow(10, precision);
         if (this.isNullVector() || vector2D.isNullVector()) {
             throw new IllegalStateException();
@@ -79,23 +79,29 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return "Vector2D ( x: " + this.xComponent + ", y :" + this.yComponent + " )";
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Vector2DImpl)) return false;
+    public final boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Vector2DImpl)) {
+            return false;
+        }
 
         final Vector2DImpl vector2D = (Vector2DImpl) o;
 
-        if (Double.compare(vector2D.getXComponent(), this.getXComponent()) != 0) return false;
+        if (Double.compare(vector2D.getXComponent(), this.getXComponent()) != 0) {
+            return false;
+        }
         return Double.compare(vector2D.getYComponent(), this.getYComponent()) == 0;
     }
 
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         int result;
         long temp;
         temp = Double.doubleToLongBits(this.getXComponent());

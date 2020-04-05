@@ -1,11 +1,8 @@
 package model.collision;
 
+import javafx.scene.shape.Shape;
 import model.ball.Ball;
-import model.block.Block;
-import javafx.util.Pair;
-
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -33,12 +30,5 @@ public interface Collision {
      *
      * @param blocks all the current blocks on the field
      */
-    void updateBlocks(Map<Pair<Integer, Integer>, Block> blocks);
-
-    /**
-     * Method to Update all internal Blocks.
-     *
-     * @param blocks all the current blocks on the field
-     */
-    void updateBlocks(List<Block> blocks);
+    void updateBlocks(List<Shape> blocks);
 }

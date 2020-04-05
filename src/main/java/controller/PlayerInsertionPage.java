@@ -43,7 +43,7 @@ public class PlayerInsertionPage implements Initializable {
 
     private int paginaChiamante = 0;
     private int score = 0;
-
+    private FinalPageController fp;
     public PlayerInsertionPage(){}
     public PlayerInsertionPage(int data){
         this.paginaChiamante = data;
@@ -58,7 +58,7 @@ public class PlayerInsertionPage implements Initializable {
         //lettura file di dati sui Player
 
         PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboard();
-        for(Player p:leaderboard.getPlayers()){
+        for(Player p:leaderboard.getPlayers().get()){
             if(p.getName().equals(name)){
                 presente = 1;
             }
@@ -98,7 +98,8 @@ public class PlayerInsertionPage implements Initializable {
         //TODO
     }
 
-    public void setGameOverPageCaller(int score){
+    public void setGameOverPageCaller(int score, FinalPageController fp){
+        this.fp = fp;
         this.paginaChiamante = 1;
         this.score = score;
         System.out.println("Gameover called");
@@ -107,15 +108,19 @@ public class PlayerInsertionPage implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         PlayersCollection leaderboard = null;
-        leaderboard = PlayersCollectionImpl.getLeaderboard();
-        if(leaderboard.getCurrentPlayer().isPresent())
-            lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
-        else
-            lblCurrentPlayer.setText("");
+        try {
+            leaderboard = PlayersCollectionImpl.getLeaderboard();
+            if(leaderboard.getCurrentPlayer().isPresent())
+                lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
+            else
+                lblCurrentPlayer.setText("");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         lblControl.setText("");
         System.out.println(this.paginaChiamante);
-        imgPlay.setOnMouseExited(ImageEffects.imgMouseOver);
-        imgPlay.setOnMouseEntered(ImageEffects.imgMouseExit);
+        imgPlay.setOnMouseExited(ImageEffects.imgMouseExit);
+        imgPlay.setOnMouseEntered(ImageEffects.imgMouseOver);
     }
 }

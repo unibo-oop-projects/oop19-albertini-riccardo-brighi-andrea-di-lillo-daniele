@@ -3,6 +3,8 @@ package testCollisions;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2DImpl;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 import model.block.Block;
 import model.block.BlockImpl;
 import model.collision.Collision;
@@ -20,12 +22,24 @@ public class TestCollisionsWithBlocks {
 
     @Test
     void zero() {
-        List<Block> blocks = new ArrayList<>();
-        blocks.add(new BlockImpl(1, 3));
-        Point2D position = new Point2DImpl(75, 540);
-        Ball ball = builder.addStartPosition(position).setRadius(50).build();
-        ball.setDirection(new Vector2DImpl(1, 1));
+        List<Shape> blocks = new ArrayList<>();
+        blocks.add(new Rectangle(0,50,50,50));
         collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
+
+        Point2D position = new Point2DImpl(26, 124);
+        Ball ball = builder.addStartPosition(position).setRadius(25).build();
+        ball.setDirection(new Vector2DImpl(-1, 0));
         collisionCheck.checkCollision(ball);
+
+
+        Point2D position2 = new Point2DImpl(74, 75);
+        Ball ball2 = builder.addStartPosition(position2).setRadius(25).build();
+        ball2.setDirection(new Vector2DImpl(-1, 0));
+        collisionCheck.checkCollision(ball2);
+
+        Point2D position3 = new Point2DImpl(65, 115);
+        Ball ball3 = builder.addStartPosition(position3).setRadius(25).build();
+        ball3.setDirection(new Vector2DImpl(-1, 0));
+        collisionCheck.checkCollision(ball3);
     }
 }

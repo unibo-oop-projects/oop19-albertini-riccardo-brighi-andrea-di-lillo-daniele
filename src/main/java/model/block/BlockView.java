@@ -1,13 +1,37 @@
 package model.block;
 
-import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Rectangle;
 
-public class BlockView extends Label {
+public class BlockView extends Rectangle {
 
     private int number;
     private BlockImpl bi;
 
-    public BlockView(int x, int y, int number) { bi = new BlockImpl(x, y); this.number = number; }
+    private String colorValue = "40BC01";
+
+    public BlockView() {}
+
+    public BlockView(int x, int y, int number) {
+        bi = new BlockImpl(x, y);
+        this.number = number;
+
+        this.setWidth(this.getBi().getBlockSize());
+        this.setHeight(this.getBi().getBlockSize());
+
+        this.setColor();
+    }
+
+    public void setColor() {
+        if(number<20) colorValue = "FF0000";
+        else if (number<40) colorValue = "F2FF00";
+        else if (number<60) colorValue = "0062FF";
+
+        this.setFill(new ImagePattern(new Image("./images/bottone_"+colorValue+".png")));
+    }
+
+    public String getColorValue() { return this.colorValue; }
 
     public BlockImpl getBi() { return this.bi; }
 
@@ -22,7 +46,7 @@ public class BlockView extends Label {
 
     public void getHit() {
         this.number--;
-        this.setText(Integer.toString(this.number));
+        this.setColor();
         this.deleteBlock();
     }
 

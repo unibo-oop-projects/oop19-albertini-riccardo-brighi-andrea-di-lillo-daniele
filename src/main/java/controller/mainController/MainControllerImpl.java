@@ -1,11 +1,17 @@
 package controller.mainController;
 
+import controller.BLKController;
+import controller.PlayerInsertionPage;
 import controller.ballscontroller.BallsController;
+import controller.ballscontroller.BallsControllerBuilder;
+import controller.ballscontroller.BallsControllerBuilderImpl;
+import model.block.Block;
 import model.block.BlockImpl;
 import model.ball.Ball;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
+import model.player.PlayersCollection;
 import utility.Observer;
 import utility.Source;
 import javafx.util.Pair;
@@ -13,6 +19,8 @@ import javafx.util.Pair;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 public class MainControllerImpl implements MainController{
 
@@ -24,15 +32,23 @@ public class MainControllerImpl implements MainController{
 
     private Optional<Player> player;
     private int currentScore;
-    private Map<Pair<Integer, Integer>, BlockImpl> blocks;
+    private Map<Pair<Integer, Integer>, Block> blocks;
     private BallsController ballsController;
     private GameState gameState;
+    private BLKController gameController;
+    private Supplier<MainController> sup;
+    private CollisionImpl collisionManager;
 
-    public MainControllerImpl(){
+    private MainControllerImpl(){
 
     }
 
-
+    public MainControllerImpl(BLKController gameController){
+        //TODO fillare con argomenti corretti
+        this.collisionManager = new CollisionImpl();
+        this.gameController = gameController;
+        //ballsController = new BallsControllerBuilderImpl().build();
+    }
 
     @Override
     public boolean isLaunchPossible() {
@@ -40,8 +56,10 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void notifyHittedBlocks(List<BlockImpl> blocks) {
-
+    public void notifyHittedBlocks(List<Block> blocks) {
+        for(Block p : blocks){
+            this.gameController.blockHit(p.getPosx(), p.getPosy());
+        }
     }
 
     @Override
@@ -55,8 +73,8 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void addScore() {
-
+    public void incrementScore() {
+        this.gameController.incrementPointLabel();
     }
 
     @Override
@@ -71,23 +89,23 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void setPositionLaunch(int x, int y) {
-
+        ballsController.launchBalls(x, y);
     }
 
     @Override
-    public void updateGridBlocks(List<BlockImpl> newRow) {
-
+    public void updateGridBlocks(List<Block> newRow) {
+        //TODO aggiornare i blocchi in collisionManager
     }
 
 
     @Override
-    public List<BlockImpl> getColumnOfBlocks(int colIndex) {
-        return null;
+    public List<Block> getColumnOfBlocks(int colIndex) {
+        return this.blocks.entrySet().stream().filter((x) -> x.getKey().getValue()  == colIndex).map(Map.Entry::getValue).collect(Collectors.toList());
     }
 
     @Override
-    public List<BlockImpl> getRowOfBlocks(int rowIndex) {
-        return null;
+    public List<Block> getRowOfBlocks(int rowIndex) {
+        return this.blocks.entrySet().stream().filter((x) -> x.getKey().getKey()  == rowIndex).map(Map.Entry::getValue).collect(Collectors.toList());
     }
 
     @Override
@@ -96,32 +114,34 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public List<BlockImpl> getBlocks() {
-        return null;
+    public List<Block> getBlocks() {
+        var blocks = this.gameController.getMyBlock();
+        this.collisionManager.updateBlocks(blocks.entrySet().stream()
+                                            .map(i -> i.getKey().getKey()).collect(Collectors.toList()));
+        return blocks.entrySet().stream()
+                .map(i -> i.getKey().getKey().getBi()).collect(Collectors.toList());
     }
 
     @Override
     public void allBallsBackToHome() {
-
+        //TODO decidere cosa fare quando le palline sono tornate tutte in campo
     }
 
 
     @Override
     public void setBallsObservers() {
         //TODO modificare e aggiornare
-        CollisionImpl collController = new CollisionImpl();
 
         Observer checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionDetectedImpl cd = collController.checkCollision(arg).get();
+                CollisionDetectedImpl cd = collisionManager.checkCollision(arg).get();
 
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                     //TODO politiche di gestione bonus
                 }
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    //cambiare con BloxkView
                     //notifyHittedBlocks(cd.getBlocks().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
@@ -144,16 +164,21 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void pauseGame() {
-
+        this.ballsController.pause();
     }
 
     @Override
     public void restartGame() {
-
+        //this.ballsController.restart();
     }
 
     @Override
     public boolean isPaused() {
         return false;
+    }
+
+    @Override
+    public void updateBlocks() {
+        //TODO gestione blocchi
     }
 }

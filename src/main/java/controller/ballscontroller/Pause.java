@@ -3,34 +3,44 @@ package controller.ballscontroller;
 public interface Pause {
 
 
-  /**
-   * @throws UnsupportedOperationException if the class doesn't support pause
-   *                                       <p>
-   *                                       restart it
-   *                                       </p>
-   */
+    /**
+     * @throws UnsupportedOperationException if the class doesn't support pause
+     *                                       <p>
+     *                                       restart it
+     *                                       </p>
+     */
 
-  void restart();
+    void restart();
 
-  /**
-   * @throws UnsupportedOperationException if the class doesn't support pause
-   *                                       <p>
-   *                                       pause it
-   *                                       </p>
-   */
+    /**
+     * @throws UnsupportedOperationException if the class doesn't support pause
+     *                                       <p>
+     *                                       pause it
+     *                                       </p>
+     */
 
-  void pause();
+    void pause();
+
+    /**
+     * end the actions.
+     */
+    void endGame();
 
 
-  /**
-   * @return true if it's in pause else false
-   */
+    /**
+     * @return true if it's in pause else false
+     */
 
-  boolean isPause();
+    boolean isPause();
 
-  /**
-   * @return true if it's over else false
-   */
+    /**
+     * @return true if it's over else false
+     */
 
-  boolean isOver();
+    boolean isOver();
+
+    /**
+     * @return true if the execution is end else false
+     */
+    boolean isEndGame();
 }

@@ -18,30 +18,9 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         currentPlayer = "";
     }
 
-    public void modifyPlayersBestScore(final String namePlayer, final int bestScore){
-        this.players.stream().filter(i -> i.getName().equals(namePlayer)).findAny().get().setNewBestScore(bestScore);
-    }
-
-    @Override
-    public void addPlayer(final Player player){
-        if(containsPlayer(player.getName()))
-            throw new IllegalStateException();
-        players.add(player);
-    }
-
-    @Override
-    public void addPlayer(String name) {
-        this.players.add(new PlayerImpl(name));
-    }
-
-    @Override
-    public List<Player> getPlayers(){
-        return this.players;
-    }
-
     //Static Factory: gestirli con Optional
-    static public PlayersCollection getLeaderboard()  {
-        //TODO controllare eccezioni di FileInputStream
+    static public PlayersCollection getLeaderboard() throws IOException {
+        //TODO in caso di errori tornare Optional vuoto
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
             PlayersCollection coll = (PlayersCollection)in.readObject();
             return coll;
@@ -51,7 +30,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         }
     }
 
-    static private PlayersCollection createNewSerialization() {
+    static private PlayersCollection createNewSerialization() throws IOException {
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
             PlayersCollectionImpl list = new PlayersCollectionImpl();
             out.writeObject(list);
@@ -61,25 +40,44 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         catch (IOException e1){
             System.out.println("ERRORE");
             e1.printStackTrace();
-            return null;
+            throw e1;
         }
     }
 
     @Override
-    public Player getBestPlayer() {
-        return this.players.stream().max((o1, o2) -> o2.getBestScore() - o1.getBestScore()).get();
+    public void addPlayer(final Player player){
+        //TODO da testare aggiunta di più player con stesso nome
+        if(containsPlayer(player.getName()))
+            throw new IllegalStateException();
+        players.add(player);
     }
 
     @Override
-    public Player getPlayer(String name) {
+    public void addPlayer(String name) {
+        if(containsPlayer(name))
+            throw new IllegalStateException();
+        PlayerFactory plf = new PlayerFactoryImpl();
+        this.players.add(plf.playerWithoutScore(name));
+    }
+
+    @Override
+    public Optional<List<Player>> getPlayers(){
+        return Optional.of(this.players);
+    }
+
+    @Override
+    public Optional<Player> getBestPlayer() {
+        if(this.players.isEmpty())
+            return Optional.empty();
+
+        return Optional.of(this.players.stream().max((o1, o2) -> o1.getBestScore() - o2.getBestScore()).get());
+    }
+
+    @Override
+    public Optional<Player> getPlayer(String name) {
         if(this.containsPlayer(name))
-            return this.players.stream().filter(i -> i.getName().equals(name)).findAny().get();
-        throw new IllegalStateException();
-    }
-
-    @Override
-    public void modifyPlayerBestScore(String name, int score) {
-        //TODO
+            return Optional.of(this.players.stream().filter(i -> i.getName().equals(name)).findAny().get());
+        return Optional.empty();
     }
 
     @Override
@@ -87,7 +85,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         if(this.currentPlayer.isEmpty())
             return Optional.empty();
         else {
-            return Optional.of(getPlayer(currentPlayer));
+            return getPlayer(currentPlayer);
         }
     }
 
@@ -98,6 +96,8 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public boolean containsPlayer(String name) {
+        if(this.players.isEmpty())
+            return false;
         if(players.stream().map(i -> i.getName()).filter(i -> i.equals(name)).count() > 0)
             return true;
         else
@@ -116,6 +116,11 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     }
 
     @Override
+    public void reset() {
+        this.players = new ArrayList<>();
+    }
+
+    @Override
     public void update() {
         //TODO serializzazione di se stesso
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
@@ -127,12 +132,14 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     }
 
     @Override
-    public List<Player> getPlayersInOrder() {
-        return this.players.stream().sorted((o1, o2) -> o2.getBestScore() - o1.getBestScore()).collect(Collectors.toList());
+    public Optional<List<Player>> getPlayersInOrder() {
+        if(this.players.isEmpty())
+            return Optional.empty();
+        return Optional.of(this.players.stream().sorted((o1, o2) -> o2.getBestScore() - o1.getBestScore()).collect(Collectors.toList()));
     }
 
     public String toString(){
-        //TODO
+        //TODO toString migliore
         String c = "";
         for(Player p : players){
             c += p.getName() + "-";

@@ -1,6 +1,6 @@
 package model.collision;
 
-import model.block.Block;
+import javafx.scene.shape.Shape;
 import element.Point2D;
 import element.Vector2D;
 import java.util.List;
@@ -17,7 +17,7 @@ public interface CollisionDetected {
      *
      * @return an Optional immutableList of blocks
      */
-    Optional<List<Block>> getBlocks();
+    Optional<List<Shape>> getBlocks();
 
     /**
      * Method to return the new direction.

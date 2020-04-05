@@ -16,7 +16,7 @@ public interface MainController {
      *
      * @param blocks hitted blocks to be notified
      */
-    void notifyHittedBlocks(List<BlockImpl> blocks);
+    void notifyHittedBlocks(List<Block> blocks);
 
     /**
      *
@@ -33,7 +33,7 @@ public interface MainController {
     /**
      * add one score unity to the current score
      */
-    void addScore();
+    void incrementScore();
 
     /**
      *
@@ -56,21 +56,21 @@ public interface MainController {
      *
      * @param newRow new row to be added to the block grid
      */
-    void updateGridBlocks(List<BlockImpl> newRow);
+    void updateGridBlocks(List<Block> newRow);
 
     /**
      *
      * @param colIndex column index
      * @return the column with index specified
      */
-    List<BlockImpl> getColumnOfBlocks(int colIndex);
+    List<Block> getColumnOfBlocks(int colIndex);
 
     /**
      *
      * @param rowIndex row index
      * @return the row with index specified
      */
-    List<BlockImpl> getRowOfBlocks(int rowIndex);
+    List<Block> getRowOfBlocks(int rowIndex);
 
     /**
      *
@@ -82,7 +82,7 @@ public interface MainController {
      *
      * @return the blocks list
      */
-    List<BlockImpl> getBlocks();
+    List<Block> getBlocks();
 
     void allBallsBackToHome();
 
@@ -93,5 +93,7 @@ public interface MainController {
     void restartGame();
 
     boolean isPaused();
+
+    void updateBlocks();
 
 }
