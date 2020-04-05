@@ -6,6 +6,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.image.Image;
@@ -19,6 +21,7 @@ import java.util.Map.Entry;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
+import javafx.stage.Stage;
 import javafx.util.*;
 import java.util.*;
 
@@ -67,9 +70,9 @@ public final class BLKController {
     public void initialize() throws IOException {
 
         /* Aggiungiamo pagina Pause */
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
-        Pane panePause = (Pane)loader.load();
-        this.pauseController = loader.<PauseController>getController();
+        FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
+        Pane panePause = (Pane)loaderPause.load();
+        this.pauseController = loaderPause.<PauseController>getController();
         this.BlockPane.getChildren().add(panePause);
 
         /* Send main controller to Pause Controller*/
@@ -82,8 +85,8 @@ public final class BLKController {
 
         //this.setSpace();
     }
-    
-    public void setSpace () {
+
+    private void setSpace () {
 
         /*SET BLOCK SIZE AT 45.5 x 45.5*/
         this.Grid.setHgap(4); //horizontal gap in pixels
@@ -95,22 +98,30 @@ public final class BLKController {
 
     public Map<Pair<BlockView, Text>, Pair<Integer,Integer>> getMyBlock () { return this.myBlock; }
 
-    public Pair<BlockView, Text> newBlock(int x, int y, int n) {
+    private void setTextFormat(Text txt, String color, int value) {
 
-        final BlockView block = new BlockView(x, y, n);
+        txt.setText(Integer.toString(value));
+        txt.setFill(Color.valueOf(color));
+        txt.setStyle("-fx-font: 16 arial;");
 
-        /*Questo controllo ci permette di aggiungere la riga iniziale vuota
-        * e mettere random i blocchi in una riga*/
+    }
+
+    private Pair<BlockView, Text> newBlock(int x, int y, int n) {
+
+        final BlockView block = new BlockView(x*50, y*50, n);
 
         Text value = new Text();
         this.setTextFormat(value, block.getColorValue(), n);
 
-        if(x/50 == 0 || this.rand.nextInt(1000)%2 == 0) { block.setVisible(false); value.setVisible(false); }
+        /*Questo controllo ci permette di aggiungere la riga iniziale vuota
+         * e mettere random i blocchi in una riga*/
+
+        if(x == 0 || this.rand.nextInt(1000)%2 == 0) { block.setVisible(false); value.setVisible(false); }
 
         return new Pair<>(block, value);
     }
 
-    public void addBlock(Pair<BlockView, Text> myPair, int x, int y) {
+    private void addBlock(Pair<BlockView, Text> myPair, int x, int y) {
 
         StackPane sp = new StackPane();
         sp.getChildren().addAll(myPair.getKey(), myPair.getValue());
@@ -119,13 +130,13 @@ public final class BLKController {
 
     }
 
-    public void createMap() {
+    private void createMap() {
         /*Value of the Block*/
         int n = this.rand.nextInt(this.maxValue)+1;
 
         for(int x = 1; x <= this.stndLineNumber; x++) {
             for (int y = 0; y <= this.maxBlockOnLine; y++) {
-                Pair<BlockView, Text> block = this.newBlock(x*50, y*50, n);
+                Pair<BlockView, Text> block = this.newBlock(x, y, n);
                 this.myBlock.put(
                         block,
                         new Pair<>(x, y));
@@ -135,28 +146,20 @@ public final class BLKController {
         }
     }
 
-    public void deleteGrid () {
+    private void deleteGrid () {
         Node result = null;
         ObservableList<Node> childrens = this.Grid.getChildren();
 
         this.Grid.getChildren().removeAll(childrens);
     }
 
-    public void setGrid() {
+    private void setGrid() {
 
         this.EmptyLine();
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
             this.addBlock(entry.getKey(), entry.getValue().getKey(), entry.getValue().getValue());
         }
-
-    }
-
-    public void setTextFormat(Text txt, String color, int value) {
-
-        txt.setText(Integer.toString(value));
-        txt.setFill(Color.valueOf(color));
-        txt.setStyle("-fx-font: 16 arial;");
 
     }
 
@@ -170,7 +173,7 @@ public final class BLKController {
 
         for(int y = 0; y <= this.maxBlockOnLine; y++){
             tmpLine.add(
-                    new Pair<>(this.newBlock(x*50, y*50, n), new Pair<>(x, y)));
+                    new Pair<>(this.newBlock(x, y, n), new Pair<>(x, y)));
         }
 
         return tmpLine;
@@ -201,7 +204,7 @@ public final class BLKController {
         if(this.checkLose()) System.out.println("Hai perso.");
     }
 
-    public void EmptyLine() {
+    private void EmptyLine() {
 
         for(int i = 0; i<= this.maxBlockOnLine; i++) {
             Pair<BlockView, Text> blc = this.newBlock(0, i*50, 0);
@@ -251,13 +254,13 @@ public final class BLKController {
         return false;
     }
 
-    public void clickPause(MouseEvent mouseEvent) throws IOException {
+    private void clickPause(MouseEvent mouseEvent) throws IOException {
         System.out.println("Pause.");
 
         this.pauseController.apriPause();
 }
 
-    public void clickHelp(MouseEvent mouseEvent) throws IOException {
+    private void clickHelp(MouseEvent mouseEvent) throws IOException {
         //this.addNewBlockLine(this.newBlockLine(1));
 
         /*this.blockHit(1, 1);
