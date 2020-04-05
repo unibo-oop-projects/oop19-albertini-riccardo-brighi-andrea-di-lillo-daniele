@@ -14,20 +14,20 @@
                     <BorderPane prefHeight="60.0" prefWidth="350.0">
 
                         <ImageView preserveRatio="true">
-                            <Image url="@./../images/bottomScore.png"/>
+                            <Image url="@./../images/bottomScore.png" />
                         </ImageView>
 
                         <HBox>
-                            <ImageView fx:id="pause" onMouseClicked="#clickPause" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
+                            <ImageView fx:id="pause" fitWidth="53.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
                                 <image>
                                     <Image url="@./../images/pause.png" />
                                 </image>
                                 <HBox.margin>
-                                    <Insets left="10" right="25" top="1"/>
+                                    <Insets left="10" right="25" top="1" />
                                 </HBox.margin>
                             </ImageView>
 
-                            <ImageView fx:id="help"  onMouseClicked="#clickHelp" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <ImageView fx:id="help" fitWidth="30.0" onMouseClicked="#clickHelp" pickOnBounds="true" preserveRatio="true">
                                 <image>
                                     <Image url="@./../images/help.png" />
                                 </image>
@@ -42,12 +42,12 @@
                                     <Font size="35.0" />
                                 </font>
                                 <HBox.margin>
-                                    <Insets left="80" right="50" top="6.5"/>
+                                    <Insets left="80" right="50" top="6.5" />
                                 </HBox.margin>
 
                             </Label>
 
-                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="SCORE: 0" textFill="WHITE">
+                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="SCORE: 0" textFill="WHITE" BorderPane.alignment="CENTER_LEFT">
 
                                 <font>
                                     <Font size="20.0" />
@@ -69,11 +69,9 @@
         </top>
 
         <center>
-            <VBox>
-                <children>
-                    <GridPane fx:id="Grid" />
-                </children>
-            </VBox>
+            <GridPane fx:id="Grid">
+
+            </GridPane>
         </center>
 
         <bottom>

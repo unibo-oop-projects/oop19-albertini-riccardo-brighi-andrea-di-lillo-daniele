@@ -2,8 +2,10 @@ package controller;
 
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.image.Image;
@@ -19,6 +21,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.util.*;
 import java.util.*;
+
+import model.block.Block;
 import model.block.BlockView;
 
 /**
@@ -55,7 +59,7 @@ public final class BLKController {
     private final int maxValue = 99;
 
     /*Standard number of lines*/
-    private final int stndLineNumber = 3;
+    private final int stndLineNumber = 1;
 
     /*My Map*/
     private Map<Pair<BlockView, Text>, Pair<Integer,Integer>> myBlock = new HashMap<>();
@@ -95,20 +99,8 @@ public final class BLKController {
 
         final BlockView block = new BlockView(x, y, n);
 
-        block.setWidth(block.getBi().getBlockSize());
-        block.setHeight(block.getBi().getBlockSize());
-
-        String color = "verde";
-        String colorValue = "40BC01";
-
-        if(n<20){ color = "rosso"; colorValue = "FF0000"; }
-        else if (n<40){ color = "giallo"; colorValue = "F2FF00"; }
-        else if (n<60){ color = "blu"; colorValue = "0062FF"; }
-
-        block.setFill(new ImagePattern(new Image("./images/bottone_"+color+".png")));
-
         Text value = new Text(Integer.toString(n));
-        value.setFill(Color.valueOf(colorValue));
+        value.setFill(Color.valueOf(block.getColorValue()));
         value.setStyle("-fx-font: 16 arial;");
 
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
@@ -144,6 +136,13 @@ public final class BLKController {
         }
     }
 
+    public void deleteGrid () {
+        Node result = null;
+        ObservableList<Node> childrens = this.Grid.getChildren();
+
+        this.Grid.getChildren().removeAll(childrens);
+    }
+
     public void setGrid() {
 
         this.EmptyLine();
@@ -175,16 +174,19 @@ public final class BLKController {
         Map<Pair<BlockView, Text>, Pair<Integer,Integer>> tmpMap = new HashMap<>();
 
         for(Pair<Pair<BlockView, Text>, Pair<Integer, Integer>> tmp : list) {
-            tmpMap.put(tmp.getKey(), new Pair<>(tmp.getValue().getKey(), tmp.getValue().getValue()));
+            tmpMap.put(tmp.getKey(), tmp.getValue());
         }
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
+            int x = entry.getValue().getKey()+1;
+            entry.getKey()
+                    .getKey().setX(x*50);
 
-            entry.getKey().getKey().setX((entry.getKey().getKey().getX()+1)*50);
-            tmpMap.put(entry.getKey(), new Pair<>(entry.getValue().getKey()+1, entry.getValue().getValue()));
+            tmpMap.put(entry.getKey(), new Pair<>(x, entry.getValue().getValue()));
         }
 
         this.myBlock = tmpMap;
+
         this.setGrid();
 
         if(this.checkLose()) System.out.println("Hai perso.");
@@ -199,7 +201,6 @@ public final class BLKController {
 
     }
 
-    // Method for hit a Block in Gridpane
     public void blockHit(int col, int row) {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
@@ -218,9 +219,11 @@ public final class BLKController {
     }
 
     public void incrementPointLabel() {
+
         this.lblPoint.setText(
                 Integer.toString(Integer.parseInt(this.lblPoint.getText())+1)
         );
+
     }
 
     public boolean checkLose() {
@@ -239,7 +242,7 @@ public final class BLKController {
         this.pauseController.apriPause();
 }
 
-    public void clickHelp(MouseEvent mouseEvent) {
+    public void clickHelp(MouseEvent mouseEvent) throws IOException {
         this.addNewBlockLine(this.newBlockLine(1));
 
         //this.blockHit(2, 2);
