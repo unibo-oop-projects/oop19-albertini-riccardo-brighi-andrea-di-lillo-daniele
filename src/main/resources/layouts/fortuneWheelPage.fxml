@@ -23,11 +23,16 @@
       </VBox>
    </top>
    <bottom>
-      <Button fx:id="btnGira" mnemonicParsing="false" onMouseClicked="#rotate" prefHeight="67.0" prefWidth="89.0" text="Gira" BorderPane.alignment="CENTER" />
+      <Button fx:id="btnGira" mnemonicParsing="false" onMouseClicked="#rotate" prefHeight="51.0" prefWidth="90.0" text="Gira" BorderPane.alignment="CENTER" />
    </bottom>
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
+            <ImageView fitHeight="34.0" fitWidth="104.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/triangolino.png" />
+               </image>
+            </ImageView>
             <ImageView fx:id="imgWheel" fitHeight="283.0" fitWidth="299.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/fortune_wheel.png" />
