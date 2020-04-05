@@ -43,7 +43,7 @@ public class PlayerInsertionPage implements Initializable {
 
     private int paginaChiamante = 0;
     private int score = 0;
-
+    private FinalPageController fp;
     public PlayerInsertionPage(){}
     public PlayerInsertionPage(int data){
         this.paginaChiamante = data;
@@ -98,7 +98,8 @@ public class PlayerInsertionPage implements Initializable {
         //TODO
     }
 
-    public void setGameOverPageCaller(int score){
+    public void setGameOverPageCaller(int score, FinalPageController fp){
+        this.fp = fp;
         this.paginaChiamante = 1;
         this.score = score;
         System.out.println("Gameover called");
