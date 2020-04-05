@@ -24,7 +24,7 @@ public class BallsAgentThreadNoPause implements BallsAgent {
     }
 
     @Override
-    public void endGame() {
+    public final void endGame() {
         this.ballsAgent.endGame();
     }
 
@@ -44,7 +44,7 @@ public class BallsAgentThreadNoPause implements BallsAgent {
     }
 
     @Override
-    public boolean isEndGame() {
+    public final boolean isEndGame() {
         return this.ballsAgent.isEndGame();
     }
 
