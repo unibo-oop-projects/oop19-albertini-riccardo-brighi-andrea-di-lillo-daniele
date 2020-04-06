@@ -4,7 +4,7 @@ import element.Elements;
 import element.Point2D;
 import element.Vector2D;
 import utility.Counter;
-import utility.CounterImpl;
+import utility.CounterFactoryInteger;
 import utility.Observer;
 import utility.Source;
 import utility.SourceImpl;
@@ -28,7 +28,7 @@ public class BallBuilderImpl implements BallBuilder {
         }
         return new Ball() {
 
-            private final Counter speed = new CounterImpl(startSpeed);
+            private final Counter<Integer> speed = new CounterFactoryInteger().standardCounterFromValue(startSpeed);
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
