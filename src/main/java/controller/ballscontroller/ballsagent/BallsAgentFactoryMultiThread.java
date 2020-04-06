@@ -8,21 +8,21 @@ import model.ball.Ball;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.function.UnaryOperator;
 
 public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
     @Override
-    protected final BallsAgent ballPauseAgent(final Set<Ball> balls, final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
-        return new BallsAgentThread() {
+    protected final BallsAgent ballPauseAgent(final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
+        return new BallsAgent() {
 
             private Optional<Point2D> startPoint = Optional.of(startPosition);
+            private Optional<Point2D> endPoint = Optional.empty();
             private final Map<Ball, PauseThread> mapping = new HashMap<>();
 
             @Override
             public void restart() {
-                super.restart();
+
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.restart();
@@ -32,7 +32,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
             @Override
             public void pause() {
-                super.pause();
+
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.pause();
@@ -61,67 +61,61 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
-            public synchronized void run() {
+            public synchronized void move(final Ball ball) {
                 if (!(this.isOver() || this.isPause())) {
-                    balls.stream().filter(Ball::isStationary).forEach(ball -> {
-                        if (!mapping.containsKey(ball)) {
-                            mapping.put(ball, new PauseThread() {
-                                @Override
-                                public void run() {
-                                    long lastUpdate = System.currentTimeMillis();
-                                    while (!this.isEndGame()) {
-                                        synchronized (this) {
-                                            if (isPause()) {
-                                                try {
-                                                    this.wait();
-                                                } catch (InterruptedException e) {
-                                                    e.printStackTrace();
-                                                }
-                                                lastUpdate = System.currentTimeMillis();
+                    if (!mapping.containsKey(ball)) {
+                        mapping.put(ball, new PauseThread() {
+                            @Override
+                            public void run() {
+                                long lastUpdate = System.currentTimeMillis();
+                                while (!this.isEndGame()) {
+                                    synchronized (this) {
+                                        if (isPause()) {
+                                            try {
+                                                this.wait();
+                                            } catch (InterruptedException e) {
+                                                e.printStackTrace();
                                             }
-                                        }
-                                        final long time = System.currentTimeMillis();
-                                        final long interval = time - lastUpdate;
-                                        ball.moveByTime(calculateTime.apply(interval));
-                                        lastUpdate = time;
-                                        try {
-                                            Thread.sleep(timeInterval);
-                                        } catch (InterruptedException e) {
-                                            e.printStackTrace();
-                                        }
-                                        if (ball.isStationary()) {
-                                            this.over();
+                                            lastUpdate = System.currentTimeMillis();
                                         }
                                     }
-                                }
-                            });
-                        }
-                        if (mapping.get(ball).isOver()) {
-                            mapping.get(ball).start();
-                        }
+                                    final long time = System.currentTimeMillis();
+                                    final long interval = time - lastUpdate;
+                                    ball.moveByTime(calculateTime.apply(interval));
+                                    lastUpdate = time;
+                                    try {
+                                        Thread.sleep(timeInterval);
+                                    } catch (InterruptedException e) {
+                                        e.printStackTrace();
+                                    }
+                                    if (ball.isStationary()) {
+                                        this.over();
+                                    }
 
-                        if (mapping.values().stream().noneMatch(PauseThread::isOver)) {
-                            synchronized (this) {
-                                try {
-                                    this.wait();
-                                } catch (InterruptedException e) {
-                                    e.printStackTrace();
                                 }
                             }
-                        } else {
-                            try {
-                                Thread.sleep(timeInterval);
-                            } catch (InterruptedException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    });
+                        });
+                    }
+                    mapping.get(ball).start();
+                }
+            }
+
+
+            @Override
+            public synchronized void setEndPoint(final Point2D endPoint) {
+                if (this.endPoint.isEmpty()) {
+                    this.endPoint = Optional.of(endPoint);
                 }
             }
 
             @Override
             public Optional<Point2D> getStartPoint() {
                 return this.startPoint;
+            }
+
+            @Override
+            public Optional<Point2D> getEndPoint() {
+                return this.endPoint;
             }
 
             @Override
@@ -137,25 +131,23 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                         pauseThread.start();
                     }
                 }
-                synchronized (this) {
-                    if (this.areBallsStationary() && startPoint.isEmpty()) {
-                        startPoint = this.getEndPoint();
-                        this.resetEndPoint();
-                    }
+                if (this.areBallsStationary() && startPoint.isEmpty()) {
+                    startPoint = this.getEndPoint();
+                    this.endPoint = Optional.empty();
                 }
             }
 
             @Override
             public boolean areBallsStationary() {
-                synchronized (balls) {
-                    return balls.stream().allMatch(Ball::isStationary);
+                synchronized (mapping) {
+                    return mapping.keySet().stream().allMatch(Ball::isStationary);
                 }
             }
 
             @Override
             public boolean areBallsGrouped() {
-                synchronized (balls) {
-                    return balls.stream().map(Ball::getPosition).distinct().count() == 1;
+                synchronized (mapping) {
+                    return mapping.keySet().stream().map(Ball::getPosition).distinct().count() == 1;
                 }
             }
         };
