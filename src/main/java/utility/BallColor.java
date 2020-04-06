@@ -1,8 +1,6 @@
 package utility;
 
-import controller.fortuneWheelController;
 import javafx.scene.paint.Color;
-import javafx.util.Pair;
 
 public enum BallColor {
 
