@@ -1,6 +1,10 @@
 package utility;
 
-public class CounterImpl implements Counter {
+/**
+ * use CounterFactoryInteger instead.
+ */
+@Deprecated
+public class CounterImpl implements Counter<Integer> {
 
     private final int start;
     private int value;
@@ -25,7 +29,7 @@ public class CounterImpl implements Counter {
     }
 
     @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return this.value;
     }
 

@@ -1,11 +1,11 @@
 package utility;
 
-public interface Counter {
+public interface Counter<T extends Number> {
 
     /**
      * @return the actual value of the counter
      */
-    int getValue();
+    T getValue();
 
     /**
      * increment of one unit the counter.
