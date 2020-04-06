@@ -30,7 +30,7 @@
     -fx-border-width: 3;
 }
 
-.button_style, .buttonWheel_style:hover {
+.button_style:hover, .buttonWheel_style:hover {
     -fx-background-color: rgba(80, 5, 70, 0.7);
 }
 
