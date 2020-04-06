@@ -1,14 +1,14 @@
 package testutility;
 
+import org.junit.jupiter.api.Test;
 import utility.Counter;
-import utility.CounterImpl;
+import utility.CounterFactory;
+import utility.CounterFactoryInteger;
 import utility.Observer;
 import utility.RangeFactory;
 import utility.RangeFactoryImpl;
 import utility.Source;
 import utility.SourceImpl;
-
-import org.junit.jupiter.api.Test;
 
 import java.util.Iterator;
 import java.util.Set;
@@ -20,12 +20,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestUtility {
 
-    private final RangeFactory factory = new RangeFactoryImpl();
+    private final RangeFactory rangeFactory = new RangeFactoryImpl();
+    private final CounterFactory<Integer> integerCounterFactory = new CounterFactoryInteger();
 
     @Test
     void testRangeIterator() {
 
-        final Iterator<Integer> range = factory.standardRange(2).iterator();
+        final Iterator<Integer> range = rangeFactory.standardRange(2).iterator();
 
         assertTrue(range.hasNext());
         assertEquals(0, range.next());
@@ -40,16 +41,16 @@ public class TestUtility {
     @Test
     void testWrongRange() {
 
-        assertThrows(IllegalArgumentException.class, () -> factory.standardRangeFrom(2, 0));
+        assertThrows(IllegalArgumentException.class, () -> rangeFactory.standardRangeFrom(2, 0));
 
     }
 
     @Test
     void testCountFrom0() {
         final int limit = 3;
-        final Counter counter = new CounterImpl();
+        final Counter<Integer> counter = integerCounterFactory.standardCounter();
         assertEquals(0, counter.getValue());
-        for (final int ignored : factory.standardRange(limit)) {
+        for (final int ignored : rangeFactory.standardRange(limit)) {
             counter.increment();
         }
         assertEquals(3, counter.getValue());
@@ -61,9 +62,9 @@ public class TestUtility {
     void testCountFromN() {
         final int start = 3;
         final int iteration = 3;
-        final Counter counter = new CounterImpl(start);
+        final Counter<Integer> counter = integerCounterFactory.standardCounterFromValue(start);
         assertEquals(start, counter.getValue());
-        for (final int ignored : factory.standardRange(iteration)) {
+        for (final int ignored : rangeFactory.standardRange(iteration)) {
             counter.increment();
         }
         assertEquals(start + iteration, counter.getValue());
