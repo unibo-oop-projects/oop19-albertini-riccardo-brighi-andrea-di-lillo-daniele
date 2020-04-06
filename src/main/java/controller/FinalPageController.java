@@ -1,8 +1,6 @@
 package controller;
 
-import javafx.animation.Animation;
-import javafx.animation.PathTransition;
-import javafx.animation.RotateTransition;
+import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -16,6 +14,7 @@ import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -51,6 +50,9 @@ public class FinalPageController implements Initializable {
     @FXML
     public ImageView btnAddBall;
 
+    @FXML
+    public AnchorPane Anchor;
+    //TODO only for testing
     private int score = 10;
 
     @FXML
@@ -87,36 +89,18 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public void btnHome_onClick() throws IOException {
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        MainPageContent.getChildren().setAll(pane);
+        Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/main.fxml"));
+        Scene wheelViewScene = new Scene(wheelViewParent);
+        Stage window =(Stage)imgLogin.getScene().getWindow();
+        window.setScene(wheelViewScene);
+        window.show();
+        System.out.println("Page cambiata");
     }
 
     @FXML
     public void getBack() throws  IOException {
 
     }
-
-    @FXML
-    public void mouseOver() {
-        restartButtonnn.setImage(new Image("images/play-again_mouseOver.png"));
-    }
-
-    @FXML
-    public void mouseExit() {
-        restartButtonnn.setImage(new Image("images/play-again.png"));
-    }
-
-    EventHandler<MouseEvent> eventHandlerOver = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.2);
-        img.setEffect(glow);
-    };
-
-    EventHandler<MouseEvent> eventHandlerExit = mouseEvent -> {
-        ImageView img = (ImageView)mouseEvent.getSource();
-        Glow glow = new Glow(0.0);
-        img.setEffect(glow);
-    };
 
     public void setPlayerScore(int score) throws IOException {
         this.score = 40;
@@ -141,8 +125,8 @@ public class FinalPageController implements Initializable {
         //TODO togliere logout e update
 
         RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1), this.btnAddBall);
-        rotateTransition.setFromAngle(-10);
-        rotateTransition.setToAngle(10);
+        rotateTransition.setFromAngle(-5);
+        rotateTransition.setToAngle(5);
         rotateTransition.setAutoReverse(true);
         rotateTransition.setCycleCount(PathTransition.INDEFINITE);
 
@@ -155,15 +139,15 @@ public class FinalPageController implements Initializable {
         //list.update();
 
         btnAddBall.setOnMouseEntered(ImageEffects.imgMouseOver);
-        btnAddBall.setOnMouseExited(eventHandlerExit);
+        btnAddBall.setOnMouseExited(ImageEffects.imgMouseExit);
         restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
-        restartButtonnn.setOnMouseExited(eventHandlerExit);
-        stats.setOnMouseEntered(eventHandlerOver);
-        stats.setOnMouseExited(eventHandlerExit);
-        btnHome.setOnMouseEntered(eventHandlerOver);
-        btnHome.setOnMouseExited(eventHandlerExit);
-        imgLogin.setOnMouseEntered(eventHandlerOver);
-        imgLogin.setOnMouseExited(eventHandlerExit);
+        restartButtonnn.setOnMouseExited(ImageEffects.imgMouseExit);
+        stats.setOnMouseEntered(ImageEffects.imgMouseOver);
+        stats.setOnMouseExited(ImageEffects.imgMouseExit);
+        btnHome.setOnMouseEntered(ImageEffects.imgMouseOver);
+        btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
+        imgLogin.setOnMouseEntered(ImageEffects.imgMouseOver);
+        imgLogin.setOnMouseExited(ImageEffects.imgMouseExit);
         try {
             //TODO problema logout
             PlayersCollectionImpl.getLeaderboard().logout();
