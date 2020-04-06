@@ -156,11 +156,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             case EFFECTIVE_TIME:
                 switch (pause) {
                     case PAUSE:
-                        ballsAgent = ballsAgentFactory.effectiveTimePauseBallAgent(balls, startPoint, timeInterval);
+                        ballsAgent = ballsAgentFactory.effectiveTimePauseBallAgent(startPoint, timeInterval);
                         launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
                         break;
                     case UNPAUSE:
-                        ballsAgent = ballsAgentFactory.effectiveBallAgent(balls, startPoint, timeInterval);
+                        ballsAgent = ballsAgentFactory.effectiveBallAgent(startPoint, timeInterval);
                         launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
                         break;
                     default:
@@ -170,11 +170,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             case ABSTRACT_TIME:
                 switch (pause) {
                     case PAUSE:
-                        ballsAgent = ballsAgentFactory.standardPauseBallAgent(balls, startPoint, timeInterval);
+                        ballsAgent = ballsAgentFactory.standardPauseBallAgent(startPoint, timeInterval);
                         launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
                         break;
                     case UNPAUSE:
-                        ballsAgent = ballsAgentFactory.standardBallAgent(balls, startPoint, timeInterval);
+                        ballsAgent = ballsAgentFactory.standardBallAgent(startPoint, timeInterval);
                         launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
                         break;
                     default:
@@ -226,7 +226,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                                 .orElseThrow(IllegalStateException::new));
                 launchController.setVector(startVector);
                 launchController.launch();
-                notify.set(true);
+                notify.set(false);
             }
 
             private void addBallImpl() {
@@ -263,7 +263,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             @Override
             public boolean areBallsStationary() {
                 synchronized (balls) {
-                    return ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped();
+                    return ballsAgent.isOver() || ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped();
                 }
             }
 
@@ -277,7 +277,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             public void endGame() {
                 ballsAgent.endGame();
                 launchController.endGame();
-                balls.clear();
+
             }
 
             @Override

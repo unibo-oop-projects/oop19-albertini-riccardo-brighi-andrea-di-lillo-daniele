@@ -29,8 +29,8 @@ public class BallsAgentThreadNoPause implements BallsAgent {
     }
 
     @Override
-    public final void move() {
-        ballsAgent.move();
+    public final void move(final Ball ball) {
+        ballsAgent.move(ball);
     }
 
     @Override
