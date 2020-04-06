@@ -9,9 +9,9 @@ import java.util.Optional;
 public interface BallsAgent extends Pause {
 
     /**
-     * move all the ball.
+     * @param ball the ball that start the movement
      */
-    void move();
+    void move(Ball ball);
 
     /**
      * @param endPoint the point to set like end of the movement
