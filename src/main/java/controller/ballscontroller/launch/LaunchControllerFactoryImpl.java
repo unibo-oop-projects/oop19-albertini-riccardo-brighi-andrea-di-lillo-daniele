@@ -13,7 +13,6 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
     private static final class LaunchControllerThread extends PauseThread implements LaunchController {
         private Optional<Vector2D> direction = Optional.empty();
-        private boolean fistGone;
         private double minAngle;
         private BallsAgent ballsAgent;
         private Set<Ball> balls;
@@ -56,10 +55,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                     }
                     if (ball.isStationary()) {
                         ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
-                        if (!this.fistGone) {
-                            this.fistGone = true;
-                            ballsAgent.move();
-                        }
+                        ballsAgent.move(ball);
                         try {
                             Thread.sleep(timeInterval);
                         } catch (InterruptedException e) {
@@ -91,7 +87,6 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             if (this.direction.isEmpty()) {
                 throw new IllegalStateException();
             }
-            this.fistGone = false;
             super.start();
         }
 
