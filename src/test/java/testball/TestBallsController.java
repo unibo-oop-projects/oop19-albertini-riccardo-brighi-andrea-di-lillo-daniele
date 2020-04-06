@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestBallsController {
 
     private final Point2D start = Elements.ORIGIN;
+    private final int delta = 5;
 
 
     @Test
@@ -44,12 +45,12 @@ public class TestBallsController {
         assertEquals(2, controller.getBalls().size());
 
         controller.launchBalls(0, 1);
-        Thread.sleep(2 * interval);
+        Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(3 * interval);
+        Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(2 * interval + 2);
+        Thread.sleep(2 * interval + 2 * delta);
         assertTrue(controller.areBallsStationary());
 
     }
@@ -78,18 +79,18 @@ public class TestBallsController {
         assertEquals(2, controller.getBalls().size());
 
         controller.launchBalls(0, 1);
-        Thread.sleep(2 * interval);
+        Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
 
         controller.pause();
-        Thread.sleep(2 * interval);
+        Thread.sleep(2 * interval + delta);
         assertTrue(controller.isPause());
         controller.restart();
 
-        Thread.sleep(3 * interval);
+        Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(2 * interval);
+        Thread.sleep(2 * interval + 2 * delta);
         assertTrue(controller.areBallsStationary());
 
     }
@@ -116,11 +117,11 @@ public class TestBallsController {
         assertEquals(1, controller.getBalls().size());
 
         controller.launchBalls(0, 1);
-        Thread.sleep(max + interval);
+        Thread.sleep(max + interval + delta);
         assertTrue(controller.areBallsStationary());
         controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, 2 * max)));
         controller.launchBalls(0, 2 * max);
-        Thread.sleep(max + interval);
+        Thread.sleep(max + interval + 2 * delta);
         assertTrue(controller.areBallsStationary());
 
     }
