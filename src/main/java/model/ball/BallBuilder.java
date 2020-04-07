@@ -30,7 +30,7 @@ public interface BallBuilder {
      * @return a BallBuilder
      */
 
-    BallBuilder addStartSpeed(int startSpeed);
+    BallBuilder addStartSpeed(double startSpeed);
 
     /**
      * @param startPosition the start position of the ball

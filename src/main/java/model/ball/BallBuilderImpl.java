@@ -4,7 +4,7 @@ import element.Elements;
 import element.Point2D;
 import element.Vector2D;
 import utility.Counter;
-import utility.CounterFactoryInteger;
+import utility.CounterFactoryDouble;
 import utility.Observer;
 import utility.Source;
 import utility.SourceImpl;
@@ -16,7 +16,7 @@ public class BallBuilderImpl implements BallBuilder {
 
     private double radius = 1;
     private int damage = 1;
-    private int startSpeed = 1;
+    private double startSpeed = 1;
     private final Source<Ball> movementUpdate = new SourceImpl<>();
     private final Source<Ball> stopUpdate = new SourceImpl<>();
     private Point2D startPosition;
@@ -28,7 +28,7 @@ public class BallBuilderImpl implements BallBuilder {
         }
         return new Ball() {
 
-            private final Counter<Integer> speed = new CounterFactoryInteger().standardCounterFromValue(startSpeed);
+            private final Counter<Double> speed = new CounterFactoryDouble().standardCounterFromValue(startSpeed);
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
@@ -156,7 +156,7 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     @Override
-    public final BallBuilder addStartSpeed(final int startSpeed) {
+    public final BallBuilder addStartSpeed(final double startSpeed) {
         if (startSpeed <= 0) {
             throw new IllegalArgumentException();
         }
