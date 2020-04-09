@@ -46,6 +46,9 @@ public final class BLKController {
     /*Pause Controller*/
     private PauseController pauseController;
 
+    /*FinalPage Controller*/
+    private FinalPageController finalPageController;
+
     /*Main Controller*/
     private MainController mainController;
 
@@ -96,8 +99,8 @@ public final class BLKController {
         //Add second scene. Now both first and second scene is present
         this.MainPane.getChildren().add(root);
 
-        FinalPageController controller = loaderEndGame.<FinalPageController >getController();
-        controller.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
+        this.finalPageController = loaderEndGame.<FinalPageController >getController();
+        this.finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
 
         //Create new TimeLine animation
         Timeline timeline = new Timeline();
