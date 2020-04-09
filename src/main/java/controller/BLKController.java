@@ -2,24 +2,21 @@ package controller;
 
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
+import javafx.animation.Interpolator;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.fxml.FXML;
-
 import java.io.IOException;
-import java.util.List;
 import java.util.Map.Entry;
-
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+import javafx.animation.*;
 import javafx.scene.layout.*;
-import javafx.stage.Stage;
 import javafx.util.*;
 import java.util.*;
 
@@ -32,7 +29,10 @@ import model.block.BlockView;
 public final class BLKController {
 
     @FXML
-    private Pane BlockPane;
+    private Pane MainPane;
+
+    @FXML
+    private BorderPane BlockPane;
 
     @FXML
     private GridPane Grid;
@@ -84,21 +84,31 @@ public final class BLKController {
         FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
         Pane panePause = (Pane)loaderPause.load();
         this.pauseController = loaderPause.<PauseController>getController();
-        this.BlockPane.getChildren().add(panePause);
+        this.MainPane.getChildren().add(panePause);
     }
 
     private void addLosePage() throws IOException {
 
         FXMLLoader loaderEndGame = new FXMLLoader(getClass().getResource("./../layouts/endGamePage.fxml"));
-        Parent pane = (Parent)loaderEndGame.load();
-        Scene paneViewParent = new Scene(pane);
+        Parent root = loaderEndGame.load();
+        //Set Y of second scene to Height of window
+        root.translateYProperty().set(this.MainPane.getScene().getHeight());
+        //Add second scene. Now both first and second scene is present
+        this.MainPane.getChildren().add(root);
+
         FinalPageController controller = loaderEndGame.<FinalPageController >getController();
         controller.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
-        System.out.println(controller);
 
-        Stage window =(Stage)this.BlockPane.getScene().getWindow();
-        window.setScene(paneViewParent);
-        window.show();
+        //Create new TimeLine animation
+        Timeline timeline = new Timeline();
+        //Animate Y property
+        KeyValue kv = new KeyValue(root.translateYProperty(), 0, Interpolator.EASE_IN);
+        KeyFrame kf = new KeyFrame(Duration.seconds(1), kv);
+        timeline.getKeyFrames().add(kf);
+        timeline.setOnFinished(actionEvent -> {
+            this.MainPane.getChildren().remove(this.BlockPane);
+        });
+        timeline.play();
 
     }
 
@@ -230,7 +240,7 @@ public final class BLKController {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
             if(entry.getValue().getKey().equals(row) &&
-                entry.getValue().getValue().equals(col)){
+                    entry.getValue().getValue().equals(col)){
 
                 entry.getKey().getKey().getHit();
                 if(entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
@@ -271,7 +281,7 @@ public final class BLKController {
         System.out.println("Pause.");
 
         this.pauseController.apriPause();
-}
+    }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
         this.addNewBlockLine(this.newBlockLine(1));

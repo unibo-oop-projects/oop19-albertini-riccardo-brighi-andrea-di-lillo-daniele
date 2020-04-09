@@ -6,8 +6,8 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="BlockPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BLKController">
-    <BorderPane prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;">
+<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BLKController">
+    <BorderPane fx:id="BlockPane" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;">
         <top>
             <VBox>
                 <children>
