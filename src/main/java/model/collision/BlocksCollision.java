@@ -51,12 +51,12 @@ class BlocksCollision {
                 final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
                     System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
+                    System.out.println(intersect.getBoundsInLocal());
                     return Optional.of(new Pair<>(staticBloc, intersect));
                     //return only one block, change if are more than one at the same time
                 }
             }
         }
-        System.out.println("No collisioni");
         return Optional.empty();
     }
 
@@ -71,13 +71,30 @@ class BlocksCollision {
         this.setCurrBall(ball, correctPosition);
         final var blockWithCollision = checkShapeIntersection();
         if (blockWithCollision.isPresent()) {
-            System.out.println("Collision");
+            System.out.println("Collision!!!");
+            //check from were
+            checkSpecificCollision(blockWithCollision.get());
             List<Shape> tmpBlockList = new ArrayList<>();
             tmpBlockList.add(blockWithCollision.get().getKey());
             return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
         } else {
             System.out.println("No Collisions");
             return Optional.empty();
+        }
+    }
+
+    //the first is the block, the second is th intersection
+    private void checkSpecificCollision(final Pair<Shape, Shape> coll) {
+        final var gino = coll.getValue().getBoundsInLocal();
+        final double THRESHOLD = .0001;
+        if (Math.abs(gino.getCenterX() - currBall.getCenterX()) < THRESHOLD) {
+            //collisione su asse y
+            System.out.println("Collisione asse Y");
+        } else if (Math.abs(gino.getCenterY() - currBall.getCenterY()) < THRESHOLD) {
+            //collisione sull'asse x
+            System.out.println("Collisione asse X");
+        } else {
+            System.out.println("Collisione angolo");
         }
     }
 
