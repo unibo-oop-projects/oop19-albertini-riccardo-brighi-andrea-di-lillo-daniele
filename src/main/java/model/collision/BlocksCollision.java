@@ -1,6 +1,9 @@
 package model.collision;
 
 import element.Point2D;
+import element.Point2DImpl;
+import element.Vector2D;
+import element.Vector2DImpl;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
 import javafx.util.Pair;
@@ -10,6 +13,8 @@ import java.util.List;
 import java.util.Optional;
 
 class BlocksCollision {
+    private static final double THRESHOLD = .0001;
+
     private List<Shape> nodes;
     private Circle currBall;
 
@@ -50,8 +55,6 @@ class BlocksCollision {
             if (staticBloc != null) {
                 final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
-                    System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
-                    System.out.println(intersect.getBoundsInLocal());
                     return Optional.of(new Pair<>(staticBloc, intersect));
                     //return only one block, change if are more than one at the same time
                 }
@@ -73,10 +76,11 @@ class BlocksCollision {
         if (blockWithCollision.isPresent()) {
             System.out.println("Collision!!!");
             //check from were
-            checkSpecificCollision(blockWithCollision.get());
+            var penetration = getPenetration(blockWithCollision.get().getValue());
             List<Shape> tmpBlockList = new ArrayList<>();
             tmpBlockList.add(blockWithCollision.get().getKey());
-            return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
+            return Optional.of(new CollisionDetectedImpl(tmpBlockList, getNewDirectionOfBall(penetration, ball),
+                    getNewPositionOfBall(penetration, ball)));
         } else {
             System.out.println("No Collisions");
             return Optional.empty();
@@ -84,18 +88,44 @@ class BlocksCollision {
     }
 
     //the first is the block, the second is th intersection
-    private void checkSpecificCollision(final Pair<Shape, Shape> coll) {
-        final var gino = coll.getValue().getBoundsInLocal();
-        final double THRESHOLD = .0001;
+    private Point2D getPenetration(final Shape intersection) {
+        final var gino = intersection.getBoundsInLocal();
         if (Math.abs(gino.getCenterX() - currBall.getCenterX()) < THRESHOLD) {
-            //collisione su asse y
             System.out.println("Collisione asse Y");
+            System.out.println("eiiiiiiiiii sono dentro di " + gino.getHeight() + " rispetto Y");
+            return new Point2DImpl(0, gino.getHeight());
         } else if (Math.abs(gino.getCenterY() - currBall.getCenterY()) < THRESHOLD) {
-            //collisione sull'asse x
             System.out.println("Collisione asse X");
-        } else {
-            System.out.println("Collisione angolo");
+            System.out.println("eiiiiiiiiii sono dentro di " + gino.getWidth() + " rispetto X");
+            return new Point2DImpl(gino.getWidth(), 0);
         }
+        //TODO doesn't work!!
+        System.out.println("Collisione angolo");
+        return new Point2DImpl(-1, -1);
+    }
+
+    //problem if the ball current position is change from correct position!! not at the moment
+    //TODO doesn't work!!
+    private Point2D getNewPositionOfBall(final Point2D penetration, final Ball ball) {
+        var tmp = new Point2DImpl(ball.getDirection().getXComponent() >= 0
+                ? ball.getDirection().getXComponent() - penetration.getX()
+                : ball.getDirection().getXComponent() + penetration.getX(), ball.getDirection().getYComponent() >= 0
+                ? ball.getDirection().getYComponent() - penetration.getY()
+                : ball.getDirection().getYComponent() + penetration.getY());
+        return new Point2DImpl(ball.getPosition().getX() + tmp.getX(), ball.getPosition().getY() + tmp.getY());
+    }
+
+    private Vector2D getNewDirectionOfBall(final Point2D penetration, final Ball ball) {
+        if (penetration.getX() == 0) {
+            //y
+            return new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
+        } else if (penetration.getY() == 0) {
+            //x
+            return new Vector2DImpl(ball.getDirection().getXComponent() * -1, ball.getDirection().getYComponent());
+        }
+        //angolo!!
+        //TODO doesn't work!!
+        return new Vector2DImpl(0, 0);
     }
 
     protected Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball) {
