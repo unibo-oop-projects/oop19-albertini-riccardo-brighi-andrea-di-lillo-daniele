@@ -3,6 +3,7 @@ package model.collision;
 import element.Point2D;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
+import javafx.util.Pair;
 import model.ball.Ball;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,8 +37,12 @@ class BlocksCollision {
         currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
     }
 
-    //check ball intersect with a Rectangle
-    private Optional<Shape> checkShapeIntersection() {
+    /**
+     * Method to check more shape intersection.
+     *
+     * @return an optional pair of the block hit and the intersection with the ball
+     */
+    private Optional<Pair<Shape, Shape>> checkShapeIntersection() {
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
@@ -46,7 +51,7 @@ class BlocksCollision {
                 final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
                     System.out.println("eiiiiiiiiiiiiiiiiiii" + intersect.getBoundsInLocal().getHeight());
-                    return Optional.of(staticBloc);
+                    return Optional.of(new Pair<>(staticBloc, intersect));
                     //return only one block, change if are more than one at the same time
                 }
             }
@@ -68,7 +73,7 @@ class BlocksCollision {
         if (blockWithCollision.isPresent()) {
             System.out.println("Collision");
             List<Shape> tmpBlockList = new ArrayList<>();
-            tmpBlockList.add(blockWithCollision.get());
+            tmpBlockList.add(blockWithCollision.get().getKey());
             return Optional.of(new CollisionDetectedImpl(tmpBlockList, ball.getDirection(), correctPosition));
         } else {
             System.out.println("No Collisions");
