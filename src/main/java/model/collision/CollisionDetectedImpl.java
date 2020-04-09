@@ -1,7 +1,6 @@
 package model.collision;
 
 import javafx.scene.shape.Shape;
-import model.block.Block;
 import element.Point2D;
 import element.Vector2D;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
