@@ -11,8 +11,11 @@ import java.util.Optional;
  * Class that implement the Collision.
  */
 public class CollisionImpl implements Collision {
-    private double top, left, bottom, right;
-    private BlocksCollision blocksCollision;
+    private final double top;
+    private final double left;
+    private final double bottom;
+    private final double right;
+    private final BlocksCollision blocksCollision;
 
     /**
      *Default empty Constructor.
