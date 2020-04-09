@@ -33,8 +33,8 @@ class BlocksCollision {
         }
     }
 
-    private void setCurrBall(final Ball ball) {
-        currBall = new Circle(ball.getPosition().getX(), ball.getPosition().getY(), ball.getRadius());
+    private void setCurrBall(final Ball ball, final Point2D correctPosition) {
+        currBall = new Circle(correctPosition.getX(), correctPosition.getY(), ball.getRadius());
     }
 
     /**
@@ -68,7 +68,7 @@ class BlocksCollision {
      * @return empty if there isn't any collision or Optional<CollisionDetectedImpl> if there is one
      */
     protected Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball, final Point2D correctPosition) {
-        this.setCurrBall(ball);
+        this.setCurrBall(ball, correctPosition);
         final var blockWithCollision = checkShapeIntersection();
         if (blockWithCollision.isPresent()) {
             System.out.println("Collision");
