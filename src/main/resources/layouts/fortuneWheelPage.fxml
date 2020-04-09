@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.fortuneWheelController">
+<BorderPane prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FortuneWheelController">
    <top>
       <VBox maxHeight="1.7976931348623157E308" prefHeight="112.0" prefWidth="350.0" BorderPane.alignment="CENTER">
          <children>

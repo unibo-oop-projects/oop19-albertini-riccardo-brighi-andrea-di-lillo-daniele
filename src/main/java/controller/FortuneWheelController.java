@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-public class fortuneWheelController implements Initializable {
+public class FortuneWheelController implements Initializable {
 
     enum Color{
         ROSSO,
