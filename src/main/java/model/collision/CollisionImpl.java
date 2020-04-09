@@ -107,12 +107,12 @@ public class CollisionImpl implements Collision {
             //check collision with blocks
             return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
         } else {
-            final BordersCollision bordersCollisionWrong = new BordersCollision(new Point2DImpl(left, top),
+            final BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top),
                     new Point2DImpl(right, bottom));
             //reallocate the ball
-            correctPosition = bordersCollisionWrong.relocateBall(ball);
+            correctPosition = bordersCollision.relocateBall(ball);
             //calculate the new direction
-            return bordersCollisionWrong.collisionWithBorders(ball, correctPosition);
+            return bordersCollision.collisionWithBorders(ball, correctPosition);
         }
     }
 
