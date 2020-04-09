@@ -26,17 +26,19 @@ public class TestCollisionsWithBlocks {
         blocks.add(new Rectangle(0,50,50,50));
         collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
 
+        //from top
         Point2D position = new Point2DImpl(26, 124);
         Ball ball = builder.addStartPosition(position).setRadius(25).build();
         ball.setDirection(new Vector2DImpl(-1, 0));
         collisionCheck.checkCollision(ball);
 
-
+        //from left
         Point2D position2 = new Point2DImpl(74, 75);
         Ball ball2 = builder.addStartPosition(position2).setRadius(25).build();
         ball2.setDirection(new Vector2DImpl(-1, 0));
         collisionCheck.checkCollision(ball2);
 
+        //angle
         Point2D position3 = new Point2DImpl(65, 115);
         Ball ball3 = builder.addStartPosition(position3).setRadius(25).build();
         ball3.setDirection(new Vector2DImpl(-1, 0));
