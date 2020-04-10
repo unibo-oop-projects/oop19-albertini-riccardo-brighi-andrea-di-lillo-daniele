@@ -5,6 +5,7 @@ import element.Point2DImpl;
 import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import javafx.util.Pair;
 import model.ball.Ball;
@@ -78,8 +79,13 @@ class BlocksCollision {
             var penetration = getPenetration(blockWithCollision.get().getValue());
             List<Shape> tmpBlockList = new ArrayList<>();
             tmpBlockList.add(blockWithCollision.get().getKey());
-            return Optional.of(new CollisionDetectedImpl(tmpBlockList, getNewDirectionOfBall(penetration, ball),
-                    getNewPositionOfBall(penetration, ball)));
+            if (blockWithCollision.get().getKey() instanceof Rectangle) {
+                return Optional.of(new CollisionDetectedImpl(tmpBlockList, getNewDirectionOfBall(penetration, ball),
+                        getNewPositionOfBall(penetration, ball)));
+            } else {
+                return Optional.of(new CollisionDetectedImpl(tmpBlockList));
+            }
+
         } else {
             System.out.println("No Collisions");
             return Optional.empty();
