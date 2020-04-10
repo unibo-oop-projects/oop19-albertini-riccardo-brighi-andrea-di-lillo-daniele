@@ -5,6 +5,9 @@ import controller.PlayerInsertionPage;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import javafx.geometry.Bounds;
+import javafx.scene.shape.Shape;
+import model.ball.BallBuilderImpl;
 import model.block.Block;
 import model.block.BlockImpl;
 import model.ball.Ball;
@@ -47,7 +50,41 @@ public class MainControllerImpl implements MainController{
         //TODO fillare con argomenti corretti
         this.collisionManager = new CollisionImpl();
         this.gameController = gameController;
-        //ballsController = new BallsControllerBuilderImpl().build();
+
+        Observer checkCollision = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball arg) {
+                CollisionDetectedImpl cd = collisionManager.checkCollision(arg).get();
+
+                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
+                    //TODO politiche di gestione bonus
+                }
+                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                    cd.getBlocks().get();
+                    //notifyHittedBlocks(cd.getBlocks().get());
+                }
+                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                }
+                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
+                    arg.collision(null, null);
+                    //TODO avviso bottom border colpito
+                }
+            }
+        };
+
+        Observer endLaunchControl = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball argument) {
+                allBallsBackToHome();
+            }
+        };
+
+        ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
+                                                        .addBallsBuilder(new BallBuilderImpl().addDamage(1).setRadius(1))
+                                                        .addEndLaunchObserver(endLaunchControl)
+                                                        .build();
     }
 
     @Override
@@ -59,6 +96,12 @@ public class MainControllerImpl implements MainController{
     public void notifyHittedBlocks(List<Block> blocks) {
         for(Block p : blocks){
             this.gameController.blockHit(p.getPosx(), p.getPosy());
+        }
+    }
+
+    public void notifyHittedBlockss(List<Shape> blocks) {
+        for(Shape p : blocks){
+            //this.gameController.blockHit(p.getPosx(), p.getPosy());
         }
     }
 
@@ -118,6 +161,7 @@ public class MainControllerImpl implements MainController{
         var blocks = this.gameController.getMyBlock();
         this.collisionManager.updateBlocks(blocks.entrySet().stream()
                                             .map(i -> i.getKey().getKey()).collect(Collectors.toList()));
+
         return blocks.entrySet().stream()
                 .map(i -> i.getKey().getKey().getBi()).collect(Collectors.toList());
     }
@@ -132,34 +176,7 @@ public class MainControllerImpl implements MainController{
     public void setBallsObservers() {
         //TODO modificare e aggiornare
 
-        Observer checkCollision = new Observer<Ball>() {
-            @Override
-            public void update(Source source, Ball arg) {
-                CollisionDetectedImpl cd = collisionManager.checkCollision(arg).get();
 
-                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
-                    //TODO politiche di gestione bonus
-                }
-                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    //notifyHittedBlocks(cd.getBlocks().get());
-                }
-                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                }
-                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
-                    arg.collision(null, null);
-                    //TODO avviso bottom border colpito
-                }
-            }
-        };
-
-        Observer endLaunchControl = new Observer<Ball>() {
-            @Override
-            public void update(Source source, Ball argument) {
-                allBallsBackToHome();
-            }
-        };
     }
 
     @Override
