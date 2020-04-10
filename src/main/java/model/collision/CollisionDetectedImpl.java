@@ -13,7 +13,7 @@ import java.util.Optional;
  * Class that permit to return multiple arguments at the same time in a method.
  */
 public final class CollisionDetectedImpl implements CollisionDetected {
-    private Triple<Optional<List<Shape>>, Optional<Vector2D>, Optional<Point2D>> collisionElements;
+    private final Triple<Optional<List<Shape>>, Optional<Vector2D>, Optional<Point2D>> collisionElements;
 
     @Override
     public boolean equals(final Object o) {
@@ -62,6 +62,15 @@ public final class CollisionDetectedImpl implements CollisionDetected {
      */
     public CollisionDetectedImpl(final Point2D newCenterPosition) {
         this(null, null, newCenterPosition);
+    }
+
+    /**
+     * Constructor of CollisionDetectedImpl with null position and null direction.
+     *
+     * @param blocks all hit blocks
+     */
+    public CollisionDetectedImpl(final List<Shape> blocks) {
+        this(blocks, null, null);
     }
 
     @Override
