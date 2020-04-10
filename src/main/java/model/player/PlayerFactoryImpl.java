@@ -1,5 +1,6 @@
 package model.player;
 
+import javafx.util.Pair;
 import model.ball.Ball;
 import utility.BallColor;
 import view.ball.BallViewFactory;
@@ -26,6 +27,8 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             private String name = pName;
             private int money = 0;
             private List<BallColor> colors;
+            private List<Pair<Integer, Integer>> unlockedBalls;
+            private Pair<Integer, Integer> currentBall;
 
             @Override
             public Ball getCurrentBall() {
