@@ -27,7 +27,7 @@ public class TestCollisionsWithBlocks {
         collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
 
         //from top
-        Point2D position = new Point2DImpl(26, 124);
+        Point2D position = new Point2DImpl(26, 123);
         Ball ball = builder.addStartPosition(position).setRadius(25).build();
         ball.setDirection(new Vector2DImpl(0, -1));
         var tmp = collisionCheck.checkCollision(ball).get();
