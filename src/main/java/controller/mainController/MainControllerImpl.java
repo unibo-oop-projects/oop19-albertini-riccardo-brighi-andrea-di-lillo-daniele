@@ -5,6 +5,7 @@ import controller.PlayerInsertionPage;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import element.Point2DImpl;
 import javafx.geometry.Bounds;
 import javafx.scene.shape.Shape;
 import model.ball.BallBuilderImpl;
@@ -14,11 +15,14 @@ import model.ball.Ball;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
+import model.player.PlayerFactoryImpl;
 import model.player.PlayersCollection;
+import model.player.PlayersCollectionImpl;
 import utility.Observer;
 import utility.Source;
 import javafx.util.Pair;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -82,10 +86,30 @@ public class MainControllerImpl implements MainController{
             }
         };
 
-        /*ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
-                                                        .addBallsBuilder(new BallBuilderImpl().addDamage(1).setRadius(1))
+        Observer stopObserver = new Observer<Ball>() {
+            @Override
+            public void update(Source source, Ball argument) {
+
+            }
+        };
+        //type time e pause non possono essere null
+        ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
+                                                        .addBallsBuilder(new BallBuilderImpl().addDamage(1)
+                                                                .setRadius(1)
+                                                                .addMovementObserver(checkCollision)
+                                                                .addStartSpeed(1)
+                                                                .addStartPosition(new Point2DImpl(0,0))
+                                                                .addStopObserver(stopObserver)
+                                                        )
                                                         .addEndLaunchObserver(endLaunchControl)
-                                                        .build();*/
+                                                        .addPause(BallsControllerBuilder.Pause.PAUSE)
+                                                        .addInitialBalls(1)
+                                                        .addMinusAngleDegrees(20.0)
+                                                        .addNumberOfStepBetweenBalls(1)
+                                                        .addTime(BallsControllerBuilder.Time.EFFECTIVE_TIME)
+                                                        .addTimeInterval(1)
+                                                        .addStartPosition(new Point2DImpl(0,0))
+                                                        .build();
     }
 
     @Override
@@ -124,7 +148,7 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void addMoney(int money) {
+    public void addMoney(int money) throws IOException {
 
     }
 
@@ -172,14 +196,6 @@ public class MainControllerImpl implements MainController{
     @Override
     public void allBallsBackToHome() {
         //TODO decidere cosa fare quando le palline sono tornate tutte in campo
-    }
-
-
-    @Override
-    public void setBallsObservers() {
-        //TODO modificare e aggiornare
-
-
     }
 
     @Override

@@ -3,6 +3,7 @@ package controller.mainController;
 import model.ball.Ball;
 import model.block.*;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface MainController {
@@ -39,7 +40,7 @@ public interface MainController {
      *
      * @param money money to be added
      */
-    void addMoney(int money);
+    void addMoney(int money) throws IOException;
     /**
      * add one score unity to the current score
      */
@@ -85,8 +86,6 @@ public interface MainController {
     List<Block> getBlocks();
 
     void allBallsBackToHome();
-
-    void setBallsObservers();
 
     void pauseGame();
 
