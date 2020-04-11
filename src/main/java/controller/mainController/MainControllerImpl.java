@@ -61,6 +61,7 @@ public class MainControllerImpl implements MainController{
                 }
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                    //TODO gestire i blocchi colpiti passandoli a BLKController
                     cd.getBlocks().get();
                     //notifyHittedBlocks(cd.getBlocks().get());
                 }
@@ -81,10 +82,10 @@ public class MainControllerImpl implements MainController{
             }
         };
 
-        ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
+        /*ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl().addDamage(1).setRadius(1))
                                                         .addEndLaunchObserver(endLaunchControl)
-                                                        .build();
+                                                        .build();*/
     }
 
     @Override
@@ -94,14 +95,16 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void notifyHittedBlocks(List<Block> blocks) {
+        //TODO da eliminare
         for(Block p : blocks){
             this.gameController.blockHit(p.getPosx(), p.getPosy());
         }
     }
 
     public void notifyHittedBlockss(List<Shape> blocks) {
+        //TODO da sistemare con modder
         for(Shape p : blocks){
-            //this.gameController.blockHit(p.getPosx(), p.getPosy());
+            this.gameController.blockHit((int)p.getScaleX(), (int)p.getScaleY());
         }
     }
 
