@@ -106,7 +106,7 @@ public final class BLKController {
         Timeline timeline = new Timeline();
         //Animate Y property
         KeyValue kv = new KeyValue(root.translateYProperty(), 0, Interpolator.EASE_IN);
-        KeyFrame kf = new KeyFrame(Duration.seconds(1), kv);
+        KeyFrame kf = new KeyFrame(Duration.seconds(1.8), kv);
         timeline.getKeyFrames().add(kf);
         timeline.setOnFinished(actionEvent -> {
             this.MainPane.getChildren().remove(this.BlockPane);
@@ -226,8 +226,9 @@ public final class BLKController {
 
         this.myBlock = tmpMap;
 
+        this.setGrid(); this.incrementPointLabel();
+
         if(this.checkLose()) this.addLosePage();
-        else { this.setGrid(); this.incrementPointLabel();}
     }
 
     private void EmptyLine() {
@@ -273,7 +274,7 @@ public final class BLKController {
     public boolean checkLose() {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
-            if(entry.getValue().getKey().equals(8) && entry.getKey().getKey().isVisible())
+            if(entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible())
                 return true;
         }
 
