@@ -107,7 +107,7 @@ class BlocksCollision {
         System.out.println("Collisione angolo");
         System.out.println("eiiiiiiiiii sono dentro di " + gino.getWidth() + " rispetto X e "  + gino.getHeight()
                 + " rispetto Y");
-        return new Point2DImpl(gino.getWidth(), gino.getHeight());
+        return new Point2DImpl(gino.getWidth() / 2, gino.getHeight() / 2);
     }
 
     //problem if the ball current position is change from correct position!! not at the moment

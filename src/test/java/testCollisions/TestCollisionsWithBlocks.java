@@ -49,5 +49,13 @@ public class TestCollisionsWithBlocks {
         tmp = collisionCheck.checkCollision(ball3).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+
+        //angle
+        Point2D position4 = new Point2DImpl(65, 117);
+        Ball ball4 = builder.addStartPosition(position4).setRadius(25).build();
+        ball4.setDirection(new Vector2DImpl(-1, -1));
+        tmp = collisionCheck.checkCollision(ball4).get();
+        System.out.println(tmp.getNewCenterPosition());
+        System.out.println(tmp.getNewDirection());
     }
 }
