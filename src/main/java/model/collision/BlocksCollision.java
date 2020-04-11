@@ -45,22 +45,32 @@ class BlocksCollision {
     /**
      * Method to check more shape intersection.
      *
-     * @return an optional pair of the block hit and the intersection with the ball
+     * @return an optional pair of the block hit and the intersection with the ball and all list of hit blocks
      */
-    private Optional<Pair<Shape, Shape>> checkShapeIntersection() {
+    private Optional<Pair<Pair<Shape, Shape>, List<Shape>>> checkShapeIntersection() {
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
+        Pair<Pair<Shape, Shape>, List<Shape>> allCollisionWithExplicitFirst = null;
+        boolean isFirst = true;
         for (final Shape staticBloc : nodes) {
             if (staticBloc != null) {
                 final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
-                    return Optional.of(new Pair<>(staticBloc, intersect));
-                    //return only one block, change if are more than one at the same time
+                    if (isFirst) {
+                        isFirst = false;
+                        allCollisionWithExplicitFirst = new Pair<>(new Pair<>(staticBloc, intersect), List.of(staticBloc));
+                    } else {
+                        allCollisionWithExplicitFirst.getValue().add(staticBloc);
+                    }
                 }
             }
         }
-        return Optional.empty();
+        if (isFirst) {
+            return Optional.empty();
+        } else {
+            return Optional.of(allCollisionWithExplicitFirst);
+        }
     }
 
     /**
@@ -75,17 +85,14 @@ class BlocksCollision {
         final var blockWithCollision = checkShapeIntersection();
         if (blockWithCollision.isPresent()) {
             System.out.println("Collision!!!");
-            //check from were
-            var penetration = getPenetration(blockWithCollision.get().getValue());
-            List<Shape> tmpBlockList = new ArrayList<>();
-            tmpBlockList.add(blockWithCollision.get().getKey());
-            if (blockWithCollision.get().getKey() instanceof Rectangle) {
-                return Optional.of(new CollisionDetectedImpl(tmpBlockList, getNewDirectionOfBall(penetration, ball),
+            var penetration = getPenetration(blockWithCollision.get().getKey().getValue());
+            if (blockWithCollision.get().getKey().getKey() instanceof Rectangle) {
+                return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
+                        getNewDirectionOfBall(penetration, ball),
                         getNewPositionOfBall(penetration, ball)));
             } else {
-                return Optional.of(new CollisionDetectedImpl(tmpBlockList));
+                return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
             }
-
         } else {
             System.out.println("No Collisions");
             return Optional.empty();
