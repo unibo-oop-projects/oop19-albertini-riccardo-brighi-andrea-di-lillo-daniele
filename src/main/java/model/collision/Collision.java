@@ -14,13 +14,17 @@ public interface Collision {
      * @return CollisionDetectedImpl with different cases:
      * <ul>
      *     <li>Empty if there isn't any collision</li>
-     *     <li>If the collision is present there are 4 types of return CollisionDetectedImpl</li>
-     *     <ul>
-     *         <li>BONUS, list<block> contains the blocks and Vector2D and Point 2D are empty.</li>
-     *         <li>BLOCKS, list<block> contains the blocks, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
-     *         <li>BOTTOM BORDER, list<block> empty, Vector2D empty, Point 2D that contain the center of the ball where was the collision.</li>
-     *         <li>OTHER BORDERS, list<block> empty, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
-     *     </ul>
+     *     <li>If the collision is present there are 4 types of return CollisionDetectedImpl
+     *         <ul>
+     *             <li>BONUS, List of Shape contains the blocks and Vector2D and Point 2D are empty.</li>
+     *             <li>BLOCKS, List of Shape contains the blocks, Vector2D that contain the new direction, Point 2D that
+     *              contain the center of the ball where was the collision.</li>
+     *             <li>BOTTOM BORDER, List of Shape empty, Vector2D empty, Point 2D that contain the center of the ball
+     *              where was the collision.</li>
+     *             <li>OTHER BORDERS, List of Shape empty, Vector2D that contain the new direction, Point 2D that contain
+     *              the center of the ball where was the collision.</li>
+     *         </ul>
+     *     </li>
      * </ul>
      */
     Optional<CollisionDetectedImpl> checkCollision(Ball ball);

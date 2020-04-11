@@ -25,7 +25,7 @@ public class CollisionImpl implements Collision {
     }
 
     /**
-     * Constructor of CollisionImpl with List<Shape> and 2 opposite corner.
+     * Constructor of CollisionImpl with List of Shape and 2 opposite corner.
      *
      * @param blocks all the current blocks
      * @param topLeft position of top left corner
@@ -36,7 +36,7 @@ public class CollisionImpl implements Collision {
     }
 
     /**
-     * Constructor of CollisionImpl with List<Shape> and the 4 different location (top, left, bottom, right).
+     * Constructor of CollisionImpl with List of Shape and the 4 different location (top, left, bottom, right).
      *
      * @param blocks all the current blocks
      * @param top the current position of top of the filed
@@ -123,13 +123,17 @@ public class CollisionImpl implements Collision {
      * @return CollisionDetectedImpl with different cases:
      * <ul>
      *     <li>Empty if there isn't any collision</li>
-     *     <li>If the collision is present there are 4 types of return CollisionDetectedImpl</li>
-     *     <ul>
-     *         <li>BONUS, list<block> contains the blocks and Vector2D and Point 2D are empty.</li>
-     *         <li>BLOCKS, list<block> contains the blocks, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
-     *         <li>BOTTOM BORDER, list<block> empty, Vector2D empty, Point 2D that contain the center of the ball where was the collision.</li>
-     *         <li>OTHER BORDERS, list<block> empty, Vector2D that contain the new direction, Point 2D that contain the center of the ball where was the collision.</li>
-     *     </ul>
+     *     <li>If the collision is present there are 4 types of return CollisionDetectedImpl
+     *         <ul>
+     *             <li>BONUS, list of Shape contains the blocks and Vector2D and Point 2D are empty.</li>
+     *             <li>BLOCKS, list of Shape contains the blocks, Vector2D that contain the new direction, Point 2D that
+     *              contain the center of the ball where was the collision.</li>
+     *             <li>BOTTOM BORDER, list of Shape empty, Vector2D empty, Point 2D that contain the center of the ball
+     *              where was the collision.</li>
+     *             <li>OTHER BORDERS, list of Shape empty, Vector2D that contain the new direction, Point 2D that contain
+     *              the center of the ball where was the collision.</li>
+     *         </ul>
+     *     </li>
      * </ul>
      */
     public final Optional<CollisionDetectedImpl> checkCollisionBottomLeft00(final Ball ball) {
