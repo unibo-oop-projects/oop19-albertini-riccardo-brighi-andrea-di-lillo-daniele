@@ -12,6 +12,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.util.Pair;
@@ -50,6 +51,9 @@ public class FortuneWheelController implements Initializable {
     Label lblColor;
 
     @FXML
+    Pane MainPageContent;
+
+    @FXML
     void rotate() throws InterruptedException {
         int casuale = (int)(Math.random()*12);
         System.out.println(casuale);
@@ -79,11 +83,13 @@ public class FortuneWheelController implements Initializable {
 
     @FXML
     public void getBack() throws IOException {
-        Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/endGamePage.fxml"));
+        /*Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/endGamePage.fxml"));
         Scene wheelViewScene = new Scene(wheelViewParent);
         Stage window =(Stage)imgWheel.getScene().getWindow();
         window.setScene(wheelViewScene);
-        window.show();
+        window.show();*/
+        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
+        MainPageContent.getChildren().setAll(pane);
         System.out.println("Page cambiata");
     }
 

@@ -78,6 +78,8 @@ public class LBController implements Initializable{
         PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
         //TODO controllare che la lista non sia vuota
+        if(list.getPlayersInOrder().isEmpty())
+            return;
         for(Player p : list.getPlayersInOrder().get()){
             styleClass = "";
             if(cont == 1)

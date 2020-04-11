@@ -112,11 +112,14 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public void newColor() throws IOException {
+        /*
         Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/fortuneWheelPage.fxml"));
         Scene wheelViewScene = new Scene(wheelViewParent);
         Stage window =(Stage)imgLogin.getScene().getWindow();
         window.setScene(wheelViewScene);
-        window.show();
+        window.show();*/
+        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
+        MainPageContent.getChildren().setAll(pane);
         System.out.println("Page cambiata");
     }
 
