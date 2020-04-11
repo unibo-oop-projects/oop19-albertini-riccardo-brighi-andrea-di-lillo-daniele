@@ -67,7 +67,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     public final BallsControllerBuilder addMinusAngleDegrees(final double angle) {
         final double rectAngle = 90;
         final double plateAngle = 180;
-        if (!(0 <= angle && angle <= rectAngle) || (-plateAngle <= angle || angle <= -rectAngle)) {
+        if (!((0 <= angle && angle <= rectAngle) || (-plateAngle <= angle && angle <= -rectAngle))) {
             throw new IllegalArgumentException();
         }
         this.angle = angle;
