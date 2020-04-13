@@ -17,15 +17,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TestCollisionsWithBlocks {
-    Collision collisionCheck;
     private BallBuilder builder = new BallBuilderImpl();
+    List<Shape> blocks = List.of(new Rectangle(0,50,50,50));
+    Collision collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
 
     @Test
-    void zero() {
-        List<Shape> blocks = new ArrayList<>();
-        blocks.add(new Rectangle(0,50,50,50));
-        collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
-
+    void testVerticalCollisionWithBlockFromTop(){
         //from top
         Point2D position = new Point2DImpl(26, 123);
         Ball ball = builder.addStartPosition(position).setRadius(25).build();
@@ -33,28 +30,49 @@ public class TestCollisionsWithBlocks {
         var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+    }
 
+    @Test
+    void testNotVerticalCollisionWithBlockFromTop(){
+        //from top different angle
+        Point2D position = new Point2DImpl(26, 123);
+        Ball ball = builder.addStartPosition(position).setRadius(25).build();
+        ball.setDirection(new Vector2DImpl(-1, -1));
+        var tmp = collisionCheck.checkCollision(ball).get();
+        System.out.println(tmp.getNewCenterPosition());
+        System.out.println(tmp.getNewDirection());
+        ball.collision(new Point2DImpl(1,5), tmp.getNewDirection().get());
+    }
+
+    @Test
+    void testHorizontalCollisionWithBlockFromLeft(){
         //from left
-        Point2D position2 = new Point2DImpl(74, 75);
-        Ball ball2 = builder.addStartPosition(position2).setRadius(25).build();
-        ball2.setDirection(new Vector2DImpl(-1, 0));
-        tmp = collisionCheck.checkCollision(ball2).get();
+        Point2D position = new Point2DImpl(74, 75);
+        Ball ball = builder.addStartPosition(position).setRadius(25).build();
+        ball.setDirection(new Vector2DImpl(-1, 0));
+        var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+    }
 
+    @Test
+    void testAngleTopLeftWithPrecisionDirection(){
         //angle
-        Point2D position3 = new Point2DImpl(65, 115);
-        Ball ball3 = builder.addStartPosition(position3).setRadius(25).build();
-        ball3.setDirection(new Vector2DImpl(-1, -1));
-        tmp = collisionCheck.checkCollision(ball3).get();
+        Point2D position = new Point2DImpl(65, 115);
+        Ball ball = builder.addStartPosition(position).setRadius(25).build();
+        ball.setDirection(new Vector2DImpl(-1, -1));
+        var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+    }
 
+    @Test
+    void testAngleTopLeft(){
         //angle
-        Point2D position4 = new Point2DImpl(65, 117);
-        Ball ball4 = builder.addStartPosition(position4).setRadius(25).build();
-        ball4.setDirection(new Vector2DImpl(-1, -1));
-        tmp = collisionCheck.checkCollision(ball4).get();
+        Point2D position = new Point2DImpl(65, 117);
+        Ball ball = builder.addStartPosition(position).setRadius(25).build();
+        ball.setDirection(new Vector2DImpl(-1, -1));
+        var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
     }
