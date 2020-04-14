@@ -10,10 +10,10 @@
         <top>
             <VBox>
                 <ImageView preserveRatio="true">
-                    <Image url="@./../images/bottomScore.png" />
+                    <Image url="@/images/bottomScore.png" />
                 </ImageView>
                 <ImageView preserveRatio="true">
-                    <Image url="@./../images/bodyBackgroundTop.png" />
+                    <Image url="@/images/bodyBackgroundTop.png" />
                 </ImageView>
             </VBox>
         </top>
@@ -21,7 +21,7 @@
             <VBox>
                 <VBox alignment="TOP_RIGHT" >
                     <ImageView onMouseClicked="#backHome" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" >
-                        <Image url="@./../images/home-button.png" />
+                        <Image url="@/images/home-button.png" />
                         <VBox.margin>
                             <Insets top="10.0" right="15" bottom="15"/>
                         </VBox.margin>
@@ -29,14 +29,14 @@
                 </VBox>
                 <VBox alignment="CENTER">
                     <ImageView fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                        <Image url="@./../images/instruction_BBTAN.jpg" />
+                        <Image url="@/images/instruction_BBTAN.jpg" />
                     </ImageView>
                 </VBox>
             </VBox>
         </center>
         <bottom>
             <ImageView preserveRatio="true">
-                <Image url="@./../images/bodyBackgroundBot.png" />
+                <Image url="@/images/bodyBackgroundBot.png" />
             </ImageView>
         </bottom>
     </BorderPane>
