@@ -7,11 +7,13 @@ import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
 import element.Point2DImpl;
 import javafx.geometry.Bounds;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.ball.BallBuilderImpl;
 import model.block.Block;
 import model.block.BlockImpl;
 import model.ball.Ball;
+import model.block.BlockView;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
@@ -110,6 +112,12 @@ public class MainControllerImpl implements MainController{
                                                         .addTimeInterval(1)
                                                         .addStartPosition(new Point2DImpl(0,0))
                                                         .build();
+
+        BlockView blw = new BlockView();
+        BlockView blw1 = new BlockView();
+        boolean p = blw1.equals(this.getPlaalP(blw));
+        System.out.println(p);
+
     }
 
     @Override
@@ -128,8 +136,13 @@ public class MainControllerImpl implements MainController{
     public void notifyHittedBlockss(List<Shape> blocks) {
         //TODO da sistemare con modder
         for(Shape p : blocks){
+
             this.gameController.blockHit((int)p.getScaleX(), (int)p.getScaleY());
         }
+    }
+
+    Rectangle getPlaalP(Rectangle rect){
+        return rect;
     }
 
     @Override
