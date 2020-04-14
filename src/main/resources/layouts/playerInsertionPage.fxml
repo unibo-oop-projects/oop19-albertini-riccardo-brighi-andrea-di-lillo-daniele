@@ -7,7 +7,7 @@
 <?import javafx.scene.text.*?>
 
 <Pane fx:id="MainPageContent" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PlayerInsertionPage">
-   <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css" >
+   <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css">
       <bottom>
          <ImageView fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
             <image>
@@ -49,7 +49,7 @@
                   </VBox.margin>
                </HBox>
                <Label fx:id="lblControl" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Controllo" textFill="WHITE" />
-               <ImageView fx:id="imgPlay" fitHeight="74.0" fitWidth="139.0" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="imgPlay" fitHeight="74.0" fitWidth="139.0" onMouseClicked="#imgPlay_onClick" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../images/play-again.png" />
                   </image>

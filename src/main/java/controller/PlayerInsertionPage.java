@@ -1,5 +1,8 @@
 package controller;
 
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
@@ -94,8 +97,12 @@ public class PlayerInsertionPage implements Initializable {
     }
 
 
-    public void imgPlay_onClick(){
-        //TODO
+    public void imgPlay_onClick() throws IOException {
+        Parent startGameParent = FXMLLoader.load(getClass().getResource("./../layouts/blockPage.fxml"));
+        Scene gameScene = new Scene(startGameParent);
+        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+        window.setScene(gameScene);
+        window.show();
     }
 
     public void setGameOverPageCaller(int score, FinalPageController fp){
