@@ -41,7 +41,7 @@ public class TestCollisionsWithBlocks {
         var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
-        ball.collision(new Point2DImpl(1,5), tmp.getNewDirection().get());
+        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
     }
 
     @Test
