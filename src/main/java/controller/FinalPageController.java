@@ -9,6 +9,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
@@ -17,6 +18,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.player.PlayersCollection;
@@ -42,13 +44,10 @@ public class FinalPageController implements Initializable {
     public Label lblPunteggio;
 
     @FXML
-    public ImageView imgLogin;
-
-    @FXML
-    public HBox hbLogin;
-
-    @FXML
     public ImageView btnAddBall;
+
+    @FXML
+    public ImageView btnAddCoin;
 
     @FXML
     public AnchorPane Anchor;
@@ -72,42 +71,33 @@ public class FinalPageController implements Initializable {
     }
 
     @FXML
-    public void imgLogin_onClick() throws IOException{
-
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("./../layouts/playerInsertionPage.fxml"));
-        Parent pane1 = (Parent)loader.load();
-        Scene tableViewpParent = new Scene(pane1);
-        PlayerInsertionPage controller = loader.<PlayerInsertionPage>getController();
-        controller.setGameOverPageCaller(this.score, this);
-        System.out.println(controller);
-
-        Stage window =(Stage)MainPageContent.getScene().getWindow();
-        window.setScene(tableViewpParent);
-        window.show();
-        System.out.println("Page cambiata");
-    }
-
-    @FXML
     public void btnHome_onClick() throws IOException {
         Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/main.fxml"));
         Scene wheelViewScene = new Scene(wheelViewParent);
-        Stage window =(Stage)imgLogin.getScene().getWindow();
+        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
         window.setScene(wheelViewScene);
         window.show();
         System.out.println("Page cambiata");
     }
 
     @FXML
-    public void getBack() throws  IOException {
-
+    public void replay() throws  IOException {
+        Parent gameParent = FXMLLoader.load(getClass().getResource("./../layouts/blockPage.fxml"));
+        Scene gameScene = new Scene(gameParent);
+        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+        window.setScene(gameScene);
+        window.show();
+        System.out.println("Page cambiata");
     }
 
     public void setPlayerScore(int score) throws IOException {
-        this.score = 40;
+        this.score = score;
         if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isPresent()){
-            PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().setNewScore(score);
+            PlayersCollection players = PlayersCollectionImpl.getLeaderboard();
+            players.getCurrentPlayer().get().setNewScore(score);
+            players.update();
         }
-        lblPunteggio.setText(""+this.score);
+        lblPunteggio.setText(""+score);
     }
 
     @FXML
@@ -149,20 +139,22 @@ public class FinalPageController implements Initializable {
         stats.setOnMouseExited(ImageEffects.imgMouseExit);
         btnHome.setOnMouseEntered(ImageEffects.imgMouseOver);
         btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
-        imgLogin.setOnMouseEntered(ImageEffects.imgMouseOver);
-        imgLogin.setOnMouseExited(ImageEffects.imgMouseExit);
         try {
             //TODO problema logout
             PlayersCollectionImpl.getLeaderboard().logout();
             PlayersCollectionImpl.getLeaderboard().update();
-            if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty())
-                hbLogin.setVisible(true);
-            //else
-                //hbLogin.setVisible(false);
+            if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()){
+
+            } else {
+                if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getCurrentMoney() >= 10){
+                    //se ho abbastanza monetine fo qualcosa
+                }
+            }
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("FFF");
         }
+
 
         System.out.println(this.score);
     }
