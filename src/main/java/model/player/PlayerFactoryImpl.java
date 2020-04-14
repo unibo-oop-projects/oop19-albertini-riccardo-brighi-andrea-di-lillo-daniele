@@ -31,8 +31,8 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             private Pair<Integer, Integer> currentBall;
 
             @Override
-            public Ball getCurrentBall() {
-                return null;
+            public Pair<Integer, Integer> getCurrentBall() {
+                return this.currentBall;
             }
 
             @Override
@@ -41,13 +41,13 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             }
 
             @Override
-            public void setCurrentBall(Ball ball) {
+            public void setCurrentBall(Pair<Integer, Integer> ball) {
 
             }
 
             @Override
-            public List<Ball> getUnlockedBalls() {
-                return null;
+            public List<Pair<Integer, Integer>> getUnlockedBalls() {
+                return this.unlockedBalls;
             }
 
             @Override
