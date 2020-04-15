@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import static java.lang.Math.tan;
 
-public class BordersCollision extends CollisionImpl {
+class BordersCollision extends CollisionImpl {
     /**
      * Constructor of BorderCollision.
      *
