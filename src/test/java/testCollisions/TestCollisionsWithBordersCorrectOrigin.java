@@ -14,8 +14,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestCollisionsWithBordersCorrectOrigin {
-    private BallBuilder builder = new BallBuilderImpl();
-    private final static Optional NO_COLLISION = Optional.empty();
+    private final BallBuilder builder = new BallBuilderImpl();
     Collision collisionCheck = new CollisionImpl(null, 500, 350, 0, 0);
 
     @Test
@@ -24,7 +23,7 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, 0));
 
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
     }
 
     private Optional<CollisionDetectedImpl> topCollision(final Point2D newPos) {
@@ -40,15 +39,15 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, 1));
         //497
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //498
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //499
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //500
@@ -75,23 +74,23 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 1));
         //497
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //497.7
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //498.4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //499.1
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //499.8
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //500.5
@@ -106,23 +105,23 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 1));
         //497
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //497.7
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //498.4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //499.1
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //499.8
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //500.5
@@ -144,19 +143,19 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(0, -1));
         //4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //3
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //2
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //1
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //0
@@ -188,27 +187,27 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, -1));
         //4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //3.7
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //2.6
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //1.9
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //1.2
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //0.5
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //-0.2
@@ -225,27 +224,27 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, -1));
         //4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //3.7
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //2.6
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //1.9
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //1.2
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //0.5
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //-0.2
@@ -264,11 +263,11 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 0));
         //348
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //349
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //350
@@ -292,15 +291,15 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, -1));
         //348
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //348.7
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //349.4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //350.1
@@ -317,15 +316,15 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(1, 1));
         //348
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //348.7
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //349.4
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //350.1
@@ -344,11 +343,11 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 0));
         //2
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //1
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByDistance(1);
         //0
@@ -372,15 +371,15 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, -1));
         //2
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //1.3
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //0.5
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //350.1
@@ -397,15 +396,15 @@ public class TestCollisionsWithBordersCorrectOrigin {
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
         ball.setDirection(new Vector2DImpl(-1, 1));
         //2
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //1.3
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //0.5
-        assertEquals(collisionCheck.checkCollision(ball), NO_COLLISION);
+        assertTrue(collisionCheck.checkCollision(ball).isEmpty());
 
         ball.moveByTime(1);
         //350.1
