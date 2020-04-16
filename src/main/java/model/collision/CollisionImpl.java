@@ -111,6 +111,7 @@ public class CollisionImpl implements Collision {
             outBound = true;
         }
 
+        //error case change correct position!! thing how to do!! FIXED!!!
         var collision = this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
         if (collision.isEmpty()) {
             if (outBound) {
@@ -118,7 +119,6 @@ public class CollisionImpl implements Collision {
             }
             return Optional.empty();
         }
-        //error case change correct position!! thing how to do!!
         return collision;
     }
 
