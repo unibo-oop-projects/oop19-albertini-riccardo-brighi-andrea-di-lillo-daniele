@@ -302,8 +302,8 @@ public class TestCollisionsWithBorders {
 
         ball.moveByTime(1);
         //350.1
-        assertEquals(collisionCheck.checkCollisionBottomLeft00(ball), generalBorderCollision(new Point2DImpl(349,
-                12.757358), new Vector2DImpl(-1, -1).getNormalizedVector()));
+        assertEquals(collisionCheck.checkCollisionBottomLeft00(ball), generalBorderCollision(new Point2DImpl(349, 13)
+                , new Vector2DImpl(-1, -1).getNormalizedVector()));
         ball.collision(collisionCheck.checkCollisionBottomLeft00(ball).get().getNewCenterPosition().get(),
                         collisionCheck.checkCollisionBottomLeft00(ball).get().getNewDirection().get());
     }
@@ -407,7 +407,7 @@ public class TestCollisionsWithBorders {
 
         ball.moveByTime(1);
         //350.1
-        assertEquals(collisionCheck.checkCollisionBottomLeft00(ball), generalBorderCollision(new Point2DImpl(1,17.242642),
+        assertEquals(collisionCheck.checkCollisionBottomLeft00(ball), generalBorderCollision(new Point2DImpl(1,17),
                                             new Vector2DImpl(1, 1).getNormalizedVector()));
         ball.collision(collisionCheck.checkCollisionBottomLeft00(ball).get().getNewCenterPosition().get(),
                         collisionCheck.checkCollisionBottomLeft00(ball).get().getNewDirection().get());
