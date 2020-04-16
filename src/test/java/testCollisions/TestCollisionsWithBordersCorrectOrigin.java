@@ -68,7 +68,7 @@ public class TestCollisionsWithBordersCorrectOrigin {
     }
 
     @Test
-    void testTopCollisionNotVerticalDirectionFromLeft() {
+    void testTopCollisionNotVerticalDirectionFromRight() {
         int x = 5, y= 496;
         Point2D position = new Point2DImpl(x, y);
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
@@ -99,7 +99,7 @@ public class TestCollisionsWithBordersCorrectOrigin {
     }
 
     @Test
-    void testTopCollisionNotVerticalDirectionFromRight() {
+    void testTopCollisionNotVerticalDirectionFromLeft() {
         int x = 10, y= 496;
         Point2D position = new Point2DImpl(x, y);
         Ball ball = builder.addStartPosition(position).setRadius(1).build();
@@ -303,7 +303,7 @@ public class TestCollisionsWithBordersCorrectOrigin {
 
         ball.moveByTime(1);
         //350.1
-        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(349,12.757358),
+        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(349,13),
                 new Vector2DImpl(-1, -1).getNormalizedVector()));
         ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
                 collisionCheck.checkCollision(ball).get().getNewDirection().get());
@@ -408,7 +408,7 @@ public class TestCollisionsWithBordersCorrectOrigin {
 
         ball.moveByTime(1);
         //350.1
-        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,17.242642),
+        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,17),
                 new Vector2DImpl(1, 1).getNormalizedVector()));
         ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
                 collisionCheck.checkCollision(ball).get().getNewDirection().get());
