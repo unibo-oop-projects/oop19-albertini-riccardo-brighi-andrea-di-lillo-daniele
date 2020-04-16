@@ -5,19 +5,16 @@ import element.Point2DImpl;
 import element.Vector2DImpl;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
-import model.block.Block;
-import model.block.BlockImpl;
 import model.collision.Collision;
 import model.collision.CollisionImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
-import java.util.ArrayList;
 import java.util.List;
 
 public class TestCollisionsWithBlocks {
-    private BallBuilder builder = new BallBuilderImpl();
+    private final BallBuilder builder = new BallBuilderImpl();
     List<Shape> blocks = List.of(new Rectangle(0,50,50,50));
     Collision collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
 
