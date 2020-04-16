@@ -52,8 +52,13 @@ public class TestCollisionWithCornersCorrectOrigin {
 
         ball.moveByDistance(1);
         //-0.5
-        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(1,499)));
-        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(), new Vector2DImpl(0, 0));
+        Optional<CollisionDetectedImpl> collision = collisionCheck.checkCollision(ball);
+        if (collision.isPresent()) {
+            assertEquals(collision, bottomCollision(new Point2DImpl(1,499)));
+            if (collision.get().getNewCenterPosition().isPresent()) {
+                ball.collision(collision.get().getNewCenterPosition().get(), new Vector2DImpl(0, 0));
+            }
+        }
     }
 
     @Test
@@ -83,12 +88,17 @@ public class TestCollisionWithCornersCorrectOrigin {
 
         ball.moveByDistance(1);
         //-0.5
-        assertEquals(collisionCheck.checkCollision(ball), bottomCollision(new Point2DImpl(349,499)));
-        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(), new Vector2DImpl(0, 0));
+        Optional<CollisionDetectedImpl> collision = collisionCheck.checkCollision(ball);
+        if (collision.isPresent()) {
+            assertEquals(collision, bottomCollision(new Point2DImpl(349,499)));
+            if (collision.get().getNewCenterPosition().isPresent()) {
+                ball.collision(collision.get().getNewCenterPosition().get(), new Vector2DImpl(0, 0));
+            }
+        }
     }
 
     private Optional<CollisionDetectedImpl> generalBorderCollision(final Point2D newPos, final Vector2D newVec) {
-        return Optional.of(new CollisionDetectedImpl(newVec, newPos));
+        return Optional.of(new CollisionDetectedImpl(newVec.getNormalizedVector(), newPos));
     }
 
     @Test
@@ -118,10 +128,13 @@ public class TestCollisionWithCornersCorrectOrigin {
 
         ball.moveByDistance(1);
         //-0.5
-        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(1,1),
-                new Vector2DImpl(1, 1).getNormalizedVector()));
-        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
-                collisionCheck.checkCollision(ball).get().getNewDirection().get());
+        Optional<CollisionDetectedImpl> collision = collisionCheck.checkCollision(ball);
+        if (collision.isPresent()) {
+            assertEquals(collision, generalBorderCollision(new Point2DImpl(1,1), new Vector2DImpl(1, 1)));
+            if (collision.get().getNewCenterPosition().isPresent() && collision.get().getNewDirection().isPresent()) {
+                ball.collision(collision.get().getNewCenterPosition().get(), collision.get().getNewDirection().get());
+            }
+        }
     }
 
     @Test
@@ -151,9 +164,12 @@ public class TestCollisionWithCornersCorrectOrigin {
 
         ball.moveByDistance(1);
         //-0.5
-        assertEquals(collisionCheck.checkCollision(ball), generalBorderCollision(new Point2DImpl(349,1),
-                new Vector2DImpl(-1, 1).getNormalizedVector()));
-        ball.collision(collisionCheck.checkCollision(ball).get().getNewCenterPosition().get(),
-                collisionCheck.checkCollision(ball).get().getNewDirection().get());
+        Optional<CollisionDetectedImpl> collision = collisionCheck.checkCollision(ball);
+        if (collision.isPresent()) {
+            assertEquals(collision, generalBorderCollision(new Point2DImpl(349,1), new Vector2DImpl(-1, 1)));
+            if (collision.get().getNewCenterPosition().isPresent() && collision.get().getNewDirection().isPresent()) {
+                ball.collision(collision.get().getNewCenterPosition().get(), collision.get().getNewDirection().get());
+            }
+        }
     }
 }
