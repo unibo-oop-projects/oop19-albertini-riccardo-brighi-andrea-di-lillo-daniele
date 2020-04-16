@@ -101,19 +101,24 @@ public class CollisionImpl implements Collision {
         }
 
         Point2D correctPosition = ball.getPosition();
+        final BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top),
+                new Point2DImpl(right, bottom));
+        boolean outBound = false;
 
-        //at the moment i check only if the ball is out of field
-        if (checkBallInField(ball)) {
-            //check collision with blocks
-            return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
-        } else {
-            final BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top),
-                    new Point2DImpl(right, bottom));
-            //reallocate the ball
+        if (!checkBallInField(ball)) {
+            //reallocate the ball that is out of bound
             correctPosition = bordersCollision.relocateBall(ball);
-            //calculate the new direction
-            return bordersCollision.collisionWithBorders(ball, correctPosition);
+            outBound = true;
         }
+
+        if (this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition).isEmpty()) {
+            if (outBound) {
+                return bordersCollision.collisionWithBorders(ball, correctPosition);
+            }
+            return Optional.empty();
+        }
+        //error case change correct position!! thing how to do!!
+        return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
     }
 
     /**
