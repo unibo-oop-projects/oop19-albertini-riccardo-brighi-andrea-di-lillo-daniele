@@ -111,14 +111,15 @@ public class CollisionImpl implements Collision {
             outBound = true;
         }
 
-        if (this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition).isEmpty()) {
+        var collision = this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
+        if (collision.isEmpty()) {
             if (outBound) {
                 return bordersCollision.collisionWithBorders(ball, correctPosition);
             }
             return Optional.empty();
         }
         //error case change correct position!! thing how to do!!
-        return this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
+        return collision;
     }
 
     /**
