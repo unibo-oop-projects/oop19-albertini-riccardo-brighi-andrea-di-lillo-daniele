@@ -107,6 +107,7 @@ public class PlayerInsertionPage implements Initializable {
 
 
     public void imgPlay_onClick() throws IOException {
+
         Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
         Scene gameScene = new Scene(startGameParent);
         Stage window =(Stage)this.MainPageContent.getScene().getWindow();
