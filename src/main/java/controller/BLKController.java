@@ -108,9 +108,6 @@ public final class BLKController {
         KeyValue kv = new KeyValue(root.translateYProperty(), 0, Interpolator.EASE_IN);
         KeyFrame kf = new KeyFrame(Duration.seconds(1.8), kv);
         timeline.getKeyFrames().add(kf);
-        timeline.setOnFinished(actionEvent -> {
-            this.MainPane.getChildren().remove(this.BlockPane);
-        });
         timeline.play();
 
     }
@@ -243,6 +240,7 @@ public final class BLKController {
     public void blockHit(int col, int row) {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
+            
             if(entry.getValue().getKey().equals(row) &&
                     entry.getValue().getValue().equals(col)){
 
@@ -288,12 +286,12 @@ public final class BLKController {
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        this.addNewBlockLine(this.newBlockLine(1));
+        //this.addNewBlockLine(this.newBlockLine(1));
 
-        /*this.blockHit(1, 1);
+        this.blockHit(1, 1);
         this.blockHit(2, 1);
         this.blockHit(3, 1);
-        this.blockHit(4, 1);*/
+        this.blockHit(4, 1);
     }
 
 }
