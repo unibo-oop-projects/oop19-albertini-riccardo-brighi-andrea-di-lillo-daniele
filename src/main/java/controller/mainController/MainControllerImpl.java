@@ -123,7 +123,7 @@ public class MainControllerImpl implements MainController{
     public void notifyHittedBlocks(List<Block> blocks) {
         //TODO da eliminare
         for(Block p : blocks){
-            this.gameController.blockHit(p.getPosx(), p.getPosy());
+
         }
     }
 
@@ -131,7 +131,7 @@ public class MainControllerImpl implements MainController{
         //TODO da sistemare con modder: mandare shape colpito e danno subito
         for (Shape p : blocks) {
 
-            this.gameController.blockHit((int) p.getScaleX(), (int) p.getScaleY());
+            this.gameController.blockHit(p, 1);
         }
     }
 
