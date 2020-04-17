@@ -109,10 +109,10 @@ public final class UIController implements Initializable  {
     }
 
     private void changeScene(final String location) throws IOException {
-        Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource(location));
-        Scene gameScene = new Scene(gameParent);
+        Parent parent = FXMLLoader.load(ClassLoader.getSystemResource(location));
+        Scene newScene = new Scene(parent);
         Stage window = (Stage) this.container.getScene().getWindow();
-        window.setScene(gameScene);
+        window.setScene(newScene);
         window.show();
     }
 
