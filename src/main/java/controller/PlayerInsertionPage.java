@@ -105,7 +105,10 @@ public class PlayerInsertionPage implements Initializable {
 
 
     public void imgPlay_onClick() throws IOException {
-
+        if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()){
+            lblControl.setText("Non sei loggato");
+            return;
+        }
         Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
         Scene gameScene = new Scene(startGameParent);
         Stage window =(Stage)this.MainPageContent.getScene().getWindow();
