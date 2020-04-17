@@ -29,6 +29,7 @@ import javafx.util.*;
 import java.util.*;
 
 import model.block.BlockView;
+import model.player.PlayersCollectionImpl;
 import utility.BallColor;
 import view.ball.BallView;
 import view.ball.BallViewFactory;
@@ -82,6 +83,8 @@ public final class ViewGameController {
     private Map<Pair<BlockView, Text>, Pair<Integer, Integer>> myBlock = new HashMap<>();
 
     public void initialize() throws IOException {
+
+        this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore()));
 
         Node ball = new BallViewFactoryImpl().standardBalls(
                 new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
@@ -298,8 +301,9 @@ public final class ViewGameController {
     public boolean checkLose() {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
-            if (entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible())
+            if (entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible()) {
                 return true;
+            }
         }
 
         return false;
