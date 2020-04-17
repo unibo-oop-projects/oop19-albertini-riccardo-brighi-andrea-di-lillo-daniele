@@ -56,7 +56,11 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickHelp() throws IOException {
         System.out.println("HELP!!!!");
-        changeScene("layouts/helpPage.fxml");
+        FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        Pane pane1 = (Pane) loader.load();
+        HelpController controller = loader.<HelpController>getController();
+        container.getChildren().setAll(pane1);
+        controller.init(true);
     }
 
     /**
