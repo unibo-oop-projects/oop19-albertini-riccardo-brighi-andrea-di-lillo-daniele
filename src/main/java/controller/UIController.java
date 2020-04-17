@@ -5,11 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Line;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
@@ -53,8 +56,11 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickHelp() throws IOException {
         System.out.println("HELP!!!!");
-        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
-        container.getChildren().setAll(pane);
+        Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        Scene gameScene = new Scene(gameParent);
+        Stage window =(Stage)this.container.getScene().getWindow();
+        window.setScene(gameScene);
+        window.show();
     }
 
     /**
@@ -88,11 +94,12 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickPlay() throws IOException {
-        System.out.println("PLAY!!!");
         var currPalyer = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer();
         if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
+            System.out.println("Login in Please!!!");
             clickPlayer();
         } else {
+            System.out.println("PLAY!!!");
             final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
             container.getChildren().setAll(paneGame);
         }
