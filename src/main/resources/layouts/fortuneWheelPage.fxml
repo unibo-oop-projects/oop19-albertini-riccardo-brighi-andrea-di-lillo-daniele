@@ -7,18 +7,23 @@
 <?import javafx.scene.text.*?>
 
 <Pane fx:id="MainPageContent" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FortuneWheelController">
-   <BorderPane prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css" >
+   <BorderPane prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css">
       <top>
          <VBox maxHeight="1.7976931348623157E308" prefHeight="112.0" prefWidth="350.0" BorderPane.alignment="CENTER">
             <children>
-               <ImageView fitHeight="71.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                     <Image url="@../images/bottomScore.png" />
-                  </image>
-               </ImageView>
+               <StackPane prefHeight="150.0" prefWidth="200.0">
+                  <children>
+                     <ImageView fitHeight="71.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../images/bottomScore.png" />
+                        </image>
+                     </ImageView>
+                     <Label fx:id="lblUpState" styleClass="scrollpane-text" text="Label" textFill="WHITE" />
+                  </children>
+               </StackPane>
                <ImageView fitHeight="60.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
                   <image>
-                     <Image url="@../images/bodyBackgroundTop.png" />
+                     <Image url="@/images/bodyBackgroundTop.png" />
                   </image>
                </ImageView>
             </children>
@@ -66,4 +71,3 @@
       </bottom>
    </BorderPane>
 </Pane>
-
