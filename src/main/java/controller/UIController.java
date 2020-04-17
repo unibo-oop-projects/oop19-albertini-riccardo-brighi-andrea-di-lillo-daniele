@@ -89,8 +89,13 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickPlay() throws IOException {
         System.out.println("PLAY!!!");
-        final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
-        container.getChildren().setAll(paneGame);
+        var currPalyer = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer();
+        if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
+            clickPlayer();
+        } else {
+            final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
+            container.getChildren().setAll(paneGame);
+        }
     }
 
     /**
