@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import static java.lang.Math.tan;
 
-public class BordersCollision extends CollisionImpl {
+class BordersCollision extends CollisionImpl {
     /**
      * Constructor of BorderCollision.
      *
@@ -51,23 +51,26 @@ public class BordersCollision extends CollisionImpl {
 
     //calculate X axis and fix y
     private Point2D changeXAxis(final Ball ball, final double pos, final double newY) {
-        final double newX = getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), true,
-                ball.getPosition().getX(), ball.getDirection());
+        double newX = Math.abs(getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), true,
+                ball.getPosition().getX(), ball.getDirection()));
+        newX = ball.getDirection().getXComponent() <= 0 ? ball.getPosition().getX() + newX
+                : ball.getPosition().getX() - newX;
         return new Point2DImpl(newX, newY);
     }
 
     //calculate y axis and fix x
     private Point2D changeYAxis(final Ball ball, final double pos, final double newX) {
-        final double newY = getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), false,
-                ball.getPosition().getY(), ball.getDirection());
+        double newY = Math.abs(getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), false,
+                ball.getPosition().getY(), ball.getDirection()));
+        newY = ball.getDirection().getYComponent() <= 0 ? ball.getPosition().getY() + newY
+                : ball.getPosition().getY() - newY;
         return new Point2DImpl(newX, newY);
     }
 
     private double getCorrectPosition(final double from, final double to, final double radius, final boolean xAxis,
                                       final double currentPosition,  final Vector2D currentDirection) {
-        final double x = fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
         //double x1 = getBadMovementWithAngle(from, to, radius, radiansAngle);
-        return currentDirection.getYComponent() >= 0 ? currentPosition + x : currentPosition - x;
+        return fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
     }
 
     /**

@@ -63,7 +63,7 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public final boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
-        return this.hasSameNormalizedVector(vector2D, 4);
+        return this.hasSameNormalizedVector(vector2D, -4);
     }
 
     @Override

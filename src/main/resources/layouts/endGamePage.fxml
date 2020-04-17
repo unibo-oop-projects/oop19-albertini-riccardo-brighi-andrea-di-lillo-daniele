@@ -7,7 +7,7 @@
 <?import javafx.scene.text.*?>
 
 <Pane fx:id="MainPageContent" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FinalPageController">
-   <AnchorPane fx:id="Anchor" maxHeight="600.0" maxWidth="350.0" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;">
+   <AnchorPane fx:id="Anchor" maxHeight="600.0" maxWidth="350.0" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: rgba(0,0,0,0.7);">
       <children>
          <GridPane prefHeight="600.0" prefWidth="350.0" vgap="10.0">
             <columnConstraints>
@@ -25,78 +25,76 @@
             <children>
                <StackPane prefHeight="150.0" prefWidth="200.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="3">
                   <children>
-                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
-                        <children>
-                           <ImageView fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                              <image>
-                                 <Image url="@../images/coin.png" />
-                              </image>
-                           </ImageView>
-                           <Label fx:id="lblPunteggio" style="-fx-font-family: SquareFont;" text="56" textFill="WHITE">
-                              <font>
-                                 <Font size="30.0" />
-                              </font>
-                              <HBox.margin>
-                                 <Insets left="10.0" />
-                              </HBox.margin>
-                           </Label>
-                           <ImageView fitHeight="43.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                              <image>
-                                 <Image url="@../images/ad-coin.png" />
-                              </image>
-                              <HBox.margin>
-                                 <Insets left="120.0" />
-                              </HBox.margin>
-                           </ImageView>
-                        </children>
-                        <padding>
-                           <Insets left="30.0" />
-                        </padding>
-                     </HBox>
+                     <BorderPane prefHeight="200.0" prefWidth="200.0">
+                        <left>
+                           <HBox alignment="CENTER_LEFT" prefHeight="66.0" prefWidth="135.0" BorderPane.alignment="CENTER">
+                              <children>
+                                 <ImageView fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                       <Image url="@../images/coin.png" />
+                                    </image>
+                                 </ImageView>
+                                 <Label fx:id="lblMonete" style="-fx-font-family: SquareFont;" text="56" textFill="WHITE">
+                                    <font>
+                                       <Font size="30.0" />
+                                    </font>
+                                    <HBox.margin>
+                                       <Insets left="10.0" />
+                                    </HBox.margin>
+                                 </Label>
+                              </children>
+                              <padding>
+                                 <Insets left="30.0" />
+                              </padding>
+                           </HBox>
+                        </left>
+                     </BorderPane>
                   </children></StackPane>
                <StackPane prefHeight="150.0" prefWidth="200.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="5">
                   <children>
-                     <HBox fx:id="hbLogin" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
-                        <children>
-                           <Label style="-fx-font-family: SquareFont;" text="INSERISCI UTENTE" textFill="WHITE">
-                              <font>
-                                 <Font size="23.0" />
-                              </font>
-                           </Label>
-                           <ImageView fx:id="imgLogin" fitHeight="40.0" fitWidth="84.0" onMouseClicked="#imgLogin_onClick" pickOnBounds="true" preserveRatio="true">
+                     <BorderPane prefHeight="200.0" prefWidth="200.0">
+                        <right>
+                           <ImageView fx:id="btnAddCoin" fitHeight="43.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                               <image>
-                                 <Image url="@../images/Login-button.png" />
+                                 <Image url="@../images/ad-coin.png" />
                               </image>
-                              <HBox.margin>
-                                 <Insets left="20.0" />
-                              </HBox.margin>
+                              <BorderPane.margin>
+                                 <Insets right="30.0" />
+                              </BorderPane.margin>
                            </ImageView>
-                        </children>
-                        <padding>
-                           <Insets left="30.0" />
-                        </padding>
-                     </HBox>
+                        </right>
+                        <left>
+                           <Label style="-fx-font-family: SquareFont;" text="GET COIN" textFill="WHITE" BorderPane.alignment="CENTER">
+                              <font>
+                                 <Font size="30.0" />
+                              </font>
+                              <BorderPane.margin>
+                                 <Insets left="30.0" />
+                              </BorderPane.margin>
+                           </Label>
+                        </left>
+                     </BorderPane>
                   </children></StackPane>
                <StackPane prefHeight="77.0" prefWidth="350.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="1" GridPane.rowSpan="2">
                   <children>
                      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" prefHeight="143.0" prefWidth="350.0">
                         <children>
-                           <Label alignment="CENTER" style="-fx-font-weight: bold;" text="SCORE" textFill="#00c8ff">
+                           <Label alignment="CENTER" style="-fx-font-weight: bold; -fx-font-family: SquareFont;" text="SCORE" textFill="#00c8ff">
                               <font>
                                  <Font size="23.0" />
                               </font>
                            </Label>
-                           <Label style="-fx-font-family: SquareFont;" text="50" textFill="WHITE">
+                           <Label fx:id="lblPunteggio" style="-fx-font-family: SquareFont;" text="50" textFill="WHITE">
                               <font>
                                  <Font size="36.0" />
                               </font>
                            </Label>
-                           <Label stylesheets="@../css/style.css" text="BEST SCORE" textFill="#00c8ff">
+                           <Label style="-fx-font-family: SquareFont;" stylesheets="@../css/style.css" text="BEST SCORE" textFill="#00c8ff">
                               <font>
                                  <Font size="19.0" />
                               </font>
                            </Label>
-                           <Label alignment="TOP_LEFT" style="-fx-font-family: SquareFont;" text="85" textFill="WHITE">
+                           <Label fx:id="lblBestScore" alignment="TOP_LEFT" style="-fx-font-family: SquareFont;" text="85" textFill="WHITE">
                               <font>
                                  <Font size="35.0" />
                               </font>
@@ -117,7 +115,7 @@
                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                         </rowConstraints>
                         <children>
-                           <ImageView fx:id="restartButtonnn" fitHeight="47.0" fitWidth="154.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+                           <ImageView fx:id="restartButtonnn" fitHeight="47.0" fitWidth="154.0" onMouseClicked="#replay" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
                               <image>
                                  <Image url="@../images/play-again.png" />
                               </image>
@@ -129,32 +127,38 @@
                            </ImageView>
                            <ImageView fx:id="btnHome" fitHeight="48.0" fitWidth="48.0" onMouseClicked="#btnHome_onClick" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
                               <image>
-                                 <Image url="@../images/home.png" />
+                                 <Image url="@/images/home.png" />
                               </image>
                            </ImageView>
                         </children>
                      </GridPane>
                   </children></StackPane>
-               <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="4">
+               <StackPane prefHeight="150.0" prefWidth="200.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="4">
                   <children>
-                     <Label style="-fx-font-family: 'SquareFont';" text="NEW BALL" textFill="WHITE">
-                        <font>
-                           <Font size="30.0" />
-                        </font>
-                        <HBox.margin>
-                           <Insets left="30.0" />
-                        </HBox.margin>
-                     </Label>
-                     <ImageView fx:id="btnAddBall" fitHeight="43.0" fitWidth="200.0" onMouseClicked="#newColor" pickOnBounds="true" preserveRatio="true">
-                        <image>
-                           <Image url="@../images/getBall.png" />
-                        </image>
-                        <HBox.margin>
-                           <Insets left="60.0" />
-                        </HBox.margin>
-                     </ImageView>
+                     <BorderPane prefHeight="200.0" prefWidth="200.0">
+                        <right>
+                           <ImageView fx:id="btnAddBall" fitHeight="43.0" fitWidth="200.0" onMouseClicked="#newColor" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+                              <image>
+                                 <Image url="@../images/getBall.png" />
+                              </image>
+                              <BorderPane.margin>
+                                 <Insets right="30.0" />
+                              </BorderPane.margin>
+                           </ImageView>
+                        </right>
+                        <left>
+                           <Label style="-fx-font-family: 'SquareFont';" text="NEW BALL" textFill="WHITE" BorderPane.alignment="CENTER">
+                              <font>
+                                 <Font size="30.0" />
+                              </font>
+                              <BorderPane.margin>
+                                 <Insets left="30.0" />
+                              </BorderPane.margin>
+                           </Label>
+                        </left>
+                     </BorderPane>
                   </children>
-               </HBox>
+               </StackPane>
             </children>
          </GridPane>
       </children>

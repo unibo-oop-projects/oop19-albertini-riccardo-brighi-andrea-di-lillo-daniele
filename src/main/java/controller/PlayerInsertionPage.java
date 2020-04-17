@@ -1,5 +1,8 @@
 package controller;
 
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
@@ -14,6 +17,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -36,7 +40,7 @@ public class PlayerInsertionPage implements Initializable {
     private TextField txtTextBox;
 
     @FXML
-    private BorderPane mainPageContent;
+    private Pane MainPageContent;
 
     @FXML
     private Label lblCurrentPlayer;
@@ -86,16 +90,28 @@ public class PlayerInsertionPage implements Initializable {
     public void  btnGetBack_onClick() throws IOException {
         if(paginaChiamante == 0) {
             Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-            mainPageContent.getChildren().setAll(pane);
+            MainPageContent.getChildren().setAll(pane);
         } else {
             Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
-            mainPageContent.getChildren().setAll(pane);
+            MainPageContent.getChildren().setAll(pane);
         }
     }
 
+    @FXML
+    public void logout() throws IOException {
+        PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
+        list.logout();
+        list.update();
+        this.lblControl.setText("Logged out");
+    }
 
-    public void imgPlay_onClick(){
-        //TODO
+
+    public void imgPlay_onClick() throws IOException {
+        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
+        Scene gameScene = new Scene(startGameParent);
+        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+        window.setScene(gameScene);
+        window.show();
     }
 
     public void setGameOverPageCaller(int score, FinalPageController fp){

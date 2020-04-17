@@ -1,4 +1,5 @@
 package model.player;
+import javafx.util.Pair;
 import model.ball.Ball;
 import utility.BallColor;
 import view.ball.BallViewFactory;
@@ -12,7 +13,7 @@ public interface Player extends Serializable{
      *
      * @return the current ball selected by the user
      */
-    Ball getCurrentBall();
+    Pair<Integer, Integer> getCurrentBall();
 
     List<BallColor> getColors();
 
@@ -20,19 +21,19 @@ public interface Player extends Serializable{
      *
      * @param ball the ball to be set as current ball
      */
-    void setCurrentBall(Ball ball);
+    void setCurrentBall(Pair<Integer, Integer> ball);
 
     /**
      *
      * @return the lists of unlocked balls by the user
      */
-    List<Ball> getUnlockedBalls();
+    List<Pair<Integer,Integer>> getUnlockedBalls();
 
     /**
      *
      * @param ball the ball to be added in unlocked balls
      */
-    void addUnlockedBall(Ball ball);
+    void addUnlockedBall(Pair<Integer, Integer> ball);
 
     /**
      *
@@ -75,5 +76,9 @@ public interface Player extends Serializable{
      * @param newScore the new score to be saved/overwritten if > of current best score
      */
     void setNewScore(int newScore);
+
+    int getLastScore();
+
+    //TODO modifyCurrentBallDamage() modifyCurrentBallRadius()
 
 }
