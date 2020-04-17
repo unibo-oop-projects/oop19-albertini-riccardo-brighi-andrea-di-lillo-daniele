@@ -17,6 +17,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -96,9 +97,17 @@ public class PlayerInsertionPage implements Initializable {
         }
     }
 
+    @FXML
+    public void logout() throws IOException {
+        PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
+        list.logout();
+        list.update();
+        this.lblControl.setText("Logged out");
+    }
+
 
     public void imgPlay_onClick() throws IOException {
-        Parent startGameParent = FXMLLoader.load(getClass().getResource("./../layouts/blockPage.fxml"));
+        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
         Scene gameScene = new Scene(startGameParent);
         Stage window =(Stage)this.MainPageContent.getScene().getWindow();
         window.setScene(gameScene);

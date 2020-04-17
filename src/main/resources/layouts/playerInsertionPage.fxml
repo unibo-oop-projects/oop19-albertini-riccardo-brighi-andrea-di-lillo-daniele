@@ -43,6 +43,14 @@
                            <Insets left="20.0" />
                         </HBox.margin>
                      </Button>
+                     <Button fx:id="btnLogout" mnemonicParsing="false" onMouseClicked="#logout" prefHeight="38.0" prefWidth="65.0" styleClass="button_style" text="Logout">
+                        <opaqueInsets>
+                           <Insets />
+                        </opaqueInsets>
+                        <HBox.margin>
+                           <Insets left="20.0" />
+                        </HBox.margin>
+                     </Button>
                   </children>
                   <VBox.margin>
                      <Insets top="40.0" />
