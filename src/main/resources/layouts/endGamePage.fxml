@@ -94,7 +94,7 @@
                                  <Font size="19.0" />
                               </font>
                            </Label>
-                           <Label alignment="TOP_LEFT" style="-fx-font-family: SquareFont;" text="85" textFill="WHITE">
+                           <Label fx:id="lblBestScore" alignment="TOP_LEFT" style="-fx-font-family: SquareFont;" text="85" textFill="WHITE">
                               <font>
                                  <Font size="35.0" />
                               </font>

@@ -21,12 +21,14 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import utility.ImageEffects;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class FinalPageController implements Initializable {
@@ -50,9 +52,14 @@ public class FinalPageController implements Initializable {
     public ImageView btnAddCoin;
 
     @FXML
+    public Label lblBestScore;
+
+    @FXML
     public AnchorPane Anchor;
     //TODO only for testing
     private int score = 10;
+
+    private PlayersCollection listPlayers;
 
     @FXML
     public void clickHandler() throws IOException {
@@ -92,12 +99,16 @@ public class FinalPageController implements Initializable {
 
     public void setPlayerScore(int score) throws IOException {
         this.score = score;
-        if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isPresent()){
-            PlayersCollection players = PlayersCollectionImpl.getLeaderboard();
-            players.getCurrentPlayer().get().setNewScore(score);
-            players.update();
+
+        if(listPlayers.getCurrentPlayer().isPresent()){
+            //TODO da testare
+            //listPlayers.getCurrentPlayer().get().setNewScore(score);
+            Player currentPlayer = this.listPlayers.getCurrentPlayer().get();
+            currentPlayer.setNewScore(score);
+            listPlayers.update();
+            lblPunteggio.setText(""+currentPlayer.getLastScore());
+            lblBestScore.setText(""+currentPlayer.getBestScore());
         }
-        lblPunteggio.setText(""+score);
     }
 
     @FXML
@@ -108,6 +119,9 @@ public class FinalPageController implements Initializable {
         Stage window =(Stage)imgLogin.getScene().getWindow();
         window.setScene(wheelViewScene);
         window.show();*/
+        if(listPlayers.getCurrentPlayer().isEmpty() || listPlayers.getCurrentPlayer().get().getCurrentMoney() < 10){
+            return;
+        }
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
         MainPageContent.getChildren().setAll(pane);
         System.out.println("Page cambiata");
@@ -141,21 +155,19 @@ public class FinalPageController implements Initializable {
         btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
         try {
             //TODO problema logout
-            PlayersCollectionImpl.getLeaderboard().logout();
-            PlayersCollectionImpl.getLeaderboard().update();
-            if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()){
-
+            listPlayers = PlayersCollectionImpl.getLeaderboard();
+            if(listPlayers.getCurrentPlayer().isEmpty()){
+                this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
             } else {
-                if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getCurrentMoney() >= 10){
+                if(listPlayers.getCurrentPlayer().get().getCurrentMoney() >= 10){
                     //se ho abbastanza monetine fo qualcosa
+                } else {
+                    this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("FFF");
         }
-
-
-        System.out.println(this.score);
     }
 }
