@@ -102,7 +102,7 @@ public class FinalPageController implements Initializable {
 
         if(listPlayers.getCurrentPlayer().isPresent()){
             //TODO da testare
-            //listPlayers.getCurrentPlayer().get().setNewScore(score);
+            // listPlayers.getCurrentPlayer().get().setNewScore(score);
             Player currentPlayer = this.listPlayers.getCurrentPlayer().get();
             currentPlayer.setNewScore(score);
             listPlayers.update();
@@ -120,7 +120,7 @@ public class FinalPageController implements Initializable {
         window.setScene(wheelViewScene);
         window.show();*/
         if(listPlayers.getCurrentPlayer().isEmpty() || listPlayers.getCurrentPlayer().get().getCurrentMoney() < 10){
-            return;
+            //return;
         }
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
         MainPageContent.getChildren().setAll(pane);
@@ -142,9 +142,6 @@ public class FinalPageController implements Initializable {
         else
             rotateTransition.play();
 
-        //list.logout();
-        //list.update();
-
         btnAddBall.setOnMouseEntered(ImageEffects.imgMouseOver);
         btnAddBall.setOnMouseExited(ImageEffects.imgMouseExit);
         restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
@@ -159,6 +156,8 @@ public class FinalPageController implements Initializable {
             if(listPlayers.getCurrentPlayer().isEmpty()){
                 this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
             } else {
+                lblPunteggio.setText(""+listPlayers.getCurrentPlayer().get().getLastScore());
+                lblBestScore.setText(""+listPlayers.getCurrentPlayer().get().getBestScore());
                 if(listPlayers.getCurrentPlayer().get().getCurrentMoney() >= 10){
                     //se ho abbastanza monetine fo qualcosa
                 } else {

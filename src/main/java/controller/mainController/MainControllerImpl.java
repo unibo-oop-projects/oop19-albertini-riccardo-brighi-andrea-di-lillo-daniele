@@ -134,10 +134,10 @@ public class MainControllerImpl implements MainController{
     }
 
     public void notifyHittedBlockss(List<Shape> blocks) {
-        //TODO da sistemare con modder
-        for(Shape p : blocks){
+        //TODO da sistemare con modder: mandare shape colpito e danno subito
+        for (Shape p : blocks) {
 
-            this.gameController.blockHit((int)p.getScaleX(), (int)p.getScaleY());
+            this.gameController.blockHit((int) p.getScaleX(), (int) p.getScaleY());
         }
     }
 
