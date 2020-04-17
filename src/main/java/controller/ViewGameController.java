@@ -263,7 +263,7 @@ public final class ViewGameController {
 
     }
 
-    public void blockHit(Shape block, int amount) {
+    public boolean blockHit(Shape block, int amount) {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
 
@@ -280,10 +280,11 @@ public final class ViewGameController {
                 }
 
                 this.setGrid();
-                break;
+                return true;
             }
         }
 
+        return false;
     }
 
     public void incrementPointLabel() {
@@ -313,10 +314,10 @@ public final class ViewGameController {
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
         //this.addNewBlockLine(this.newBlockLine(1));
 
-        this.blockHit(1, 1);
+        /*this.blockHit(1, 1);
         this.blockHit(2, 1);
         this.blockHit(3, 1);
-        this.blockHit(4, 1);
+        this.blockHit(4, 1);*/
     }
 
 }
