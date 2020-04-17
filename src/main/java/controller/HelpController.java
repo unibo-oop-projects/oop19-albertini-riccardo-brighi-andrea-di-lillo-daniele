@@ -2,15 +2,16 @@ package controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
-
+import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
  * This is the controller for the help page.
  */
-public class HelpController {
+public final class HelpController {
 
     @FXML
     private BorderPane rootPane;
@@ -23,7 +24,18 @@ public class HelpController {
     @FXML
     public void backHome() throws IOException {
         System.out.println("Home!!!");
-        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        rootPane.getChildren().setAll(pane);
+        Parent parent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        Scene newScene = new Scene(parent);
+        Stage window = (Stage) this.rootPane.getScene().getWindow();
+        window.setScene(newScene);
+        window.show();
+    }
+
+    public void init(final boolean main) {
+        if (main) {
+            var x = 0;
+        } else {
+            rootPane.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6)");
+        }
     }
 }

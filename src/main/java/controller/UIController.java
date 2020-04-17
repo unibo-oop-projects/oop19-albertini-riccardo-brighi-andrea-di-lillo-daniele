@@ -56,11 +56,11 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickHelp() throws IOException {
         System.out.println("HELP!!!!");
-        Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
-        Scene gameScene = new Scene(gameParent);
-        Stage window =(Stage)this.container.getScene().getWindow();
-        window.setScene(gameScene);
-        window.show();
+        FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        Pane pane1 = (Pane) loader.load();
+        HelpController controller = loader.<HelpController>getController();
+        container.getChildren().setAll(pane1);
+        controller.init(true);
     }
 
     /**
@@ -71,8 +71,7 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickStats() throws IOException {
         System.out.println("Stats!!!!");
-        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
-        container.getChildren().setAll(pane);
+        changeScene("layouts/leaderboard.fxml");
     }
 
     /**
@@ -83,8 +82,7 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickPlayer() throws  IOException {
         System.out.println("Player!!!!");
-        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
-        container.getChildren().setAll(pane);
+        changeScene("layouts/playerInsertionPage.fxml");
     }
 
     /**
@@ -94,14 +92,12 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickPlay() throws IOException {
-        var currPalyer = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer();
         if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
             System.out.println("Login in Please!!!");
             clickPlayer();
         } else {
             System.out.println("PLAY!!!");
-            final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
-            container.getChildren().setAll(paneGame);
+            changeScene("layouts/gamePage.fxml");
         }
     }
 
@@ -114,6 +110,14 @@ public final class UIController implements Initializable  {
     public void clickShop() throws IOException {
         System.out.println("SHOP!!!");
         //re-direct to the future shop page
+    }
+
+    private void changeScene(final String location) throws IOException {
+        Parent parent = FXMLLoader.load(ClassLoader.getSystemResource(location));
+        Scene newScene = new Scene(parent);
+        Stage window = (Stage) this.container.getScene().getWindow();
+        window.setScene(newScene);
+        window.show();
     }
 
     @Override
