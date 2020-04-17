@@ -1,25 +1,19 @@
 package controller.mainController;
 
-import controller.BLKController;
-import controller.PlayerInsertionPage;
+import controller.ViewGameController;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
 import element.Point2DImpl;
-import javafx.geometry.Bounds;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.ball.BallBuilderImpl;
 import model.block.Block;
-import model.block.BlockImpl;
 import model.ball.Ball;
 import model.block.BlockView;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
-import model.player.PlayerFactoryImpl;
-import model.player.PlayersCollection;
-import model.player.PlayersCollectionImpl;
 import utility.Observer;
 import utility.Source;
 import javafx.util.Pair;
@@ -44,7 +38,7 @@ public class MainControllerImpl implements MainController{
     private Map<Pair<Integer, Integer>, Block> blocks;
     private BallsController ballsController;
     private GameState gameState;
-    private BLKController gameController;
+    private ViewGameController gameController;
     private Supplier<MainController> sup;
     private CollisionImpl collisionManager;
 
@@ -52,7 +46,7 @@ public class MainControllerImpl implements MainController{
 
     }
 
-    public MainControllerImpl(BLKController gameController){
+    public MainControllerImpl(ViewGameController gameController){
         //TODO fillare con argomenti corretti
         this.collisionManager = new CollisionImpl();
         this.gameController = gameController;

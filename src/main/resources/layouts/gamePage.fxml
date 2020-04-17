@@ -4,23 +4,24 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BLKController">
-    <BorderPane fx:id="BlockPane" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;">
+<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ViewGameController">
+    <BorderPane fx:id="BlockPane" minHeight="600.0" minWidth="350.0" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: black;">
         <top>
             <VBox>
                 <children>
                     <BorderPane prefHeight="60.0" prefWidth="350.0">
 
                         <ImageView preserveRatio="true">
-                            <Image url="@./../images/bottomScore.png" />
+                            <Image url="@/images/bottomScore.png" />
                         </ImageView>
 
                         <HBox>
                             <ImageView fx:id="pause" fitWidth="53.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
                                 <image>
-                                    <Image url="@./../images/pause.png" />
+                                    <Image url="@/images/pause.png" />
                                 </image>
                                 <HBox.margin>
                                     <Insets left="10" right="25" top="1" />
@@ -29,7 +30,7 @@
 
                             <ImageView fx:id="help" fitWidth="30.0" onMouseClicked="#clickHelp" pickOnBounds="true" preserveRatio="true">
                                 <image>
-                                    <Image url="@./../images/help.png" />
+                                    <Image url="@/images/help.png" />
                                 </image>
                                 <HBox.margin>
                                     <Insets left="-40" top="11.5" />
@@ -61,7 +62,7 @@
                     </BorderPane>
 
                     <ImageView preserveRatio="true">
-                        <Image url="@./../images/bodyBackgroundTop.png" />
+                        <Image url="@/images/bodyBackgroundTop.png" />
                     </ImageView>
 
                 </children>
@@ -69,7 +70,11 @@
         </top>
 
         <center>
-            <GridPane fx:id="Grid" />
+            <BorderPane fx:id="GameBorderPane">
+                <center>
+                    <GridPane fx:id="Grid" />
+                </center>
+            </BorderPane>
         </center>
 
         <bottom>

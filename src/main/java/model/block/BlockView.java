@@ -11,7 +11,8 @@ public class BlockView extends Rectangle {
 
     private String colorValue = "40BC01";
 
-    public BlockView() {}
+    public BlockView() {
+    }
 
     public BlockView(int x, int y, int number) {
         bi = new BlockImpl(x, y);
@@ -24,23 +25,31 @@ public class BlockView extends Rectangle {
     }
 
     public void setColor() {
-        if(number<20) colorValue = "FF0000";
-        else if (number<40) colorValue = "F2FF00";
-        else if (number<60) colorValue = "0062FF";
+        if (number < 20) colorValue = "FF0000";
+        else if (number < 40) colorValue = "F2FF00";
+        else if (number < 60) colorValue = "0062FF";
 
-        this.setFill(new ImagePattern(new Image("./images/bottone_"+colorValue+".png")));
+        this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/bottone_" + colorValue + ".png")))));
     }
 
-    public String getColorValue() { return this.colorValue; }
+    public String getColorValue() {
+        return this.colorValue;
+    }
 
-    public BlockImpl getBi() { return this.bi; }
+    public BlockImpl getBi() {
+        return this.bi;
+    }
 
-    public int getNumber() { return number; }
+    public int getNumber() {
+        return number;
+    }
 
-    public void setNumber(int number) { this.number = number; }
+    public void setNumber(int number) {
+        this.number = number;
+    }
 
     public void deleteBlock() {
-        if(this.number == 0)
+        if (this.number == 0)
             this.setVisible(false);
     }
 

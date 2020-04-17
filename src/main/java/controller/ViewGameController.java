@@ -2,6 +2,9 @@ package controller;
 
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
+import element.Elements;
+import element.Point2D;
+import element.Point2DImpl;
 import javafx.animation.Interpolator;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
@@ -9,27 +12,38 @@ import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Shape;
 import javafx.scene.text.Text;
 import javafx.fxml.FXML;
+
 import java.io.IOException;
 import java.util.Map.Entry;
+
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.animation.*;
 import javafx.scene.layout.*;
 import javafx.util.*;
+
 import java.util.*;
 
 import model.block.BlockView;
+import utility.BallColor;
+import view.ball.BallView;
+import view.ball.BallViewFactory;
+import view.ball.BallViewFactoryImpl;
 
 /**
- * The Controller related to the blockPage.fxml GUI.
- *
+ * The Controller related to the gamePage.fxml GUI.
  */
-public final class BLKController {
+public final class ViewGameController {
 
     @FXML
     private Pane MainPane;
+
+    @FXML
+    private BorderPane GameBorderPane;
 
     @FXML
     private BorderPane BlockPane;
@@ -65,9 +79,15 @@ public final class BLKController {
     private final int stndLineNumber = 1;
 
     /*My Map*/
-    private Map<Pair<BlockView, Text>, Pair<Integer,Integer>> myBlock = new HashMap<>();
+    private Map<Pair<BlockView, Text>, Pair<Integer, Integer>> myBlock = new HashMap<>();
 
     public void initialize() throws IOException {
+
+        Node ball = new BallViewFactoryImpl().standardBalls(
+                new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
+        );
+
+        this.GameBorderPane.getChildren().add(ball);
 
         this.addPausePage();
 
@@ -85,7 +105,7 @@ public final class BLKController {
     private void addPausePage() throws IOException {
         /* Aggiungiamo pagina Pause */
         FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
-        Pane panePause = (Pane)loaderPause.load();
+        Pane panePause = (Pane) loaderPause.load();
         this.pauseController = loaderPause.<PauseController>getController();
         this.MainPane.getChildren().add(panePause);
     }
@@ -99,7 +119,7 @@ public final class BLKController {
         //Add second scene. Now both first and second scene is present
         this.MainPane.getChildren().add(root);
 
-        this.finalPageController = loaderEndGame.<FinalPageController >getController();
+        this.finalPageController = loaderEndGame.<FinalPageController>getController();
         this.finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
 
         //Create new TimeLine animation
@@ -112,7 +132,7 @@ public final class BLKController {
 
     }
 
-    private void setSpace () {
+    private void setSpace() {
 
         /*SET BLOCK SIZE AT 45.5 x 45.5*/
         this.Grid.setHgap(4); //horizontal gap in pixels
@@ -122,7 +142,9 @@ public final class BLKController {
 
     }
 
-    public Map<Pair<BlockView, Text>, Pair<Integer,Integer>> getMyBlock () { return this.myBlock; }
+    public Map<Pair<BlockView, Text>, Pair<Integer, Integer>> getMyBlock() {
+        return this.myBlock;
+    }
 
     private void setTextFormat(Text txt, String color, int value) {
 
@@ -134,7 +156,7 @@ public final class BLKController {
 
     private Pair<BlockView, Text> newBlock(int x, int y, int n) {
 
-        final BlockView block = new BlockView(x*50, y*50, n);
+        final BlockView block = new BlockView(x * 50, y * 50, n);
 
         Text value = new Text();
         this.setTextFormat(value, block.getColorValue(), n);
@@ -142,7 +164,10 @@ public final class BLKController {
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
          * e mettere random i blocchi in una riga*/
 
-        if(x == 0 || this.rand.nextInt(1000)%2 == 0) { block.setVisible(false); value.setVisible(false); }
+        if (x == 0 || this.rand.nextInt(1000) % 2 == 0) {
+            block.setVisible(false);
+            value.setVisible(false);
+        }
 
         return new Pair<>(block, value);
     }
@@ -158,9 +183,9 @@ public final class BLKController {
 
     private void createMap() {
         /*Value of the Block*/
-        int n = this.rand.nextInt(this.maxValue)+1;
+        int n = this.rand.nextInt(this.maxValue) + 1;
 
-        for(int x = 1; x <= this.stndLineNumber; x++) {
+        for (int x = 1; x <= this.stndLineNumber; x++) {
             for (int y = 0; y <= this.maxBlockOnLine; y++) {
                 Pair<BlockView, Text> block = this.newBlock(x, y, n);
                 this.myBlock.put(
@@ -168,11 +193,11 @@ public final class BLKController {
                         new Pair<>(x, y));
             }
 
-            n = this.rand.nextInt(this.maxValue)+1;
+            n = this.rand.nextInt(this.maxValue) + 1;
         }
     }
 
-    private void deleteGrid () {
+    private void deleteGrid() {
         Node result = null;
         ObservableList<Node> childrens = this.Grid.getChildren();
 
@@ -183,21 +208,21 @@ public final class BLKController {
 
         this.EmptyLine();
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             this.addBlock(entry.getKey(), entry.getValue().getKey(), entry.getValue().getValue());
         }
 
     }
 
-    public List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> newBlockLine (int x) {
+    public List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> newBlockLine(int x) {
 
         List<Pair
                 <Pair<BlockView, Text>, Pair<Integer, Integer>>
                 > tmpLine = new ArrayList<>();
 
-        int n = this.rand.nextInt(maxValue)+1;
+        int n = this.rand.nextInt(maxValue) + 1;
 
-        for(int y = 0; y <= this.maxBlockOnLine; y++){
+        for (int y = 0; y <= this.maxBlockOnLine; y++) {
             tmpLine.add(
                     new Pair<>(this.newBlock(x, y, n), new Pair<>(x, y)));
         }
@@ -205,47 +230,47 @@ public final class BLKController {
         return tmpLine;
     }
 
-    public void addNewBlockLine (List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> list) throws IOException {
+    public void addNewBlockLine(List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> list) throws IOException {
 
-        Map<Pair<BlockView, Text>, Pair<Integer,Integer>> tmpMap = new HashMap<>();
+        Map<Pair<BlockView, Text>, Pair<Integer, Integer>> tmpMap = new HashMap<>();
 
-        for(Pair<Pair<BlockView, Text>, Pair<Integer, Integer>> tmp : list) {
+        for (Pair<Pair<BlockView, Text>, Pair<Integer, Integer>> tmp : list) {
             tmpMap.put(tmp.getKey(), tmp.getValue());
         }
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
-            int x = entry.getValue().getKey()+1;
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+            int x = entry.getValue().getKey() + 1;
             entry.getKey()
-                    .getKey().setX(x*50);
+                    .getKey().setX(x * 50);
 
             tmpMap.put(entry.getKey(), new Pair<>(x, entry.getValue().getValue()));
         }
 
         this.myBlock = tmpMap;
 
-        this.setGrid(); this.incrementPointLabel();
+        this.setGrid();
+        this.incrementPointLabel();
 
-        if(this.checkLose()) this.addLosePage();
+        if (this.checkLose()) this.addLosePage();
     }
 
     private void EmptyLine() {
 
-        for(int i = 0; i<= this.maxBlockOnLine; i++) {
-            Pair<BlockView, Text> blc = this.newBlock(0, i*50, 0);
+        for (int i = 0; i <= this.maxBlockOnLine; i++) {
+            Pair<BlockView, Text> blc = this.newBlock(0, i * 50, 0);
             this.addBlock(blc, 0, i);
         }
 
     }
 
-    public void blockHit(int col, int row) {
+    public void blockHit(Shape block, int amount) {
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
-            
-            if(entry.getValue().getKey().equals(row) &&
-                    entry.getValue().getValue().equals(col)){
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+
+            if (entry.getValue().getKey().equals(block)) {
 
                 entry.getKey().getKey().getHit();
-                if(entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
+                if (entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
                 else {
                     this.setTextFormat(
                             entry.getKey().getValue(),
@@ -264,15 +289,15 @@ public final class BLKController {
     public void incrementPointLabel() {
 
         this.lblPoint.setText(
-                Integer.toString(Integer.parseInt(this.lblPoint.getText())+1)
+                Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1)
         );
 
     }
 
     public boolean checkLose() {
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()){
-            if(entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible())
+        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+            if (entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible())
                 return true;
         }
 

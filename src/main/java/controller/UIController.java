@@ -93,7 +93,7 @@ public final class UIController implements Initializable  {
         if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
             clickPlayer();
         } else {
-            final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
+            final Pane paneGame = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
             container.getChildren().setAll(paneGame);
         }
     }

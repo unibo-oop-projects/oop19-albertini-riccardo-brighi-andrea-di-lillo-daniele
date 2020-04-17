@@ -14,10 +14,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
-import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -108,7 +106,7 @@ public class PlayerInsertionPage implements Initializable {
 
     public void imgPlay_onClick() throws IOException {
 
-        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/blockPage.fxml"));
+        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
         Scene gameScene = new Scene(startGameParent);
         Stage window =(Stage)this.MainPageContent.getScene().getWindow();
         window.setScene(gameScene);

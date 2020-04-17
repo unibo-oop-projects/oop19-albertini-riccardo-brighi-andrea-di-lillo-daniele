@@ -89,7 +89,7 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public void replay() throws  IOException {
-        Parent gameParent = FXMLLoader.load(getClass().getResource("./../layouts/blockPage.fxml"));
+        Parent gameParent = FXMLLoader.load(getClass().getResource("./../layouts/gamePage.fxml"));
         Scene gameScene = new Scene(gameParent);
         Stage window =(Stage)this.MainPageContent.getScene().getWindow();
         window.setScene(gameScene);
