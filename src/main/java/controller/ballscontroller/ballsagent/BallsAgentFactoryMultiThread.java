@@ -22,7 +22,6 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
             @Override
             public void restart() {
-
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.restart();
@@ -131,7 +130,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                         pauseThread.start();
                     }
                 }
-                if (this.areBallsStationary() && startPoint.isEmpty()) {
+                if (this.areBallsStationary()) {
                     startPoint = this.getEndPoint();
                     this.endPoint = Optional.empty();
                 }

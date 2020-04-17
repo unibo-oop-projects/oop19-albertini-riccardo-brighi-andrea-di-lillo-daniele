@@ -50,7 +50,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                     this.start();
                 }
             }
-            if (this.areBallsStationary() && startPoint.isEmpty()) {
+            if (this.areBallsStationary()) {
                 startPoint = this.getEndPoint();
                 this.resetEndPoint();
             }
@@ -82,7 +82,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                if (this.areBallsStationary()) {
+                if (this.balls.isEmpty() || this.areBallsStationary()) {
                     this.over();
                 }
             }
