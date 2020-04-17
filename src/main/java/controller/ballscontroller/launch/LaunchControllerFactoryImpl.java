@@ -13,10 +13,10 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
     private static final class LaunchControllerThread extends PauseThread implements LaunchController {
         private Optional<Vector2D> direction = Optional.empty();
-        private double minAngle;
-        private BallsAgent ballsAgent;
-        private Set<Ball> balls;
-        private long timeInterval;
+        private final double minAngle;
+        private final BallsAgent ballsAgent;
+        private final Set<Ball> balls;
+        private final long timeInterval;
 
         private LaunchControllerThread(final Set<Ball> balls, final BallsAgent ballsAgent, final long timeInterval, final double minAngle) {
             this.minAngle = minAngle;
