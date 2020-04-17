@@ -27,6 +27,7 @@ public class TestCollisionsWithBlocks {
         var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
     }
 
     @Test
@@ -50,10 +51,12 @@ public class TestCollisionsWithBlocks {
         var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
     }
 
     @Test
     void testAngleTopLeftWithPrecisionDirection(){
+        //bad
         //angle
         Point2D position = new Point2DImpl(65, 115);
         Ball ball = builder.addStartPosition(position).setRadius(25).build();
@@ -61,6 +64,7 @@ public class TestCollisionsWithBlocks {
         var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
     }
 
     @Test
@@ -72,5 +76,6 @@ public class TestCollisionsWithBlocks {
         var tmp = collisionCheck.checkCollision(ball).get();
         System.out.println(tmp.getNewCenterPosition());
         System.out.println(tmp.getNewDirection());
+        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
     }
 }
