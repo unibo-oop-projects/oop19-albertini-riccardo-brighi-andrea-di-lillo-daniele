@@ -43,18 +43,18 @@
                                     <Font size="35.0" />
                                 </font>
                                 <HBox.margin>
-                                    <Insets left="80" right="50" top="6.5" />
+                                    <Insets left="80" right="40" top="6.5" />
                                 </HBox.margin>
 
                             </Label>
 
-                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="SCORE: 0" textFill="WHITE" BorderPane.alignment="CENTER_LEFT">
+                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="BEST SCORE: " textFill="WHITE" BorderPane.alignment="CENTER_LEFT">
 
                                 <font>
-                                    <Font size="20.0" />
+                                    <Font size="18.0" />
                                 </font>
                                 <HBox.margin>
-                                    <Insets right="-400" top="15" />
+                                    <Insets right="-350" top="15" />
                                 </HBox.margin>
                             </Label>
                         </HBox>
