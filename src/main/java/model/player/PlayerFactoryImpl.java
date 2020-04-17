@@ -29,6 +29,7 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             private List<BallColor> colors;
             private List<Pair<Integer, Integer>> unlockedBalls;
             private Pair<Integer, Integer> currentBall;
+            private int lastScore = 0;
 
             @Override
             public Pair<Integer, Integer> getCurrentBall() {
@@ -51,8 +52,8 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             }
 
             @Override
-            public void addUnlockedBall(Ball ball) {
-
+            public void addUnlockedBall(Pair<Integer, Integer> ball) {
+                this.unlockedBalls.add(ball);
             }
 
             @Override
@@ -89,6 +90,12 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             public void setNewScore(int newScore) {
                 if(this.bestScore < newScore)
                     this.bestScore = newScore;
+                this.lastScore = newScore;
+            }
+
+            @Override
+            public int getLastScore() {
+                return this.lastScore;
             }
         };
     }

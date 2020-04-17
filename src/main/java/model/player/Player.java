@@ -33,7 +33,7 @@ public interface Player extends Serializable{
      *
      * @param ball the ball to be added in unlocked balls
      */
-    void addUnlockedBall(Ball ball);
+    void addUnlockedBall(Pair<Integer, Integer> ball);
 
     /**
      *
@@ -76,5 +76,9 @@ public interface Player extends Serializable{
      * @param newScore the new score to be saved/overwritten if > of current best score
      */
     void setNewScore(int newScore);
+
+    int getLastScore();
+
+    //TODO modifyCurrentBallDamage() modifyCurrentBallRadius()
 
 }
