@@ -312,7 +312,7 @@ public final class ViewGameController {
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        //this.addNewBlockLine(this.newBlockLine(1));
+        this.addNewBlockLine(this.newBlockLine(1));
 
         /*this.blockHit(1, 1);
         this.blockHit(2, 1);
