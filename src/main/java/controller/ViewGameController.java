@@ -270,7 +270,7 @@ public final class ViewGameController {
 
         for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
 
-            if (entry.getValue().getKey().equals(block)) {
+            if (entry.getKey().getKey().equals(block)) {
 
                 entry.getKey().getKey().getHit();
                 if (entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
