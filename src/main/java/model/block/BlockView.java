@@ -53,8 +53,8 @@ public class BlockView extends Rectangle {
             this.setVisible(false);
     }
 
-    public void getHit() {
-        this.number--;
+    public void getHit(int value) {
+        this.number-=value;
         this.setColor();
         this.deleteBlock();
     }

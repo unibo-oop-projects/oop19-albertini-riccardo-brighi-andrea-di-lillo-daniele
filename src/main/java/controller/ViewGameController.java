@@ -28,12 +28,15 @@ import javafx.util.*;
 
 import java.util.*;
 
+import model.block.BlockImpl;
 import model.block.BlockView;
 import model.player.PlayersCollectionImpl;
 import utility.BallColor;
 import view.ball.BallView;
 import view.ball.BallViewFactory;
 import view.ball.BallViewFactoryImpl;
+
+import javax.swing.*;
 
 /**
  * The Controller related to the gamePage.fxml GUI.
@@ -74,13 +77,13 @@ public final class ViewGameController {
     private final int maxBlockOnLine = 6;
 
     /*Max value in a box*/
-    private final int maxValue = 98;
+    private int maxValue = 10;
 
     /*Standard number of lines*/
     private final int stndLineNumber = 1;
 
     /*My Map*/
-    private Map<Pair<BlockView, Text>, Pair<Integer, Integer>> myBlock = new HashMap<>();
+    private Map<Pair<Shape, Text>, Pair<Integer, Integer>> myBlock = new HashMap<>();
 
     public void initialize() throws IOException {
 
@@ -146,7 +149,7 @@ public final class ViewGameController {
     }
 
     public Map<Pair<BlockView, Text>, Pair<Integer, Integer>> getMyBlock() {
-        return this.myBlock;
+        return null;
     }
 
     private void setTextFormat(Text txt, String color, int value) {
@@ -157,7 +160,7 @@ public final class ViewGameController {
 
     }
 
-    private Pair<BlockView, Text> newBlock(int x, int y, int n) {
+    private Pair<Shape, Text> newBlock(int x, int y, int n) {
 
         final BlockView block = new BlockView(x * 50, y * 50, n);
 
@@ -175,7 +178,17 @@ public final class ViewGameController {
         return new Pair<>(block, value);
     }
 
-    private void addBlock(Pair<BlockView, Text> myPair, int x, int y) {
+    private Shape newSpecialBlock(int x, int y, String type) {
+
+        Shape ball = new BallViewFactoryImpl().standardBalls(
+                new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
+        );
+
+        return ball;
+
+    }
+
+    private void addBlock(Pair<Shape, Text> myPair, int x, int y) {
 
         StackPane sp = new StackPane();
         sp.getChildren().addAll(myPair.getKey(), myPair.getValue());
@@ -187,13 +200,19 @@ public final class ViewGameController {
     private void createMap() {
         /*Value of the Block*/
         int n = this.rand.nextInt(this.maxValue) + 1;
+        Pair<Shape, Text> block = null;
 
         for (int x = 1; x <= this.stndLineNumber; x++) {
             for (int y = 0; y <= this.maxBlockOnLine; y++) {
-                Pair<BlockView, Text> block = this.newBlock(x, y, n);
-                this.myBlock.put(
-                        block,
-                        new Pair<>(x, y));
+                if (this.setSpecialBlock())
+                    block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
+                else
+                    block = this.newBlock(x, y, n);
+
+                if (block.getKey().isVisible())
+                    this.myBlock.put(
+                            block,
+                            new Pair<>(x, y));
             }
 
             n = this.rand.nextInt(this.maxValue) + 1;
@@ -211,40 +230,58 @@ public final class ViewGameController {
 
         this.EmptyLine();
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             this.addBlock(entry.getKey(), entry.getValue().getKey(), entry.getValue().getValue());
         }
 
     }
 
-    public List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> newBlockLine(int x) {
+    private boolean setSpecialBlock() {
+        int specialValue = this.rand.nextInt(100);
+        if (specialValue % 20 == 0)
+            return true;
+        return false;
+    }
+
+    public List<Pair<Pair<Shape, Text>, Pair<Integer, Integer>>> newBlockLine(int x) {
 
         List<Pair
-                <Pair<BlockView, Text>, Pair<Integer, Integer>>
+                <Pair<Shape, Text>, Pair<Integer, Integer>>
                 > tmpLine = new ArrayList<>();
 
+        this.maxValue+=15;
         int n = this.rand.nextInt(maxValue) + 1;
 
         for (int y = 0; y <= this.maxBlockOnLine; y++) {
-            tmpLine.add(
-                    new Pair<>(this.newBlock(x, y, n), new Pair<>(x, y)));
+            if (setSpecialBlock())
+                tmpLine.add(
+                        new Pair<>(
+                                new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
+                                new Pair<>(x, y)));
+            else
+                tmpLine.add(
+                        new Pair<>(this.newBlock(x, y, n), new Pair<>(x, y)));
         }
 
         return tmpLine;
     }
 
-    public void addNewBlockLine(List<Pair<Pair<BlockView, Text>, Pair<Integer, Integer>>> list) throws IOException {
+    public void addNewBlockLine(List<Pair<Pair<Shape, Text>, Pair<Integer, Integer>>> list) throws IOException {
 
-        Map<Pair<BlockView, Text>, Pair<Integer, Integer>> tmpMap = new HashMap<>();
+        Map<Pair<Shape, Text>, Pair<Integer, Integer>> tmpMap = new HashMap<>();
 
-        for (Pair<Pair<BlockView, Text>, Pair<Integer, Integer>> tmp : list) {
-            tmpMap.put(tmp.getKey(), tmp.getValue());
+        for (Pair<Pair<Shape, Text>, Pair<Integer, Integer>> tmp : list) {
+            if (tmp.getKey().getKey().isVisible())
+                tmpMap.put(tmp.getKey(), tmp.getValue());
         }
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             int x = entry.getValue().getKey() + 1;
-            entry.getKey()
-                    .getKey().setX(x * 50);
+            try {
+                BlockView block = (BlockView) entry.getKey().getKey();
+                block.setX(x * 50);
+            } catch (Exception e) { }
+
 
             tmpMap.put(entry.getKey(), new Pair<>(x, entry.getValue().getValue()));
         }
@@ -260,7 +297,7 @@ public final class ViewGameController {
     private void EmptyLine() {
 
         for (int i = 0; i <= this.maxBlockOnLine; i++) {
-            Pair<BlockView, Text> blc = this.newBlock(0, i * 50, 0);
+            Pair<Shape, Text> blc = this.newBlock(0, i * 50, 0);
             this.addBlock(blc, 0, i);
         }
 
@@ -268,17 +305,18 @@ public final class ViewGameController {
 
     public boolean blockHit(Shape block, int amount) {
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
 
             if (entry.getKey().getKey().equals(block)) {
 
-                entry.getKey().getKey().getHit();
-                if (entry.getKey().getKey().getNumber() == 0) entry.getKey().getValue().setVisible(false);
+                BlockView blockHitted = (BlockView) entry.getKey().getKey();
+                blockHitted.getHit(amount);
+                if (blockHitted.getNumber() == 0) entry.getKey().getValue().setVisible(false);
                 else {
                     this.setTextFormat(
                             entry.getKey().getValue(),
-                            entry.getKey().getKey().getColorValue(),
-                            entry.getKey().getKey().getNumber()
+                            blockHitted.getColorValue(),
+                            blockHitted.getNumber()
                     );
                 }
 
@@ -290,6 +328,8 @@ public final class ViewGameController {
         return false;
     }
 
+    public void specialBlockHit() {}
+
     public void incrementPointLabel() {
 
         this.lblPoint.setText(
@@ -300,7 +340,7 @@ public final class ViewGameController {
 
     public boolean checkLose() {
 
-        for (Entry<Pair<BlockView, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             if (entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible()) {
                 return true;
             }
