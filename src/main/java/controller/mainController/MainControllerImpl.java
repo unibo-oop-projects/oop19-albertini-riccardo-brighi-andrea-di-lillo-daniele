@@ -4,6 +4,7 @@ import controller.ViewGameController;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import element.Point2D;
 import element.Point2DImpl;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
@@ -30,7 +31,7 @@ public class MainControllerImpl implements MainController{
     enum GameState{
         PAUSED,
         WAIT_END_LAUNCH,
-        READY
+        READY_TO_LAUNCH
     }
 
     private Optional<Player> player;
@@ -38,6 +39,7 @@ public class MainControllerImpl implements MainController{
     private Map<Pair<Integer, Integer>, Block> blocks;
     private BallsController ballsController;
     private GameState gameState;
+    private GameState oldGameState;
     private ViewGameController gameController;
     private Supplier<MainController> sup;
     private CollisionImpl collisionManager;
@@ -107,11 +109,14 @@ public class MainControllerImpl implements MainController{
                                                         .addStartPosition(new Point2DImpl(0,0))
                                                         .build();
 
-        BlockView blw = new BlockView();
-        BlockView blw1 = new BlockView();
-        boolean p = blw1.equals(this.getPlaalP(blw));
-        System.out.println(p);
+    }
 
+    public Optional<Point2D> getStartPosition(){
+        return null;
+    }
+
+    public void Launch(){
+        this.gameState = GameState.WAIT_END_LAUNCH;
     }
 
     @Override
@@ -120,23 +125,12 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void notifyHittedBlocks(List<Block> blocks) {
-        //TODO da eliminare
-        for(Block p : blocks){
-
-        }
-    }
-
-    public void notifyHittedBlockss(List<Shape> blocks) {
-        //TODO da sistemare con modder: mandare shape colpito e danno subito
+    public void notifyHittedBlocks(List<Shape> blocks) {
+        boolean response;
+        int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
         for (Shape p : blocks) {
-
-            this.gameController.blockHit(p, 1);
+            this.gameController.blockHit(p, damage);
         }
-    }
-
-    Rectangle getPlaalP(Rectangle rect){
-        return rect;
     }
 
     @Override
@@ -191,27 +185,31 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public List<Block> getBlocks() {
+    public List<Shape> getBlocks() {
         var blocks = this.gameController.getMyBlock();
         this.collisionManager.updateBlocks(blocks.entrySet().stream()
                                             .map(i -> i.getKey().getKey()).collect(Collectors.toList()));
 
         return blocks.entrySet().stream()
-                .map(i -> i.getKey().getKey().getBi()).collect(Collectors.toList());
+                .map(i -> i.getKey().getKey()).collect(Collectors.toList());
     }
 
     @Override
     public void allBallsBackToHome() {
         //TODO decidere cosa fare quando le palline sono tornate tutte in campo
+        this.gameState = GameState.READY_TO_LAUNCH;
     }
 
     @Override
     public void pauseGame() {
+        this.gameState = GameState.PAUSED;
+        this.oldGameState = this.gameState;
         //this.ballsController.pause();
     }
 
     @Override
     public void restartGame() {
+        this.gameState = oldGameState;
         //this.ballsController.restart();
     }
 

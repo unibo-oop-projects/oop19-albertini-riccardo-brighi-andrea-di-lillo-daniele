@@ -1,5 +1,6 @@
 package controller.mainController;
 
+import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.*;
 
@@ -17,7 +18,7 @@ public interface MainController {
      *
      * @param blocks hitted blocks to be notified
      */
-    void notifyHittedBlocks(List<Block> blocks);
+    void notifyHittedBlocks(List<Shape> blocks);
 
     /**
      *
@@ -83,7 +84,7 @@ public interface MainController {
      *
      * @return the blocks list
      */
-    List<Block> getBlocks();
+    List<Shape> getBlocks();
 
     void allBallsBackToHome();
 
