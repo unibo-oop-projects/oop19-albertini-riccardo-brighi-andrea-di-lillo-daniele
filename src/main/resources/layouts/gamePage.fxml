@@ -54,7 +54,7 @@
                                     <Font size="18.0" />
                                 </font>
                                 <HBox.margin>
-                                    <Insets right="-350" top="15" />
+                                    <Insets right="-350" top="16" />
                                 </HBox.margin>
                             </Label>
                         </HBox>
