@@ -60,6 +60,7 @@ public class FinalPageController implements Initializable {
     private int score = 10;
 
     private PlayersCollection listPlayers;
+    private MouseMovement ms;
 
     @FXML
     public void clickHandler() throws IOException {
@@ -168,5 +169,8 @@ public class FinalPageController implements Initializable {
             e.printStackTrace();
             System.out.println("FFF");
         }
+
+        this.ms = new MouseMovement(this.Anchor);
+
     }
 }
