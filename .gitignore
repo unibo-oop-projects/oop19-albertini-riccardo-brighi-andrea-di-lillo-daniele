@@ -6,3 +6,4 @@ out/
 # Ignored, as Gradle Buildship generates it on import / refresh
 .classpath
 /fileLeaderboard.ser
+/logBBTAN.txt
