@@ -9,6 +9,10 @@ import java.awt.*;
 import java.io.Serializable;
 import java.util.List;
 
+/**
+ * Implementation of the interface PlayerFactory that implements Serializable, in order to be used inside
+ * Serializable object.
+ */
 public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of PlayersCollection interface
+ */
 public class PlayersCollectionImpl implements java.io.Serializable, PlayersCollection{
 
     private static final long serialVersionUID = 1L;
@@ -18,9 +21,13 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         currentPlayer = "";
     }
 
-    //Static Factory: gestirli con Optional
+    /**
+     * Static Factory to create the PlayersCollection object
+     * @return return the PlayersCollection object serialized in File System
+     * @throws IOException if any error occurred
+     */
     static public PlayersCollection getLeaderboard() throws IOException {
-        //TODO in caso di errori tornare Optional vuoto
+        //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard"))
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream("./fileLeaderboard.ser"))){
             PlayersCollection coll = (PlayersCollection)in.readObject();
             return coll;
@@ -30,6 +37,11 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         }
     }
 
+    /**
+     *Static method that create and serialize new PlayerCollection if any are serialized
+     * @return return the PlayersCollection created and serialized in File System
+     * @throws IOException if any error occurred
+     */
     static private PlayersCollection createNewSerialization() throws IOException {
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("./fileLeaderboard.ser"))){
             PlayersCollectionImpl list = new PlayersCollectionImpl();
@@ -40,7 +52,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         catch (IOException e1){
             System.out.println("ERRORE");
             e1.printStackTrace();
-            throw e1;
+            return null;
         }
     }
 

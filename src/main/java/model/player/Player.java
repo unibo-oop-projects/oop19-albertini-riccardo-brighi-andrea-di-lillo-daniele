@@ -15,6 +15,10 @@ public interface Player extends Serializable{
      */
     Pair<Integer, Integer> getCurrentBall();
 
+    /**
+     *
+     * @return return the list of the unlocked colors
+     */
     List<BallColor> getColors();
 
     /**
@@ -77,6 +81,10 @@ public interface Player extends Serializable{
      */
     void setNewScore(int newScore);
 
+    /**
+     *
+     * @return return the last score performed by the user
+     */
     int getLastScore();
 
     //TODO modifyCurrentBallDamage() modifyCurrentBallRadius()
