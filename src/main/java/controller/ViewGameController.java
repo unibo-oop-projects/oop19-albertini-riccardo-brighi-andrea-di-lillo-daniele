@@ -328,7 +328,18 @@ public final class ViewGameController {
         return false;
     }
 
-    public void specialBlockHit() {}
+    public boolean specialBlockHit(Shape specialBlock, String type) {
+
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+            if (entry.getKey().getKey().equals(specialBlock)) {
+                entry.getKey().getKey().setVisible(false);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public void incrementPointLabel() {
 
