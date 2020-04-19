@@ -19,6 +19,8 @@ import model.player.PlayersCollectionImpl;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import org.tinylog.Logger;
+
 
 
 /**
@@ -122,7 +124,8 @@ public final class UIController implements Initializable  {
 
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        System.out.println("start initialize main page");
+        Logger.info("start initialize main page");
+        //System.out.println("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
         printPlayerNameScore();

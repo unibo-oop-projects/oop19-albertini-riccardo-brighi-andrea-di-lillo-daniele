@@ -26,7 +26,12 @@ val supportedPlatforms = listOf("linux", "mac", "win")
 dependencies {
     // Example library: Guava. Add what you need (and remove Guava if you don't use it)
     implementation("com.google.guava:guava:28.1-jre")
+    // Library Apache Commons
     implementation("org.apache.commons:commons-configuration2:2.7")
+    //logger library
+    implementation("org.tinylog:tinylog-api:2.1.1")
+    implementation("org.tinylog:tinylog-impl:2.1.1")
+
     // JavaFX: comment out if you do not need them
     for (platform in supportedPlatforms) {
         for (module in javaFXModules) {
