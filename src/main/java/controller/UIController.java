@@ -57,7 +57,7 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickHelp() throws IOException {
-        System.out.println("HELP!!!!");
+        Logger.info("click Help page");
         FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
         Pane pane1 = loader.load();
         HelpController controller = loader.getController();
@@ -72,7 +72,7 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickStats() throws IOException {
-        System.out.println("Stats!!!!");
+        Logger.info("click Stats page");
         changeScene("layouts/leaderboard.fxml");
     }
 
@@ -83,7 +83,7 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickPlayer() throws  IOException {
-        System.out.println("Player!!!!");
+        Logger.info("click Login in page");
         changeScene("layouts/playerInsertionPage.fxml");
     }
 
@@ -95,10 +95,10 @@ public final class UIController implements Initializable  {
     @FXML
     public void clickPlay() throws IOException {
         if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
-            System.out.println("Login in Please!!!");
+            Logger.info("Login in Please!!!");
             clickPlayer();
         } else {
-            System.out.println("PLAY!!!");
+            Logger.info("PLAY!!!");
             changeScene("layouts/gamePage.fxml");
         }
     }
@@ -110,7 +110,7 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickShop() throws IOException {
-        System.out.println("SHOP!!!");
+        Logger.info("SHOP!!");
         //re-direct to the future shop page
     }
 
@@ -125,7 +125,6 @@ public final class UIController implements Initializable  {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         Logger.info("start initialize main page");
-        //System.out.println("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
         printPlayerNameScore();
