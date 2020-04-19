@@ -249,7 +249,7 @@ public final class ViewGameController {
                 <Pair<Shape, Text>, Pair<Integer, Integer>>
                 > tmpLine = new ArrayList<>();
 
-        this.maxValue+=15;
+        this.maxValue += 15;
         int n = this.rand.nextInt(maxValue) + 1;
 
         for (int y = 0; y <= this.maxBlockOnLine; y++) {
@@ -280,7 +280,8 @@ public final class ViewGameController {
             try {
                 BlockView block = (BlockView) entry.getKey().getKey();
                 block.setX(x * 50);
-            } catch (Exception e) { }
+            } catch (Exception e) {
+            }
 
 
             tmpMap.put(entry.getKey(), new Pair<>(x, entry.getValue().getValue()));
@@ -303,16 +304,37 @@ public final class ViewGameController {
 
     }
 
+    private void removeBlock(Shape block) {
+
+        this.myBlock.entrySet().removeIf(entry -> entry.getKey().getKey().equals(block));
+
+    }
+
+    private void updateMap() {
+        List<Shape> list = new ArrayList<>();
+
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
+            if (!entry.getKey().getKey().isVisible()) {
+                list.add(entry.getKey().getKey());
+            }
+        }
+
+        for(Shape sh : list)
+            this.removeBlock(sh);
+    }
+
     public boolean blockHit(Shape block, int amount) {
 
+        boolean close = false;
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
 
             if (entry.getKey().getKey().equals(block)) {
 
                 BlockView blockHitted = (BlockView) entry.getKey().getKey();
                 blockHitted.getHit(amount);
-                if (blockHitted.getNumber() == 0) entry.getKey().getValue().setVisible(false);
-                else {
+                if (blockHitted.getNumber() <= 0) {
+                    entry.getKey().getValue().setVisible(false);
+                } else {
                     this.setTextFormat(
                             entry.getKey().getValue(),
                             blockHitted.getColorValue(),
@@ -320,12 +342,13 @@ public final class ViewGameController {
                     );
                 }
 
+                close = true;
                 this.setGrid();
-                return true;
             }
         }
 
-        return false;
+        this.updateMap();
+        return close;
     }
 
     public boolean specialBlockHit(Shape specialBlock, String type) {
@@ -368,11 +391,6 @@ public final class ViewGameController {
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
         this.addNewBlockLine(this.newBlockLine(1));
-
-        /*this.blockHit(1, 1);
-        this.blockHit(2, 1);
-        this.blockHit(3, 1);
-        this.blockHit(4, 1);*/
     }
 
 }

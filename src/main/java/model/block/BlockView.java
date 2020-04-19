@@ -49,7 +49,7 @@ public class BlockView extends Rectangle {
     }
 
     public void deleteBlock() {
-        if (this.number == 0)
+        if (this.number <= 0)
             this.setVisible(false);
     }
 
