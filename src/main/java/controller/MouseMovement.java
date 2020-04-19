@@ -1,43 +1,51 @@
 package controller;
 
+import controller.mainController.MainController;
+import element.Point2D;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
 public class MouseMovement {
 
-    private Pane pane;
-/*
-    //Creating the mouse event handler
-    EventHandler<MouseEvent> eventHandler = new EventHandler<MouseEvent>() {
-        @Override
-        public void handle(MouseEvent mouseEvent) {
-            mouseEvent.getX();
-            mouseEvent.getY();
+    private AnchorPane pane;
+    private MainController c;
+    private Line l;
 
-            System.out.println(mouseEvent.getX() + mouseEvent.getY());
-        }
-    };
-*/
+    //getStartposition = posizione di partenza
+    //da fare con optional
 
-    public MouseMovement(Pane p){
+    //launch
+
+    public MouseMovement(AnchorPane p){
         this.pane = p;
+        //this.c = c;
+        this.l = new Line();
+        p.getChildren().add(l);
+        this.l.setStartX(300);
+        this.l.setStartX(150);
 
-        pane.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> mouseClick(e));
+        pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
+            this.l.setVisible(true);
+            this.l.setEndX(e.getX());
+            this.l.setEndY(e.getY());
 
-        pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> mouseClick(e));
-    }
 
 
-    public void mouseClick(MouseEvent e)
-    {
-        e.getX();
-        e.getY();
-        System.out.println(e.getX() + e.getY());
+        });
+
+
+        pane.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
+            this.l.setVisible(false);
+            //launch
+        });
+
     }
 
 }
