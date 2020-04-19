@@ -179,13 +179,11 @@ public final class ViewGameController {
     }
 
     private Shape newSpecialBlock(int x, int y, String type) {
-
         Shape ball = new BallViewFactoryImpl().standardBalls(
                 new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
         );
 
         return ball;
-
     }
 
     private void addBlock(Pair<Shape, Text> myPair, int x, int y) {
@@ -214,7 +212,6 @@ public final class ViewGameController {
                             block,
                             new Pair<>(x, y));
             }
-
             n = this.rand.nextInt(this.maxValue) + 1;
         }
     }
@@ -238,16 +235,14 @@ public final class ViewGameController {
 
     private boolean setSpecialBlock() {
         int specialValue = this.rand.nextInt(100);
-        if (specialValue % 20 == 0)
+        if (specialValue % 99 == 0)
             return true;
         return false;
     }
 
     public List<Pair<Pair<Shape, Text>, Pair<Integer, Integer>>> newBlockLine(int x) {
 
-        List<Pair
-                <Pair<Shape, Text>, Pair<Integer, Integer>>
-                > tmpLine = new ArrayList<>();
+        List<Pair<Pair<Shape, Text>, Pair<Integer, Integer>>> tmpLine = new ArrayList<>();
 
         this.maxValue += 15;
         int n = this.rand.nextInt(maxValue) + 1;
@@ -280,9 +275,7 @@ public final class ViewGameController {
             try {
                 BlockView block = (BlockView) entry.getKey().getKey();
                 block.setX(x * 50);
-            } catch (Exception e) {
-            }
-
+            } catch (Exception e) { }
 
             tmpMap.put(entry.getKey(), new Pair<>(x, entry.getValue().getValue()));
         }
@@ -296,18 +289,14 @@ public final class ViewGameController {
     }
 
     private void EmptyLine() {
-
         for (int i = 0; i <= this.maxBlockOnLine; i++) {
             Pair<Shape, Text> blc = this.newBlock(0, i * 50, 0);
             this.addBlock(blc, 0, i);
         }
-
     }
 
     private void removeBlock(Shape block) {
-
         this.myBlock.entrySet().removeIf(entry -> entry.getKey().getKey().equals(block));
-
     }
 
     private void updateMap() {
@@ -319,12 +308,11 @@ public final class ViewGameController {
             }
         }
 
-        for(Shape sh : list)
+        for (Shape sh : list)
             this.removeBlock(sh);
     }
 
     public boolean blockHit(Shape block, int amount) {
-
         boolean close = false;
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
 
@@ -352,7 +340,6 @@ public final class ViewGameController {
     }
 
     public boolean specialBlockHit(Shape specialBlock, String type) {
-
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             if (entry.getKey().getKey().equals(specialBlock)) {
                 entry.getKey().getKey().setVisible(false);
@@ -365,15 +352,12 @@ public final class ViewGameController {
     }
 
     public void incrementPointLabel() {
-
         this.lblPoint.setText(
                 Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1)
         );
-
     }
 
     public boolean checkLose() {
-
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             if (entry.getValue().getKey().equals(7) && entry.getKey().getKey().isVisible()) {
                 return true;
@@ -392,5 +376,4 @@ public final class ViewGameController {
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
         this.addNewBlockLine(this.newBlockLine(1));
     }
-
 }
