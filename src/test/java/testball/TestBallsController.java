@@ -27,7 +27,6 @@ public class TestBallsController {
         final int interval = 20;
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
-            arg.setDestination(new Point2DImpl(0, max));
         });
         final BallsController controller = new BallsControllerBuilderImpl()
                 .addBallsBuilder(ballBuilder)
@@ -44,6 +43,7 @@ public class TestBallsController {
         controller.addBall();
         assertEquals(2, controller.getBalls().size());
 
+        controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, max)));
         controller.launchBalls(0, 1);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
@@ -61,7 +61,6 @@ public class TestBallsController {
         final int interval = 20;
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
             System.out.println("movement");
-            arg.setDestination(new Point2DImpl(0, max));
         });
         final BallsController controller = new BallsControllerBuilderImpl()
                 .addBallsBuilder(ballBuilder)
@@ -78,6 +77,7 @@ public class TestBallsController {
         controller.addBall();
         assertEquals(2, controller.getBalls().size());
 
+        controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, max)));
         controller.launchBalls(0, 1);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
