@@ -31,7 +31,7 @@
                               <children>
                                  <ImageView fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                                     <image>
-                                       <Image url="@../images/coin.png" />
+                                       <Image url="@/images/coin.png" />
                                     </image>
                                  </ImageView>
                                  <Label fx:id="lblMonete" style="-fx-font-family: SquareFont;" text="56" textFill="WHITE">
@@ -56,7 +56,7 @@
                         <right>
                            <ImageView fx:id="btnAddCoin" fitHeight="43.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                               <image>
-                                 <Image url="@../images/ad-coin.png" />
+                                 <Image url="@/images/ad-coin.png" />
                               </image>
                               <BorderPane.margin>
                                  <Insets right="30.0" />
@@ -75,7 +75,7 @@
                         </left>
                      </BorderPane>
                   </children></StackPane>
-               <StackPane prefHeight="77.0" prefWidth="350.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="1" GridPane.rowSpan="2">
+               <StackPane fx:id="stckPane" prefHeight="77.0" prefWidth="350.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="1" GridPane.rowSpan="2">
                   <children>
                      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" prefHeight="143.0" prefWidth="350.0">
                         <children>
@@ -117,12 +117,12 @@
                         <children>
                            <ImageView fx:id="restartButtonnn" fitHeight="47.0" fitWidth="154.0" onMouseClicked="#replay" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
                               <image>
-                                 <Image url="@../images/play-again.png" />
+                                 <Image url="@/images/play-again.png" />
                               </image>
                            </ImageView>
                            <ImageView fx:id="stats" fitHeight="48.0" fitWidth="48.0" onMouseClicked="#clickHandler" pickOnBounds="true" preserveRatio="true">
                               <image>
-                                 <Image url="@../images/top-scores.png" />
+                                 <Image url="@/images/top-scores.png" />
                               </image>
                            </ImageView>
                            <ImageView fx:id="btnHome" fitHeight="48.0" fitWidth="48.0" onMouseClicked="#btnHome_onClick" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
@@ -139,7 +139,7 @@
                         <right>
                            <ImageView fx:id="btnAddBall" fitHeight="43.0" fitWidth="200.0" onMouseClicked="#newColor" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                               <image>
-                                 <Image url="@../images/getBall.png" />
+                                 <Image url="@/images/getBall.png" />
                               </image>
                               <BorderPane.margin>
                                  <Insets right="30.0" />
