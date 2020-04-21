@@ -170,7 +170,7 @@ public final class ViewGameController {
         /*Questo controllo ci permette di aggiungere la riga iniziale vuota
          * e mettere random i blocchi in una riga*/
 
-        if (x == 0 || this.rand.nextInt(1000) % 2 == 0) {
+        if (x == 0 || this.rand.nextInt(100) % 2 == 0) {
             block.setVisible(false);
             value.setVisible(false);
         }
@@ -224,13 +224,11 @@ public final class ViewGameController {
     }
 
     private void setGrid() {
-
         this.EmptyLine();
 
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             this.addBlock(entry.getKey(), entry.getValue().getKey(), entry.getValue().getValue());
         }
-
     }
 
     private boolean setSpecialBlock() {
@@ -310,28 +308,24 @@ public final class ViewGameController {
 
         for (Shape sh : list)
             this.removeBlock(sh);
+
+        this.setGrid();
     }
 
     public boolean blockHit(Shape block, int amount) {
         boolean close = false;
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
-
             if (entry.getKey().getKey().equals(block)) {
-
                 BlockView blockHitted = (BlockView) entry.getKey().getKey();
                 blockHitted.getHit(amount);
-                if (blockHitted.getNumber() <= 0) {
-                    entry.getKey().getValue().setVisible(false);
-                } else {
+                if(blockHitted.isVisible()) {
                     this.setTextFormat(
                             entry.getKey().getValue(),
                             blockHitted.getColorValue(),
                             blockHitted.getNumber()
                     );
-                }
-
+                } else entry.getKey().getValue().setVisible(false);
                 close = true;
-                this.setGrid();
             }
         }
 
@@ -340,8 +334,10 @@ public final class ViewGameController {
     }
 
     public boolean specialBlockHit(Shape specialBlock, String type) {
+
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             if (entry.getKey().getKey().equals(specialBlock)) {
+
                 entry.getKey().getKey().setVisible(false);
 
                 return true;
@@ -363,17 +359,16 @@ public final class ViewGameController {
                 return true;
             }
         }
-
         return false;
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
         System.out.println("Pause.");
-
         this.pauseController.apriPause();
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
         this.addNewBlockLine(this.newBlockLine(1));
     }
+
 }
