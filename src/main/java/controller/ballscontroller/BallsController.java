@@ -1,5 +1,6 @@
 package controller.ballscontroller;
 
+import element.Vector2D;
 import model.ball.Ball;
 
 import java.util.Set;
@@ -7,20 +8,18 @@ import java.util.Set;
 public interface BallsController extends Pause {
 
     /**
-     * @param x the x of the point selected
-     * @param y the y of the point selected
+     * @param direction the direction selected
      * @return true direction is valid else false
      */
 
-    boolean isValidLaunch(double x, double y);
+    boolean isValidLaunch(Vector2D direction);
 
     /**
-     * @param x the x of the point selected
-     * @param y the y of the point selected
+     * @param direction the direction selected
      * @throws IllegalStateException if the balls are in movement
      */
 
-    void launchBalls(double x, double y);
+    void launchBalls(Vector2D direction);
 
     /**
      * add a ball to the other.
