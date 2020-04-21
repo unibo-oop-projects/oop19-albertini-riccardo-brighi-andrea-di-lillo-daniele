@@ -209,22 +209,16 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return new BallsController() {
 
             @Override
-            public boolean isValidLaunch(final double x, final double y) {
-                final Vector2D startVector = new Point2DImpl(x, y)
-                        .subtraction(ballsAgent.getStartPoint()
-                                .orElseThrow(IllegalStateException::new));
-                return launchController.isValidVector(startVector);
+            public boolean isValidLaunch(final Vector2D direction) {
+                return launchController.isValidVector(direction);
             }
 
             @Override
-            public void launchBalls(final double x, final double y) {
-                if (!this.areBallsStationary() || !this.isValidLaunch(x, y)) {
+            public void launchBalls(final Vector2D direction) {
+                if (!this.areBallsStationary() || !this.isValidLaunch(direction)) {
                     throw new IllegalStateException();
                 }
-                final Vector2D startVector = new Point2DImpl(x, y)
-                        .subtraction(ballsAgent.getStartPoint()
-                                .orElseThrow(IllegalStateException::new));
-                launchController.setVector(startVector);
+                launchController.setVector(direction.getNormalizedVector());
                 launchController.launch();
                 notify.set(false);
             }
