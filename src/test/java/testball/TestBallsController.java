@@ -25,9 +25,7 @@ public class TestBallsController {
     void testBallsController() throws InterruptedException {
         final int max = 100;
         final int interval = 20;
-        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
-            System.out.println("movement");
-        });
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
         final BallsController controller = new BallsControllerBuilderImpl()
                 .addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
@@ -59,9 +57,7 @@ public class TestBallsController {
     void testPause() throws InterruptedException {
         final int max = 100;
         final int interval = 20;
-        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
-            System.out.println("movement");
-        });
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
         final BallsController controller = new BallsControllerBuilderImpl()
                 .addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
@@ -99,9 +95,7 @@ public class TestBallsController {
     void testBallsControllerTwice() throws InterruptedException {
         final int max = 100;
         final int interval = 20;
-        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> {
-            System.out.println("movement");
-        });
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
         final BallsController controller = new BallsControllerBuilderImpl()
                 .addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
