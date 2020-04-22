@@ -46,22 +46,22 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
             @Override
             public boolean isPause() {
-                return mapping.values().stream().allMatch(PauseThread::isPause);
+                return !mapping.isEmpty() && mapping.values().stream().allMatch(PauseThread::isPause);
             }
 
             @Override
             public boolean isOver() {
-                return mapping.values().stream().allMatch(PauseThread::isOver);
+                return !mapping.isEmpty() && mapping.values().stream().allMatch(PauseThread::isOver);
             }
 
             @Override
             public boolean isEndGame() {
-                return mapping.values().stream().allMatch(PauseThread::isEndGame);
+                return !mapping.isEmpty() && mapping.values().stream().allMatch(PauseThread::isEndGame);
             }
 
             @Override
             public synchronized void move(final Ball ball) {
-                if (!(this.isOver() || this.isPause())) {
+                if (!(this.isEndGame() || this.isOver() || this.isPause())) {
                     if (!mapping.containsKey(ball)) {
                         mapping.put(ball, new PauseThread() {
                             @Override
@@ -139,14 +139,14 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             @Override
             public boolean areBallsStationary() {
                 synchronized (mapping) {
-                    return mapping.keySet().stream().allMatch(Ball::isStationary);
+                    return mapping.isEmpty() || mapping.keySet().stream().allMatch(Ball::isStationary);
                 }
             }
 
             @Override
             public boolean areBallsGrouped() {
                 synchronized (mapping) {
-                    return mapping.keySet().stream().map(Ball::getPosition).distinct().count() == 1;
+                    return mapping.isEmpty() || mapping.keySet().stream().map(Ball::getPosition).distinct().count() == 1;
                 }
             }
         };
