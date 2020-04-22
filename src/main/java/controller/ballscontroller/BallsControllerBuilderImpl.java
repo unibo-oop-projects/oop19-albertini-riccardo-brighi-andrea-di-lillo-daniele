@@ -202,8 +202,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         });
         for (final int ignored : new RangeFactoryImpl().standardRange(this.initialBalls)) {
             balls.add(this.ballsBuilder
-                    .addStartPosition(ballsAgent.getStartPoint()
-                            .orElseThrow(IllegalStateException::new))
+                    .addStartPosition(ballsAgent.getStartPoint())
                     .build());
         }
         return new BallsController() {
@@ -226,8 +225,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             private void addBallImpl() {
                 synchronized (balls) {
                     balls.add(ballsBuilder
-                            .addStartPosition(ballsAgent.getStartPoint()
-                                    .orElseThrow(IllegalStateException::new))
+                            .addStartPosition(ballsAgent.getStartPoint())
                             .build());
                 }
             }
