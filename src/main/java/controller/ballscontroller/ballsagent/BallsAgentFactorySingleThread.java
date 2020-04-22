@@ -16,20 +16,20 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
     private static class BallsAgentThread extends PauseThread implements BallsAgent {
 
         private Optional<Point2D> endPoint = Optional.empty();
-        private Optional<Point2D> startPoint;
+        private Point2D startPoint;
         private final Set<Ball> balls = new HashSet<>();
         private final UnaryOperator<Long> calculateTime;
         private final long timeInterval;
 
         BallsAgentThread(final Point2D start, final long timeInterval, final UnaryOperator<Long> time) {
-            this.startPoint = Optional.of(start);
+            this.startPoint = start;
             this.calculateTime = time;
             this.timeInterval = timeInterval;
         }
 
 
         @Override
-        public Optional<Point2D> getStartPoint() {
+        public Point2D getStartPoint() {
             return this.startPoint;
         }
 
@@ -51,7 +51,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                 }
             }
             if (this.areBallsStationary()) {
-                startPoint = this.getEndPoint();
+                startPoint = this.getEndPoint().get();
                 this.resetEndPoint();
             }
         }

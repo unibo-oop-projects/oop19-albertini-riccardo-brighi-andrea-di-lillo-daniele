@@ -16,7 +16,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
     protected final BallsAgent ballPauseAgent(final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
         return new BallsAgent() {
 
-            private Optional<Point2D> startPoint = Optional.of(startPosition);
+            private Point2D startPoint = startPosition;
             private Optional<Point2D> endPoint = Optional.empty();
             private final Map<Ball, PauseThread> mapping = new HashMap<>();
 
@@ -108,7 +108,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
-            public Optional<Point2D> getStartPoint() {
+            public Point2D getStartPoint() {
                 return this.startPoint;
             }
 
@@ -131,7 +131,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                     }
                 }
                 if (this.areBallsStationary()) {
-                    startPoint = this.getEndPoint();
+                    startPoint = this.getEndPoint().get();
                     this.endPoint = Optional.empty();
                 }
             }
