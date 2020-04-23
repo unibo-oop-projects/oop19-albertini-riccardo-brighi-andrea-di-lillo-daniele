@@ -98,14 +98,13 @@ public final class ViewGameController {
 
         this.addPausePage();
 
-        Set<Point2D> set = new HashSet<>();
-        set.add(new Point2DImpl(this.rand.nextInt(1000), this.rand.nextInt(1000)));
-
-        this.drawBalls(set);
-
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
         this.pauseController.setMainController(this.mainController);
+
+        Set<Point2D> firstPosition = new HashSet<>();
+        firstPosition.add(this.mainController.getStartPosition().get());
+        this.drawBalls(firstPosition);
 
         this.createMap();
 
@@ -160,7 +159,7 @@ public final class ViewGameController {
         this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
         this.GameBorderPane.getChildren()
                 .addAll(point2DSet.stream()
-                        .map(i -> ball.standardBalls(i, 8, BallColor.AQUA_MARINE))
+                        .map(i -> ball.standardBalls(i, 8, BallColor.WHITE))
                         .collect(Collectors.toSet()));
     }
 
@@ -249,7 +248,7 @@ public final class ViewGameController {
 
     private boolean setSpecialBlock() {
         int specialValue = this.rand.nextInt(100);
-        if (specialValue % 99 == 0)
+        if (specialValue % 20 == 0)
             return true;
         return false;
     }
