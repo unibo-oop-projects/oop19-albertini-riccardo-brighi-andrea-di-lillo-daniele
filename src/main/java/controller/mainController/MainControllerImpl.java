@@ -115,7 +115,8 @@ public class MainControllerImpl implements MainController{
     }
 
     public Optional<Point2D> getStartPosition(){
-        return Optional.of(new Point2DImpl(0,0));
+
+        return Optional.of(new Point2DImpl(150,410));
     }
 
     public void Launch(){
