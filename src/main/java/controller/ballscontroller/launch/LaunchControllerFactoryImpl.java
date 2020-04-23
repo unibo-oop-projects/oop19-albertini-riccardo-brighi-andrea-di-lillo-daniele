@@ -34,7 +34,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
         @Override
         public void setVector(final Vector2D direction) {
-            if (direction.isNullVector() || !this.isValidVector(direction)) {
+            if (Objects.isNull(direction) || direction.isNullVector() || !this.isValidVector(direction)) {
                 throw new IllegalArgumentException();
             }
             this.direction = Optional.of(direction);
@@ -118,6 +118,6 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     private boolean isAngleValid(final double angle) {
         final double rectAngle = 90;
         final double plateAngle = 180;
-        return (0 <= angle && angle <= rectAngle) || (-plateAngle <= angle || angle <= -rectAngle);
+        return (0 <= angle && angle <= rectAngle) || (-plateAngle <= angle && angle <= -rectAngle);
     }
 }
