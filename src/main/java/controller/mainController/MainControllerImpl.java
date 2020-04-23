@@ -133,7 +133,7 @@ public class MainControllerImpl implements MainController{
         boolean response;
         int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
         for (Shape p : blocks) {
-            this.gameController.blockHit(p, damage);
+            this.gameController.normalBlockHit(p, damage);
 
         }
     }
@@ -158,6 +158,10 @@ public class MainControllerImpl implements MainController{
         this.moneyEarned ++;
     }
 
+    public Set<Point2D> getBallsPosition(){
+        return this.ballsController.getBalls().stream().map(i -> i.getPosition()).collect(Collectors.toSet());
+    }
+
     @Override
     public void addBall() {
 
@@ -165,6 +169,7 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void setPositionLaunch(Vector2D vector) {
+        //TODO controllare vettore
         ballsController.launchBalls(vector);
     }
 
