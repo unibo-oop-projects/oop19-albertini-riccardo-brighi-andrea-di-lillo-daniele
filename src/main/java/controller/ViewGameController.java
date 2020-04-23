@@ -17,7 +17,9 @@ import javafx.scene.shape.Shape;
 import javafx.scene.text.Text;
 import javafx.fxml.FXML;
 
+import java.awt.*;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map.Entry;
 
 import javafx.scene.control.Label;
@@ -27,6 +29,7 @@ import javafx.scene.layout.*;
 import javafx.util.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import model.block.BlockImpl;
 import model.block.BlockView;
@@ -70,6 +73,8 @@ public final class ViewGameController {
     /*Main Controller*/
     private MainController mainController;
 
+    private MouseMovement ms;
+
     /*Random value of Block*/
     private final Random rand = new Random();
 
@@ -85,15 +90,16 @@ public final class ViewGameController {
     /*My Map*/
     private Map<Pair<Shape, Text>, Pair<Integer, Integer>> myBlock = new HashMap<>();
 
+    BallViewFactory ball = new BallViewFactoryImpl();
+
     public void initialize() throws IOException {
 
         this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore()));
 
-        Node ball = new BallViewFactoryImpl().standardBalls(
-                new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
-        );
+        Set<Point2D> set = new HashSet<>();
+        set.add(new Point2DImpl(105, 410));
 
-        this.GameBorderPane.getChildren().add(ball);
+        this.drawBalls(set);
 
         this.addPausePage();
 
@@ -104,6 +110,8 @@ public final class ViewGameController {
         this.createMap();
 
         this.setGrid();
+
+        this.ms = new MouseMovement(this.BlockPane, this.mainController);
 
         //this.setSpace();
     }
@@ -148,8 +156,16 @@ public final class ViewGameController {
 
     }
 
-    public Map<Pair<BlockView, Text>, Pair<Integer, Integer>> getMyBlock() {
-        return null;
+    public void drawBalls(final Set<Point2D> point2DSet){
+        this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
+        this.GameBorderPane.getChildren()
+                .addAll(point2DSet.stream()
+                        .map(i -> ball.standardBalls(i, 8, BallColor.AQUA_MARINE))
+                        .collect(Collectors.toSet()));
+    }
+
+    public Map<Pair<Shape, Text>, Pair<Integer, Integer>> getMyBlock() {
+        return this.myBlock;
     }
 
     private void setTextFormat(Text txt, String color, int value) {
