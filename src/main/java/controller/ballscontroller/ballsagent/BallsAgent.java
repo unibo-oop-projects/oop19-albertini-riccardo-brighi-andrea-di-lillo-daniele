@@ -22,7 +22,7 @@ public interface BallsAgent extends Pause {
      * @return the start point
      */
 
-    Optional<Point2D> getStartPoint();
+    Point2D getStartPoint();
 
     /**
      * @return the end point

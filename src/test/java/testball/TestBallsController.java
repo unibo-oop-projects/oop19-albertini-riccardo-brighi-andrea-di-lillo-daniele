@@ -22,7 +22,7 @@ public class TestBallsController {
     private final Vector2D vectorUp = new Vector2DImpl(0, 1);
     private final Point2D destination = new Point2DImpl(0, max);
 
-    BallsController buildController(BallsControllerBuilder ballsControllerBuilder){
+    private BallsController buildController(BallsControllerBuilder ballsControllerBuilder) {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
         return ballsControllerBuilder.addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
@@ -34,7 +34,7 @@ public class TestBallsController {
                 .build();
     }
 
-    void testBallsController(BallsControllerBuilder controllerBuilder) throws InterruptedException {
+    private void testBallsController(BallsControllerBuilder controllerBuilder) throws InterruptedException {
         final BallsController controller = buildController(controllerBuilder);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
@@ -53,7 +53,7 @@ public class TestBallsController {
 
     }
 
-    void testPause(BallsControllerBuilder controllerBuilder) throws InterruptedException {
+    private void testPause(BallsControllerBuilder controllerBuilder) throws InterruptedException {
         final BallsController controller = buildController(controllerBuilder);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
@@ -78,7 +78,7 @@ public class TestBallsController {
 
     }
 
-    void testBallsControllerTwice(BallsControllerBuilder controllerBuilder)throws InterruptedException {
+    private void testBallsControllerTwice(BallsControllerBuilder controllerBuilder) throws InterruptedException {
         final BallsController controller = buildController(controllerBuilder);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
@@ -106,7 +106,7 @@ public class TestBallsController {
 
     @Test
     void testBallsControllerTwiceSingleThread() throws InterruptedException {
-        this.testBallsControllerTwice(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD));
+        this.testBallsControllerTwice(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.SINGLE_THREAD));
     }
 
     @Test

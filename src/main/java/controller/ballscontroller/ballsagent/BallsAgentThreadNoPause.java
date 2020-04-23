@@ -54,7 +54,7 @@ public class BallsAgentThreadNoPause implements BallsAgent {
     }
 
     @Override
-    public final Optional<Point2D> getStartPoint() {
+    public final Point2D getStartPoint() {
         return ballsAgent.getStartPoint();
     }
 
