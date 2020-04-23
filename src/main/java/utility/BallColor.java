@@ -15,7 +15,9 @@ public enum BallColor {
     VIOLET(8, 220, "Violetto", Color.VIOLET),
     FUCSIA(9, 195, "Fucsia", Color.FUCHSIA),
     YELLOW(10, 105, "Giallo", Color.YELLOW),
-    ORANGE(11, 135, "Arancione", Color.ORANGE);
+    ORANGE(11, 135, "Arancione", Color.ORANGE),
+    WHITE(12, 0, "Bianco", Color.WHITE);
+
 
     private int index;
     private int degree;
