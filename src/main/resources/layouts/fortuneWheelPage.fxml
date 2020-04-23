@@ -15,7 +15,7 @@
                   <children>
                      <ImageView fitHeight="71.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
                         <image>
-                           <Image url="@../images/bottomScore.png" />
+                           <Image url="@/images/bottomScore.png" />
                         </image>
                      </ImageView>
                      <Label fx:id="lblUpState" styleClass="scrollpane-text" text="Label" textFill="WHITE" />
@@ -30,44 +30,49 @@
          </VBox>
       </top>
       <center>
-         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <VBox alignment="TOP_CENTER" prefHeight="419.0" prefWidth="350.0" BorderPane.alignment="CENTER">
             <children>
                <ImageView fitHeight="34.0" fitWidth="104.0" pickOnBounds="true" preserveRatio="true">
                   <image>
-                     <Image url="@../images/triangolino.png" />
+                     <Image url="@/images/triangolino.png" />
                   </image>
                </ImageView>
                <ImageView fx:id="imgWheel" fitHeight="283.0" fitWidth="299.0" pickOnBounds="true" preserveRatio="true">
                   <image>
-                     <Image url="@../images/fortune_wheel.png" />
+                     <Image url="@/images/fortune_wheel.png" />
                   </image>
                </ImageView>
-               <Label fx:id="lblColor" style="-fx-font-family: SquareFont;" textFill="WHITE">
+               <Label fx:id="lblColor" style="-fx-font-family: SquareFont;" text="h" textFill="WHITE">
                   <font>
-                     <Font size="32.0" />
+                     <Font size="20.0" />
                   </font>
                </Label>
+               <HBox alignment="CENTER" prefHeight="74.0" prefWidth="350.0">
+                  <children>
+                     <Button mnemonicParsing="false" onMouseClicked="#getBack" prefHeight="42.0" prefWidth="103.0" styleClass="buttonWheel_style" text="Indietro">
+                        <HBox.margin>
+                           <Insets right="10.0" />
+                        </HBox.margin>
+                     </Button>
+                     <Button fx:id="btnGira" mnemonicParsing="false" onMouseClicked="#rotate" prefHeight="43.0" prefWidth="94.0" styleClass="buttonWheel_style" text="Gira">
+                        <opaqueInsets>
+                           <Insets />
+                        </opaqueInsets>
+                        <HBox.margin>
+                           <Insets left="10.0" />
+                        </HBox.margin>
+                     </Button>
+                  </children>
+               </HBox>
             </children>
          </VBox>
       </center>
       <bottom>
-         <HBox alignment="CENTER" prefHeight="74.0" prefWidth="350.0" BorderPane.alignment="CENTER">
-            <children>
-               <Button mnemonicParsing="false" onMouseClicked="#getBack" prefHeight="51.0" prefWidth="109.0" styleClass="buttonWheel_style" text="Indietro">
-                  <HBox.margin>
-                     <Insets right="10.0" />
-                  </HBox.margin>
-               </Button>
-               <Button fx:id="btnGira" mnemonicParsing="false" onMouseClicked="#rotate" prefHeight="51.0" prefWidth="90.0" styleClass="buttonWheel_style" text="Gira">
-                  <opaqueInsets>
-                     <Insets />
-                  </opaqueInsets>
-                  <HBox.margin>
-                     <Insets left="10.0" />
-                  </HBox.margin>
-               </Button>
-            </children>
-         </HBox>
+         <ImageView fitHeight="92.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+            <image>
+               <Image url="@../images/bodyBackgroundBot.png" />
+            </image>
+         </ImageView>
       </bottom>
    </BorderPane>
 </Pane>

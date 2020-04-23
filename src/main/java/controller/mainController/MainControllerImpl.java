@@ -4,8 +4,10 @@ import controller.ViewGameController;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import element.Elements;
 import element.Point2D;
 import element.Point2DImpl;
+import element.Vector2D;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.ball.BallBuilderImpl;
@@ -15,14 +17,17 @@ import model.block.BlockView;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
+import org.tinylog.Logger;
 import utility.Observer;
 import utility.Source;
 import javafx.util.Pair;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -43,17 +48,16 @@ public class MainControllerImpl implements MainController{
     private ViewGameController gameController;
     private Supplier<MainController> sup;
     private CollisionImpl collisionManager;
-
-    private MainControllerImpl(){
-
-    }
+    private int moneyEarned = 0;
 
     public MainControllerImpl(ViewGameController gameController){
         //TODO fillare con argomenti corretti
+        System.getProperties().list(System.out);
+
         this.collisionManager = new CollisionImpl();
         this.gameController = gameController;
 
-        Observer checkCollision = new Observer<Ball>() {
+        Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
                 CollisionDetectedImpl cd = collisionManager.checkCollision(arg).get();
@@ -63,28 +67,27 @@ public class MainControllerImpl implements MainController{
                 }
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    //TODO gestire i blocchi colpiti passandoli a BLKController
                     cd.getBlocks().get();
-                    //notifyHittedBlocks(cd.getBlocks().get());
+                    notifyHittedBlocks(cd.getBlocks().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
                     arg.collision(null, null);
-                    //TODO avviso bottom border colpito
+                    arg.setDirection(Elements.VECTOR_NULL);
                 }
             }
         };
 
-        Observer endLaunchControl = new Observer<Ball>() {
+        Observer<Set<? extends Ball>> endLaunchControl = new Observer<Set<? extends Ball>>() {
             @Override
-            public void update(Source source, Ball argument) {
-                allBallsBackToHome();
+            public void update(Source<? extends Set<? extends Ball>> source, Set<? extends Ball> argument) {
+
             }
         };
 
-        Observer stopObserver = new Observer<Ball>() {
+        Observer<Ball> stopObserver = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball argument) {
 
@@ -112,7 +115,8 @@ public class MainControllerImpl implements MainController{
     }
 
     public Optional<Point2D> getStartPosition(){
-        return null;
+
+        return Optional.of(new Point2DImpl(150,410));
     }
 
     public void Launch(){
@@ -130,6 +134,7 @@ public class MainControllerImpl implements MainController{
         int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
         for (Shape p : blocks) {
             this.gameController.blockHit(p, damage);
+
         }
     }
 
@@ -150,7 +155,7 @@ public class MainControllerImpl implements MainController{
 
     @Override
     public void addMoney(int money) throws IOException {
-
+        this.moneyEarned ++;
     }
 
     @Override
@@ -159,15 +164,15 @@ public class MainControllerImpl implements MainController{
     }
 
     @Override
-    public void setPositionLaunch(int x, int y) {
-        ballsController.launchBalls(x, y);
+    public void setPositionLaunch(Vector2D vector) {
+        ballsController.launchBalls(vector);
     }
 
     @Override
-    public void updateGridBlocks(List<Block> newRow) {
-        //TODO aggiornare i blocchi in collisionManager
+    public Point2D getInitialPositionLaunch() {
+        //TODO
+        return new Point2DImpl(0,0);
     }
-
 
     @Override
     public List<Block> getColumnOfBlocks(int colIndex) {
@@ -198,6 +203,7 @@ public class MainControllerImpl implements MainController{
     public void allBallsBackToHome() {
         //TODO decidere cosa fare quando le palline sono tornate tutte in campo
         this.gameState = GameState.READY_TO_LAUNCH;
+        getBlocks();
     }
 
     @Override

@@ -1,5 +1,7 @@
 package controller.mainController;
 
+import element.Point2D;
+import element.Vector2D;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.*;
@@ -52,13 +54,14 @@ public interface MainController {
      * @param x x component of the launch position
      * @param y y component of the launch position
      */
-    void setPositionLaunch(int x, int y);
+    void setPositionLaunch(Vector2D vector);
 
     /**
      *
-     * @param newRow new row to be added to the block grid
+     * @return Point2D that represent the start point of the launch
+     * to draw trajectory and perform launch calculating launch vector
      */
-    void updateGridBlocks(List<Block> newRow);
+    Point2D getInitialPositionLaunch();
 
     /**
      *

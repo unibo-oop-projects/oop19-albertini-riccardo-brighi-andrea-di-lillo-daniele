@@ -24,7 +24,7 @@
                                     <Image url="@/images/pause.png" />
                                 </image>
                                 <HBox.margin>
-                                    <Insets left="10" right="25" top="1" />
+                                    <Insets left="10" right="35" top="1" />
                                 </HBox.margin>
                             </ImageView>
 
@@ -43,18 +43,18 @@
                                     <Font size="35.0" />
                                 </font>
                                 <HBox.margin>
-                                    <Insets left="80" right="40" top="6.5" />
+                                    <Insets left="90" right="70" top="6.5" />
                                 </HBox.margin>
 
                             </Label>
 
-                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="BEST SCORE: " textFill="WHITE" BorderPane.alignment="CENTER_LEFT">
+                            <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" text="TOP: " textFill="WHITE" BorderPane.alignment="CENTER_LEFT">
 
                                 <font>
-                                    <Font size="18.0" />
+                                    <Font size="25.0" />
                                 </font>
                                 <HBox.margin>
-                                    <Insets right="-350" top="16" />
+                                    <Insets right="-350" top="12" />
                                 </HBox.margin>
                             </Label>
                         </HBox>

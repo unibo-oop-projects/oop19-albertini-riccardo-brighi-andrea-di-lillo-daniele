@@ -3,6 +3,10 @@ package model.player;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Players Collection that abstract the leaderboard game and manage the Players
+ * registered.
+ */
 public interface PlayersCollection {
 
     /**
@@ -18,25 +22,67 @@ public interface PlayersCollection {
      */
     Optional<Player> getPlayer(String name);
 
+    /**
+     *
+     * @return return the list of the Player currently registered
+     */
     Optional<List<Player>> getPlayers();
 
+    /**
+     *
+     * @param player the Player to be added in the PlayersCollection
+     */
     void addPlayer(Player player);
 
+    /**
+     *
+     * @param name the name of the player to be added
+     */
     void addPlayer(String name);
 
+    /**
+     *
+     * @return return the current Player. Optional.Empty is returned if there's no current player set
+     */
     Optional<Player> getCurrentPlayer();
 
+    /**
+     *
+     * @param name the name of the Player to be set as current Player
+     */
     void setCurrentPlayer(String name);
 
+    /**
+     *
+     * @param name the name of the Player we want to check that's contained
+     * @return
+     */
     boolean containsPlayer(String name);
 
+    /**
+     * update method to save all modify performed
+     */
     void update();
 
+    /**
+     *
+     * @return return the ordered by score list of Player currently saved in leaderboard
+     */
     Optional<List<Player>> getPlayersInOrder();
 
+    /**
+     * logout method
+     */
     void logout();
 
+    /**
+     *
+     * @return return the current Player's name
+     */
     String getCurrentPlayerName();
 
+    /**
+     * reset method that restore the leaderboard as empty collection
+     */
     void reset();
 }

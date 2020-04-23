@@ -22,19 +22,20 @@ public class TestBallsController {
     private final Vector2D vectorUp = new Vector2DImpl(0, 1);
     private final Point2D destination = new Point2DImpl(0, max);
 
-    @Test
-    void testBallsController() throws InterruptedException {
+    private BallsController buildController(BallsControllerBuilder ballsControllerBuilder) {
         final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
-        final BallsController controller = new BallsControllerBuilderImpl()
-                .addBallsBuilder(ballBuilder)
+        return ballsControllerBuilder.addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
                 .addStartPosition(start)
-                .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
                 .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
                 .addTimeInterval(interval)
                 .addNumberOfStepBetweenBalls(2)
                 .build();
+    }
+
+    private void testBallsController(BallsControllerBuilder controllerBuilder) throws InterruptedException {
+        final BallsController controller = buildController(controllerBuilder);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
@@ -52,19 +53,8 @@ public class TestBallsController {
 
     }
 
-    @Test
-    void testPause() throws InterruptedException {
-        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
-        final BallsController controller = new BallsControllerBuilderImpl()
-                .addBallsBuilder(ballBuilder)
-                .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
-                .addStartPosition(start)
-                .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
-                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
-                .addPause(BallsControllerBuilder.Pause.PAUSE)
-                .addTimeInterval(interval)
-                .addNumberOfStepBetweenBalls(2)
-                .build();
+    private void testPause(BallsControllerBuilder controllerBuilder) throws InterruptedException {
+        final BallsController controller = buildController(controllerBuilder);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
@@ -88,19 +78,8 @@ public class TestBallsController {
 
     }
 
-    @Test
-    void testBallsControllerTwice() throws InterruptedException {
-        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
-        final BallsController controller = new BallsControllerBuilderImpl()
-                .addBallsBuilder(ballBuilder)
-                .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
-                .addStartPosition(start)
-                .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
-                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
-                .addPause(BallsControllerBuilder.Pause.PAUSE)
-                .addTimeInterval(interval)
-                .addNumberOfStepBetweenBalls(2)
-                .build();
+    private void testBallsControllerTwice(BallsControllerBuilder controllerBuilder) throws InterruptedException {
+        final BallsController controller = buildController(controllerBuilder);
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.getBalls().forEach(i -> i.setDestination(destination));
@@ -112,5 +91,37 @@ public class TestBallsController {
         controller.launchBalls(vectorUp);
         Thread.sleep(max + interval + 2 * delta);
         assertTrue(controller.areBallsStationary());
+    }
+
+    @Test
+    void testBallsControllerSingleThread() throws InterruptedException {
+        this.testBallsController(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.SINGLE_THREAD));
+    }
+
+    @Test
+    void testPauseSingleThread() throws InterruptedException {
+        this.testPause(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.SINGLE_THREAD));
+
+    }
+
+    @Test
+    void testBallsControllerTwiceSingleThread() throws InterruptedException {
+        this.testBallsControllerTwice(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.SINGLE_THREAD));
+    }
+
+    @Test
+    void testBallsControllerMultiThread() throws InterruptedException {
+        this.testBallsController(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD));
+    }
+
+    @Test
+    void testPauseMultiThread() throws InterruptedException {
+        this.testPause(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD));
+
+    }
+
+    @Test
+    void testBallsControllerTwiceMultiThread() throws InterruptedException {
+        this.testBallsControllerTwice(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD));
     }
 }
