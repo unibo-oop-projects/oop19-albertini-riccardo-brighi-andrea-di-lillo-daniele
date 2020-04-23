@@ -328,7 +328,7 @@ public final class ViewGameController {
         this.setGrid();
     }
 
-    public boolean blockHit(Shape block, int amount) {
+    public boolean normalBlockHit(Shape block, int amount) {
         boolean close = false;
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             if (entry.getKey().getKey().equals(block)) {
