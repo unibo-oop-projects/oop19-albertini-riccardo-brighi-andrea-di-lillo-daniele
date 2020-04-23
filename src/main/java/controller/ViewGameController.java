@@ -96,12 +96,12 @@ public final class ViewGameController {
 
         this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore()));
 
+        this.addPausePage();
+
         Set<Point2D> set = new HashSet<>();
-        set.add(new Point2DImpl(105, 410));
+        set.add(new Point2DImpl(this.rand.nextInt(1000), this.rand.nextInt(1000)));
 
         this.drawBalls(set);
-
-        this.addPausePage();
 
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
@@ -111,7 +111,7 @@ public final class ViewGameController {
 
         this.setGrid();
 
-        this.ms = new MouseMovement(this.BlockPane, this.mainController);
+        this.ms = new MouseMovement(this.GameBorderPane, this.mainController);
 
         //this.setSpace();
     }
