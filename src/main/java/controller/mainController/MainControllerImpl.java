@@ -4,6 +4,7 @@ import controller.ViewGameController;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import element.Elements;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
@@ -50,10 +51,9 @@ public class MainControllerImpl implements MainController{
     private int moneyEarned = 0;
 
     public MainControllerImpl(ViewGameController gameController){
-
-        System.out.println(String.valueOf(ClassLoader.getSystemResource("files")+"/fileLeaderboard.ser"));
-        System.out.println(System.getProperty("user.home"));
         //TODO fillare con argomenti corretti
+        System.getProperties().list(System.out);
+
         this.collisionManager = new CollisionImpl();
         this.gameController = gameController;
 
@@ -67,16 +67,15 @@ public class MainControllerImpl implements MainController{
                 }
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    //TODO gestire i blocchi colpiti passandoli a BLKController
                     cd.getBlocks().get();
-                    //notifyHittedBlocks(cd.getBlocks().get());
+                    notifyHittedBlocks(cd.getBlocks().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                 }
                 if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
                     arg.collision(null, null);
-                    //TODO avviso bottom border colpito
+                    arg.setDirection(Elements.VECTOR_NULL);
                 }
             }
         };
