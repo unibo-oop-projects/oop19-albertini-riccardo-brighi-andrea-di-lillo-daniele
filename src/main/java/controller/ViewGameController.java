@@ -6,6 +6,7 @@ import element.Elements;
 import element.Point2D;
 import element.Point2DImpl;
 import javafx.animation.Interpolator;
+import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -156,11 +157,13 @@ public final class ViewGameController {
     }
 
     public void drawBalls(final Set<Point2D> point2DSet){
-        this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
-        this.GameBorderPane.getChildren()
-                .addAll(point2DSet.stream()
-                        .map(i -> ball.standardBalls(i, 8, BallColor.WHITE))
-                        .collect(Collectors.toSet()));
+        Platform.runLater(() -> {
+            this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
+            this.GameBorderPane.getChildren()
+                    .addAll(point2DSet.stream()
+                            .map(i -> ball.standardBalls(i, 8, BallColor.WHITE))
+                            .collect(Collectors.toSet()));
+        });
     }
 
     public Map<Pair<Shape, Text>, Pair<Integer, Integer>> getMyBlock() {
