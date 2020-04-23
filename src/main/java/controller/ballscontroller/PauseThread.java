@@ -19,7 +19,6 @@ public abstract class PauseThread extends Thread implements Pause {
         }
     }
 
-
     @Override
     public synchronized void restart() {
         if (!this.isOver) {
@@ -45,7 +44,6 @@ public abstract class PauseThread extends Thread implements Pause {
     public synchronized boolean isOver() {
         return this.isOver;
     }
-
 
     public synchronized boolean isEndGame() {
         return this.isEndGame;

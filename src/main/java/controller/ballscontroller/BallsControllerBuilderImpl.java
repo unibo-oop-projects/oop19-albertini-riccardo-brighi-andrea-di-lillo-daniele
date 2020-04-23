@@ -8,7 +8,6 @@ import controller.ballscontroller.launch.LaunchController;
 import controller.ballscontroller.launch.LaunchControllerFactory;
 import controller.ballscontroller.launch.LaunchControllerFactoryImpl;
 import element.Point2D;
-import element.Point2DImpl;
 import element.Vector2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;

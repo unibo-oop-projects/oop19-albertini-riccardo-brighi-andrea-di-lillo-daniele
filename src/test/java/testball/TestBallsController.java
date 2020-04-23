@@ -20,6 +20,7 @@ public class TestBallsController {
     private final int max = 100;
     private final Point2D start = Elements.ORIGIN;
     private final Vector2D vectorUp = new Vector2DImpl(0, 1);
+    private final Vector2D vectorDown = new Vector2DImpl(0, -1);
     private final Point2D destination = new Point2DImpl(0, max);
 
     private BallsController buildController(BallsControllerBuilder ballsControllerBuilder) {
@@ -50,7 +51,6 @@ public class TestBallsController {
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
         assertTrue(controller.areBallsStationary());
-
     }
 
     private void testPause(BallsControllerBuilder controllerBuilder) throws InterruptedException {
@@ -123,5 +123,24 @@ public class TestBallsController {
     @Test
     void testBallsControllerTwiceMultiThread() throws InterruptedException {
         this.testBallsControllerTwice(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD));
+    }
+
+    @Test
+    void testBallsControllerDown() throws InterruptedException {
+        final BallsController controller = buildController(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.SINGLE_THREAD).addMinusAngleDegrees(-160));
+        assertTrue(controller.areBallsStationary());
+        assertEquals(1, controller.getBalls().size());
+        controller.addBall();
+        assertEquals(2, controller.getBalls().size());
+
+        controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, -max)));
+        controller.launchBalls(vectorDown);
+        Thread.sleep(2 * interval + delta);
+        assertFalse(controller.areBallsStationary());
+        Thread.sleep(3 * interval + delta);
+        assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
+        assertFalse(controller.areBallsStationary());
+        Thread.sleep(2 * interval + 2 * delta);
+        assertTrue(controller.areBallsStationary());
     }
 }
