@@ -28,7 +28,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
         @Override
         public boolean isValidVector(final Vector2D vector2D) {
-            final double maxAngle = 180 - minAngle;
+            final double maxAngle = (180 - Math.abs(minAngle))*Math.signum(minAngle);
             return vector2D.getDegreesAngle() > minAngle && vector2D.getDegreesAngle() < maxAngle;
         }
 
