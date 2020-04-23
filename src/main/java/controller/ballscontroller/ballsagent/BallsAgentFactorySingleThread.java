@@ -15,8 +15,8 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
 
     private static class BallsAgentThread extends PauseThread implements BallsAgent {
 
-        private Optional<Point2D> endPoint = Optional.empty();
         private Point2D startPoint;
+        private Optional<Point2D> endPoint = Optional.empty();
         private final Set<Ball> balls = new HashSet<>();
         private final UnaryOperator<Long> calculateTime;
         private final long timeInterval;
@@ -74,7 +74,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                 final long interval = time - lastUpdate;
                 synchronized (balls) {
                     balls.removeIf(Ball::isStationary);
-                    balls.forEach(ball -> ball.moveByTime(calculateTime.apply(interval)));
+                    balls.forEach(ball -> ball.moveByTime(calculateTime.apply(interval)/1000));
                 }
                 lastUpdate = time;
                 try {

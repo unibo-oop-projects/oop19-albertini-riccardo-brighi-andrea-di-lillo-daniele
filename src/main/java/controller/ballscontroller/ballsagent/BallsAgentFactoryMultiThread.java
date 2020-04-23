@@ -80,7 +80,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                                     }
                                     final long time = System.currentTimeMillis();
                                     final long interval = time - lastUpdate;
-                                    ball.moveByTime(calculateTime.apply(interval));
+                                    ball.moveByTime(calculateTime.apply(interval)/1000);
                                     lastUpdate = time;
                                     try {
                                         Thread.sleep(timeInterval);
