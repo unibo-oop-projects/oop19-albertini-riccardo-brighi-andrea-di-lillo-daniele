@@ -8,6 +8,7 @@ import model.block.*;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 public interface MainController {
     /**
@@ -88,6 +89,8 @@ public interface MainController {
      * @return the blocks list
      */
     List<Shape> getBlocks();
+
+    public Optional<Point2D> getStartPosition();
 
     void allBallsBackToHome();
 

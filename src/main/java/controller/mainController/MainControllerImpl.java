@@ -111,9 +111,9 @@ public class MainControllerImpl implements MainController{
                                                         .addTimeInterval(1)
                                                         .addStartPosition(new Point2DImpl(0,0))
                                                         .build();
-
     }
 
+    @Override
     public Optional<Point2D> getStartPosition(){
 
         return Optional.of(new Point2DImpl(150,410));
