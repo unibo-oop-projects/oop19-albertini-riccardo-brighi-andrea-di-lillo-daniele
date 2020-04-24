@@ -140,7 +140,7 @@ public class MainControllerImpl implements MainController {
 
     public void Launch(){
         this.gameState = GameState.WAIT_END_LAUNCH;
-        setPositionLaunch(new Vector2DImpl(0,1));
+        setPositionLaunch(new Vector2DImpl(0,-1));
         this.threa = new GameThreadImpl() {
             @Override
             public void run() {
