@@ -20,6 +20,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         private final Set<Ball> balls = new HashSet<>();
         private final Time calculateTime;
         private final long timeInterval;
+        private long lastUpdate;
 
         BallsAgentThread(final Point2D start, final long timeInterval, final Time time) {
             this.startPoint = start;
@@ -58,7 +59,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
 
         @Override
         public void run() {
-            long lastUpdate = System.currentTimeMillis();
+            lastUpdate = System.currentTimeMillis();
             while (!this.isEndGame()) {
                 synchronized (this) {
                     if (this.isPause()) {
@@ -86,6 +87,12 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                     this.over();
                 }
             }
+        }
+
+        @Override
+        public void restart(){
+            super.restart();
+            lastUpdate = System.currentTimeMillis();
         }
 
         @Override
