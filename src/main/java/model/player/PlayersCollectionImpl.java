@@ -87,7 +87,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         if(containsPlayer(name))
             throw new IllegalStateException();
         PlayerFactory plf = new PlayerFactoryImpl();
-        this.players.add(plf.playerWithoutScore(name));
+        this.players.add(plf.standardPlayer(name));
     }
 
     @Override
