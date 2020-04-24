@@ -66,9 +66,10 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                 if (!(this.isEndGame() || this.isOver() || this.isPause())) {
                     if (!mapping.containsKey(ball)) {
                         mapping.put(ball, new PauseThread() {
+                            private long lastUpdate;
                             @Override
                             public void run() {
-                                long lastUpdate = System.currentTimeMillis();
+                                lastUpdate = System.currentTimeMillis();
                                 while (!this.isEndGame()) {
                                     synchronized (this) {
                                         if (isPause()) {
@@ -94,6 +95,12 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                                     }
 
                                 }
+                            }
+
+                            @Override
+                            public void restart(){
+                                super.restart();
+                                lastUpdate = System.currentTimeMillis();
                             }
                         });
                     }
