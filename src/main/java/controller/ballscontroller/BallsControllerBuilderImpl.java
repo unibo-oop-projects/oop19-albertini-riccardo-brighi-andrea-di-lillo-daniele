@@ -151,37 +151,17 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             default:
                 throw new IllegalStateException("Unexpected value: " + this.type);
         }
-        switch (time) {
-            case EFFECTIVE_TIME:
-                switch (pause) {
-                    case PAUSE:
-                        ballsAgent = ballsAgentFactory.effectiveTimePauseBallAgent(startPoint, timeInterval);
-                        launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
-                        break;
-                    case UNPAUSE:
-                        ballsAgent = ballsAgentFactory.effectiveBallAgent(startPoint, timeInterval);
-                        launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
-                        break;
-                    default:
-                        throw new IllegalStateException("Unexpected value: " + this.pause);
-                }
+        switch (pause) {
+            case PAUSE:
+                ballsAgent = ballsAgentFactory.pauseBallAgent(startPoint, timeInterval, time);
+                launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
                 break;
-            case ABSTRACT_TIME:
-                switch (pause) {
-                    case PAUSE:
-                        ballsAgent = ballsAgentFactory.standardPauseBallAgent(startPoint, timeInterval);
-                        launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
-                        break;
-                    case UNPAUSE:
-                        ballsAgent = ballsAgentFactory.standardBallAgent(startPoint, timeInterval);
-                        launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
-                        break;
-                    default:
-                        throw new IllegalStateException("Unexpected value: " + this.pause);
-                }
+            case UNPAUSE:
+                ballsAgent = ballsAgentFactory.ballAgent(startPoint, timeInterval, time);
+                launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
                 break;
             default:
-                throw new IllegalStateException("Unexpected value: " + this.time);
+                throw new IllegalStateException("Unexpected value: " + this.pause);
         }
         return this.thread(balls, ballsAgent, launchController);
 
