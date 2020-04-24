@@ -28,7 +28,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
         @Override
         public boolean isValidVector(final Vector2D vector2D) {
-            final double maxAngle = (180 - Math.abs(minAngle))*Math.signum(minAngle);
+            final double maxAngle = (180 - Math.abs(minAngle)) * Math.signum(minAngle);
             return vector2D.getDegreesAngle() > minAngle && vector2D.getDegreesAngle() < maxAngle;
         }
 
@@ -57,7 +57,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                         ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
                         ballsAgent.move(ball);
                         try {
-                            Thread.sleep(timeInterval);
+                            Thread.sleep((long) (10 * ball.getSpeed() * ball.getRadius()  * timeInterval));
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
