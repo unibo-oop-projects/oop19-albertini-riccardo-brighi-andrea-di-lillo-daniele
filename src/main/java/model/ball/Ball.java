@@ -66,7 +66,7 @@ public interface Ball {
      *                     </p>
      */
 
-    void moveByTime(long timeInterval);
+    void moveByTime(double timeInterval);
 
     /**
      * move the ball to the next position based on current direction and distance.
