@@ -1,30 +1,24 @@
 package controller.mainController;
 
-import com.sun.glass.ui.Application;
 import controller.ViewGameController;
-import controller.ballscontroller.*;
+import controller.ballscontroller.BallsController;
+import controller.ballscontroller.BallsControllerBuilder;
+import controller.ballscontroller.BallsControllerBuilderImpl;
+import controller.ballscontroller.Time;
 import element.*;
-import javafx.application.Platform;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
+import javafx.util.Pair;
+import model.ball.Ball;
 import model.ball.BallBuilderImpl;
 import model.block.Block;
-import model.ball.Ball;
-import model.block.BlockView;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
-import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
-import org.tinylog.Logger;
-import utility.BallColor;
 import utility.GameThreadImpl;
 import utility.Observer;
 import utility.Source;
-import javafx.util.Pair;
-import view.ball.BallView;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -116,10 +110,10 @@ public class MainControllerImpl implements MainController {
                                                         .addInitialBalls(3)
                                                         .addMinusAngleDegrees(-160.0)
                                                         .addNumberOfStepBetweenBalls(1)
-                                                        .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                                                        .addTime(Time.EFFECTIVE_TIME_SECOND)
                                                         .addTimeInterval(1)
-                                                        .addStartPosition(new Point2DImpl(150,100))
-                                                        .addTimeInterval(1000)
+                                                        .addStartPosition(new Point2DImpl(150,400))
+                                                        .addTimeInterval(20)
                                                         .build();
 
         this.Launch();
