@@ -47,7 +47,7 @@ public class TestBallsController {
         controller.launchBalls(vectorUp);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(3 * interval + delta);
+        Thread.sleep(interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
@@ -138,7 +138,7 @@ public class TestBallsController {
         controller.launchBalls(vectorDown);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(3 * interval + delta);
+        Thread.sleep(interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
