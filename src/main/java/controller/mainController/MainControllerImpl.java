@@ -104,7 +104,7 @@ public class MainControllerImpl implements MainController {
                                                         .addBallsBuilder(new BallBuilderImpl().addDamage(1)
                                                                 .setRadius(8)
                                                                 .addMovementObserver(checkCollision)
-                                                                .addStartSpeed(1)
+                                                                .addStartSpeed(100)
                                                                 .addStopObserver(stopObserver)
                                                         )
                                                         .addEndLaunchObserver(endLaunchControl)
