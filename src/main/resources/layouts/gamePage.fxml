@@ -37,7 +37,7 @@
                                 </HBox.margin>
                             </ImageView>
 
-                            <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="0" textFill="WHITE">
+                            <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="1" textFill="WHITE">
 
                                 <font>
                                     <Font size="35.0" />

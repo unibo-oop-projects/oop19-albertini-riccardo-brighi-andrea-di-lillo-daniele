@@ -381,6 +381,15 @@ public final class ViewGameController {
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
+        /* FOR TEST
+        List<Shape> tmp = new ArrayList<>();
+
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet())
+            tmp.add(entry.getKey().getKey());
+
+        for(Shape s : tmp)
+            this.normalBlockHit(s, 1);*/
+
         System.out.println("Pause.");
         this.pauseController.apriPause();
     }
