@@ -3,23 +3,17 @@ package controller;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import controller.mouseActions.MouseMovement;
-import element.Elements;
 import element.Point2D;
 import element.Point2DImpl;
 import javafx.animation.Interpolator;
 import javafx.application.Platform;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
 import javafx.scene.text.Text;
 import javafx.fxml.FXML;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map.Entry;
@@ -33,16 +27,11 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import model.block.Block;
-import model.block.BlockImpl;
 import model.block.BlockView;
-import model.player.PlayersCollectionImpl;
 import utility.BallColor;
 import view.ball.BallView;
 import view.ball.BallViewFactory;
 import view.ball.BallViewFactoryImpl;
-
-import javax.swing.*;
 
 /**
  * The Controller related to the gamePage.fxml GUI.
@@ -87,14 +76,14 @@ public final class ViewGameController {
     /*Standard number of lines*/
     private final int stndLineNumber = 1;
 
+    private final int headerY = 120;
+
     /*My Map*/
     private Map<Shape, Text> myBlock = new HashMap<>();
 
     BallViewFactory ball = new BallViewFactoryImpl();
 
     public void initialize() throws IOException {
-
-        this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore()));
 
         this.addPausePage();
 
@@ -106,13 +95,14 @@ public final class ViewGameController {
         firstPosition.add(this.mainController.getStartPosition().get());
         this.drawBalls(firstPosition);
 
+        this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.mainController.getPlayerBestScore()));
+
         this.createMap();
 
-        this.setGrid();
+        this.setMap();
 
         this.ms = new MouseMovement(this.GameBorderPane, this.mainController);
 
-        //this.setSpace();
     }
 
     private Pair<Integer, Integer> getPosition(Shape sh) {
@@ -153,42 +143,52 @@ public final class ViewGameController {
 
     }
 
+    public Map<Shape, Text> getMyBlock() {
+        return this.myBlock;
+    }
+
     public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
-            this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
-            this.GameBorderPane.getChildren()
+            this.BlockPane.getChildren().removeIf(i -> i instanceof BallView);
+            this.BlockPane.getChildren()
                     .addAll(point2DSet.stream()
                             .map(i -> ball.standardBalls(i, 8, BallColor.WHITE)) /*getColor da dani*/
                             .collect(Collectors.toSet()));
         });
     }
 
-    public Map<Shape, Text> getMyBlock() {
-        return this.myBlock;
+    private boolean setNormalBlock(){
+        if (this.rand.nextInt(100) % 2 == 0)
+            return true;
+        return false;
+    }
+
+    private boolean setSpecialBlock() {
+        int specialValue = this.rand.nextInt(100);
+        if (specialValue % 20 == 0)
+            return true;
+        return false;
     }
 
     private void setTextFormat(Text txt, String color, int value) {
-
         txt.setText(Integer.toString(value));
         txt.setFill(Color.valueOf(color));
-        txt.setStyle("-fx-font: 16 arial;");
-
+        txt.setStyle("-fx-font: 18 arial;");
     }
 
     private Pair<Shape, Text> newBlock(int x, int y, int n) {
-
         final BlockView block = new BlockView(x, y, n);
 
         Text value = new Text();
-        this.setTextFormat(value, block.getColorValue(), n);
 
-        /*Questo controllo ci permette di aggiungere la riga iniziale vuota
-         * e mettere random i blocchi in una riga*/
-
-        if (x == 0 || this.rand.nextInt(100) % 2 == 0) {
-            block.setVisible(false);
-            value.setVisible(false);
+        if (n >= 10) {
+            value.setX(x + 16);
+        } else {
+            value.setX(x + 20);
         }
+
+        value.setY(y+30);
+        this.setTextFormat(value, block.getColorValue(), n);
 
         return new Pair<>(block, value);
     }
@@ -201,51 +201,39 @@ public final class ViewGameController {
         return ball;
     }
 
-    private void addBlock(Pair<Shape, Text> myPair, int x, int y) {
-        StackPane sp = new StackPane();
-        sp.getChildren().addAll(myPair.getKey(), myPair.getValue());
-
-        sp.setLayoutX(x + 25);
-        sp.setLayoutY(y + 25);
-        this.GameBorderPane.getChildren().add(sp);
-    }
-
     private void createMap() {
-        /*Value of the Block*/
         int n = this.rand.nextInt(this.maxValue) + 1;
-        Pair<Shape, Text> block = null;
 
         for (int y = 50; y <= this.stndLineNumber * 50; y += 50) {
             for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
                 /*if (this.setSpecialBlock())
                     block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
                 else*/
-                block = this.newBlock(x, y, n);
 
-                if (block.getKey().isVisible())
+                Pair<Shape, Text> block = this.newBlock(x, y+this.headerY, n);
+                if (this.setNormalBlock()) {
                     this.myBlock.put(block.getKey(), block.getValue());
+                }
             }
             n = this.rand.nextInt(this.maxValue) + 1;
         }
     }
 
-    private void setGrid() {
+    private void setMap() {
+        this.deleteAllBlocks();
         for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
-            this.addBlock(new Pair<>(entry.getKey(), entry.getValue()),
-                    this.getPosition(entry.getKey()).getKey(),
-                    this.getPosition(entry.getKey()).getValue());
+            this.BlockPane.getChildren().addAll(entry.getKey(), entry.getValue());
         }
     }
 
-    private boolean setSpecialBlock() {
-        int specialValue = this.rand.nextInt(100);
-        if (specialValue % 20 == 0)
-            return true;
-        return false;
+    private void deleteAllBlocks(){
+        for(Entry<Shape, Text> entry : this.myBlock.entrySet()){
+            this.BlockPane.getChildren().remove(entry.getKey());
+            this.BlockPane.getChildren().remove(entry.getValue());
+        }
     }
 
     public List<Pair<Shape, Text>> newBlockLine(int y) {
-
         List<Pair<Shape, Text>> tmpLine = new ArrayList<>();
 
         this.maxValue += 15;
@@ -258,19 +246,17 @@ public final class ViewGameController {
                                 new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
                                 new Pair<>(x, y)));
             else*/
-            tmpLine.add(this.newBlock(x, y + 50, n));
+            if(this.setNormalBlock()) tmpLine.add(this.newBlock(x, y + 50 + this.headerY, n));
         }
-
         return tmpLine;
     }
 
     public void addNewBlockLine(List<Pair<Shape, Text>> list) throws IOException {
-
+        this.deleteAllBlocks();
         Map<Shape, Text> tmpMap = new HashMap<>();
 
         for (Pair<Shape, Text> tmp : list) {
-            if (tmp.getKey().isVisible())
-                tmpMap.put(tmp.getKey(), tmp.getValue());
+            tmpMap.put(tmp.getKey(), tmp.getValue());
         }
 
         for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
@@ -278,59 +264,50 @@ public final class ViewGameController {
             if(entry.getKey() instanceof BlockView){
                 BlockView block = (BlockView) entry.getKey();
                 block.setY(y);
+                entry.getValue().setY(y+30);
             }else {
-
+                /*FARE BLOCCHI SPECIALI*/
             }
-
             tmpMap.put(entry.getKey(), entry.getValue());
         }
 
         this.myBlock = tmpMap;
 
-        this.setGrid();
+        this.setMap();
         this.incrementPointLabel();
 
         if (this.checkLose()) { this.mainController.gameOver(); this.addLosePage(); }
     }
 
-    private void removeBlock(Shape block) {
-        this.myBlock.entrySet().removeIf(entry -> entry.getKey().equals(block));
-    }
-
-    private void updateMap() {
-        List<Shape> list = new ArrayList<>();
-
-        for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
-            if (!entry.getKey().isVisible()) {
-                list.add(entry.getKey());
-            }
-        }
-
-        for (Shape sh : list)
-            this.removeBlock(sh);
-
-        this.setGrid();
+    public void newLine() throws IOException {
+        this.addNewBlockLine(this.newBlockLine(0));
     }
 
     public boolean normalBlockHit(Shape block, int amount) {
-        boolean close = false;
         for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
             if (entry.getKey().equals(block)) {
                 BlockView blockHitted = (BlockView) entry.getKey();
+                System.out.println(blockHitted.getBi().getValueBlock());
                 blockHitted.getHit(amount);
-                if (blockHitted.isVisible()) {
+                if (!blockHitted.deletedBlock()) {
                     this.setTextFormat(
                             entry.getValue(),
                             blockHitted.getColorValue(),
                             blockHitted.getBi().getValueBlock()
                     );
-                } else entry.getValue().setVisible(false);
-                close = true;
+
+                    if(Integer.parseInt(entry.getValue().getText()) < 10 && ((BlockView) entry.getKey()).getX() == entry.getValue().getX()-16)
+                        entry.getValue().setX(entry.getValue().getX()+4);
+                } else {
+                    this.BlockPane.getChildren().remove(entry.getKey());
+                    this.BlockPane.getChildren().remove(entry.getValue());
+
+                    this.myBlock.remove(entry.getKey());
+                }
+                return true;
             }
         }
-
-        this.updateMap();
-        return close;
+        return false;
     }
 
     public boolean specialBlockHit(Shape specialBlock, String type) {
@@ -355,30 +332,28 @@ public final class ViewGameController {
 
     public boolean checkLose() {
         for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
-            if (this.getPosition(entry.getKey()).getValue().equals(7 * 50) &&
-                    entry.getKey().isVisible()) {
+            if(entry.getKey() instanceof BlockView)
+            if (this.getPosition(entry.getKey()).getValue().equals((7 * 50)+this.headerY) &&
+                    !((BlockView) entry.getKey()).deletedBlock()) {
                 return true;
             }
         }
         return false;
     }
 
-    public void newLine() throws IOException {
-        this.addNewBlockLine(this.newBlockLine(0));
-    }
-
     public void clickPause(MouseEvent mouseEvent) throws IOException {
 
-        List<Shape> tmp = new ArrayList<>();
+        /*List<Shape> tmp = new ArrayList<>();
 
         for (Entry<Shape, Text> entry : this.myBlock.entrySet())
             tmp.add(entry.getKey());
 
-        for (Shape s : tmp)
-            this.normalBlockHit(s, 1);
+        for(Shape s : tmp)
+        this.normalBlockHit(s, 1);*/
 
-        /*System.out.println("Pause.");
-        this.pauseController.apriPause();*/
+        System.out.println("Pause.");
+        this.mainController.pauseGame();
+        this.pauseController.apriPause();
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {

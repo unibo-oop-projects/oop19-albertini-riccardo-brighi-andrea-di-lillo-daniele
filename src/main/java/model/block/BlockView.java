@@ -40,15 +40,15 @@ public class BlockView extends Rectangle {
         return this.bi;
     }
 
-    public void deleteBlock() {
+    public boolean deletedBlock() {
         if (this.bi.getValueBlock() <= 0)
-            this.setVisible(false);
+            return true;
+        else return false;
     }
 
     public void getHit(int value) {
         this.bi.setValueBlock(this.bi.getValueBlock()-value);
         this.setColor();
-        this.deleteBlock();
     }
 
 }
