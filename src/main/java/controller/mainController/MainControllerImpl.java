@@ -15,6 +15,7 @@ import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
 import model.player.PlayersCollectionImpl;
+import utility.BallColor;
 import utility.GameThreadImpl;
 import utility.Observer;
 import utility.Source;
@@ -61,6 +62,9 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
+                List<Shape> l = getBlocks();
+                collisionManager.updateBlocks(l);
+                System.out.println(l.size());
                 Optional<CollisionDetectedImpl> cdO = collisionManager.checkCollision(arg);
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
@@ -68,9 +72,9 @@ public class MainControllerImpl implements MainController {
                         //TODO politiche di gestione bonus
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                    arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                    cd.getBlocks().get();
-                    notifyHittedBlocks(cd.getBlocks().get());
+                        System.out.println("COLLISIONEEEEEEEEEEEEEEEEEEEEEE");
+                        arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
+                        notifyHittedBlocks(cd.getBlocks().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -80,7 +84,6 @@ public class MainControllerImpl implements MainController {
                         arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                     }
                 }
-
             }
         };
 
@@ -102,7 +105,7 @@ public class MainControllerImpl implements MainController {
                                                         .addBallsBuilder(new BallBuilderImpl().addDamage(1)
                                                                 .setRadius(1)
                                                                 .addMovementObserver(checkCollision)
-                                                                .addStartSpeed(10)
+                                                                .addStartSpeed(50)
                                                                 .addStopObserver(stopObserver)
                                                         )
                                                         .addEndLaunchObserver(endLaunchControl)
@@ -111,12 +114,15 @@ public class MainControllerImpl implements MainController {
                                                         .addMinusAngleDegrees(-160.0)
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(Time.EFFECTIVE_TIME_SECOND)
-                                                        .addTimeInterval(1)
-                                                        .addStartPosition(new Point2DImpl(150,400))
+                                                        .addStartPosition(new Point2DImpl(150,300))
                                                         .addTimeInterval(20)
                                                         .build();
 
         this.Launch();
+    }
+
+    public BallColor getColor(){
+        return null;
     }
 
     @Override
@@ -145,13 +151,14 @@ public class MainControllerImpl implements MainController {
                     if(!this.isPause()){
                         try {
                             sleep(20);
-                            System.out.println("Attivo");
+                            List<Shape> l = getBlocks();
+                            //System.out.println("Attivo");
                             getBallsPosition();
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
                     } else {
-                        System.out.println("In pausa");
+                        //System.out.println("In pausa");
                         this.waitEndPause();
                     }
                 }
