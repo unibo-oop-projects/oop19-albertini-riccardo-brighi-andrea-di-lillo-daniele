@@ -1,9 +1,6 @@
 package testball;
 
-import controller.ballscontroller.BallsController;
-import controller.ballscontroller.BallsControllerBuilder;
-import controller.ballscontroller.BallsControllerBuilderImpl;
-import controller.ballscontroller.Time;
+import controller.ballscontroller.*;
 import element.Elements;
 import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
@@ -26,6 +23,7 @@ public class TestBallsControllerBuilder {
         assertThrows(IllegalArgumentException.class, () -> builder.addTime(null));
         assertThrows(IllegalArgumentException.class, () -> builder.addMinusAngleDegrees(120));
         assertThrows(IllegalArgumentException.class, () -> builder.addMinusAngleRadians(3));
+        assertThrows(IllegalArgumentException.class, () -> builder.addTimeMeasures(null));
     }
 
     @Test
@@ -46,10 +44,11 @@ public class TestBallsControllerBuilder {
                 .addInitialBalls(1)
                 .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
-                .addTime(Time.ABSTRACT_TIME_MILLISECOND)
+                .addTime(TimeType.ABSTRACT_TIME)
                 .addTimeInterval(20)
                 .addStartPosition(Elements.ORIGIN)
                 .addMinusAngleDegrees(20)
+                .addTimeMeasures(TimeConverterUnit.SECOND)
                 .build();
     }
 }

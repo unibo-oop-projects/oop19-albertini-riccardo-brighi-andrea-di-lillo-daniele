@@ -1,9 +1,6 @@
 package testball;
 
-import controller.ballscontroller.BallsController;
-import controller.ballscontroller.BallsControllerBuilder;
-import controller.ballscontroller.BallsControllerBuilderImpl;
-import controller.ballscontroller.Time;
+import controller.ballscontroller.*;
 import element.*;
 import model.ball.Ball;
 import model.ball.BallBuilder;
@@ -29,10 +26,11 @@ public class TestBallsController {
         return ballsControllerBuilder.addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
                 .addStartPosition(start)
-                .addTime(Time.ABSTRACT_TIME_MILLISECOND)
+                .addTime(TimeType.ABSTRACT_TIME)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
                 .addTimeInterval(interval)
                 .addNumberOfStepBetweenBalls(2)
+                .addTimeMeasures(TimeConverterUnit.MILLISECOND)
                 .build();
     }
 
@@ -47,7 +45,7 @@ public class TestBallsController {
         controller.launchBalls(vectorUp);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(interval + delta);
+        Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
@@ -71,7 +69,7 @@ public class TestBallsController {
         assertTrue(controller.isPause());
         controller.restart();
 
-        Thread.sleep(3 * interval + delta);
+        Thread.sleep(2 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
@@ -118,7 +116,6 @@ public class TestBallsController {
     @Test
     void testPauseMultiThread() throws InterruptedException {
         this.testPause(new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD));
-
     }
 
     @Test
@@ -138,7 +135,7 @@ public class TestBallsController {
         controller.launchBalls(vectorDown);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(interval + delta);
+        Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
