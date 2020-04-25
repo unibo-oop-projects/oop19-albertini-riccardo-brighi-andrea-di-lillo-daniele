@@ -1,10 +1,7 @@
 package controller.mainController;
 
 import controller.ViewGameController;
-import controller.ballscontroller.BallsController;
-import controller.ballscontroller.BallsControllerBuilder;
-import controller.ballscontroller.BallsControllerBuilderImpl;
-import controller.ballscontroller.Time;
+import controller.ballscontroller.*;
 import element.*;
 import javafx.scene.shape.Shape;
 import javafx.util.Pair;
@@ -62,11 +59,11 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionImpl collManager = new CollisionImpl(null, 400, 350, 0, 0);
+                //CollisionImpl collManager = new CollisionImpl(null, 400, 350, 0, 0);
                 List<Shape> l = getBlocks();
-                collManager.updateBlocks(l);
+                collisionManager.updateBlocks(l);
                 System.out.println(l.size());
-                Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
+                Optional<CollisionDetectedImpl> cdO = collisionManager.checkCollision(arg);
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
@@ -115,7 +112,8 @@ public class MainControllerImpl implements MainController {
                                                         .addInitialBalls(3)
                                                         .addMinusAngleDegrees(-160.0)
                                                         .addNumberOfStepBetweenBalls(1)
-                                                        .addTime(Time.EFFECTIVE_TIME_SECOND)
+                                                        .addTime(TimeType.EFFECTIVE_TIME)
+                                                        .addTimeMeasures(TimeConverterUnit.SECOND)
                                                         .addStartPosition(new Point2DImpl(150,300))
                                                         .addTimeInterval(20)
                                                         .build();
