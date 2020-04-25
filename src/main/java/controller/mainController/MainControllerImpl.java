@@ -62,10 +62,11 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
+                CollisionImpl collManager = new CollisionImpl(null, 400, 350, 0, 0);
                 List<Shape> l = getBlocks();
-                collisionManager.updateBlocks(l);
+                collManager.updateBlocks(l);
                 System.out.println(l.size());
-                Optional<CollisionDetectedImpl> cdO = collisionManager.checkCollision(arg);
+                Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
@@ -155,6 +156,7 @@ public class MainControllerImpl implements MainController {
                             List<Shape> l = getBlocks();
                             //System.out.println("Attivo");
                             getBallsPosition();
+
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
