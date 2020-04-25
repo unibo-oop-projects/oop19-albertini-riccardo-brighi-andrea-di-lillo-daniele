@@ -1,4 +1,4 @@
-package controller;
+package controller.mouseActions;
 
 import controller.mainController.MainController;
 import element.Point2D;
@@ -14,11 +14,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
+import java.util.Optional;
+import java.util.OptionalDouble;
+
 public class MouseMovement {
 
     private Pane pane;
     private MainController c;
-    private Line l;
+    private Arrow a;
     private Point2D start;
     private Point2D end;
 
@@ -30,37 +33,39 @@ public class MouseMovement {
     public MouseMovement(Pane p, MainController c) {
         this.pane = p;
         this.c = c;
-        this.l = new Line();
-        this.l.setVisible(false);
-        this.l.setStroke(Color.WHITE);
-        p.getChildren().add(l);
-        this.l.setStartX(150);
-        this.l.setStartY(410);
-        start = new Point2DImpl(150, 410);
-        end = new Point2DImpl(150, 410);
 
-        //riga tratteggiata
-        this.l.getStrokeDashArray().addAll(2d, 20d);
+        //rendere getInitialPositionLaunch = c.getStartPosition()
+        //start = new Point2DImpl(c.getInitialPositionLaunch().getX(), c.getInitialPositionLaunch().getY());
+
+        //end = new Point2DImpl(c.getInitialPositionLaunch().getX(), c.getInitialPositionLaunch().getY());
+
+        start = new Point2DImpl(150,300);
+        end = new Point2DImpl(150,300);
+
+        this.a = new ArrowImpl(start);
 
         pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
-            this.l.setEndX(e.getX());
-            this.l.setEndY(e.getY());
+            this.a.setEnd(new Point2DImpl(e.getX(),e.getY()));
 
         });
 
         pane.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
             //check if possible
-            this.l.setVisible(true);
-            this.l.setEndX(e.getX());
-            this.l.setEndY(e.getY());
-
+            this.a.visible(true);
+            end = new Point2DImpl(e.getX(), e.getY());
+            this.a.setStart(end);
         });
 
         pane.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
-            this.l.setVisible(false);
+            this.a.visible(false);
             this.end = new Point2DImpl(e.getX(), e.getY());
 
+
         });
+    }
+
+    private boolean launcheable(OptionalDouble d) {
+        return d.isPresent();
     }
 
 }
