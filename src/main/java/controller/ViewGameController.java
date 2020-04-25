@@ -158,7 +158,7 @@ public final class ViewGameController {
             this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
             this.GameBorderPane.getChildren()
                     .addAll(point2DSet.stream()
-                            .map(i -> ball.standardBalls(i, 8, BallColor.WHITE))
+                            .map(i -> ball.standardBalls(i, 8, BallColor.WHITE)) /*getColor da dani*/
                             .collect(Collectors.toSet()));
         });
     }
@@ -290,7 +290,7 @@ public final class ViewGameController {
         this.setGrid();
         this.incrementPointLabel();
 
-        if (this.checkLose()) this.addLosePage();
+        if (this.checkLose()) { this.mainController.gameOver(); this.addLosePage(); }
     }
 
     private void removeBlock(Shape block) {
