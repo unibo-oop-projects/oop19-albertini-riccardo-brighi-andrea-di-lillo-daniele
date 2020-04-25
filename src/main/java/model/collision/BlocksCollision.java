@@ -37,7 +37,7 @@ class BlocksCollision {
         if (blocks != null) {
             nodes = new ArrayList<>(blocks);
         } else {
-            nodes = Collections.EMPTY_LIST;
+            nodes = Collections.emptyList();
         }
     }
 
