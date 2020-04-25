@@ -56,13 +56,8 @@ public final class ViewGameController {
     /*Pause Controller*/
     private PauseController pauseController;
 
-    /*FinalPage Controller*/
-    private FinalPageController finalPageController;
-
     /*Main Controller*/
     private MainController mainController;
-
-    private MouseMovement ms;
 
     /*Random value of Block*/
     private final Random rand = new Random();
@@ -72,9 +67,6 @@ public final class ViewGameController {
 
     /*Max value in a box*/
     private int maxValue = 10;
-
-    /*Standard number of lines*/
-    private final int stndLineNumber = 1;
 
     private final int headerY = 120;
 
@@ -92,7 +84,7 @@ public final class ViewGameController {
         this.pauseController.setMainController(this.mainController);
 
         Set<Point2D> firstPosition = new HashSet<>();
-        firstPosition.add(this.mainController.getStartPosition().get());
+        firstPosition.add(this.mainController.getStartPosition().isPresent() ? this.mainController.getStartPosition().get() : null);
         this.drawBalls(firstPosition);
 
         this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.mainController.getPlayerBestScore()));
@@ -101,7 +93,7 @@ public final class ViewGameController {
 
         this.setMap();
 
-        this.ms = new MouseMovement(this.GameBorderPane, this.mainController);
+        new MouseMovement(this.GameBorderPane, this.mainController);
 
     }
 
@@ -122,7 +114,6 @@ public final class ViewGameController {
     }
 
     private void addLosePage() throws IOException {
-
         FXMLLoader loaderEndGame = new FXMLLoader(getClass().getResource("./../layouts/endGamePage.fxml"));
         Parent root = loaderEndGame.load();
         //Set Y of second scene to Height of window
@@ -130,8 +121,9 @@ public final class ViewGameController {
         //Add second scene. Now both first and second scene is present
         this.MainPane.getChildren().add(root);
 
-        this.finalPageController = loaderEndGame.<FinalPageController>getController();
-        this.finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
+        /*FinalPage Controller*/
+        FinalPageController finalPageController = loaderEndGame.<FinalPageController>getController();
+        finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
 
         //Create new TimeLine animation
         Timeline timeline = new Timeline();
@@ -140,12 +132,9 @@ public final class ViewGameController {
         KeyFrame kf = new KeyFrame(Duration.seconds(1.8), kv);
         timeline.getKeyFrames().add(kf);
         timeline.play();
-
     }
 
-    public Map<Shape, Text> getMyBlock() {
-        return this.myBlock;
-    }
+    public Map<Shape, Text> getMyBlock() { return this.myBlock; }
 
     public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
@@ -158,16 +147,11 @@ public final class ViewGameController {
     }
 
     private boolean setNormalBlock(){
-        if (this.rand.nextInt(100) % 2 == 0)
-            return true;
-        return false;
+        return this.rand.nextInt(100) % 2 == 0;
     }
 
     private boolean setSpecialBlock() {
-        int specialValue = this.rand.nextInt(100);
-        if (specialValue % 20 == 0)
-            return true;
-        return false;
+        return this.rand.nextInt(100) % 20 == 0;
     }
 
     private void setTextFormat(Text txt, String color, int value) {
@@ -194,29 +178,25 @@ public final class ViewGameController {
     }
 
     private Shape newSpecialBlock(int x, int y, String type) {
-        Shape ball = new BallViewFactoryImpl().standardBalls(
+        return new BallViewFactoryImpl().standardBalls(
                 new Point2DImpl(x, y), 8, BallColor.AQUA_MARINE
         );
-
-        return ball;
     }
 
     private void createMap() {
         int n = this.rand.nextInt(this.maxValue) + 1;
 
-        for (int y = 50; y <= this.stndLineNumber * 50; y += 50) {
-            for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
-                /*if (this.setSpecialBlock())
-                    block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
-                else*/
+        for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
+            /*if (this.setSpecialBlock())
+                block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
+            else*/
 
-                Pair<Shape, Text> block = this.newBlock(x, y+this.headerY, n);
-                if (this.setNormalBlock()) {
-                    this.myBlock.put(block.getKey(), block.getValue());
-                }
+            Pair<Shape, Text> block = this.newBlock(x, 50 + this.headerY, n);
+            if (this.setNormalBlock()) {
+                this.myBlock.put(block.getKey(), block.getValue());
             }
-            n = this.rand.nextInt(this.maxValue) + 1;
         }
+        n = this.rand.nextInt(this.maxValue) + 1;
     }
 
     private void setMap() {
@@ -233,7 +213,7 @@ public final class ViewGameController {
         }
     }
 
-    public List<Pair<Shape, Text>> newBlockLine(int y) {
+    private List<Pair<Shape, Text>> newBlockLine(int y) {
         List<Pair<Shape, Text>> tmpLine = new ArrayList<>();
 
         this.maxValue += 15;
@@ -251,7 +231,7 @@ public final class ViewGameController {
         return tmpLine;
     }
 
-    public void addNewBlockLine(List<Pair<Shape, Text>> list) throws IOException {
+    private void addNewBlockLine(List<Pair<Shape, Text>> list) throws IOException {
         this.deleteAllBlocks();
         Map<Shape, Text> tmpMap = new HashMap<>();
 
@@ -324,13 +304,13 @@ public final class ViewGameController {
         return false;
     }
 
-    public void incrementPointLabel() {
+    private void incrementPointLabel() {
         this.lblPoint.setText(
                 Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1)
         );
     }
 
-    public boolean checkLose() {
+    private boolean checkLose() {
         for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
             if(entry.getKey() instanceof BlockView)
             if (this.getPosition(entry.getKey()).getValue().equals((7 * 50)+this.headerY) &&
