@@ -25,7 +25,7 @@ public class ArrowImpl extends Group implements Arrow {
     public ArrowImpl(Point2D start) {
         this.fixed = new Line();
         this.dotted = new Line();
-        //this.end = new Polygon();
+        this.end = new Polygon();
 
         this.visible(false);
 
@@ -62,7 +62,7 @@ public class ArrowImpl extends Group implements Arrow {
     public void visible(boolean b) {
         this.fixed.setVisible(b);
         this.dotted.setVisible(b);
-        //this.end.setVisible(b);
+        this.end.setVisible(b);
     }
 
     @Override
