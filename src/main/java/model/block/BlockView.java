@@ -15,8 +15,8 @@ public class BlockView extends Rectangle {
 
     public BlockView(int x, int y, int number) {
         bi = new BlockImpl(number);
-        this.setX(y);
-        this.setY(x);
+        this.setX(x);
+        this.setY(y);
 
         this.setWidth(this.getBi().getBlockSize());
         this.setHeight(this.getBi().getBlockSize());
