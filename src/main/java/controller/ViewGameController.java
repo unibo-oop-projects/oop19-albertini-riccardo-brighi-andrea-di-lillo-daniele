@@ -363,6 +363,10 @@ public final class ViewGameController {
         return false;
     }
 
+    public void newLine() throws IOException {
+        this.addNewBlockLine(this.newBlockLine(0));
+    }
+
     public void clickPause(MouseEvent mouseEvent) throws IOException {
 
         List<Shape> tmp = new ArrayList<>();
