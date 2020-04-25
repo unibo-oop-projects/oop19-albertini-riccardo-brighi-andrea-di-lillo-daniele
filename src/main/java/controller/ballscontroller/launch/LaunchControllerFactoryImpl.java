@@ -1,6 +1,7 @@
 package controller.ballscontroller.launch;
 
 import controller.ballscontroller.PauseThread;
+import controller.ballscontroller.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import element.Vector2D;
 import model.ball.Ball;
@@ -16,13 +17,15 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
         private final double minAngle;
         private final BallsAgent ballsAgent;
         private final Set<Ball> balls;
+        private final TimeConverter timeConverter;
         private final long timeInterval;
 
-        private LaunchControllerThread(final Set<Ball> balls, final BallsAgent ballsAgent, final long timeInterval, final double minAngle) {
+        private LaunchControllerThread(final Set<Ball> balls, final BallsAgent ballsAgent, final TimeConverter timeConverter, final long timeInterval, final double minAngle) {
             this.minAngle = minAngle;
             this.ballsAgent = ballsAgent;
             this.balls = balls;
             this.timeInterval = timeInterval;
+            this.timeConverter = timeConverter;
         }
 
 
@@ -57,7 +60,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
                         ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
                         ballsAgent.move(ball);
                         try {
-                            Thread.sleep((long) (10 * ball.getSpeed() * ball.getRadius()  * timeInterval));
+                            Thread.sleep((long) (timeConverter.getTimeToMillisecondFromSelected(2 * ball.getRadius() / ball.getSpeed()) + timeInterval));
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
@@ -101,17 +104,17 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
 
     @Override
-    public final LaunchController standardThreadBallLaunch(final Set<Ball> balls, final BallsAgent ballsAgent, final long timeInterval, final double minAngle) {
-        final LaunchController launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval, minAngle);
+    public final LaunchController standardThreadBallLaunch(final Set<Ball> balls, final BallsAgent ballsAgent, final TimeConverter timeConverter, final long timeInterval, final double minAngle) {
+        final LaunchController launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeConverter, timeInterval, minAngle);
         return new LaunchControllerThreadNoPause(launchController);
     }
 
     @Override
-    public final LaunchController standardThreadPauseBallLaunch(final Set<Ball> balls, final BallsAgent ballsAgent, final long timeInterval, final double minAngle) {
+    public final LaunchController standardThreadPauseBallLaunch(final Set<Ball> balls, final BallsAgent ballsAgent, final TimeConverter timeConverter, final long timeInterval, final double minAngle) {
         if (!this.isAngleValid(minAngle) || Objects.isNull(balls) || Objects.isNull(ballsAgent)) {
             throw new IllegalArgumentException();
         }
-        return new LaunchControllerThread(balls, ballsAgent, timeInterval, minAngle);
+        return new LaunchControllerThread(balls, ballsAgent, timeConverter, timeInterval, minAngle);
 
     }
 

@@ -3,6 +3,7 @@ package controller.ballscontroller.ballsagent;
 import controller.ballscontroller.Pause;
 import controller.ballscontroller.PauseThread;
 import controller.ballscontroller.Time;
+import controller.ballscontroller.TimeConverter;
 import element.Point2D;
 import model.ball.Ball;
 
@@ -15,7 +16,7 @@ import java.util.function.UnaryOperator;
 public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
     @Override
-    protected final BallsAgent ballPauseAgent(final Point2D startPosition, final long timeInterval, final Time calculateTime) {
+    protected final BallsAgent ballPauseAgent(final Point2D startPosition, TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgent() {
 
             private Point2D startPoint = startPosition;
@@ -67,6 +68,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                     if (!mapping.containsKey(ball)) {
                         mapping.put(ball, new PauseThread() {
                             private long lastUpdate;
+
                             @Override
                             public void run() {
                                 lastUpdate = System.currentTimeMillis();
@@ -98,7 +100,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                             }
 
                             @Override
-                            public void restart(){
+                            public void restart() {
                                 super.restart();
                                 lastUpdate = System.currentTimeMillis();
                             }

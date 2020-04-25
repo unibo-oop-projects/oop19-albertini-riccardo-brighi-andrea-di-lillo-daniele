@@ -2,6 +2,7 @@ package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.PauseThread;
 import controller.ballscontroller.Time;
+import controller.ballscontroller.TimeConverter;
 import element.Point2D;
 import model.ball.Ball;
 
@@ -20,12 +21,15 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         private final Set<Ball> balls = new HashSet<>();
         private final Time calculateTime;
         private final long timeInterval;
+        private final TimeConverter timeConverter;
         private long lastUpdate;
 
-        BallsAgentThread(final Point2D start, final long timeInterval, final Time time) {
+
+        BallsAgentThread(final Point2D start, final TimeConverter timeConverter, final long timeInterval, final Time time) {
             this.startPoint = start;
             this.calculateTime = time;
             this.timeInterval = timeInterval;
+            this.timeConverter = timeConverter;
         }
 
 
@@ -75,7 +79,9 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                 final long interval = time - lastUpdate;
                 synchronized (balls) {
                     balls.removeIf(Ball::isStationary);
-                    balls.forEach(ball -> ball.moveByTime(calculateTime.getElapsedTime(timeInterval, interval)));
+                    balls.forEach(ball -> ball.moveByTime(timeConverter
+                            .getTimeFromMillisecondToSelected(calculateTime
+                                    .getElapsedTime(timeInterval, interval))));
                 }
                 lastUpdate = time;
                 try {
@@ -90,7 +96,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
 
         @Override
-        public void restart(){
+        public void restart() {
             super.restart();
             lastUpdate = System.currentTimeMillis();
         }
@@ -140,7 +146,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
     }
 
     @Override
-    protected final BallsAgent ballPauseAgent(final Point2D startPosition, final long timeInterval, final Time calculateTime) {
-        return new BallsAgentThread(startPosition, timeInterval, calculateTime);
+    protected final BallsAgent ballPauseAgent(final Point2D startPosition, final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+        return new BallsAgentThread(startPosition, timeConverter, timeInterval, calculateTime);
     }
 }

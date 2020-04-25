@@ -1,26 +1,29 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.Time;
+import controller.ballscontroller.TimeConverter;
 import element.Point2D;
 
 public interface BallsAgentFactory {
 
     /**
-     * @param startPoint   the start point
-     * @param timeInterval the time to wait for a movement
-     * @param time         the time of time interval calculation
+     * @param startPoint    the start point
+     * @param timeConverter the unit to convert
+     * @param timeInterval  the time to wait for a movement
+     * @param time          the time of time interval calculation
      * @return a BallAgent
      */
 
-    BallsAgent ballAgent(Point2D startPoint, long timeInterval, Time time);
+    BallsAgent ballAgent(Point2D startPoint, TimeConverter timeConverter, long timeInterval, Time time);
 
     /**
-     * @param startPoint   the start point
-     * @param timeInterval the time to wait for a movement
-     * @param time         the time of time interval calculation
+     * @param startPoint    the start point
+     * @param timeConverter the unit to convert
+     * @param timeInterval  the time to wait for a movement
+     * @param time          the time of time interval calculation
      * @return a BallAgent with pause
      */
 
-    BallsAgent pauseBallAgent(Point2D startPoint, long timeInterval, Time time);
+    BallsAgent pauseBallAgent(Point2D startPoint, TimeConverter timeConverter, long timeInterval, Time time);
 
 }

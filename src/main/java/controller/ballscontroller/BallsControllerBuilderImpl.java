@@ -32,6 +32,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     private BallBuilder ballsBuilder;
     private Point2D startPoint;
     private double angle = 20;
+    private TimeConverter timeConverter;
     private final Source<Set<? extends Ball>> ballsStop = new SourceImpl<>();
     private final LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
 
@@ -76,6 +77,15 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     @Override
     public final BallsControllerBuilder addMinusAngleRadians(final double angle) {
         return this.addMinusAngleDegrees(angle * 180 / Math.PI);
+    }
+
+    @Override
+    public BallsControllerBuilder addTimeMeasures(final TimeConverter time) {
+        if (Objects.isNull(time)) {
+            throw new IllegalArgumentException();
+        }
+        timeConverter = time;
+        return this;
     }
 
     @Override
@@ -138,7 +148,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         BallsAgent ballsAgent;
         LaunchController launchController;
         BallsAgentFactory ballsAgentFactory;
-        if (Objects.isNull(type) || Objects.isNull(time) || Objects.isNull(pause)) {
+        if (Objects.isNull(type) || Objects.isNull(time) || Objects.isNull(pause) || Objects.isNull(timeConverter)) {
             throw new IllegalStateException();
         }
         switch (type) {
@@ -153,12 +163,12 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         }
         switch (pause) {
             case PAUSE:
-                ballsAgent = ballsAgentFactory.pauseBallAgent(startPoint, timeInterval, time);
-                launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
+                ballsAgent = ballsAgentFactory.pauseBallAgent(startPoint, timeConverter, timeInterval, time);
+                launchController = launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, timeConverter, timeInterval * stepBetweenBalls, angle);
                 break;
             case UNPAUSE:
-                ballsAgent = ballsAgentFactory.ballAgent(startPoint, timeInterval, time);
-                launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeInterval * stepBetweenBalls, angle);
+                ballsAgent = ballsAgentFactory.ballAgent(startPoint, timeConverter, timeInterval, time);
+                launchController = launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, timeConverter, timeInterval * stepBetweenBalls, angle);
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + this.pause);

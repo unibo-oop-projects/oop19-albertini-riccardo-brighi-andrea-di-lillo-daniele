@@ -63,6 +63,14 @@ public interface BallsControllerBuilder {
     BallsControllerBuilder addMinusAngleRadians(double angle);
 
     /**
+     *
+     * @param time the TimeConverter for the selected time measures
+     * @return the BallsControllerBuilder
+     * @throws IllegalArgumentException if the @param time is null
+     */
+    BallsControllerBuilder addTimeMeasures(TimeConverter time);
+
+    /**
      * @param initialBalls the initial balls
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param initialBalls is minus of 1
