@@ -99,8 +99,8 @@ public interface MainController {
 
     void restartGame();
 
-    boolean isPaused();
+    public int getPlayerBestScore() throws IOException;
 
-    void updateBlocks();
+    boolean isPaused();
 
 }

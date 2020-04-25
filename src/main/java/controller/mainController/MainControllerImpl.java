@@ -130,6 +130,7 @@ public class MainControllerImpl implements MainController {
         return Optional.of(new Point2DImpl(150,410));
     }
 
+    @Override
     public int getPlayerBestScore() throws IOException {
         return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
     }
@@ -249,6 +250,7 @@ public class MainControllerImpl implements MainController {
     public void allBallsBackToHome() {
         //TODO dire a modder di aggiungere una nuova riga
         if(this.currentRow < 7){
+
             this.incrementScore();
             this.gameState = GameState.READY_TO_LAUNCH;
         } else {
@@ -283,10 +285,5 @@ public class MainControllerImpl implements MainController {
             return true;
         else
             return false;
-    }
-
-    @Override
-    public void updateBlocks() {
-        //TODO gestione blocchi
     }
 }
