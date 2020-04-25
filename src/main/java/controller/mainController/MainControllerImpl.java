@@ -74,9 +74,10 @@ public class MainControllerImpl implements MainController {
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         System.out.println("COLLISIONEEEEEEEEEEEEEEEEEEEEEE");
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                        notifyHittedBlocks(cd.getBlocks().get());
+                        //notifyHittedBlocks(cd.getBlocks().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                        System.out.println("COLLISIONE CON BORDO");
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
@@ -103,9 +104,9 @@ public class MainControllerImpl implements MainController {
         //type time e pause non possono essere null
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl().addDamage(1)
-                                                                .setRadius(1)
+                                                                .setRadius(8)
                                                                 .addMovementObserver(checkCollision)
-                                                                .addStartSpeed(50)
+                                                                .addStartSpeed(100)
                                                                 .addStopObserver(stopObserver)
                                                         )
                                                         .addEndLaunchObserver(endLaunchControl)
@@ -140,7 +141,7 @@ public class MainControllerImpl implements MainController {
 
     public void Launch(){
         this.gameState = GameState.WAIT_END_LAUNCH;
-        setPositionLaunch(new Vector2DImpl(0,-1));
+        setPositionLaunch(new Vector2DImpl(1,-1));
         this.threa = new GameThreadImpl() {
             @Override
             public void run() {
