@@ -14,7 +14,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
-import java.util.Optional;
+
 import java.util.OptionalDouble;
 
 public class MouseMovement {
@@ -43,6 +43,8 @@ public class MouseMovement {
         end = new Point2DImpl(150,300);
 
         this.a = new ArrowImpl(start);
+        this.a.Add(this.pane);
+
 
         pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
             this.a.setEnd(new Point2DImpl(e.getX(),e.getY()));
