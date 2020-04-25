@@ -62,7 +62,7 @@ public class ArrowImpl extends Group implements Arrow {
     public void visible(boolean b) {
         this.fixed.setVisible(b);
         this.dotted.setVisible(b);
-        this.end.setVisible(b);
+        //this.end.setVisible(b);
     }
 
     @Override
