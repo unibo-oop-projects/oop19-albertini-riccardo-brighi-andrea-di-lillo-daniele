@@ -35,12 +35,10 @@ public class MouseMovement {
         this.c = c;
 
         //rendere getInitialPositionLaunch = c.getStartPosition()
-        //start = new Point2DImpl(c.getInitialPositionLaunch().getX(), c.getInitialPositionLaunch().getY());
+        this.c.getStartPosition().get();
 
-        //end = new Point2DImpl(c.getInitialPositionLaunch().getX(), c.getInitialPositionLaunch().getY());
-
-        start = new Point2DImpl(150,300);
-        end = new Point2DImpl(150,300);
+        start = this.c.getStartPosition().get();
+        end = this.c.getStartPosition().get();
 
         this.a = new ArrowImpl(start);
         this.a.Add(this.pane);
