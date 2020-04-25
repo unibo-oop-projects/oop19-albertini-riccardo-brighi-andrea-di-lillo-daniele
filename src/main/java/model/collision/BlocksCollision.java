@@ -97,7 +97,6 @@ class BlocksCollision {
                 return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
             }
         } else {
-            System.out.println("No Collisions");
             return Optional.empty();
         }
     }
