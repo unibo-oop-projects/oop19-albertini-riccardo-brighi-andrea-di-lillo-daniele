@@ -3,6 +3,7 @@ package testball;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import controller.ballscontroller.Time;
 import element.*;
 import model.ball.Ball;
 import model.ball.BallBuilder;
@@ -28,7 +29,7 @@ public class TestBallsController {
         return ballsControllerBuilder.addBallsBuilder(ballBuilder)
                 .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
                 .addStartPosition(start)
-                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .addTime(Time.ABSTRACT_TIME_MILLISECOND)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
                 .addTimeInterval(interval)
                 .addNumberOfStepBetweenBalls(2)
@@ -46,7 +47,7 @@ public class TestBallsController {
         controller.launchBalls(vectorUp);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(3 * interval + delta);
+        Thread.sleep(interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);
@@ -137,7 +138,7 @@ public class TestBallsController {
         controller.launchBalls(vectorDown);
         Thread.sleep(2 * interval + delta);
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(3 * interval + delta);
+        Thread.sleep(interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
         Thread.sleep(2 * interval + 2 * delta);

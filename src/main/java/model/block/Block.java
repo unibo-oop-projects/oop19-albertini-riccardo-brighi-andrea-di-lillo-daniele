@@ -4,12 +4,8 @@ public interface Block{
 
     public double getBlockSize();
 
-    public int getPosx();
+    public int getValueBlock();
 
-    public void incPosx();
-
-    public int getPosy();
-
-    public void incPosY();
+    public void setValueBlock(int valueBlock);
 
 }

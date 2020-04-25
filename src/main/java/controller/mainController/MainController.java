@@ -9,6 +9,7 @@ import model.block.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public interface MainController {
     /**
@@ -59,13 +60,6 @@ public interface MainController {
 
     /**
      *
-     * @return Point2D that represent the start point of the launch
-     * to draw trajectory and perform launch calculating launch vector
-     */
-    Point2D getInitialPositionLaunch();
-
-    /**
-     *
      * @param colIndex column index
      * @return the column with index specified
      */
@@ -82,7 +76,7 @@ public interface MainController {
      *
      * @return the balls list
      */
-    List<Ball> getBalls();
+    Set<Ball> getBalls();
 
     /**
      *
@@ -90,6 +84,11 @@ public interface MainController {
      */
     List<Shape> getBlocks();
 
+    /**
+     *
+     * @return Point2D that represent the start point of the launch
+     * to draw trajectory and perform launch calculating launch vector
+     */
     public Optional<Point2D> getStartPosition();
 
     void allBallsBackToHome();

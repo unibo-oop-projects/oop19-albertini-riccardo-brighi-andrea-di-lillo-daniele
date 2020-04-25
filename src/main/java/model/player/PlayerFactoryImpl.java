@@ -16,9 +16,9 @@ import java.util.List;
 public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
     private static final long serialVersionUID = 1L;
-
+    //TODO chiamarlo standardPlayer
     @Override
-    public Player playerWithoutScore(String name) {
+    public Player standardPlayer(String name) {
         return completePlayer(name, 0);
     }
 

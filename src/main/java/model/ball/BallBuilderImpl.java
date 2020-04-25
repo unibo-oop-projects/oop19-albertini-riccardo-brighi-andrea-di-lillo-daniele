@@ -85,7 +85,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            public synchronized void moveByTime(final long timeInterval) {
+            public synchronized void moveByTime(final double timeInterval) {
                 this.moveByDistance(timeInterval * this.getSpeed());
             }
 

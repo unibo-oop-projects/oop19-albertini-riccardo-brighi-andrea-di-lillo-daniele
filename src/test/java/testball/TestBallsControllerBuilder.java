@@ -3,6 +3,7 @@ package testball;
 import controller.ballscontroller.BallsController;
 import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.BallsControllerBuilderImpl;
+import controller.ballscontroller.Time;
 import element.Elements;
 import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
@@ -45,7 +46,7 @@ public class TestBallsControllerBuilder {
                 .addInitialBalls(1)
                 .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
-                .addTime(BallsControllerBuilder.Time.ABSTRACT_TIME)
+                .addTime(Time.ABSTRACT_TIME_MILLISECOND)
                 .addTimeInterval(20)
                 .addStartPosition(Elements.ORIGIN)
                 .addMinusAngleDegrees(20)

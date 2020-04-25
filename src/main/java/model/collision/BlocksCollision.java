@@ -36,6 +36,8 @@ class BlocksCollision {
     protected void updateBlocks(final List<Shape> blocks) {
         if (blocks != null) {
             nodes = new ArrayList<>(blocks);
+        } else {
+            nodes = Collections.emptyList();
         }
     }
 
@@ -84,20 +86,28 @@ class BlocksCollision {
      */
     protected Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball, final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
-        final var blockWithCollision = checkShapeIntersection();
-        if (blockWithCollision.isPresent()) {
-            System.out.println("Collision!!!");
-            if (blockWithCollision.get().getKey().isPresent()) {
-                var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
-                return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
-                        getNewDirectionOfBall(penetration, ball), getNewPositionOfBall(penetration, ball)));
+        if (checkPresentNearShapes()) {
+            final var blockWithCollision = checkShapeIntersection();
+            if (blockWithCollision.isPresent()) {
+                System.out.println("Collision!!!");
+                if (blockWithCollision.get().getKey().isPresent()) {
+                    var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
+                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
+                            getNewDirectionOfBall(penetration, ball), getNewPositionOfBall(penetration, ball)));
+                } else {
+                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
+                }
             } else {
-                return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
+                return Optional.empty();
             }
         } else {
-            System.out.println("No Collisions");
             return Optional.empty();
         }
+    }
+
+    //method to boost performance
+    private boolean checkPresentNearShapes() {
+        return true;
     }
 
     //the first is the block, the second is th intersection

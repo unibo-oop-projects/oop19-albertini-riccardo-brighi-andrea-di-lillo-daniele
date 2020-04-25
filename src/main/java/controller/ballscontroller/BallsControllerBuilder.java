@@ -19,11 +19,6 @@ public interface BallsControllerBuilder {
         UNPAUSE
     }
 
-    enum Time {
-        EFFECTIVE_TIME,
-        ABSTRACT_TIME
-    }
-
     /**
      * @return a BallsController
      * @throws IllegalStateException if the parameter are incompatible

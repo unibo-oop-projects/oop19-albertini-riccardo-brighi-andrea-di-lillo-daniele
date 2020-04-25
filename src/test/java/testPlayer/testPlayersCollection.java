@@ -54,11 +54,11 @@ public class testPlayersCollection {
     void testCurrentPlayer(){
         PlayerFactory plFactory = new PlayerFactoryImpl();
         this.playersList.reset();
-        this.playersList.addPlayer(plFactory.playerWithoutScore("Daniele"));
-        this.playersList.addPlayer(plFactory.playerWithoutScore("Andrea"));
-        this.playersList.addPlayer(plFactory.playerWithoutScore("Riccardo"));
-        this.playersList.addPlayer(plFactory.playerWithoutScore("Gianluca"));
-        this.playersList.addPlayer(plFactory.playerWithoutScore("Alex"));
+        this.playersList.addPlayer(plFactory.standardPlayer("Daniele"));
+        this.playersList.addPlayer(plFactory.standardPlayer("Andrea"));
+        this.playersList.addPlayer(plFactory.standardPlayer("Riccardo"));
+        this.playersList.addPlayer(plFactory.standardPlayer("Gianluca"));
+        this.playersList.addPlayer(plFactory.standardPlayer("Alex"));
         this.playersList.setCurrentPlayer("Riccardo");
         assertEquals(this.playersList.getCurrentPlayer().get().getName(), this.playersList.getPlayer("Riccardo").get().getName());
         this.playersList.logout();

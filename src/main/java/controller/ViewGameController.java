@@ -198,7 +198,7 @@ public final class ViewGameController {
 
     private Shape newSpecialBlock(int x, int y, String type) {
         Shape ball = new BallViewFactoryImpl().standardBalls(
-                new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
+                new Point2DImpl(x, y), 8, BallColor.AQUA_MARINE
         );
 
         return ball;
@@ -340,7 +340,7 @@ public final class ViewGameController {
                     this.setTextFormat(
                             entry.getKey().getValue(),
                             blockHitted.getColorValue(),
-                            blockHitted.getNumber()
+                            blockHitted.getBi().getValueBlock()
                     );
                 } else entry.getKey().getValue().setVisible(false);
                 close = true;
@@ -381,8 +381,17 @@ public final class ViewGameController {
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
-        System.out.println("Pause.");
-        this.pauseController.apriPause();
+
+        List<Shape> tmp = new ArrayList<>();
+
+        for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet())
+            tmp.add(entry.getKey().getKey());
+
+        for(Shape s : tmp)
+            this.normalBlockHit(s, 1);
+
+        /*System.out.println("Pause.");
+        this.pauseController.apriPause();*/
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {

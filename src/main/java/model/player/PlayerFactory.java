@@ -10,7 +10,7 @@ public interface PlayerFactory {
      * @param name name of the player
      * @return the Player created
      */
-    Player playerWithoutScore(String name);
+    Player standardPlayer(String name);
 
     /**
      *

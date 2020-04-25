@@ -1,6 +1,7 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.PauseThread;
+import controller.ballscontroller.Time;
 import element.Point2D;
 import model.ball.Ball;
 
@@ -8,7 +9,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.UnaryOperator;
 
 public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
 
@@ -18,10 +18,11 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         private Point2D startPoint;
         private Optional<Point2D> endPoint = Optional.empty();
         private final Set<Ball> balls = new HashSet<>();
-        private final UnaryOperator<Long> calculateTime;
+        private final Time calculateTime;
         private final long timeInterval;
+        private long lastUpdate;
 
-        BallsAgentThread(final Point2D start, final long timeInterval, final UnaryOperator<Long> time) {
+        BallsAgentThread(final Point2D start, final long timeInterval, final Time time) {
             this.startPoint = start;
             this.calculateTime = time;
             this.timeInterval = timeInterval;
@@ -58,7 +59,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
 
         @Override
         public void run() {
-            long lastUpdate = System.currentTimeMillis();
+            lastUpdate = System.currentTimeMillis();
             while (!this.isEndGame()) {
                 synchronized (this) {
                     if (this.isPause()) {
@@ -74,7 +75,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                 final long interval = time - lastUpdate;
                 synchronized (balls) {
                     balls.removeIf(Ball::isStationary);
-                    balls.forEach(ball -> ball.moveByTime(calculateTime.apply(interval)/1000));
+                    balls.forEach(ball -> ball.moveByTime(calculateTime.getElapsedTime(timeInterval, interval)));
                 }
                 lastUpdate = time;
                 try {
@@ -86,6 +87,12 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
                     this.over();
                 }
             }
+        }
+
+        @Override
+        public void restart(){
+            super.restart();
+            lastUpdate = System.currentTimeMillis();
         }
 
         @Override
@@ -133,7 +140,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
     }
 
     @Override
-    protected final BallsAgent ballPauseAgent(final Point2D startPosition, final long timeInterval, final UnaryOperator<Long> calculateTime) {
+    protected final BallsAgent ballPauseAgent(final Point2D startPosition, final long timeInterval, final Time calculateTime) {
         return new BallsAgentThread(startPosition, timeInterval, calculateTime);
     }
 }
