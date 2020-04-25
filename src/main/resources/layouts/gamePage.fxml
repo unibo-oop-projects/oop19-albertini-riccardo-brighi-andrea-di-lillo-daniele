@@ -71,9 +71,6 @@
 
         <center>
             <BorderPane fx:id="GameBorderPane">
-                <center>
-                    <GridPane fx:id="Grid" />
-                </center>
             </BorderPane>
         </center>
 

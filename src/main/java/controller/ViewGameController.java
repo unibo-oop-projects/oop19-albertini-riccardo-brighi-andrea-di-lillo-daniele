@@ -33,6 +33,7 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import model.block.Block;
 import model.block.BlockImpl;
 import model.block.BlockView;
 import model.player.PlayersCollectionImpl;
@@ -56,9 +57,6 @@ public final class ViewGameController {
 
     @FXML
     private BorderPane BlockPane;
-
-    @FXML
-    private GridPane Grid;
 
     @FXML
     private Label lblPoint;
@@ -117,6 +115,14 @@ public final class ViewGameController {
         //this.setSpace();
     }
 
+    private Pair<Integer, Integer> getPosition(Shape sh) {
+        if (sh instanceof BlockView)
+            return new Pair<>((int) ((BlockView) sh).getX(), (int) ((BlockView) sh).getY());
+        /*else    return new Pair<>(Integer.valueOf((int) ((BlockView) sh).getX()),Integer.valueOf((int) ((BlockView) sh).getY()));*/
+
+        return null;
+    }
+
     private void addPausePage() throws IOException {
         /* Aggiungiamo pagina Pause */
         FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
@@ -147,17 +153,7 @@ public final class ViewGameController {
 
     }
 
-    private void setSpace() {
-
-        /*SET BLOCK SIZE AT 45.5 x 45.5*/
-        this.Grid.setHgap(4); //horizontal gap in pixels
-        this.Grid.setVgap(4); //vertical gap in pixels
-
-        this.Grid.setPadding(new Insets(4, 4, 4, 4));
-
-    }
-
-    public void drawBalls(final Set<Point2D> point2DSet){
+    public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
             this.GameBorderPane.getChildren().removeIf(i -> i instanceof BallView);
             this.GameBorderPane.getChildren()
@@ -209,8 +205,8 @@ public final class ViewGameController {
         StackPane sp = new StackPane();
         sp.getChildren().addAll(myPair.getKey(), myPair.getValue());
 
-        sp.setLayoutX(x+25);
-        sp.setLayoutY(y+25);
+        sp.setLayoutX(x + 25);
+        sp.setLayoutY(y + 25);
         this.GameBorderPane.getChildren().add(sp);
     }
 
@@ -219,12 +215,12 @@ public final class ViewGameController {
         int n = this.rand.nextInt(this.maxValue) + 1;
         Pair<Shape, Text> block = null;
 
-        for (int y = 50; y <= this.stndLineNumber*50; y+=50) {
-            for (int x = 0; x <= this.maxBlockOnLine*50; x+=50) {
+        for (int y = 50; y <= this.stndLineNumber * 50; y += 50) {
+            for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
                 /*if (this.setSpecialBlock())
                     block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
                 else*/
-                    block = this.newBlock(x, y, n);
+                block = this.newBlock(x, y, n);
 
                 if (block.getKey().isVisible())
                     this.myBlock.put(
@@ -235,16 +231,7 @@ public final class ViewGameController {
         }
     }
 
-    private void deleteGrid() {
-        Node result = null;
-        ObservableList<Node> childrens = this.Grid.getChildren();
-
-        this.Grid.getChildren().removeAll(childrens);
-    }
-
     private void setGrid() {
-        this.EmptyLine();
-
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
             this.addBlock(entry.getKey(), entry.getValue().getKey(), entry.getValue().getValue());
         }
@@ -264,15 +251,15 @@ public final class ViewGameController {
         this.maxValue += 15;
         int n = this.rand.nextInt(maxValue) + 1;
 
-        for (int x = 0; x <= this.maxBlockOnLine*50; x+=50) {
+        for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /*if (setSpecialBlock())
                 tmpLine.add(
                         new Pair<>(
                                 new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
                                 new Pair<>(x, y)));
             else*/
-                tmpLine.add(
-                        new Pair<>(this.newBlock(x, y+50, n), new Pair<>(x, y+50)));
+            tmpLine.add(
+                    new Pair<>(this.newBlock(x, y + 50, n), new Pair<>(x, y + 50)));
         }
 
         return tmpLine;
@@ -292,7 +279,8 @@ public final class ViewGameController {
             try {
                 BlockView block = (BlockView) entry.getKey().getKey();
                 block.setY(y);
-            } catch (Exception e) { }
+            } catch (Exception e) {
+            }
 
             tmpMap.put(entry.getKey(), new Pair<>(entry.getValue().getKey(), y));
         }
@@ -303,13 +291,6 @@ public final class ViewGameController {
         this.incrementPointLabel();
 
         if (this.checkLose()) this.addLosePage();
-    }
-
-    private void EmptyLine() {
-        for (int i = 0; i <= this.maxBlockOnLine; i++) {
-            Pair<Shape, Text> blc = this.newBlock(0, i * 50, 0);
-            this.addBlock(blc, 0, i);
-        }
     }
 
     private void removeBlock(Shape block) {
@@ -337,7 +318,7 @@ public final class ViewGameController {
             if (entry.getKey().getKey().equals(block)) {
                 BlockView blockHitted = (BlockView) entry.getKey().getKey();
                 blockHitted.getHit(amount);
-                if(blockHitted.isVisible()) {
+                if (blockHitted.isVisible()) {
                     this.setTextFormat(
                             entry.getKey().getValue(),
                             blockHitted.getColorValue(),
@@ -374,7 +355,7 @@ public final class ViewGameController {
 
     public boolean checkLose() {
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet()) {
-            if (entry.getValue().getValue().equals(7*50) && entry.getKey().getKey().isVisible()) {
+            if (entry.getValue().getValue().equals(7 * 50) && entry.getKey().getKey().isVisible()) {
                 return true;
             }
         }
@@ -388,7 +369,7 @@ public final class ViewGameController {
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet())
             tmp.add(entry.getKey().getKey());
 
-        for(Shape s : tmp)
+        for (Shape s : tmp)
             this.normalBlockHit(s, 1);
 
         /*System.out.println("Pause.");
