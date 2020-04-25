@@ -84,11 +84,13 @@ class BlocksCollision {
      * @param correctPosition correct position of ball
      * @return empty if there isn't any collision or Optional<CollisionDetectedImpl> if there is one
      */
-    protected Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball, final Point2D correctPosition) {
+    protected synchronized Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball,
+                                                                        final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
         if (checkPresentNearShapes()) {
             final var blockWithCollision = checkShapeIntersection();
             if (blockWithCollision.isPresent()) {
+                //checkShapeIntersection();
                 System.out.println("Collision!!!");
                 if (blockWithCollision.get().getKey().isPresent()) {
                     var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
@@ -147,11 +149,19 @@ class BlocksCollision {
     }
 
     private Vector2D getNewDirectionOfBall(final Vector2D penetration, final Ball ball) {
-        if (penetration.getXComponent() == 0 || penetration.getXComponent() > penetration.getYComponent()) {
+        if (penetration.getXComponent() == 0) {
             //y
             return new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
         }
-        if (penetration.getYComponent() == 0 || penetration.getXComponent() < penetration.getYComponent()) {
+        if (penetration.getYComponent() == 0) {
+            //x
+            return new Vector2DImpl(ball.getDirection().getXComponent() * -1, ball.getDirection().getYComponent());
+        }
+        if (penetration.getXComponent() > penetration.getYComponent()) {
+            //y
+            return new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
+        }
+        if (penetration.getXComponent() < penetration.getYComponent()) {
             //x
             return new Vector2DImpl(ball.getDirection().getXComponent() * -1, ball.getDirection().getYComponent());
         }
