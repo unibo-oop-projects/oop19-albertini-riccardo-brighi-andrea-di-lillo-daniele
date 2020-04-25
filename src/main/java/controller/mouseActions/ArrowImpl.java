@@ -91,13 +91,9 @@ public class ArrowImpl extends Group implements Arrow {
     }
 
     private void setEndfixed(Point2D p) {
-        //double d = ((this.lenght - p.getY()) * (this.fixed.getStartX() - p.getX())) / (this.fixed.getStartY() - p.getY()) + p.getX();
-        //this.fixed.setEndX(d);
-        //this.fixed.setEndY(this.lenght);
-        this.fixed.setEndX(p.getX());
-        this.fixed.setEndY(p.getY());
-        this.fixed.setScaleX(3);
-
+        double d = ((this.lenght - p.getY()) * (this.fixed.getStartX() - p.getX())) / (this.fixed.getStartY() - p.getY()) + p.getX();
+        this.fixed.setEndX(d);
+        this.fixed.setEndY(this.lenght);
     }
 
     private void setEnd() {
