@@ -340,7 +340,7 @@ public final class ViewGameController {
                     this.setTextFormat(
                             entry.getKey().getValue(),
                             blockHitted.getColorValue(),
-                            blockHitted.getNumber()
+                            blockHitted.getBi().getValueBlock()
                     );
                 } else entry.getKey().getValue().setVisible(false);
                 close = true;
@@ -381,17 +381,17 @@ public final class ViewGameController {
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
-        /* FOR TEST
+
         List<Shape> tmp = new ArrayList<>();
 
         for (Entry<Pair<Shape, Text>, Pair<Integer, Integer>> entry : this.myBlock.entrySet())
             tmp.add(entry.getKey().getKey());
 
         for(Shape s : tmp)
-            this.normalBlockHit(s, 1);*/
+            this.normalBlockHit(s, 1);
 
-        System.out.println("Pause.");
-        this.pauseController.apriPause();
+        /*System.out.println("Pause.");
+        this.pauseController.apriPause();*/
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
