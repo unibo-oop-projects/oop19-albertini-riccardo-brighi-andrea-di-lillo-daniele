@@ -91,6 +91,8 @@ public interface MainController {
      */
     public Optional<Point2D> getStartPosition();
 
+    public void gameOver();
+
     void allBallsBackToHome();
 
     void pauseGame();

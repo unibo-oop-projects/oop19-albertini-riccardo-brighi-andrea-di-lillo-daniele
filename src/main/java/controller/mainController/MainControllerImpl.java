@@ -256,6 +256,7 @@ public class MainControllerImpl implements MainController {
         }
     }
 
+    @Override
     public void gameOver(){
         this.gameOver = true;
         this.threa.gameOver();
