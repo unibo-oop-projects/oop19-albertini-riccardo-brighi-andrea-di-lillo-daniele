@@ -198,7 +198,7 @@ public final class ViewGameController {
 
     private Shape newSpecialBlock(int x, int y, String type) {
         Shape ball = new BallViewFactoryImpl().standardBalls(
-                new Point2DImpl(150, 410), 8, BallColor.AQUA_MARINE
+                new Point2DImpl(x, y), 8, BallColor.AQUA_MARINE
         );
 
         return ball;
