@@ -36,6 +36,8 @@ class BlocksCollision {
     protected void updateBlocks(final List<Shape> blocks) {
         if (blocks != null) {
             nodes = new ArrayList<>(blocks);
+        } else {
+            nodes = Collections.emptyList();
         }
     }
 
