@@ -59,11 +59,11 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                //CollisionImpl collManager = new CollisionImpl(null, 400, 350, 0, 0);
+                CollisionImpl collManager = new CollisionImpl(null, 400, 350, 0, 0);
                 List<Shape> l = getBlocks();
-                collisionManager.updateBlocks(l);
+                collManager.updateBlocks(l);
                 System.out.println(l.size());
-                Optional<CollisionDetectedImpl> cdO = collisionManager.checkCollision(arg);
+                Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
@@ -239,10 +239,10 @@ public class MainControllerImpl implements MainController {
     public List<Shape> getBlocks() {
         var blocks = this.gameController.getMyBlock();
         this.collisionManager.updateBlocks(blocks.entrySet().stream()
-                                            .map(i -> i.getKey().getKey()).collect(Collectors.toList()));
+                                            .map(i -> i.getKey()).collect(Collectors.toList()));
 
         return blocks.entrySet().stream()
-                .map(i -> i.getKey().getKey()).collect(Collectors.toList());
+                .map(i -> i.getKey()).collect(Collectors.toList());
     }
 
     @Override
@@ -258,6 +258,7 @@ public class MainControllerImpl implements MainController {
 
     public void gameOver(){
         this.gameOver = true;
+        this.threa.gameOver();
     }
 
     @Override
