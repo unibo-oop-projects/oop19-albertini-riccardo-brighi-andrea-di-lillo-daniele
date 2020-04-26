@@ -100,12 +100,16 @@ public class BallBuilderImpl implements BallBuilder {
             private void reachDestination(final double distance) {
                 if (destination.isPresent()) {
                     final Vector2D difference = destination.get().subtraction(this.position);
-                    if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
+                    if (isDestinationReachable(difference, distance)) {
                         this.move(difference);
                         this.setDirection(Elements.VECTOR_NULL);
                         this.destination = Optional.empty();
                     }
                 }
+            }
+
+            private boolean isDestinationReachable(final Vector2D difference, final double distance) {
+                return difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance;
             }
 
             private void move(final Vector2D distance) {
@@ -122,14 +126,18 @@ public class BallBuilderImpl implements BallBuilder {
                 }
                 if (!centerPoint.equals(this.position)) {
                     final Vector2D distance = this.position.subtraction(centerPoint);
-                    if (distance.isNullVector() || direction.isNullVector()
-                            || !distance.hasSameNormalizedVector(this.direction)) {
+                    if (this.isSameNormalizedVectorNotNull(distance)) {
                         throw new IllegalArgumentException();
                     }
                     this.position = centerPoint;
                     this.setDirection(newDirection);
                     this.moveByDistance(distance.getModulus());
                 }
+            }
+
+            private boolean isSameNormalizedVectorNotNull(final Vector2D distance) {
+                return distance.isNullVector() || direction.isNullVector()
+                        || !distance.hasSameNormalizedVector(this.direction);
             }
 
             @Override
