@@ -82,6 +82,7 @@ public final class ViewGameController {
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
         this.pauseController.setMainController(this.mainController);
+        this.helpController.setMainController(this.mainController);
 
         Set<Point2D> firstPosition = new HashSet<>();
         firstPosition.add(this.mainController.getBallsStartPosition().isPresent() ? this.mainController.getBallsStartPosition().get() : null);
@@ -90,7 +91,6 @@ public final class ViewGameController {
         this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.mainController.getPlayerBestScore()));
 
         this.createMap();
-
         this.setMap();
 
         new MouseMovement(this.GameBorderPane, this.mainController);
@@ -297,6 +297,7 @@ public final class ViewGameController {
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
         System.out.println("Help.");
+        this.mainController.pauseGame();
         this.helpController.openHelp();
     }
 
