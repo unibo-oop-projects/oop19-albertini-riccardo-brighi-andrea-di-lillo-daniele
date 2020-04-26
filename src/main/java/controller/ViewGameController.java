@@ -138,7 +138,7 @@ public final class ViewGameController {
             this.BlockPane.getChildren().removeIf(i -> i instanceof BallView);
             this.BlockPane.getChildren()
                     .addAll(point2DSet.stream()
-                            .map(i -> ball.standardBalls(i, 8, BallColor.WHITE)) /*getColor da dani*/
+                            .map(i -> ball.standardBalls(i, this.mainController.getRadius(), this.mainController.getColor()))
                             .collect(Collectors.toSet()));
         });
     }
@@ -207,27 +207,36 @@ public final class ViewGameController {
     }
 
     private void addNewBlockLine(List<Shape> list) throws IOException {
-        this.deleteAllBlocks();
-        List<Shape> tmpList = list;
+        Platform.runLater(() -> {
+            this.deleteAllBlocks();
+            List<Shape> tmpList = list;
 
-        for (Shape block : this.myBlock) {
-            int y = this.getPosition(block).getValue() + 50;
-            if(block instanceof BlockView){
-                BlockView selectedBlock = (BlockView) block;
-                selectedBlock.setY(y);
-                selectedBlock.getText().setY(y+30);
-            }else {
-                /*FARE BLOCCHI SPECIALI*/
+            for (Shape block : this.myBlock) {
+                int y = this.getPosition(block).getValue() + 50;
+                if (block instanceof BlockView) {
+                    BlockView selectedBlock = (BlockView) block;
+                    selectedBlock.setY(y);
+                    selectedBlock.getText().setY(y + 30);
+                } else {
+                    /*FARE BLOCCHI SPECIALI*/
+                }
+                tmpList.add(block);
             }
-            tmpList.add(block);
-        }
 
-        this.myBlock = tmpList;
+            this.myBlock = tmpList;
 
-        this.setMap();
-        this.incrementPointLabel();
+            this.setMap();
+            this.incrementPointLabel();
 
-        if (this.checkLose()) { this.mainController.gameOver(); this.addLosePage(); }
+            if (this.checkLose()) {
+                this.mainController.gameOver();
+                try {
+                    this.addLosePage();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     public void newLine() throws IOException {

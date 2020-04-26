@@ -13,8 +13,6 @@ public class BlockView extends Rectangle {
 
     private String colorValue = "40BC01";
 
-    public BlockView() { }
-
     public BlockView(int x, int y, int number) {
         this.bi = new BlockImpl(number);
         this.text = new Text();
@@ -60,10 +58,6 @@ public class BlockView extends Rectangle {
     }
 
     public Text getText() { return this.text; }
-
-    public String getColorValue() {
-        return this.colorValue;
-    }
 
     public BlockImpl getBi() {
         return this.bi;
