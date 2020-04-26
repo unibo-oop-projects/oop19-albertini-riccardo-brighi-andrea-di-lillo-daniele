@@ -59,7 +59,7 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionImpl collManager = new CollisionImpl(null, 400, 350, 0, 0);
+                CollisionImpl collManager = new CollisionImpl(null, 540, 350, 120, 0);
                 List<Shape> l = getBlocks();
                 collManager.updateBlocks(l);
                 System.out.println(l.size());
