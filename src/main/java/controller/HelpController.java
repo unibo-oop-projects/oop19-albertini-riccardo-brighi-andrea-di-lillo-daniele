@@ -43,6 +43,11 @@ public final class HelpController {
         this.rootPane.setVisible(false);
     }
 
+    @FXML
+    public void openHelp() {
+        this.rootPane.setVisible(true);
+    }
+
     public void init(final boolean main) {
         if (main) {
             back.setVisible(false);
