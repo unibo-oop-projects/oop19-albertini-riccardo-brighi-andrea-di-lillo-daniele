@@ -9,14 +9,12 @@ import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Shape;
 import javafx.scene.text.Text;
 import javafx.fxml.FXML;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Map.Entry;
 
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
@@ -27,7 +25,6 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import model.block.Block;
 import model.block.BlockView;
 import utility.BallColor;
 import view.ball.BallView;
@@ -195,7 +192,7 @@ public final class ViewGameController {
         }
     }
 
-    private List<Shape> newBlockLine(int y) {
+    private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
 
         this.maxValue += 15;
@@ -209,7 +206,7 @@ public final class ViewGameController {
                                 new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
                                 new Pair<>(x, y)));
             else*/
-            if(this.setNormalBlock()) tmpLine.add(new BlockView(x, y + 50 + this.headerY, n));
+            if(this.setNormalBlock()) tmpLine.add(new BlockView(x, 50 + this.headerY, n));
         }
         return tmpLine;
     }
@@ -239,34 +236,26 @@ public final class ViewGameController {
     }
 
     public void newLine() throws IOException {
-        this.addNewBlockLine(this.newBlockLine(0));
+        this.addNewBlockLine(this.newBlockLine());
     }
 
     public void normalBlockHit(Shape block, int amount) {
-        BlockView blockHitted = (BlockView) block;
-        blockHitted.getHit(amount);
-        if (!blockHitted.deletedBlock()) {
-            blockHitted.setTextFormat();
-            blockHitted.updateTextCoordination();
-        } else {
-            this.BlockPane.getChildren().remove(blockHitted);
-            this.BlockPane.getChildren().remove(blockHitted.getText());
-            this.myBlock.remove(block);
-        }
+        Platform.runLater(() -> {
+            BlockView blockHitted = (BlockView) block;
+            blockHitted.getHit(amount);
+            if (!blockHitted.deletedBlock()) {
+                blockHitted.setTextFormat();
+                blockHitted.updateTextCoordination();
+            } else {
+                this.BlockPane.getChildren().remove(blockHitted);
+                this.BlockPane.getChildren().remove(blockHitted.getText());
+                this.myBlock.remove(block);
+            }
+        });
     }
 
-    public boolean specialBlockHit(Shape specialBlock, String type) {
-
-        /*for (Entry<Shape, Text> entry : this.myBlock.entrySet()) {
-            if (entry.getKey().equals(specialBlock)) {
-
-                entry.getKey().setVisible(false);
-
-                return true;
-            }
-        }*/
-
-        return false;
+    public void specialBlockHit(Shape specialBlock, String type) {
+        /*ASPETTIAMO STI BLOCCHI*/
     }
 
     private void incrementPointLabel() {
@@ -293,7 +282,7 @@ public final class ViewGameController {
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        this.addNewBlockLine(this.newBlockLine(0));
+        this.newLine();
     }
 
 }
