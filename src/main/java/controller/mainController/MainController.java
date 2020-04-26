@@ -108,4 +108,6 @@ public interface MainController {
 
     int getRadius();
 
+    Optional<Point2D> getBallsStartPosition();
+
 }

@@ -131,8 +131,13 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
+    public Optional<Point2D> getBallsStartPosition(){
+        return Optional.of(new Point2DImpl(150,530));
+    }
+
+    @Override
     public Optional<Point2D> getStartPosition(){
-        return Optional.of(new Point2DImpl(150,540));
+        return Optional.of(new Point2DImpl(150,410));
     }
 
     @Override
