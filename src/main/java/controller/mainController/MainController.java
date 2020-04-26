@@ -5,6 +5,7 @@ import element.Vector2D;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.*;
+import utility.BallColor;
 
 import java.io.IOException;
 import java.util.List;
@@ -89,9 +90,9 @@ public interface MainController {
      * @return Point2D that represent the start point of the launch
      * to draw trajectory and perform launch calculating launch vector
      */
-    public Optional<Point2D> getStartPosition();
+    Optional<Point2D> getStartPosition();
 
-    public void gameOver();
+    void gameOver();
 
     void allBallsBackToHome();
 
@@ -102,5 +103,9 @@ public interface MainController {
     int getPlayerBestScore() throws IOException;
 
     boolean isPaused();
+
+    BallColor getColor();
+
+    int getRadius();
 
 }

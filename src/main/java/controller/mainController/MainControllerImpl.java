@@ -118,12 +118,16 @@ public class MainControllerImpl implements MainController {
                                                         .addTimeInterval(20)
                                                         .build();
 
-        this.Launch();
-
     }
 
+    @Override
     public BallColor getColor(){
         return BallColor.WHITE;
+    }
+
+    @Override
+    public int getRadius(){
+        return 8;
     }
 
     @Override
@@ -142,7 +146,6 @@ public class MainControllerImpl implements MainController {
 
     public void Launch(){
         this.gameState = GameState.WAIT_END_LAUNCH;
-        this.ballsController.launchBalls(new Vector2DImpl(0.3,-0.7));
         this.threa = new GameThreadImpl() {
             @Override
             public void run() {
