@@ -49,7 +49,7 @@ public final class HelpController {
         this.rootPane.getParent().setVisible(true);
     }
 
-    private void setMainController(MainController controller) {
+    public void setMainController(MainController controller) {
         controller.restartGame();
     }
 
