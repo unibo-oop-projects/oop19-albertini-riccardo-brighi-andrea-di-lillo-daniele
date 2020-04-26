@@ -40,12 +40,12 @@ public final class HelpController {
 
     @FXML
     public void backToGame() {
-        this.rootPane.setVisible(false);
+        this.rootPane.getParent().setVisible(false);
     }
 
     @FXML
     public void openHelp() {
-        this.rootPane.setVisible(true);
+        this.rootPane.getParent().setVisible(true);
     }
 
     public void init(final boolean main) {
@@ -54,7 +54,7 @@ public final class HelpController {
         } else {
             home.setVisible(false);
             rootPane.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6)");
-            this.rootPane.setVisible(false);
+            this.rootPane.getParent().setVisible(false);
         }
     }
 }
