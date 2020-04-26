@@ -3,6 +3,8 @@ package controller.mouseActions;
 import controller.mainController.MainController;
 import element.Point2D;
 import element.Point2DImpl;
+import element.Vector2D;
+import element.Vector2DImpl;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -24,6 +26,7 @@ public class MouseMovement {
     private Arrow a;
     private Point2D start;
     private Point2D end;
+    private Point2D launchP;
 
     //getStartposition = posizione di partenza
     //da fare con optional
@@ -34,33 +37,29 @@ public class MouseMovement {
         this.pane = p;
         this.c = c;
 
-        //rendere getInitialPositionLaunch = c.getStartPosition()
-        this.c.getStartPosition().get();
+        launchP = this.c.getStartPosition().get();
 
-        start = this.c.getStartPosition().get();
-        end = this.c.getStartPosition().get();
-
-        this.a = new ArrowImpl(start);
+        this.a = new ArrowImpl(launchP);
         this.a.Add(this.pane);
 
-
         pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
-            this.a.setEnd(new Point2DImpl(e.getX(),e.getY()));
+            this.a.visible(true);
+            end = new Point2DImpl(e.getX(), e.getY());
+            this.a.setEnd(start.subtraction(end));
 
         });
 
         pane.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
             //check if possible
-            this.a.visible(true);
-            end = new Point2DImpl(e.getX(), e.getY());
-            this.a.setStart(end);
+            launchP = this.c.getStartPosition().get();
+            this.a.setStart(launchP);
+            start = new Point2DImpl(e.getX(), e.getY());
         });
 
         pane.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
             this.a.visible(false);
             this.end = new Point2DImpl(e.getX(), e.getY());
-
-
+            this.c.setPositionLaunch(end.subtraction(start));
         });
     }
 
