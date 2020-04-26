@@ -28,8 +28,8 @@ public class PauseController implements Initializable {
     }
 
     public void apriPause() {
-        this.mainPane.setVisible(true);
         c.pauseGame();
+        this.mainPane.setVisible(true);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class PauseController implements Initializable {
      */
     @FXML
     private void closePause() {
-        c.restartGame();
         this.mainPane.setVisible(false);
+        c.restartGame();
     }
 }
