@@ -53,6 +53,9 @@ public final class ViewGameController {
     /*Pause Controller*/
     private PauseController pauseController;
 
+    /*Help Controller*/
+    private HelpController helpController;
+
     /*Main Controller*/
     private MainController mainController;
 
@@ -73,8 +76,8 @@ public final class ViewGameController {
     BallViewFactory ball = new BallViewFactoryImpl();
 
     public void initialize() throws IOException {
-
         this.addPausePage();
+        this.addHelpPage();
 
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
@@ -91,7 +94,6 @@ public final class ViewGameController {
         this.setMap();
 
         new MouseMovement(this.GameBorderPane, this.mainController);
-
     }
 
     private Pair<Integer, Integer> getPosition(Shape sh) {
@@ -108,6 +110,15 @@ public final class ViewGameController {
         Pane panePause = (Pane) loaderPause.load();
         this.pauseController = loaderPause.<PauseController>getController();
         this.MainPane.getChildren().add(panePause);
+    }
+
+    private void addHelpPage() throws IOException {
+        /* Aggiungiamo pagina Help */
+        FXMLLoader loaderHelp = new FXMLLoader(getClass().getResource("./../layouts/helpPage.fxml"));
+        Pane paneHelp = (Pane) loaderHelp.load();
+        this.helpController = loaderHelp.<HelpController>getController();
+        this.helpController.init(false);
+        this.MainPane.getChildren().add(paneHelp);
     }
 
     private void addLosePage() throws IOException {
@@ -173,16 +184,16 @@ public final class ViewGameController {
 
     private void setMap() {
         this.deleteAllBlocks();
-        for (Shape block : this.myBlock ) {
-            if(block instanceof BlockView)
+        for (Shape block : this.myBlock) {
+            if (block instanceof BlockView)
                 this.BlockPane.getChildren().addAll(block, ((BlockView) block).getText());
             else { /*METTERE BLOCCHI SPECIALI*/ }
         }
     }
 
     private void deleteAllBlocks(){
-        for(Shape block : this.myBlock){
-            if(block instanceof BlockView) {
+        for (Shape block : this.myBlock) {
+            if (block instanceof BlockView) {
                 this.BlockPane.getChildren().remove(block);
                 this.BlockPane.getChildren().remove(((BlockView) block).getText());
             } else this.BlockPane.getChildren().remove(block);
@@ -251,9 +262,8 @@ public final class ViewGameController {
                 blockHitted.setTextFormat();
                 blockHitted.updateTextCoordination();
             } else {
-                this.BlockPane.getChildren().remove(blockHitted);
-                this.BlockPane.getChildren().remove(blockHitted.getText());
                 this.myBlock.remove(block);
+                this.setMap();
             }
         });
     }
@@ -286,7 +296,8 @@ public final class ViewGameController {
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        this.newLine();
+        System.out.println("Help.");
+        this.helpController.openHelp();
     }
 
 }
