@@ -94,7 +94,7 @@ public interface MainController {
 
     void gameOver();
 
-    void allBallsBackToHome();
+    void allBallsBackToHome() throws IOException;
 
     void pauseGame();
 

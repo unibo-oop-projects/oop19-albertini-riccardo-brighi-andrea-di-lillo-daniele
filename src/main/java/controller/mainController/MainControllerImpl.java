@@ -59,10 +59,7 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionImpl collManager = new CollisionImpl(null, 540, 350, 120, 0);
-                List<Shape> l = getBlocks();
-                collManager.updateBlocks(l);
-                System.out.println(l.size());
+                CollisionImpl collManager = new CollisionImpl(getBlocks(), 540, 350, 120, 0);
                 Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
@@ -89,7 +86,11 @@ public class MainControllerImpl implements MainController {
         Observer<Set<? extends Ball>> endLaunchControl = new Observer<Set<? extends Ball>>() {
             @Override
             public void update(Source<? extends Set<? extends Ball>> source, Set<? extends Ball> argument) {
-                allBallsBackToHome();
+                try{
+                    allBallsBackToHome();
+                } catch(IOException e){
+
+                }
             }
         };
 
@@ -118,39 +119,6 @@ public class MainControllerImpl implements MainController {
                                                         .addTimeInterval(20)
                                                         .build();
 
-    }
-
-    @Override
-    public BallColor getColor(){
-        return BallColor.WHITE;
-    }
-
-    @Override
-    public int getRadius(){
-        return 8;
-    }
-
-    @Override
-    public Optional<Point2D> getBallsStartPosition(){
-        return Optional.of(new Point2DImpl(150,530));
-    }
-
-    @Override
-    public Optional<Point2D> getStartPosition(){
-        return Optional.of(new Point2DImpl(150,410));
-    }
-
-    @Override
-    public int getPlayerBestScore() throws IOException {
-        return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
-    }
-
-    public void setGameOver(){
-        this.threa.gameOver();
-    }
-
-    public void Launch(){
-        this.gameState = GameState.WAIT_END_LAUNCH;
         this.threa = new GameThreadImpl() {
             @Override
             public void run() {
@@ -173,8 +141,44 @@ public class MainControllerImpl implements MainController {
                         this.waitEndPause();
                     }
                 }
+                System.out.println("FINITO");
             }
         };
+
+    }
+
+    @Override
+    public BallColor getColor(){
+        return BallColor.BLUE;
+    }
+
+    @Override
+    public int getRadius(){
+        return 3;
+    }
+
+    @Override
+    public Optional<Point2D> getBallsStartPosition(){
+        return Optional.of(new Point2DImpl(150,530));
+    }
+
+    @Override
+    public Optional<Point2D> getStartPosition(){
+        return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),410));
+    }
+
+    @Override
+    public int getPlayerBestScore() throws IOException {
+        return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
+    }
+
+    public void setGameOver(){
+        this.threa.endLaunch();
+    }
+
+    public void Launch(){
+        this.gameState = GameState.WAIT_END_LAUNCH;
+
         this.threa.start();
     }
 
@@ -258,7 +262,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void allBallsBackToHome() {
+    public void allBallsBackToHome() throws IOException {
         //TODO dire a modder di aggiungere una nuova riga
         if(this.currentRow < 7){
             this.incrementScore();
@@ -267,12 +271,14 @@ public class MainControllerImpl implements MainController {
             this.gameOver();
         }
         this.gameOver();
+
+        gameController.newLine();
     }
 
     @Override
     public void gameOver(){
         this.gameOver = true;
-        this.threa.gameOver();
+        this.threa.endLaunch();
     }
 
     @Override
@@ -280,14 +286,14 @@ public class MainControllerImpl implements MainController {
         this.gameState = GameState.PAUSED;
         this.oldGameState = this.gameState;
         this.threa.pauseGame();
-        //this.ballsController.pause();
+        this.ballsController.pause();
     }
 
     @Override
     public void restartGame() {
         this.gameState = GameState.READY_TO_LAUNCH;
         this.threa.resumeGame();
-        //this.ballsController.restart();
+        this.ballsController.restart();
     }
 
     @Override
