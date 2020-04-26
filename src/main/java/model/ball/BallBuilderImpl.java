@@ -23,7 +23,7 @@ public class BallBuilderImpl implements BallBuilder {
 
     @Override
     public final Ball build() {
-        if (Objects.isNull(startPosition)) {
+        if (Objects.isNull(this.startPosition)) {
             throw new IllegalStateException();
         }
         return new Ball() {
@@ -40,7 +40,7 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public synchronized double getSpeed() {
-                return direction.isNullVector() ? 0 : speed.getValue();
+                return this.direction.isNullVector() ? 0 : this.speed.getValue();
             }
 
             @Override
@@ -91,16 +91,16 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public synchronized void moveByDistance(final double distance) {
-                if (destination.isPresent()) {
+                if (this.destination.isPresent()) {
                     this.reachDestination(distance);
                 }
                 this.move(this.direction.scalarMultiplication(distance));
             }
 
             private void reachDestination(final double distance) {
-                if (destination.isPresent()) {
-                    final Vector2D difference = destination.get().subtraction(this.position);
-                    if (isDestinationReachable(difference, distance)) {
+                if (this.destination.isPresent()) {
+                    final Vector2D difference = this.destination.get().subtraction(this.position);
+                    if (this.isDestinationReachable(difference, distance)) {
                         this.move(difference);
                         this.setDirection(Elements.VECTOR_NULL);
                         this.destination = Optional.empty();
@@ -136,7 +136,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             private boolean isSameNormalizedVectorNotNull(final Vector2D distance) {
-                return distance.isNullVector() || direction.isNullVector()
+                return distance.isNullVector() || this.direction.isNullVector()
                         || !distance.hasSameNormalizedVector(this.direction);
             }
 

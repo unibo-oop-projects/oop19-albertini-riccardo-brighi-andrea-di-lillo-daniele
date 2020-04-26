@@ -64,11 +64,11 @@ public interface BallsControllerBuilder {
 
     /**
      *
-     * @param time the TimeConverter for the selected time measures
+     * @param timeConverter the TimeConverter for the selected time measures
      * @return the BallsControllerBuilder
      * @throws IllegalArgumentException if the @param time is null
      */
-    BallsControllerBuilder addTimeMeasures(TimeConverter time);
+    BallsControllerBuilder addTimeMeasures(TimeConverter timeConverter);
 
     /**
      * @param initialBalls the initial balls
