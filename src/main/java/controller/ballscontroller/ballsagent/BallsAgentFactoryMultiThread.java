@@ -68,7 +68,6 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                     if (!mapping.containsKey(ball)) {
                         mapping.put(ball, new PauseThread() {
                             private long lastUpdate;
-
                             @Override
                             public void run() {
                                 lastUpdate = System.currentTimeMillis();
@@ -95,13 +94,18 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                                     if (ball.isStationary()) {
                                         this.over();
                                     }
-
                                 }
                             }
 
                             @Override
                             public void restart() {
                                 super.restart();
+                                lastUpdate = System.currentTimeMillis();
+                            }
+
+                            @Override
+                            public void over() {
+                                super.over();
                                 lastUpdate = System.currentTimeMillis();
                             }
                         });

@@ -102,6 +102,12 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
 
         @Override
+        public void over() {
+            super.over();
+            lastUpdate = System.currentTimeMillis();
+        }
+
+        @Override
         public boolean areBallsStationary() {
             synchronized (balls) {
                 return balls.stream().allMatch(Ball::isStationary);
