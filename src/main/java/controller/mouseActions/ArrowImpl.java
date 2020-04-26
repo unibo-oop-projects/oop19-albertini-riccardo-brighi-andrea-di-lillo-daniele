@@ -20,7 +20,7 @@ public class ArrowImpl extends Group implements Arrow {
     private Line dotted;
     private Polygon end;
 
-    public ArrowImpl(Point2D start) {
+    public ArrowImpl() {
         this.fixed = new Line();
         this.dotted = new Line();
         this.end = new Polygon();
@@ -32,10 +32,6 @@ public class ArrowImpl extends Group implements Arrow {
         this.end.setFill(Color.WHITE);
         this.fixed.setStrokeWidth(5);
         this.dotted.setStrokeLineCap(StrokeLineCap.ROUND);
-        this.fixed.setStartX(start.getX());
-        this.fixed.setStartY(start.getY());
-        this.dotted.setStartX(start.getX());
-        this.dotted.setStartY(start.getY());
     }
 
     @Override
