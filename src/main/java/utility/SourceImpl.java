@@ -24,6 +24,6 @@ public class SourceImpl<T> implements Source<T> {
 
     @Override
     public final void notifyObservers(final T arg) {
-        Set.copyOf(observers).forEach(i -> i.update(this, arg));
+        Set.copyOf(this.observers).forEach(i -> i.update(this, arg));
     }
 }
