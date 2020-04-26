@@ -84,11 +84,15 @@ public class TestBallsController {
         controller.getBalls().forEach(i -> i.setDestination(destination));
 
         controller.launchBalls(vectorUp);
-        Thread.sleep(max + interval + delta);
+        Thread.sleep(max / 2 + delta);
+        assertFalse(controller.areBallsStationary());
+        Thread.sleep(max / 2 + interval + delta);
         assertTrue(controller.areBallsStationary());
         controller.getBalls().forEach(i -> i.setDestination(destination.sum(vectorUp.scalarMultiplication(max))));
         controller.launchBalls(vectorUp);
-        Thread.sleep(max + interval + 2 * delta);
+        Thread.sleep(max / 2 + delta);
+        assertFalse(controller.areBallsStationary());
+        Thread.sleep(max / 2 + interval + delta);
         assertTrue(controller.areBallsStationary());
     }
 
