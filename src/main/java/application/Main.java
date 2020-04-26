@@ -22,9 +22,6 @@ public final class Main extends Application {
         stage.setTitle("JavaFX - Complete Example");
         stage.setScene(scene);
         stage.setResizable(false);
-        /*Log.log("Inizia il gioco");
-        Log.log("test");
-        Log.log(Level.SEVERE, "ciao");*/
         stage.show();
     }
 
