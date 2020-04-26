@@ -76,7 +76,7 @@ public class MainControllerImpl implements MainController {
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
-                        System.out.println("ERRORE----------------------------------------------------------");
+                        System.out.println("ERRORE-------------"+cd.getNewCenterPosition().get());
                         arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                     }
                 }
@@ -115,7 +115,7 @@ public class MainControllerImpl implements MainController {
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(TimeType.EFFECTIVE_TIME)
                                                         .addTimeMeasures(TimeConverterUnit.SECOND)
-                                                        .addStartPosition(new Point2DImpl(150,530))
+                                                        .addStartPosition(new Point2DImpl(150,520))
                                                         .addTimeInterval(20)
                                                         .build();
         this.threa = new GameThreadImpl() {
@@ -127,7 +127,7 @@ public class MainControllerImpl implements MainController {
                         try {
                             sleep(20);
                             List<Shape> l = getBlocks();
-                            System.out.println("Attivo");
+                            //System.out.println("Attivo");
                             getBallsPosition();
 
                         } catch (InterruptedException e) {
@@ -145,12 +145,12 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public BallColor getColor(){
-        return BallColor.BLUE;
+        return BallColor.WHITE;
     }
 
     @Override
     public int getRadius(){
-        return 3;
+        return 8;
     }
 
     @Override
@@ -169,7 +169,7 @@ public class MainControllerImpl implements MainController {
     }
 
     public void setGameOver(){
-        this.threa.endLaunch();
+
     }
 
     public void Launch(){
@@ -220,7 +220,9 @@ public class MainControllerImpl implements MainController {
     }
 
     public void getBallsPosition(){
-        this.ballsController.getBalls().stream().peek(i -> System.out.println(i.getPosition()));
+        this.ballsController.getBalls().forEach((i -> {
+            System.out.println(i.getPosition());
+        }));
         this.gameController.drawBalls(this.ballsController.getBalls().stream().map(i -> i.getPosition()).collect(Collectors.toSet()));
     }
 
