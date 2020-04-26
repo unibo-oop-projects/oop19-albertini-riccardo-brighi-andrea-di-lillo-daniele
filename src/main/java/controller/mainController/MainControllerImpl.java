@@ -72,7 +72,7 @@ public class MainControllerImpl implements MainController {
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         System.out.println("COLLISIONEEEEEEEEEEEEEEEEEEEEEE");
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
-                        //notifyHittedBlocks(cd.getBlocks().get());
+                        notifyHittedBlocks(cd.getBlocks().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         System.out.println("COLLISIONE CON BORDO");
@@ -89,7 +89,7 @@ public class MainControllerImpl implements MainController {
         Observer<Set<? extends Ball>> endLaunchControl = new Observer<Set<? extends Ball>>() {
             @Override
             public void update(Source<? extends Set<? extends Ball>> source, Set<? extends Ball> argument) {
-
+                allBallsBackToHome();
             }
         };
 
@@ -114,15 +114,16 @@ public class MainControllerImpl implements MainController {
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(TimeType.EFFECTIVE_TIME)
                                                         .addTimeMeasures(TimeConverterUnit.SECOND)
-                                                        .addStartPosition(new Point2DImpl(150,300))
+                                                        .addStartPosition(new Point2DImpl(150,530))
                                                         .addTimeInterval(20)
                                                         .build();
 
         this.Launch();
+
     }
 
     public BallColor getColor(){
-        return null;
+        return BallColor.WHITE;
     }
 
     @Override
@@ -141,7 +142,7 @@ public class MainControllerImpl implements MainController {
 
     public void Launch(){
         this.gameState = GameState.WAIT_END_LAUNCH;
-        setPositionLaunch(new Vector2DImpl(1,-1));
+        this.ballsController.launchBalls(new Vector2DImpl(0.3,-0.7));
         this.threa = new GameThreadImpl() {
             @Override
             public void run() {
@@ -218,7 +219,11 @@ public class MainControllerImpl implements MainController {
     @Override
     public void setPositionLaunch(Vector2D vector) {
         //TODO controllare vettore
-        ballsController.launchBalls(vector);
+        Vector2D vectorTest = new Vector2DImpl(vector.getXComponent()*(-1), vector.getYComponent()*(-1));
+        System.out.println((vector.toString()));
+        System.out.println((vector.getNormalizedVector().toString()));
+        ballsController.launchBalls(new Vector2DImpl(1,-1));
+        this.Launch();
     }
 
     @Override
@@ -248,12 +253,12 @@ public class MainControllerImpl implements MainController {
     public void allBallsBackToHome() {
         //TODO dire a modder di aggiungere una nuova riga
         if(this.currentRow < 7){
-
             this.incrementScore();
             this.gameState = GameState.READY_TO_LAUNCH;
         } else {
             this.gameOver();
         }
+        this.gameOver();
     }
 
     @Override
