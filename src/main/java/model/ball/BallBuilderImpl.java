@@ -97,12 +97,14 @@ public class BallBuilderImpl implements BallBuilder {
                 this.move(this.direction.scalarMultiplication(distance));
             }
 
-            private void reachDestination(final double distance){
-                final Vector2D difference = destination.get().subtraction(this.position);
-                if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
-                    this.move(difference);
-                    this.setDirection(Elements.VECTOR_NULL);
-                    this.destination = Optional.empty();
+            private void reachDestination(final double distance) {
+                if (destination.isPresent()) {
+                    final Vector2D difference = destination.get().subtraction(this.position);
+                    if (difference.hasSameNormalizedVector(this.direction) && difference.getModulus() <= distance) {
+                        this.move(difference);
+                        this.setDirection(Elements.VECTOR_NULL);
+                        this.destination = Optional.empty();
+                    }
                 }
             }
 
