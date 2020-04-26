@@ -91,7 +91,7 @@ public final class ViewGameController {
 
         this.setMap();
 
-        new MouseMovement(this.GameBorderPane, this.mainController);
+        new MouseMovement(this.BlockPane, this.mainController);
 
     }
 

@@ -16,7 +16,7 @@
                             <Image url="@/images/bottomScore.png" />
                         </ImageView>
                         <HBox>
-                            <ImageView fx:id="pause" fitWidth="50.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
+                            <ImageView fx:id="pause" fitWidth="53.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true">
                                 <image>
                                     <Image url="@/images/pause.png" />
                                 </image>
@@ -57,11 +57,6 @@
                 </children>
             </VBox>
         </top>
-
-        <center>
-            <BorderPane fx:id="GameBorderPane">
-            </BorderPane>
-        </center>
 
         <bottom>
             <VBox>
