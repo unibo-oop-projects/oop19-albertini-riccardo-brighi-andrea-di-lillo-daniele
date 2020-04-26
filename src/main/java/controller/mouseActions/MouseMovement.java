@@ -59,7 +59,7 @@ public class MouseMovement {
         pane.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
             this.a.visible(false);
             this.end = new Point2DImpl(e.getX(), e.getY());
-            this.c.setPositionLaunch(end.subtraction(start));
+            this.c.setPositionLaunch(start.subtraction(end));
         });
     }
 
