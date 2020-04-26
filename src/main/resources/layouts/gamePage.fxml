@@ -57,7 +57,9 @@
                 </children>
             </VBox>
         </top>
-
+        <center>
+            <BorderPane fx:id="GameBorderPane"/>
+        </center>
         <bottom>
             <VBox>
                 <children>
