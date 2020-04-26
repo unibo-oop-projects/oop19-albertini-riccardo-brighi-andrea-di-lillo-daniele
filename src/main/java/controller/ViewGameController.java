@@ -59,21 +59,17 @@ public final class ViewGameController {
     /*Main Controller*/
     private MainController mainController;
 
-    /*Random value of Block*/
+    private int playerBestScore = 0;
+
     private final Random rand = new Random();
 
-    /*Max number of Block in one line*/
     private final int maxBlockOnLine = 6;
 
-    /*Max value in a box*/
-    private int maxValue = 10;
+    private int maxValueBlock = 10;
 
     private final int headerY = 120;
 
-    /*My Map*/
     private List<Shape> myBlock = new ArrayList<>();
-
-    BallViewFactory ball = new BallViewFactoryImpl();
 
     public void initialize() throws IOException {
         this.addPausePage();
@@ -88,7 +84,8 @@ public final class ViewGameController {
         firstPosition.add(this.mainController.getBallsStartPosition().isPresent() ? this.mainController.getBallsStartPosition().get() : null);
         this.drawBalls(firstPosition);
 
-        this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.mainController.getPlayerBestScore()));
+        this.playerBestScore = this.mainController.getPlayerBestScore();
+        this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.playerBestScore));
 
         this.createMap();
         this.setMap();
@@ -149,7 +146,7 @@ public final class ViewGameController {
             this.BlockPane.getChildren().removeIf(i -> i instanceof BallView);
             this.BlockPane.getChildren()
                     .addAll(point2DSet.stream()
-                            .map(i -> ball.standardBalls(i, this.mainController.getRadius(), this.mainController.getColor()))
+                            .map(i -> new BallViewFactoryImpl().standardBalls(i, this.mainController.getRadius(), this.mainController.getColor()))
                             .collect(Collectors.toSet()));
         });
     }
@@ -169,7 +166,7 @@ public final class ViewGameController {
     }
 
     private void createMap() {
-        int n = this.rand.nextInt(this.maxValue) + 1;
+        int n = this.rand.nextInt(this.maxValueBlock) + 1;
         for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
@@ -202,8 +199,8 @@ public final class ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        this.maxValue += 15;
-        int n = this.rand.nextInt(maxValue) + 1;
+        this.maxValueBlock += 15;
+        int n = this.rand.nextInt(maxValueBlock) + 1;
         for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /* BLOCCHI SPECIALI
             if (setSpecialBlock())
@@ -220,7 +217,6 @@ public final class ViewGameController {
     private void addNewBlockLine(List<Shape> list) throws IOException {
         Platform.runLater(() -> {
             this.deleteAllBlocks();
-            List<Shape> tmpList = list;
 
             for (Shape block : this.myBlock) {
                 int y = this.getPosition(block).getValue() + 50;
@@ -231,10 +227,10 @@ public final class ViewGameController {
                 } else {
                     /*FARE BLOCCHI SPECIALI*/
                 }
-                tmpList.add(block);
+                list.add(block);
             }
 
-            this.myBlock = tmpList;
+            this.myBlock = list;
 
             this.setMap();
             this.incrementPointLabel();
@@ -246,6 +242,12 @@ public final class ViewGameController {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
+            } else {
+                /* DA RIGUARDARE
+                if(Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore){
+                    this.lblTopScore.setText("TOP: "+this.lblPoint.getText());
+                    this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
+                }*/
             }
         });
     }
@@ -262,8 +264,9 @@ public final class ViewGameController {
                 blockHitted.setTextFormat();
                 blockHitted.updateTextCoordination();
             } else {
+                this.BlockPane.getChildren().remove(blockHitted);
+                this.BlockPane.getChildren().remove(blockHitted.getText());
                 this.myBlock.remove(block);
-                this.setMap();
             }
         });
     }
