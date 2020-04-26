@@ -16,7 +16,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
-
+import java.util.Optional;
 import java.util.OptionalDouble;
 
 public class MouseMovement {
@@ -28,43 +28,38 @@ public class MouseMovement {
     private Point2D end;
     private Point2D launchP;
 
-    //getStartposition = posizione di partenza
-    //da fare con optional
-
-    //launch
-
     public MouseMovement(Pane p, MainController c) {
         this.pane = p;
         this.c = c;
-
-        launchP = this.c.getStartPosition().get();
-
+        this.launchP = this.c.getStartPosition().get();
         this.a = new ArrowImpl(launchP);
         this.a.Add(this.pane);
 
         pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
-            this.a.visible(true);
-            end = new Point2DImpl(e.getX(), e.getY());
-            this.a.setEnd(start.subtraction(end));
-
+            if (launchable(this.c.getStartPosition())) {
+                this.a.visible(true);
+                end = new Point2DImpl(e.getX(), e.getY());
+                this.a.setEnd(start.subtraction(end));
+            }
         });
 
         pane.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-            //check if possible
-            launchP = this.c.getStartPosition().get();
-            this.a.setStart(launchP);
-            start = new Point2DImpl(e.getX(), e.getY());
+            if (launchable(this.c.getStartPosition())) {
+                this.a.setStart(launchP);
+                start = new Point2DImpl(e.getX(), e.getY());
+            }
         });
 
         pane.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
-            this.a.visible(false);
-            this.end = new Point2DImpl(e.getX(), e.getY());
-            this.c.setPositionLaunch(start.subtraction(end));
+            if (launchable(this.c.getStartPosition())) {
+                this.a.visible(false);
+                this.end = new Point2DImpl(e.getX(), e.getY());
+                this.c.setPositionLaunch(start.subtraction(end));
+            }
         });
     }
 
-    private boolean launcheable(OptionalDouble d) {
+    private boolean launchable(Optional<Point2D> d) {
         return d.isPresent();
     }
-
 }
