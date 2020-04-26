@@ -52,8 +52,9 @@ public final class HelpController {
         if (main) {
             back.setVisible(false);
         } else {
-            home.setVisible(true);
+            home.setVisible(false);
             rootPane.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6)");
+            this.rootPane.setVisible(false);
         }
     }
 }
