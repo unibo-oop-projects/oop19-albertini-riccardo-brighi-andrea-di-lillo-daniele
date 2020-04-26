@@ -51,7 +51,7 @@ class BordersCollision extends CollisionImpl {
 
     //calculate X axis and fix y
     private Point2D changeXAxis(final Ball ball, final double pos, final double newY) {
-        double newX = Math.abs(getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), true,
+        double newX = Math.abs(getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), false,
                 ball.getPosition().getX(), ball.getDirection()));
         newX = ball.getDirection().getXComponent() <= 0 ? ball.getPosition().getX() + newX
                 : ball.getPosition().getX() - newX;
@@ -60,7 +60,7 @@ class BordersCollision extends CollisionImpl {
 
     //calculate y axis and fix x
     private Point2D changeYAxis(final Ball ball, final double pos, final double newX) {
-        double newY = Math.abs(getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), false,
+        double newY = Math.abs(getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), true,
                 ball.getPosition().getY(), ball.getDirection()));
         newY = ball.getDirection().getYComponent() <= 0 ? ball.getPosition().getY() + newY
                 : ball.getPosition().getY() - newY;
