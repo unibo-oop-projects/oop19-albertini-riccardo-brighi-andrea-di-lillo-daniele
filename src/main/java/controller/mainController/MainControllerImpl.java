@@ -128,7 +128,7 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public Optional<Point2D> getStartPosition(){
-        return Optional.of(new Point2DImpl(150,410));
+        return Optional.of(new Point2DImpl(150,540));
     }
 
     @Override
@@ -222,7 +222,7 @@ public class MainControllerImpl implements MainController {
         Vector2D vectorTest = new Vector2DImpl(vector.getXComponent()*(-1), vector.getYComponent()*(-1));
         System.out.println((vector.toString()));
         System.out.println((vector.getNormalizedVector().toString()));
-        ballsController.launchBalls(new Vector2DImpl(1,-1));
+        ballsController.launchBalls(vector.getNormalizedVector());
         this.Launch();
     }
 
