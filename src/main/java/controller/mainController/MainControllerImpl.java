@@ -118,30 +118,26 @@ public class MainControllerImpl implements MainController {
                                                         .addStartPosition(new Point2DImpl(150,530))
                                                         .addTimeInterval(20)
                                                         .build();
-
         this.threa = new GameThreadImpl() {
             @Override
             public void run() {
                 while(true){
                     //TODO provare con wait e notifyAll
-                    if(this.isEndGame())
-                        break;
                     if(!this.isPause()){
                         try {
                             sleep(20);
                             List<Shape> l = getBlocks();
-                            //System.out.println("Attivo");
+                            System.out.println("Attivo");
                             getBallsPosition();
 
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
                     } else {
-                        //System.out.println("In pausa");
+                        System.out.println("In pausa");
                         this.waitEndPause();
                     }
                 }
-                System.out.println("FINITO");
             }
         };
 
@@ -178,8 +174,13 @@ public class MainControllerImpl implements MainController {
 
     public void Launch(){
         this.gameState = GameState.WAIT_END_LAUNCH;
-
-        this.threa.start();
+        System.out.println("LANCIATO");
+        if(this.threa.isStarted() == 1){
+            System.out.println("RESTARTTT");
+            this.threa.resumeGame();
+        } else {
+            this.threa.start();
+        }
     }
 
     @Override
@@ -268,9 +269,8 @@ public class MainControllerImpl implements MainController {
             this.incrementScore();
             this.gameState = GameState.READY_TO_LAUNCH;
         } else {
-            this.gameOver();
         }
-        this.gameOver();
+        this.threa.pauseGame();
 
         gameController.newLine();
     }
@@ -278,7 +278,6 @@ public class MainControllerImpl implements MainController {
     @Override
     public void gameOver(){
         this.gameOver = true;
-        this.threa.endLaunch();
     }
 
     @Override
