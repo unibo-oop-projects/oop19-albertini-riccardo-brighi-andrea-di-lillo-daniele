@@ -64,7 +64,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
             @Override
             public synchronized void move(final Ball ball) {
-                if (!(this.isEndGame() || this.isOver() || this.isPause())) {
+                if (!(this.isEndGame() || this.isPause())) {
                     if (!mapping.containsKey(ball)) {
                         mapping.put(ball, new PauseThread() {
                             private long lastUpdate;
