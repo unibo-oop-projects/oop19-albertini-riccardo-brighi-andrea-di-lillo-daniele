@@ -10,7 +10,6 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.shape.Shape;
-import javafx.scene.text.Text;
 import javafx.fxml.FXML;
 
 import java.io.IOException;
@@ -82,7 +81,7 @@ public final class ViewGameController {
         this.pauseController.setMainController(this.mainController);
 
         Set<Point2D> firstPosition = new HashSet<>();
-        firstPosition.add(this.mainController.getStartPosition().isPresent() ? this.mainController.getStartPosition().get() : null);
+        firstPosition.add(this.mainController.getBallsStartPosition().isPresent() ? this.mainController.getBallsStartPosition().get() : null);
         this.drawBalls(firstPosition);
 
         this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.mainController.getPlayerBestScore()));
@@ -160,7 +159,6 @@ public final class ViewGameController {
 
     private void createMap() {
         int n = this.rand.nextInt(this.maxValue) + 1;
-
         for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
@@ -171,7 +169,6 @@ public final class ViewGameController {
                 this.myBlock.add(block);
             }
         }
-        n = this.rand.nextInt(this.maxValue) + 1;
     }
 
     private void setMap() {
@@ -194,10 +191,8 @@ public final class ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-
         this.maxValue += 15;
         int n = this.rand.nextInt(maxValue) + 1;
-
         for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /* BLOCCHI SPECIALI
             if (setSpecialBlock())
