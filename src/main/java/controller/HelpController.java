@@ -1,5 +1,6 @@
 package controller;
 
+import controller.mainController.MainController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -46,6 +47,10 @@ public final class HelpController {
     @FXML
     public void openHelp() {
         this.rootPane.getParent().setVisible(true);
+    }
+
+    private void setMainController(MainController controller) {
+        controller.restartGame();
     }
 
     public void init(final boolean main) {

@@ -55,13 +55,13 @@ public class RangeFactoryImpl implements RangeFactory {
 
                     @Override
                     public boolean hasNext() {
-                        return current < limit;
+                        return this.current < limit;
                     }
 
                     @Override
                     public Integer next() {
                         if (hasNext()) {
-                            return current++;
+                            return this.current++;
                         } else {
                             throw new NoSuchElementException("Range reached the end");
                         }
