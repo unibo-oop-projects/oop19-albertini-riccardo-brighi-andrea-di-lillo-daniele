@@ -239,11 +239,9 @@ public class MainControllerImpl implements MainController {
     @Override
     public List<Shape> getBlocks() {
         var blocks = this.gameController.getMyBlock();
-        this.collisionManager.updateBlocks(blocks.entrySet().stream()
-                                            .map(i -> i.getKey()).collect(Collectors.toList()));
+        this.collisionManager.updateBlocks(blocks);
 
-        return blocks.entrySet().stream()
-                .map(i -> i.getKey()).collect(Collectors.toList());
+        return blocks;
     }
 
     @Override
