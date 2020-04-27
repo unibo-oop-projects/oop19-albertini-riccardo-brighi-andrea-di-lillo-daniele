@@ -6,6 +6,21 @@ public abstract class PauseThread extends Thread implements Pause {
     private volatile boolean isOver = true;
     private volatile boolean isEndGame = false;
 
+    @Override
+    public void run() {
+        while (!this.isEndGame) {
+            this.pauseThread();
+            this.loop();
+            if (this.conditionOver()) {
+                this.over();
+            }
+        }
+    }
+
+    protected abstract void loop();
+
+    protected abstract boolean conditionOver();
+
     /**
      * the method that start the thread, if the thread is already alive restart.
      */
@@ -27,8 +42,21 @@ public abstract class PauseThread extends Thread implements Pause {
         }
     }
 
+    /**
+     * pause the current thread if the variable pause is true (use inside the run or loop method)
+     */
+    protected synchronized void pauseThread() {
+        if (this.isPause) {
+            try {
+                this.wait();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     @Override
-    public void pause() {
+    public synchronized void pause() {
         if (!this.isOver) {
             this.isPause = true;
             this.interrupt();
