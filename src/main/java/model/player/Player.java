@@ -6,6 +6,7 @@ import view.ball.BallViewFactory;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Set;
 
 public interface Player extends Serializable{
 
@@ -19,7 +20,7 @@ public interface Player extends Serializable{
      *
      * @return return the list of the unlocked colors
      */
-    List<BallColor> getColors();
+    Set<BallColor> getColors();
 
     /**
      *
@@ -31,7 +32,7 @@ public interface Player extends Serializable{
      *
      * @return the lists of unlocked balls by the user
      */
-    List<Pair<Integer,Integer>> getUnlockedBalls();
+    Set<Pair<Integer,Integer>> getUnlockedBalls();
 
     /**
      *
@@ -87,6 +88,21 @@ public interface Player extends Serializable{
      */
     int getLastScore();
 
-    //TODO modifyCurrentBallDamage() modifyCurrentBallRadius()
+    boolean hasEnoughMoney(int value);
 
+    void modifyCurrentBallDamage(int damage);
+
+    void modifyCurrentBallRadius(int radius);
+
+    void addNewColor(BallColor newColor);
+
+    BallColor getCurrentColor();
+
+    Integer getCurrentBallRadius();
+
+    Integer getCurrentBallDamage();
+
+    Set<Integer> getUnlockedDamage();
+
+    Set<Integer> getUnlockedRadius();
 }
