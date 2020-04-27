@@ -6,64 +6,57 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controller.ViewGameController">
-    <BorderPane fx:id="BlockPane" maxHeight="600.0" maxWidth="350.0" minHeight="600.0" minWidth="350.0"
-                style="-fx-background-color: black;">
+<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ViewGameController">
+    <BorderPane fx:id="BlockPane" maxHeight="600.0" maxWidth="350.0" minHeight="600.0" minWidth="350.0" style="-fx-background-color: black;">
         <top>
             <VBox>
                 <StackPane prefHeight="50.0" prefWidth="350.0">
                     <ImageView preserveRatio="true">
-                        <Image url="@/images/bottomScore.png"/>
+                        <Image url="@/images/bottomScore.png" />
                     </ImageView>
-                    <ImageView fitWidth="53.0" onMouseClicked="#clickPause" pickOnBounds="true"
-                               preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                        <Image url="@/images/pause.png"/>
+                    <ImageView fitHeight="50.0" fitWidth="50.0" onMouseClicked="#clickPause" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
+                        <Image url="@/images/pause.png" />
                     </ImageView>
-                    <ImageView fitWidth="30.0" onMouseClicked="#clickHelp" pickOnBounds="true"
-                               preserveRatio="true" StackPane.alignment="CENTER_LEFT">
+                    <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#clickHelp" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
                         <StackPane.margin>
-                            <Insets left="45.0"/>
+                            <Insets left="35.0" />
                         </StackPane.margin>
-                        <Image url="@/images/help.png"/>
+                        <Image url="@/images/help.png" />
                     </ImageView>
-                    <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;"
-                           stylesheets="@../css/style.css" text="1" textFill="WHITE" StackPane.alignment="CENTER">
+                    <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="1" textFill="WHITE" StackPane.alignment="CENTER">
                         <font>
-                            <Font size="35.0"/>
+                            <Font size="35.0" />
                         </font>
                     </Label>
-                    <Label style="-fx-font-family: &quot;SquareFont&quot;;" text="TOP:" textFill="WHITE"
-                           StackPane.alignment="CENTER_RIGHT">
+                    <Label style="-fx-font-family: &quot;SquareFont&quot;;" text="TOP:" textFill="WHITE" StackPane.alignment="CENTER_RIGHT">
                         <font>
-                            <Font size="25.0"/>
+                            <Font size="25.0" />
                         </font>
                         <StackPane.margin>
-                            <Insets right="60.0"/>
+                            <Insets right="60.0" />
                         </StackPane.margin>
                     </Label>
-                    <Label fx:id="lblTopScore" alignment="CENTER_RIGHT" style="-fx-font-family: &quot;SquareFont&quot;;"
-                           textFill="WHITE" StackPane.alignment="CENTER_RIGHT">
+                    <Label fx:id="lblTopScore" style="-fx-font-family: &quot;SquareFont&quot;;" textFill="WHITE" StackPane.alignment="CENTER_RIGHT">
                         <font>
-                            <Font size="25.0"/>
+                            <Font size="25.0" />
                         </font>
                         <StackPane.margin>
-                            <Insets right="30.0"/>
+                            <Insets right="30.0" />
                         </StackPane.margin>
                     </Label>
                 </StackPane>
                 <ImageView preserveRatio="true">
-                    <Image url="@/images/bodyBackgroundTop.png"/>
+                    <Image url="@/images/bodyBackgroundTop.png" />
                 </ImageView>
             </VBox>
         </top>
         <center>
-            <BorderPane fx:id="GameBorderPane"/>
+            <BorderPane fx:id="GameBorderPane" />
         </center>
         <bottom>
             <VBox>
                 <ImageView preserveRatio="true">
-                    <Image url="@./../images/bodyBackgroundBot.png"/>
+                    <Image url="@./../images/bodyBackgroundBot.png" />
                 </ImageView>
             </VBox>
         </bottom>
