@@ -8,7 +8,7 @@ public interface LaunchController extends Pause {
 
     /**
      * @param v the vector to check
-     * @return true if the vector is valid and the balls are stationary
+     * @return true if the vector is valid
      */
     boolean isValidVector(Vector2D v);
 

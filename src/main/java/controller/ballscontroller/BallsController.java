@@ -9,7 +9,7 @@ public interface BallsController extends Pause {
 
     /**
      * @param direction the direction selected
-     * @return true direction is valid else false
+     * @return true direction is valid and the balls are stationary else false
      */
 
     boolean isValidLaunch(Vector2D direction);
