@@ -66,11 +66,19 @@ public final class ViewGameController {
 
     private int maxBlockValue = 2;
 
+    private final int BlockPaneWidth = 350;
+
+    private final int BlockPaneHeight = 600;
+
     private final int headerY = 120;
 
     private List<Shape> myBlock = new ArrayList<>();
 
     public void initialize() throws IOException {
+
+        this.BlockPane.setPrefWidth(this.BlockPaneWidth);
+        this.BlockPane.setPrefHeight(this.BlockPaneHeight);
+
         this.addPausePage();
         this.addHelpPage();
 
@@ -84,7 +92,7 @@ public final class ViewGameController {
         this.drawBalls(firstPosition);
 
         this.playerBestScore = this.mainController.getPlayerBestScore();
-        this.lblTopScore.setText(this.lblTopScore.getText() + Integer.toString(this.playerBestScore));
+        this.lblTopScore.setText(Integer.toString(this.playerBestScore));
 
         this.createMap();
         this.setMap();
@@ -136,6 +144,14 @@ public final class ViewGameController {
         KeyFrame kf = new KeyFrame(Duration.seconds(1.8), kv);
         timeline.getKeyFrames().add(kf);
         timeline.play();
+    }
+
+    public int getMaxBlockOnLine() {
+        return maxBlockOnLine;
+    }
+
+    public double getBlockPaneWidth() {
+        return this.BlockPaneWidth;
     }
 
     public List<Shape> getMyBlock() { return this.myBlock; }
@@ -196,6 +212,11 @@ public final class ViewGameController {
         }
     }
 
+    private void updateBestScore(){
+        this.lblTopScore.setText(this.lblPoint.getText());
+        this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
+    }
+
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
 
@@ -245,13 +266,7 @@ public final class ViewGameController {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-            } else {
-                /* DA RIGUARDARE
-                if(Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore){
-                    this.lblTopScore.setText("TOP: "+this.lblPoint.getText());
-                    this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
-                }*/
-            }
+            } else if(Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore) this.updateBestScore();
         });
     }
 
@@ -302,10 +317,10 @@ public final class ViewGameController {
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        this.newLine();
-        /*System.out.println("Help.");
+        //this.newLine();
+        System.out.println("Help.");
         this.mainController.pauseGame();
-        this.helpController.openHelp();*/
+        this.helpController.openHelp();
     }
 
 }

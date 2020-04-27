@@ -1,24 +1,25 @@
 package model.block;
 
-import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 
 public class BlockView extends Rectangle {
 
-    private final BlockImpl bi;
+    private final Block bi;
     private final Text text;
+    private final int blockStroke = 3;
 
     private String colorValue = "40BC01";
 
     public BlockView(int x, int y, int number) {
-        this.bi = new BlockImpl(number);
+        this.setStrokeWidth(this.blockStroke);
+
+        this.bi = new BlockImpl(number, this.getStrokeWidth());
         this.text = new Text();
 
-        this.setX(x+1.5);
-        this.setY(y+1.5);
+        this.setX(x+this.getStrokeWidth()/2);
+        this.setY(y+this.getStrokeWidth()/2);
 
         this.setWidth(this.getBi().getBlockSize());
         this.setHeight(this.getBi().getBlockSize());
@@ -55,13 +56,11 @@ public class BlockView extends Rectangle {
         else if (this.bi.getValueBlock() < 60) colorValue = "0062FF";
 
         this.setStroke(Color.valueOf(this.colorValue));
-        this.setStrokeWidth(3);
-        //this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/bottone_" + colorValue + ".png")))));
     }
 
     public Text getText() { return this.text; }
 
-    public BlockImpl getBi() { return this.bi; }
+    public Block getBi() { return this.bi; }
 
     public boolean deletedBlock() { return this.bi.getValueBlock() <= 0; }
 
