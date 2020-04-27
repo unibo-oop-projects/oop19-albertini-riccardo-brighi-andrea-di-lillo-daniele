@@ -65,8 +65,6 @@ public final class ViewGameController {
 
     private final int maxBlockOnLine = 6;
 
-    private int maxValueBlock = 10;
-
     private final int headerY = 120;
 
     private List<Shape> myBlock = new ArrayList<>();
@@ -166,13 +164,12 @@ public final class ViewGameController {
     }
 
     private void createMap() {
-        int n = this.rand.nextInt(this.maxValueBlock) + 1;
         for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
             else*/
 
-            Shape block = new BlockView(x, 50 + this.headerY, n);
+            Shape block = new BlockView(x, 50 + this.headerY, 1);
             if (this.setNormalBlock()) {
                 this.myBlock.add(block);
             }
@@ -199,8 +196,6 @@ public final class ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        this.maxValueBlock += 15;
-        int n = this.rand.nextInt(maxValueBlock) + 1;
         for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
             /* BLOCCHI SPECIALI
             if (setSpecialBlock())
@@ -209,7 +204,8 @@ public final class ViewGameController {
                                 new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
                                 new Pair<>(x, y)));
             else*/
-            if(this.setNormalBlock()) tmpLine.add(new BlockView(x, 50 + this.headerY, n));
+            if(this.setNormalBlock())
+                tmpLine.add(new BlockView(x, 50 + this.headerY, Integer.parseInt(this.lblPoint.getText())+1));
         }
         return tmpLine;
     }
