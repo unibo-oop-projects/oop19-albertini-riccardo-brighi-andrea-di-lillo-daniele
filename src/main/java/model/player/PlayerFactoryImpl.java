@@ -57,14 +57,13 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
      */
     @Override
     public Player completePlayer(final String pName, final int score) {
-        Pair<Integer, Integer> firstPair = new Pair<>(INITIAL_RADIUS, INITIAL_DAMAGE);
+        Pair<Integer, Integer> firstPair =
+                new Pair<>(INITIAL_RADIUS, INITIAL_DAMAGE);
         Set<Pair<Integer, Integer>> firstBallsList = new HashSet<>();
         firstBallsList.add(firstPair);
         Set<BallColor> firstColorsList = new HashSet<>();
         firstColorsList.add(BallColor.WHITE);
-
         return new Player() {
-
             private static final long serialVersionUID = 2L;
             private int bestScore = score;
             private String name = pName;
@@ -120,12 +119,14 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
             @Override
             public Set<Integer> getUnlockedDamage() {
-                return this.unlockedBalls.stream().map(i -> i.getValue()).collect(Collectors.toSet());
+                return this.unlockedBalls.stream()
+                        .map(i -> i.getValue()).collect(Collectors.toSet());
             }
 
             @Override
             public Set<Integer> getUnlockedRadius() {
-                return this.unlockedBalls.stream().map(i -> i.getKey()).collect(Collectors.toSet());
+                return this.unlockedBalls.stream()
+                        .map(i -> i.getKey()).collect(Collectors.toSet());
             }
 
             @Override
@@ -175,7 +176,8 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
             @Override
             public void modifyCurrentBallDamage(final int damage) {
-                if (this.unlockedBalls.stream().filter(i -> i.getValue().equals(damage)).count() > 0) {
+                if (this.unlockedBalls.stream()
+                        .filter(i -> i.getValue().equals(damage)).count() > 0) {
                     this.currentBall = new Pair<>(this.currentBall.getKey(), damage);
                 } else {
                     throw new IllegalArgumentException();
@@ -184,7 +186,8 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
             @Override
             public void modifyCurrentBallRadius(final int radius) {
-                if (this.unlockedBalls.stream().filter(i -> i.getKey().equals(radius)).count() > 0) {
+                if (this.unlockedBalls.stream()
+                        .filter(i -> i.getKey().equals(radius)).count() > 0) {
                     this.currentBall = new Pair<>(this.currentBall.getKey(), radius);
                 } else {
                     throw new IllegalArgumentException();
