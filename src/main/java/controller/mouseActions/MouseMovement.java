@@ -12,7 +12,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import java.util.Optional;
 
-
 public class MouseMovement {
 
     private Pane pane;
@@ -52,10 +51,4 @@ public class MouseMovement {
             }
         });
     }
-/*
-   private boolean launchable(Optional<Point2D> d) {
-        return d.isPresent();
-    }
-
- */
 }

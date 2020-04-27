@@ -12,7 +12,7 @@ import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
 import javafx.scene.transform.Scale;
 
-public class ArrowImpl extends Group implements Arrow {
+public class ArrowImpl implements Arrow {
 
     final double lengthF = 50;
     final double lengthD = 600;
