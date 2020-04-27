@@ -57,7 +57,7 @@ public abstract class GameThreadImpl extends Thread{
         }
     }
 
-    public synchronized void endLaunch() {
+    public synchronized void endThread() {
         this.gameOver = true;
         this.interrupt();
         this.notifyAll();
