@@ -1,8 +1,6 @@
 package controller.ballscontroller.ballsagent;
 
-import controller.ballscontroller.PauseThread;
-import controller.ballscontroller.Time;
-import controller.ballscontroller.TimeConverter;
+import controller.ballscontroller.*;
 import element.Point2D;
 import model.ball.Ball;
 
@@ -14,22 +12,16 @@ import java.util.Set;
 public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
 
 
-    private static class BallsAgentThread extends PauseThread implements BallsAgent {
+    private static class BallsAgentThread extends MoveThread implements BallsAgent {
 
         private Point2D startPoint;
         private Optional<Point2D> endPoint = Optional.empty();
         private final Set<Ball> balls = new HashSet<>();
-        private final Time calculateTime;
-        private final long timeInterval;
-        private final TimeConverter timeConverter;
-        private long lastUpdate;
 
 
-        BallsAgentThread(final Point2D start, final TimeConverter timeConverter, final long timeInterval, final Time time) {
+        BallsAgentThread(final Point2D start, final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+            super(calculateTime, timeConverter, timeInterval);
             this.startPoint = start;
-            this.calculateTime = time;
-            this.timeInterval = timeInterval;
-            this.timeConverter = timeConverter;
         }
 
 
@@ -62,49 +54,16 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
 
         @Override
-        public void run() {
-            lastUpdate = System.currentTimeMillis();
-            while (!this.isEndGame()) {
-                synchronized (this) {
-                    if (this.isPause()) {
-                        try {
-                            this.wait();
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                        lastUpdate = System.currentTimeMillis();
-                    }
-                }
-                final long time = System.currentTimeMillis();
-                final long interval = time - lastUpdate;
-                synchronized (balls) {
-                    balls.removeIf(Ball::isStationary);
-                    balls.forEach(ball -> ball.moveByTime(timeConverter
-                            .getTimeFromMillisecondToSelected(calculateTime
-                                    .getElapsedTime(timeInterval, interval))));
-                }
-                lastUpdate = time;
-                try {
-                    Thread.sleep(timeInterval);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                if (this.balls.isEmpty() || this.areBallsStationary()) {
-                    this.over();
-                }
+        protected void move(double interval) {
+            synchronized (balls) {
+                balls.removeIf(Ball::isStationary);
+                balls.forEach(ball -> ball.moveByTime(interval));
             }
         }
 
         @Override
-        public void restart() {
-            super.restart();
-            lastUpdate = System.currentTimeMillis();
-        }
-
-        @Override
-        public void over() {
-            super.over();
-            lastUpdate = System.currentTimeMillis();
+        protected boolean conditionOver() {
+            return this.balls.isEmpty() || this.areBallsStationary();
         }
 
         @Override
