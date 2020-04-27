@@ -99,7 +99,8 @@ public class MainControllerImpl implements MainController {
         };
         //type time e pause non possono essere null
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
-                                                        .addBallsBuilder(new BallBuilderImpl().addDamage(1)
+                                                        .addBallsBuilder(new BallBuilderImpl()
+                                                                .addDamage(1)
                                                                 .setRadius(8)
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(150)
@@ -160,7 +161,11 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public Optional<Point2D> getStartPosition(){
-        return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),410));
+        if (this.isLaunchPossible()) {
+            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),410));
+        } else {
+            return Optional.empty();
+        }
     }
 
     @Override
