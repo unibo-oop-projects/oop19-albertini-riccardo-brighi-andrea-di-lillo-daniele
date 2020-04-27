@@ -126,9 +126,9 @@ public class BallBuilderImpl implements BallBuilder {
                 }
                 if (!centerPoint.equals(this.position)) {
                     final Vector2D distance = this.position.subtraction(centerPoint);
-                    /*if (this.isSameNormalizedVectorNotNull(distance)) {
+                    if (this.isSameNormalizedVectorNotNull(distance)) {
                         throw new IllegalArgumentException();
-                    }*/
+                    }
                     this.position = centerPoint;
                     this.setDirection(newDirection);
                     this.moveByDistance(distance.getModulus());
