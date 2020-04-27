@@ -8,8 +8,8 @@ import javafx.scene.text.Text;
 
 public class BlockView extends Rectangle {
 
-    private BlockImpl bi;
-    private Text text;
+    private final BlockImpl bi;
+    private final Text text;
 
     private String colorValue = "40BC01";
 
@@ -17,8 +17,8 @@ public class BlockView extends Rectangle {
         this.bi = new BlockImpl(number);
         this.text = new Text();
 
-        this.setX(x);
-        this.setY(y);
+        this.setX(x+1.5);
+        this.setY(y+1.5);
 
         this.setWidth(this.getBi().getBlockSize());
         this.setHeight(this.getBi().getBlockSize());
@@ -54,20 +54,16 @@ public class BlockView extends Rectangle {
         else if (this.bi.getValueBlock() < 40) colorValue = "F2FF00";
         else if (this.bi.getValueBlock() < 60) colorValue = "0062FF";
 
-        this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/bottone_" + colorValue + ".png")))));
+        this.setStroke(Color.valueOf(this.colorValue));
+        this.setStrokeWidth(3);
+        //this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/bottone_" + colorValue + ".png")))));
     }
 
     public Text getText() { return this.text; }
 
-    public BlockImpl getBi() {
-        return this.bi;
-    }
+    public BlockImpl getBi() { return this.bi; }
 
-    public boolean deletedBlock() {
-        if (this.bi.getValueBlock() <= 0)
-            return true;
-        else return false;
-    }
+    public boolean deletedBlock() { return this.bi.getValueBlock() <= 0; }
 
     public void getHit(int value) {
         this.bi.setValueBlock(this.bi.getValueBlock()-value);

@@ -27,7 +27,6 @@ import java.util.stream.Collectors;
 import model.block.BlockView;
 import utility.BallColor;
 import view.ball.BallView;
-import view.ball.BallViewFactory;
 import view.ball.BallViewFactoryImpl;
 
 /**
@@ -61,9 +60,11 @@ public final class ViewGameController {
 
     private int playerBestScore = 0;
 
-    private final Random rand = new Random();
+    private final int maxBlockOnLine = 7;
 
-    private final int maxBlockOnLine = 6;
+    private int minBlockValue = 1;
+
+    private int maxBlockValue = 2;
 
     private final int headerY = 120;
 
@@ -150,11 +151,11 @@ public final class ViewGameController {
     }
 
     private boolean setNormalBlock(){
-        return this.rand.nextInt(100) % 2 == 0;
+        return new Random().nextInt(100) % 2 == 0;
     }
 
     private boolean setSpecialBlock() {
-        return this.rand.nextInt(100) % 20 == 0;
+        return new Random().nextInt(100) % 20 == 0;
     }
 
     private Shape newSpecialBlock(int x, int y, String type) {
@@ -164,12 +165,13 @@ public final class ViewGameController {
     }
 
     private void createMap() {
-        for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
+        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue)+1)+this.minBlockValue;
+        for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
             else*/
 
-            Shape block = new BlockView(x, 50 + this.headerY, 1);
+            Shape block = new BlockView(x, 50 + this.headerY, lineValue);
             if (this.setNormalBlock()) {
                 this.myBlock.add(block);
             }
@@ -196,7 +198,12 @@ public final class ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x <= this.maxBlockOnLine * 50; x += 50) {
+
+        this.minBlockValue = this.maxBlockValue;
+        this.maxBlockValue+=5;
+        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue)+1)+this.minBlockValue;
+
+        for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
             /* BLOCCHI SPECIALI
             if (setSpecialBlock())
                 tmpLine.add(
@@ -205,7 +212,7 @@ public final class ViewGameController {
                                 new Pair<>(x, y)));
             else*/
             if(this.setNormalBlock())
-                tmpLine.add(new BlockView(x, 50 + this.headerY, Integer.parseInt(this.lblPoint.getText())+1));
+                tmpLine.add(new BlockView(x, 50 + this.headerY, lineValue));
         }
         return tmpLine;
     }
@@ -256,13 +263,13 @@ public final class ViewGameController {
         Platform.runLater(() -> {
             BlockView blockHitted = (BlockView) block;
             blockHitted.getHit(amount);
-            if (!blockHitted.deletedBlock()) {
-                blockHitted.setTextFormat();
-                blockHitted.updateTextCoordination();
-            } else {
+            if (blockHitted.deletedBlock()) {
                 this.BlockPane.getChildren().remove(blockHitted);
                 this.BlockPane.getChildren().remove(blockHitted.getText());
                 this.myBlock.remove(block);
+            } else {
+                blockHitted.setTextFormat();
+                blockHitted.updateTextCoordination();
             }
         });
     }
@@ -280,7 +287,7 @@ public final class ViewGameController {
     private boolean checkLose() {
         for (Shape elem : this.myBlock) {
             if(elem instanceof BlockView)
-            if (this.getPosition(elem).getValue().equals((7 * 50)+this.headerY) &&
+            if (this.getPosition(elem).getValue().equals((7 * 50)+this.headerY+1) &&
                     !((BlockView) elem).deletedBlock()) {
                 return true;
             }
@@ -295,9 +302,10 @@ public final class ViewGameController {
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        System.out.println("Help.");
+        this.newLine();
+        /*System.out.println("Help.");
         this.mainController.pauseGame();
-        this.helpController.openHelp();
+        this.helpController.openHelp();*/
     }
 
 }

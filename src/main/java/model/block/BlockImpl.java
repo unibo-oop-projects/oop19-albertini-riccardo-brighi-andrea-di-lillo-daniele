@@ -2,7 +2,7 @@ package model.block;
 
 public class BlockImpl implements Block{
 
-    private final double BlockSize = 50;
+    private final double BlockSize = 47;
     private int valueBlock;
 
     public BlockImpl() {}
