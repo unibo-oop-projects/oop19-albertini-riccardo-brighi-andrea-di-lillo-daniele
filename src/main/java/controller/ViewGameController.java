@@ -154,7 +154,9 @@ public final class ViewGameController {
         return this.BlockPaneWidth;
     }
 
-    public List<Shape> getMyBlock() { return this.myBlock; }
+    public List<Shape> getMyBlock() {
+        return this.myBlock;
+    }
 
     public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
@@ -166,7 +168,7 @@ public final class ViewGameController {
         });
     }
 
-    private boolean setNormalBlock(){
+    private boolean setNormalBlock() {
         return new Random().nextInt(100) % 2 == 0;
     }
 
@@ -181,7 +183,7 @@ public final class ViewGameController {
     }
 
     private void createMap() {
-        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue)+1)+this.minBlockValue;
+        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue) + 1) + this.minBlockValue;
         for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
@@ -203,7 +205,7 @@ public final class ViewGameController {
         }
     }
 
-    private void deleteAllBlocks(){
+    private void deleteAllBlocks() {
         for (Shape block : this.myBlock) {
             if (block instanceof BlockView) {
                 this.BlockPane.getChildren().remove(block);
@@ -212,7 +214,7 @@ public final class ViewGameController {
         }
     }
 
-    private void updateBestScore(){
+    private void updateBestScore() {
         this.lblTopScore.setText(this.lblPoint.getText());
         this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
     }
@@ -221,8 +223,8 @@ public final class ViewGameController {
         List<Shape> tmpLine = new ArrayList<>();
 
         this.minBlockValue = this.maxBlockValue;
-        this.maxBlockValue+=5;
-        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue)+1)+this.minBlockValue;
+        this.maxBlockValue += 5;
+        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue) + 1) + this.minBlockValue;
 
         for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
             /* BLOCCHI SPECIALI
@@ -232,7 +234,7 @@ public final class ViewGameController {
                                 new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
                                 new Pair<>(x, y)));
             else*/
-            if(this.setNormalBlock())
+            if (this.setNormalBlock())
                 tmpLine.add(new BlockView(x, 50 + this.headerY, lineValue));
         }
         return tmpLine;
@@ -266,7 +268,7 @@ public final class ViewGameController {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-            } else if(Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore) this.updateBestScore();
+            } else if (Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore) this.updateBestScore();
         });
     }
 
@@ -295,16 +297,16 @@ public final class ViewGameController {
 
     private void incrementPointLabel() {
         this.lblPoint.setText(
-            Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1));
+                Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1));
     }
 
     private boolean checkLose() {
         for (Shape elem : this.myBlock) {
-            if(elem instanceof BlockView)
-            if (this.getPosition(elem).getValue().equals((7 * 50)+this.headerY+1) &&
-                    !((BlockView) elem).deletedBlock()) {
-                return true;
-            }
+            if (elem instanceof BlockView)
+                if (this.getPosition(elem).getValue().equals((7 * 50) + this.headerY + 1) &&
+                        !((BlockView) elem).deletedBlock()) {
+                    return true;
+                }
         }
         return false;
     }

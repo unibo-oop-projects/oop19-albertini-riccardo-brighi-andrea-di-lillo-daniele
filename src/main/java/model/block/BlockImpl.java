@@ -2,8 +2,6 @@ package model.block;
 
 import controller.ViewGameController;
 
-import javax.swing.text.View;
-
 public class BlockImpl implements Block{
 
     private double blockSize;
