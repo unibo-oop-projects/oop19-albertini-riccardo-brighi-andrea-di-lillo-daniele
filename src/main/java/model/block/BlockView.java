@@ -8,7 +8,7 @@ public class BlockView extends Rectangle {
 
     private final Block bi;
     private final Text text;
-    private final int blockStroke = 3;
+    private final double blockStroke = 3;
 
     private String colorValue = "40BC01";
 
@@ -40,7 +40,7 @@ public class BlockView extends Rectangle {
     }
 
     public void updateTextCoordination(){
-        if(this.getBi().getValueBlock() < 10 && this.getX() == this.text.getX()-15)
+        if(this.getBi().getValueBlock() < 10 && (this.getX()-this.blockStroke/2) == this.text.getX()-15)
             this.text.setX(this.text.getX()+5);
     }
 

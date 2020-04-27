@@ -295,8 +295,7 @@ public final class ViewGameController {
 
     private void incrementPointLabel() {
         this.lblPoint.setText(
-                Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1)
-        );
+            Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1));
     }
 
     private boolean checkLose() {
@@ -311,13 +310,18 @@ public final class ViewGameController {
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
+        //this.newLine();
         System.out.println("Pause.");
         this.mainController.pauseGame();
         this.pauseController.apriPause();
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        //this.newLine();
+        /*List<Shape> prova = new ArrayList<>();
+        for(Shape s : this.myBlock){
+            prova.add(s);
+        }
+        this.normalBlockHit(prova.get(1), 1);*/
         System.out.println("Help.");
         this.mainController.pauseGame();
         this.helpController.openHelp();
