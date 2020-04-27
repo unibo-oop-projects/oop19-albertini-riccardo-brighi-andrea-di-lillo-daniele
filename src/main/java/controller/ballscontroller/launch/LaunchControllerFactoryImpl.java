@@ -44,31 +44,25 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
         }
 
         @Override
-        public void run() {
-            while (!this.isEndGame()) {
-                for (final Ball ball : balls) {
-                    synchronized (this) {
-                        if (this.isPause()) {
-                            try {
-                                this.wait();
-                            } catch (InterruptedException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    }
-                    if (ball.isStationary()) {
-                        ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
-                        ballsAgent.move(ball);
-                        try {
-                            Thread.sleep((long) (timeConverter.getTimeToMillisecondFromSelected(2 * ball.getRadius() / ball.getSpeed()) + timeInterval));
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
+        public void loop() {
+            for (final Ball ball : balls) {
+                if (ball.isStationary()) {
+                    ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
+                    ballsAgent.move(ball);
+                    try {
+                        Thread.sleep((long) (timeConverter.getTimeToMillisecondFromSelected(2 * ball.getRadius() / ball.getSpeed()) + timeInterval));
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
                     }
                 }
-                this.launchOver();
             }
         }
+
+        @Override
+        protected boolean conditionOver() {
+            return true;
+        }
+
 
         /**
          * @return the actual vector of the launch if presents or else an optional empty
@@ -93,12 +87,10 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             super.start();
         }
 
-        /**
-         * set the end of the launch.
-         */
-        protected void launchOver() {
+        @Override
+        protected void over() {
             this.direction = Optional.empty();
-            this.over();
+            super.over();
         }
     }
 
