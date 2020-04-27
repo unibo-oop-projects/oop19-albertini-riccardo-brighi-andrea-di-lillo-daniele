@@ -27,12 +27,6 @@ public interface MainController {
 
     /**
      *
-     * @return boolean value true if game is finisched, false on the other way
-     */
-    boolean isGameFinished();
-
-    /**
-     *
      * @return the current score
      */
     int getScore();
@@ -47,6 +41,7 @@ public interface MainController {
      * @param money money to be added
      */
     void addMoney(int money) throws IOException;
+
     /**
      * add one score unity to the current score
      */
@@ -54,24 +49,9 @@ public interface MainController {
 
     /**
      *
-     * @param x x component of the launch position
-     * @param y y component of the launch position
+     * @param vector vector of the launch position
      */
     void setPositionLaunch(Vector2D vector);
-
-    /**
-     *
-     * @param colIndex column index
-     * @return the column with index specified
-     */
-    List<Block> getColumnOfBlocks(int colIndex);
-
-    /**
-     *
-     * @param rowIndex row index
-     * @return the row with index specified
-     */
-    List<Block> getRowOfBlocks(int rowIndex);
 
     /**
      *
@@ -91,6 +71,8 @@ public interface MainController {
      * to draw trajectory and perform launch calculating launch vector
      */
     Optional<Point2D> getStartPosition();
+
+    int getEarnedMoney();
 
     void gameOver();
 

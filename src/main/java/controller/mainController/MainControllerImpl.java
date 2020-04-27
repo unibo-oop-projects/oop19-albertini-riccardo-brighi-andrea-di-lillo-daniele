@@ -44,7 +44,6 @@ public class MainControllerImpl implements MainController {
     private GameState oldGameState;
     private ViewGameController gameController;
     private Supplier<MainController> sup;
-    private CollisionImpl collisionManager;
     private int moneyEarned = 0;
     private GameThreadImpl threa;
 
@@ -52,9 +51,7 @@ public class MainControllerImpl implements MainController {
         //TODO fillare con argomenti corretti
         System.getProperties().list(System.out);
 
-        this.collisionManager = new CollisionImpl(null, 400, 350, 0, 0);
         this.gameController = gameController;
-        collisionManager.updateBlocks(this.getBlocks());
 
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
@@ -105,12 +102,12 @@ public class MainControllerImpl implements MainController {
                                                         .addBallsBuilder(new BallBuilderImpl().addDamage(1)
                                                                 .setRadius(8)
                                                                 .addMovementObserver(checkCollision)
-                                                                .addStartSpeed(100)
+                                                                .addStartSpeed(150)
                                                                 .addStopObserver(stopObserver)
                                                         )
                                                         .addEndLaunchObserver(endLaunchControl)
                                                         .addPause(BallsControllerBuilder.Pause.PAUSE)
-                                                        .addInitialBalls(3)
+                                                        .addInitialBalls(5)
                                                         .addMinusAngleDegrees(-160.0)
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(TimeType.EFFECTIVE_TIME)
@@ -123,12 +120,14 @@ public class MainControllerImpl implements MainController {
             public void run() {
                 while(true){
                     //TODO provare con wait e notifyAll
+                    if(this.isEndGame())
+                        break;
                     if(!this.isPause()){
                         try {
                             sleep(20);
                             List<Shape> l = getBlocks();
                             //System.out.println("Attivo");
-                            getBallsPosition();
+                            newGameCycle();
 
                         } catch (InterruptedException e) {
                             e.printStackTrace();
@@ -138,9 +137,10 @@ public class MainControllerImpl implements MainController {
                         this.waitEndPause();
                     }
                 }
+                System.out.println("Terminato");
             }
         };
-
+        this.gameState = GameState.READY_TO_LAUNCH;
     }
 
     @Override
@@ -164,22 +164,25 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
+    public int getEarnedMoney() {
+        return 0;
+    }
+
+    @Override
     public int getPlayerBestScore() throws IOException {
         return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
     }
 
-    public void setGameOver(){
-
-    }
-
     public void Launch(){
-        this.gameState = GameState.WAIT_END_LAUNCH;
-        System.out.println("LANCIATO");
-        if(this.threa.isStarted() == 1){
-            System.out.println("RESTARTTT");
-            this.threa.resumeGame();
-        } else {
-            this.threa.start();
+        if(this.isLaunchPossible()){
+            System.out.println("LANCIATO");
+            if(this.threa.isStarted() == 1){
+                System.out.println("RESTARTTT");
+                this.threa.resumeGame();
+            } else {
+                this.threa.start();
+            }
+            this.gameState = GameState.WAIT_END_LAUNCH;
         }
     }
 
@@ -200,11 +203,6 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public boolean isGameFinished() {
-        return this.gameOver;
-    }
-
-    @Override
     public int getScore() {
         return this.currentScore;
     }
@@ -219,7 +217,7 @@ public class MainControllerImpl implements MainController {
         this.moneyEarned ++;
     }
 
-    public void getBallsPosition(){
+    private void newGameCycle(){
         this.ballsController.getBalls().forEach((i -> {
             System.out.println(i.getPosition());
         }));
@@ -233,22 +231,13 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void setPositionLaunch(Vector2D vector) {
-        //TODO controllare vettore
         Vector2D vectorTest = new Vector2DImpl(vector.getXComponent()*(-1), vector.getYComponent()*(-1));
-        System.out.println((vector.toString()));
-        System.out.println((vector.getNormalizedVector().toString()));
-        ballsController.launchBalls(vector.getNormalizedVector());
-        this.Launch();
-    }
-
-    @Override
-    public List<Block> getColumnOfBlocks(int colIndex) {
-        return this.blocks.entrySet().stream().filter((x) -> x.getKey().getValue()  == colIndex).map(Map.Entry::getValue).collect(Collectors.toList());
-    }
-
-    @Override
-    public List<Block> getRowOfBlocks(int rowIndex) {
-        return this.blocks.entrySet().stream().filter((x) -> x.getKey().getKey()  == rowIndex).map(Map.Entry::getValue).collect(Collectors.toList());
+        if(ballsController.isValidLaunch(vector)){
+            ballsController.launchBalls(vector.getNormalizedVector());
+            this.Launch();
+        } else {
+            System.out.println("Vettore non corretto");
+        }
     }
 
     @Override
@@ -259,26 +248,21 @@ public class MainControllerImpl implements MainController {
     @Override
     public List<Shape> getBlocks() {
         var blocks = this.gameController.getMyBlock();
-        this.collisionManager.updateBlocks(blocks);
-
         return blocks;
     }
 
     @Override
     public void allBallsBackToHome() throws IOException {
-        //TODO dire a modder di aggiungere una nuova riga
-        if(this.currentRow < 7){
-            this.incrementScore();
-            this.gameState = GameState.READY_TO_LAUNCH;
-        } else {
-        }
+        //TODO gestire incremento dello score
+        this.incrementScore();
         this.threa.pauseGame();
-
+        this.gameState = GameState.READY_TO_LAUNCH;
         gameController.newLine();
     }
 
     @Override
     public void gameOver(){
+        this.threa.endThread();
         this.gameOver = true;
     }
 
@@ -292,7 +276,7 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void restartGame() {
-        this.gameState = GameState.READY_TO_LAUNCH;
+        this.gameState = this.oldGameState;
         this.threa.resumeGame();
         this.ballsController.restart();
     }
