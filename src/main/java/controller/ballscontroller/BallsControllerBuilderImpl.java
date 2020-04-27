@@ -199,7 +199,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
             @Override
             public boolean isValidLaunch(final Vector2D direction) {
-                return launchController.isValidVector(direction);
+                return launchController.isValidVector(direction) && this.areBallsStationary();
             }
 
             @Override
