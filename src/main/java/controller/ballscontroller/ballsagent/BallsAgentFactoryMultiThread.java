@@ -1,6 +1,8 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.*;
+import controller.ballscontroller.Time.Time;
+import controller.ballscontroller.Time.TimeConverter;
 import element.Point2D;
 import model.ball.Ball;
 
@@ -8,7 +10,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.UnaryOperator;
 
 public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 

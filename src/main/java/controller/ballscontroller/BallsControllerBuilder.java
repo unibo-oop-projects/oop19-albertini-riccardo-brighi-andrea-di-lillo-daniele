@@ -1,5 +1,7 @@
 package controller.ballscontroller;
 
+import controller.ballscontroller.Time.Time;
+import controller.ballscontroller.Time.TimeConverter;
 import element.Point2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;

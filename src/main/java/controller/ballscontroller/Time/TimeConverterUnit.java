@@ -1,4 +1,4 @@
-package controller.ballscontroller;
+package controller.ballscontroller.Time;
 
 public enum TimeConverterUnit implements TimeConverter {
     MILLISECOND(1.0),

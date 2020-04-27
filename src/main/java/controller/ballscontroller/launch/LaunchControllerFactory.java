@@ -1,6 +1,6 @@
 package controller.ballscontroller.launch;
 
-import controller.ballscontroller.TimeConverter;
+import controller.ballscontroller.Time.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import model.ball.Ball;
 

@@ -1,4 +1,4 @@
-package controller.ballscontroller;
+package controller.ballscontroller.Time;
 
 import java.util.function.BiFunction;
 
