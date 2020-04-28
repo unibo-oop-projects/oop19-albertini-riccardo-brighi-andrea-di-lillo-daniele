@@ -11,12 +11,12 @@ public enum TimeConverterUnit implements TimeConverter {
     }
 
     @Override
-    public double getTimeFromMillisecondToSelected(double millisecond) {
+    public double getTimeFromMillisecondToSelected(final double millisecond) {
         return millisecond / this.scale;
     }
 
     @Override
-    public double getTimeToMillisecondFromSelected(double time) {
+    public double getTimeToMillisecondFromSelected(final double time) {
         return time * this.scale;
     }
 }

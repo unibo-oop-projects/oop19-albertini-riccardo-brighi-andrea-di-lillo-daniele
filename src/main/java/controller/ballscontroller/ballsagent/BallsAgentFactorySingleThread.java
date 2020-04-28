@@ -21,7 +21,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
 
         @Override
-        protected void move(double interval) {
+        protected void move(final double interval) {
             synchronized (balls) {
                 balls.removeIf(Ball::isStationary);
                 balls.forEach(ball -> ball.moveByTime(interval));
@@ -44,7 +44,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
 
         @Override
-        public MoveThread getBallThread(Ball ball) {
+        public MoveThread getBallThread(final Ball ball) {
             return this;
         }
 

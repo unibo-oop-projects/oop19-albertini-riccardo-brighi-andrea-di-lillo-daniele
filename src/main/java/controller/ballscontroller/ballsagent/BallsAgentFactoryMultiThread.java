@@ -10,7 +10,7 @@ import java.util.*;
 public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
     @Override
-    protected final BallsAgentInternal ballsAgentInternal(TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+    protected final BallsAgentInternal ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgentInternal() {
 
             private final Map<Ball, MoveThread> mapping = new HashMap<>();
@@ -75,7 +75,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
-            public MoveThread getBallThread(Ball ball) {
+            public MoveThread getBallThread(final Ball ball) {
                 return mapping.get(ball);
             }
 
