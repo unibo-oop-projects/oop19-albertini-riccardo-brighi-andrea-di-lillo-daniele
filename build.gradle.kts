@@ -31,6 +31,8 @@ dependencies {
     //logger library
     implementation("org.tinylog:tinylog-api:2.1.1")
     implementation("org.tinylog:tinylog-impl:2.1.1")
+    //Gson Library
+    implementation("com.google.code.gson:gson:2.8.6")
 
     // JavaFX: comment out if you do not need them
     for (platform in supportedPlatforms) {
