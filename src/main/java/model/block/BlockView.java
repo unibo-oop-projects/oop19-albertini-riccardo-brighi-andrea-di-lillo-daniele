@@ -10,7 +10,7 @@ public class BlockView extends Rectangle {
     private final Text text;
     private final double blockStroke = 3;
 
-    private String colorValue = "40BC01";
+    private int[] colorValue = new int[] {64, 188, 1};
 
     public BlockView(int x, int y, int number) {
         this.setStrokeWidth(this.blockStroke);
@@ -44,18 +44,35 @@ public class BlockView extends Rectangle {
             this.text.setX(this.text.getX()+5);
     }
 
+    public void updateBrightenColor(double fraction) {
+        this.colorValue[0] = (int) Math.round(Math.min(255, this.colorValue[0] + 255 * fraction));
+        this.colorValue[1] = (int) Math.round(Math.min(255, this.colorValue[1] + 255 * fraction));
+        this.colorValue[2] = (int) Math.round(Math.min(255, this.colorValue[2] + 255 * fraction));
+
+        this.setStroke(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
+        this.text.setFill(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
+    }
+
     public void setTextFormat() {
         this.text.setText(Integer.toString(this.bi.getValueBlock()));
-        this.text.setFill(Color.valueOf(this.colorValue));
+        this.text.setFill(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
         this.text.setStyle("-fx-font: 18 arial;");
     }
 
     public void setBlockColor() {
-        if (this.bi.getValueBlock() < 20) colorValue = "FF0000";
-        else if (this.bi.getValueBlock() < 40) colorValue = "F2FF00";
-        else if (this.bi.getValueBlock() < 60) colorValue = "0062FF";
+        if (this.bi.getValueBlock() < 10) this.setColorValue(255, 0, 0);
+        else if (this.bi.getValueBlock() < 20) this.setColorValue(242, 255, 0);
+        else if (this.bi.getValueBlock() < 30) this.setColorValue(184, 49, 191);
+        else if (this.bi.getValueBlock() < 40) this.setColorValue(0, 98, 255);
+        else if (this.bi.getValueBlock() < 50) this.setColorValue(255, 132, 0);
 
-        this.setStroke(Color.valueOf(this.colorValue));
+        this.setStroke(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
+    }
+
+    private void setColorValue(int red, int green, int blue){
+        this.colorValue[0] = red;
+        this.colorValue[1] = green;
+        this.colorValue[2] = blue;
     }
 
     public Text getText() { return this.text; }

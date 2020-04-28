@@ -62,10 +62,6 @@ public final class ViewGameController {
 
     private final int maxBlockOnLine = 7;
 
-    private int minBlockValue = 1;
-
-    private int maxBlockValue = 2;
-
     private final int BlockPaneWidth = 350;
 
     private final int BlockPaneHeight = 600;
@@ -183,13 +179,12 @@ public final class ViewGameController {
     }
 
     private void createMap() {
-        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue) + 1) + this.minBlockValue;
         for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
             else*/
 
-            Shape block = new BlockView(x, 50 + this.headerY, lineValue);
+            Shape block = new BlockView(x, 50 + this.headerY, 1);
             if (this.setNormalBlock()) {
                 this.myBlock.add(block);
             }
@@ -221,11 +216,6 @@ public final class ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-
-        this.minBlockValue = this.maxBlockValue;
-        this.maxBlockValue += 5;
-        int lineValue = new Random().nextInt((this.maxBlockValue - this.minBlockValue) + 1) + this.minBlockValue;
-
         for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
             /* BLOCCHI SPECIALI
             if (setSpecialBlock())
@@ -235,7 +225,7 @@ public final class ViewGameController {
                                 new Pair<>(x, y)));
             else*/
             if (this.setNormalBlock())
-                tmpLine.add(new BlockView(x, 50 + this.headerY, lineValue));
+                tmpLine.add(new BlockView(x, 50 + this.headerY, Integer.parseInt(this.lblPoint.getText())+1));
         }
         return tmpLine;
     }
@@ -248,6 +238,7 @@ public final class ViewGameController {
                 int y = this.getPosition(block).getValue() + 50;
                 if (block instanceof BlockView) {
                     BlockView selectedBlock = (BlockView) block;
+                    selectedBlock.updateBrightenColor(0.10f);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
                 } else {
