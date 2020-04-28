@@ -248,6 +248,7 @@ public final class ViewGameController {
                 int y = this.getPosition(block).getValue() + 50;
                 if (block instanceof BlockView) {
                     BlockView selectedBlock = (BlockView) block;
+                    selectedBlock.updateBrightenColor(0.10f);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
                 } else {
@@ -312,10 +313,10 @@ public final class ViewGameController {
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
-        //this.newLine();
-        System.out.println("Pause.");
+        this.newLine();
+        /*System.out.println("Pause.");
         this.mainController.pauseGame();
-        this.pauseController.apriPause();
+        this.pauseController.apriPause();*/
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
