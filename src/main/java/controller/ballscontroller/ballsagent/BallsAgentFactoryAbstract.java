@@ -15,10 +15,23 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
     protected interface BallsAgentInternal extends Pause {
 
+        /**
+         * method to move
+         *
+         * @param ball the ball to move
+         */
         void move(Ball ball);
+
+        /**
+         * @param ball the ball selected
+         * @return the Thread that move the ball
+         */
 
         MoveThread getBallThread(Ball ball);
 
+        /**
+         * @return the set of balls
+         */
         Set<Ball> getBalls();
 
     }
@@ -83,17 +96,15 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             @Override
             public boolean areBallsStationary() {
-                Set<Ball> balls = this.ballsAgentInternal.getBalls();
                 synchronized (ballsAgentInternal) {
-                    return balls.isEmpty() || balls.stream().allMatch(Ball::isStationary);
+                    return this.ballsAgentInternal.getBalls().isEmpty() || this.ballsAgentInternal.getBalls().stream().allMatch(Ball::isStationary);
                 }
             }
 
             @Override
             public boolean areBallsGrouped() {
-                Set<Ball> balls = this.ballsAgentInternal.getBalls();
                 synchronized (ballsAgentInternal) {
-                    return balls.isEmpty() || balls.stream().map(Ball::getPosition).distinct().count() == 1;
+                    return this.ballsAgentInternal.getBalls().isEmpty() || this.ballsAgentInternal.getBalls().stream().map(Ball::getPosition).distinct().count() == 1;
                 }
             }
 
