@@ -60,10 +60,11 @@ public class BlockView extends Rectangle {
     }
 
     public void setBlockColor() {
-        if (this.bi.getValueBlock() < 20) this.setColorValue(255, 0, 0);            //code: "FF0000"
-        else if (this.bi.getValueBlock() < 40) this.setColorValue(242, 255, 0);     //code: "F2FF00"
-        else if (this.bi.getValueBlock() < 60) this.setColorValue(0, 98, 255);      //code: "0062FF"
-
+        if (this.bi.getValueBlock() < 10) this.setColorValue(255, 0, 0);
+        else if (this.bi.getValueBlock() < 20) this.setColorValue(242, 255, 0);
+        else if (this.bi.getValueBlock() < 30) this.setColorValue(184, 49, 191);
+        else if (this.bi.getValueBlock() < 40) this.setColorValue(0, 98, 255);
+        else if (this.bi.getValueBlock() < 50) this.setColorValue(255, 132, 0);
 
         this.setStroke(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
     }
