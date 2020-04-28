@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestBallsController {
 
     private final int interval = 20;
-    private final int delta = 5;
+    private final int delta = 8;
     private final int max = 100;
     private final Point2D start = Elements.ORIGIN;
     private final Vector2D vectorUp = new Vector2DImpl(0, 1);
@@ -50,7 +50,7 @@ public class TestBallsController {
         Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(2 * interval + 2 * delta);
+        Thread.sleep(2 * interval + delta);
         assertTrue(controller.areBallsStationary());
     }
 
@@ -74,7 +74,7 @@ public class TestBallsController {
         Thread.sleep(2 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(2 * interval + 2 * delta);
+        Thread.sleep(2 * interval + delta);
         assertTrue(controller.areBallsStationary());
 
     }
@@ -144,7 +144,7 @@ public class TestBallsController {
         Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
-        Thread.sleep(2 * interval + 2 * delta);
+        Thread.sleep(2 * interval + delta);
         assertTrue(controller.areBallsStationary());
     }
 }
