@@ -10,7 +10,7 @@ public class BlockView extends Rectangle {
     private final Text text;
     private final double blockStroke = 3;
 
-    private String colorValue = "40BC01";
+    private int[] colorValue = new int[] {64, 188, 1};                                              //code: "40BC01"
 
     public BlockView(int x, int y, int number) {
         this.setStrokeWidth(this.blockStroke);
@@ -46,16 +46,23 @@ public class BlockView extends Rectangle {
 
     public void setTextFormat() {
         this.text.setText(Integer.toString(this.bi.getValueBlock()));
-        this.text.setFill(Color.valueOf(this.colorValue));
+        this.text.setFill(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
         this.text.setStyle("-fx-font: 18 arial;");
     }
 
     public void setBlockColor() {
-        if (this.bi.getValueBlock() < 20) colorValue = "FF0000";
-        else if (this.bi.getValueBlock() < 40) colorValue = "F2FF00";
-        else if (this.bi.getValueBlock() < 60) colorValue = "0062FF";
+        if (this.bi.getValueBlock() < 20) this.setColorValue(255, 0, 0);            //code: "FF0000"
+        else if (this.bi.getValueBlock() < 40) this.setColorValue(242, 255, 0);     //code: "F2FF00"
+        else if (this.bi.getValueBlock() < 60) this.setColorValue(0, 98, 255);      //code: "0062FF"
 
-        this.setStroke(Color.valueOf(this.colorValue));
+
+        this.setStroke(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
+    }
+
+    private void setColorValue(int red, int green, int blue){
+        this.colorValue[0] = red;
+        this.colorValue[1] = green;
+        this.colorValue[2] = blue;
     }
 
     public Text getText() { return this.text; }
