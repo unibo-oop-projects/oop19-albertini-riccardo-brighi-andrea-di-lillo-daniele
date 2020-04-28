@@ -44,6 +44,15 @@ public class BlockView extends Rectangle {
             this.text.setX(this.text.getX()+5);
     }
 
+    public void updateBrightenColor(double fraction) {
+        this.colorValue[0] = (int) Math.round(Math.min(255, this.colorValue[0] + 255 * fraction));
+        this.colorValue[1] = (int) Math.round(Math.min(255, this.colorValue[1] + 255 * fraction));
+        this.colorValue[2] = (int) Math.round(Math.min(255, this.colorValue[2] + 255 * fraction));
+
+        this.setStroke(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
+        this.text.setFill(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
+    }
+
     public void setTextFormat() {
         this.text.setText(Integer.toString(this.bi.getValueBlock()));
         this.text.setFill(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
