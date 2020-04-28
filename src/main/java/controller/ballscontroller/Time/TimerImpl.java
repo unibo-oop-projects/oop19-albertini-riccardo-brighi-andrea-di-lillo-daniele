@@ -7,7 +7,7 @@ public class TimerImpl implements Timer {
     private final long timeInterval;
     private long lastUpdate;
 
-    public TimerImpl(Time calculateTime, TimeConverter timeConverter, long timeInterval) {
+    public TimerImpl(final Time calculateTime, final TimeConverter timeConverter, final long timeInterval) {
         this.calculateTime = calculateTime;
         this.timeInterval = timeInterval;
         this.timeConverter = timeConverter;

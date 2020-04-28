@@ -252,6 +252,14 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             }
 
             @Override
+            public Point2D getStartPosition() {
+                if (!this.areBallsStationary()) {
+                    throw new IllegalStateException();
+                }
+                return ballsAgent.getStartPoint();
+            }
+
+            @Override
             public void pause() {
                 ballsAgent.pause();
                 launchController.pause();

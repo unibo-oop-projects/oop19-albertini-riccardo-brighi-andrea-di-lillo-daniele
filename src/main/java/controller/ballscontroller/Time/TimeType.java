@@ -8,12 +8,12 @@ public enum TimeType implements Time {
 
     private final BiFunction<Long, Long, Double> elapsedTime;
 
-    TimeType(BiFunction<Long, Long, Double> elapsedTime) {
+    TimeType(final BiFunction<Long, Long, Double> elapsedTime) {
         this.elapsedTime = elapsedTime;
     }
 
     @Override
-    public double getElapsedTime(long interval, long elapsedTime) {
+    public double getElapsedTime(final long interval, final long elapsedTime) {
         return this.elapsedTime.apply(interval, elapsedTime);
     }
 }

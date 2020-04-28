@@ -31,7 +31,7 @@ public abstract class MoveThread extends PauseThread {
      *
      * @param interval the interval between the actual call and the previous
      */
-    protected abstract void move(double interval);
+    protected abstract void move(final double interval);
 
     @Override
     public void start() {

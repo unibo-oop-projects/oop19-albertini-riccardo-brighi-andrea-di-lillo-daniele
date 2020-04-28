@@ -3,23 +3,17 @@ package controller.ballscontroller.ballsagent;
 import controller.ballscontroller.*;
 import controller.ballscontroller.Time.Time;
 import controller.ballscontroller.Time.TimeConverter;
-import element.Point2D;
 import model.ball.Ball;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
     @Override
-    protected final BallsAgent ballPauseAgent(final Point2D startPosition, TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
-        return new BallsAgent() {
+    protected final BallsAgentInternal ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+        return new BallsAgentInternal() {
 
-            private Point2D startPoint = startPosition;
-            private Optional<Point2D> endPoint = Optional.empty();
-            private final Map<Ball, PauseThread> mapping = new HashMap<>();
+            private final Map<Ball, MoveThread> mapping = new HashMap<>();
 
             @Override
             public void restart() {
@@ -80,58 +74,14 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
                 }
             }
 
-
             @Override
-            public synchronized void setEndPoint(final Point2D endPoint) {
-                if (this.endPoint.isEmpty()) {
-                    this.endPoint = Optional.of(endPoint);
-                }
+            public MoveThread getBallThread(final Ball ball) {
+                return mapping.get(ball);
             }
 
             @Override
-            public Point2D getStartPoint() {
-                return this.startPoint;
-            }
-
-            @Override
-            public Optional<Point2D> getEndPoint() {
-                return this.endPoint;
-            }
-
-            @Override
-            public void groupBall(final Ball ball) {
-                if (this.getEndPoint().isEmpty()) {
-                    throw new IllegalStateException();
-                }
-                if (Objects.isNull(ball)) {
-                    throw new IllegalArgumentException();
-                }
-                if (!ball.getPosition().equals(this.getEndPoint().get())) {
-                    ball.setDirection(this.getEndPoint().orElseThrow(IllegalStateException::new).subtraction(ball.getPosition()));
-                    ball.setDestination(this.getEndPoint().get());
-                    final PauseThread pauseThread = mapping.get(ball);
-                    if (pauseThread.isOver()) {
-                        pauseThread.start();
-                    }
-                }
-                if (this.areBallsStationary()) {
-                    startPoint = this.getEndPoint().get();
-                    this.endPoint = Optional.empty();
-                }
-            }
-
-            @Override
-            public boolean areBallsStationary() {
-                synchronized (mapping) {
-                    return mapping.isEmpty() || mapping.keySet().stream().allMatch(Ball::isStationary);
-                }
-            }
-
-            @Override
-            public boolean areBallsGrouped() {
-                synchronized (mapping) {
-                    return mapping.isEmpty() || mapping.keySet().stream().map(Ball::getPosition).distinct().count() == 1;
-                }
+            public Set<Ball> getBalls() {
+                return this.mapping.keySet();
             }
         };
     }

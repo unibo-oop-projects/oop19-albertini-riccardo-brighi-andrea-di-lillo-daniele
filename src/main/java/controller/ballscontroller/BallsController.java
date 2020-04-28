@@ -1,5 +1,6 @@
 package controller.ballscontroller;
 
+import element.Point2D;
 import element.Vector2D;
 import model.ball.Ball;
 
@@ -38,4 +39,11 @@ public interface BallsController extends Pause {
      */
 
     boolean areBallsStationary();
+
+    /**
+     *
+     * @return the point of the start position of the balls
+     * @throws IllegalStateException if the balls aren't stationary
+     */
+    Point2D getStartPosition();
 }
