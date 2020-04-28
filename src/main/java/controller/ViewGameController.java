@@ -303,10 +303,10 @@ public final class ViewGameController {
     }
 
     public void clickPause(MouseEvent mouseEvent) throws IOException {
-        this.newLine();
-        /*System.out.println("Pause.");
+        //this.newLine();
+        System.out.println("Pause.");
         this.mainController.pauseGame();
-        this.pauseController.apriPause();*/
+        this.pauseController.apriPause();
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {

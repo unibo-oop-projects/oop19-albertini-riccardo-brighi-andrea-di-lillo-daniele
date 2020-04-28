@@ -10,7 +10,7 @@ public class BlockView extends Rectangle {
     private final Text text;
     private final double blockStroke = 3;
 
-    private int[] colorValue = new int[] {64, 188, 1};                                              //code: "40BC01"
+    private int[] colorValue = new int[] {64, 188, 1};
 
     public BlockView(int x, int y, int number) {
         this.setStrokeWidth(this.blockStroke);
