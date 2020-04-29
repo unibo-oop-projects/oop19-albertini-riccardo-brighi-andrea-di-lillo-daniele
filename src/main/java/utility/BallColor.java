@@ -85,4 +85,8 @@ public enum BallColor {
         return this.degree;
     }
 
+    public int getIndex(){
+        return this.index;
+    }
+
 }
