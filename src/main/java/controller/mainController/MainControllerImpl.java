@@ -1,9 +1,9 @@
 package controller.mainController;
 
-import controller.ViewGameController;
 import controller.ballscontroller.*;
 import controller.ballscontroller.Time.TimeConverterUnit;
 import controller.ballscontroller.Time.TimeType;
+import controller.viewgameController.ViewGameController;
 import element.*;
 import javafx.scene.shape.Shape;
 import javafx.util.Pair;
