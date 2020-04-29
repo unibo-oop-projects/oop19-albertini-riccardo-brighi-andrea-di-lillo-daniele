@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ViewGameController">
+<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewgameController.ViewGameControllerImpl">
     <BorderPane fx:id="BlockPane" maxHeight="600.0" maxWidth="350.0" minHeight="600.0" minWidth="350.0" style="-fx-background-color: black;">
         <top>
             <VBox>

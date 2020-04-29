@@ -1,5 +1,8 @@
-package controller;
+package controller.viewgameController;
 
+import controller.FinalPageController;
+import controller.HelpController;
+import controller.PauseController;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import controller.mouseActions.MouseMovement;
@@ -32,7 +35,7 @@ import view.ball.BallViewFactoryImpl;
 /**
  * The Controller related to the gamePage.fxml GUI.
  */
-public final class ViewGameController {
+public final class ViewGameControllerImpl implements ViewGameController {
 
     @FXML
     private Pane MainPane;
@@ -106,7 +109,7 @@ public final class ViewGameController {
 
     private void addPausePage() throws IOException {
         /* Aggiungiamo pagina Pause */
-        FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../layouts/pause.fxml"));
+        FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../../layouts/pause.fxml"));
         Pane panePause = (Pane) loaderPause.load();
         this.pauseController = loaderPause.<PauseController>getController();
         this.MainPane.getChildren().add(panePause);
@@ -114,7 +117,7 @@ public final class ViewGameController {
 
     private void addHelpPage() throws IOException {
         /* Aggiungiamo pagina Help */
-        FXMLLoader loaderHelp = new FXMLLoader(getClass().getResource("./../layouts/helpPage.fxml"));
+        FXMLLoader loaderHelp = new FXMLLoader(getClass().getResource("./../../layouts/helpPage.fxml"));
         Pane paneHelp = (Pane) loaderHelp.load();
         this.helpController = loaderHelp.<HelpController>getController();
         this.helpController.init(false);
@@ -122,7 +125,7 @@ public final class ViewGameController {
     }
 
     private void addLosePage() throws IOException {
-        FXMLLoader loaderEndGame = new FXMLLoader(getClass().getResource("./../layouts/endGamePage.fxml"));
+        FXMLLoader loaderEndGame = new FXMLLoader(getClass().getResource("./../../layouts/endGamePage.fxml"));
         Parent root = loaderEndGame.load();
         //Set Y of second scene to Height of window
         root.translateYProperty().set(this.MainPane.getScene().getHeight());
@@ -238,7 +241,7 @@ public final class ViewGameController {
                 int y = this.getPosition(block).getValue() + 50;
                 if (block instanceof BlockView) {
                     BlockView selectedBlock = (BlockView) block;
-                    selectedBlock.updateBrightenColor(0.10f);
+                    selectedBlock.updateBrightenColor(0.12f);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
                 } else {

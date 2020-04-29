@@ -1,6 +1,6 @@
 package model.block;
 
-import controller.ViewGameController;
+import controller.viewgameController.ViewGameControllerImpl;
 
 public class BlockImpl implements Block{
 
@@ -9,7 +9,7 @@ public class BlockImpl implements Block{
 
     public BlockImpl(int valueBlock, double strokeWidth) {
         this.valueBlock = valueBlock;
-        this.blockSize = (new ViewGameController().getBlockPaneWidth() /  new ViewGameController().getMaxBlockOnLine())-strokeWidth;
+        this.blockSize = (new ViewGameControllerImpl().getBlockPaneWidth() /  new ViewGameControllerImpl().getMaxBlockOnLine())-strokeWidth;
     }
 
     public double getBlockSize() { return this.blockSize; }
