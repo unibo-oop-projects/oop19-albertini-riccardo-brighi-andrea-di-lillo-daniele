@@ -36,11 +36,6 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      * @throws IOException if any error occurred
      */
     static public PlayersCollection getLeaderboard() throws IOException {
-        SerializatorFactory sf = new SerializatorFactoryImpl();
-        Serializator<Player> sp = sf.playerSerializator();
-        Player p = new PlayerFactoryImpl().standardPlayer("Daniele");
-        sp.serialize(System.getenv("APPDATA")+"/BBTAN/player.json", p);
-
         //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard")) System.getenv("APPDATA")+"/BBTAN
         String path = getPath();
 
