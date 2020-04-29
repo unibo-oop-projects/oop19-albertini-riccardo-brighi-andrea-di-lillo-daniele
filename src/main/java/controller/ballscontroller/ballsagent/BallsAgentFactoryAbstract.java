@@ -74,8 +74,10 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             @Override
             public void groupBall(final Ball ball) {
-                if (this.getEndPoint().isEmpty()) {
-                    throw new IllegalStateException();
+                synchronized (this) {
+                    if (this.getEndPoint().isEmpty()) {
+                        throw new IllegalStateException();
+                    }
                 }
                 if (Objects.isNull(ball)) {
                     throw new IllegalArgumentException();
@@ -89,8 +91,10 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
                     }
                 }
                 if (this.areBallsStationary()) {
-                    this.startPosition = this.getEndPoint().get();
-                    this.endPoint = Optional.empty();
+                    synchronized (this) {
+                        this.startPosition = this.getEndPoint().get();
+                        this.endPoint = Optional.empty();
+                    }
                 }
             }
 
