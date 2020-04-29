@@ -24,21 +24,10 @@ public interface Player extends Serializable{
 
     /**
      *
-     * @param ball the ball to be set as current ball
+     * @param radius the radius ball to be set as current radius
+     * @param damage the damage ball to be set as current damage
      */
-    void setCurrentBall(Pair<Integer, Integer> ball);
-
-    /**
-     *
-     * @return the lists of unlocked balls by the user
-     */
-    Set<Pair<Integer,Integer>> getUnlockedBalls();
-
-    /**
-     *
-     * @param ball the ball to be added in unlocked balls
-     */
-    void addUnlockedBall(Pair<Integer, Integer> ball);
+    void setCurrentBall(final int radius, final int damage);
 
     /**
      *
@@ -105,4 +94,8 @@ public interface Player extends Serializable{
     Set<Integer> getUnlockedDamage();
 
     Set<Integer> getUnlockedRadius();
+
+    void addUnlockedRadius(final int radius);
+
+    void addUnlockedDamage(final int damage);
 }

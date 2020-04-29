@@ -1,6 +1,15 @@
 package model.player;
+import element.Point2D;
+import element.Point2DImpl;
+import model.serializator.Serializator;
+import model.serializator.SerializatorFactory;
+import model.serializator.SerializatorFactoryImpl;
+import org.json.simple.JSONObject;
+import utility.BallColor;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +36,11 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      * @throws IOException if any error occurred
      */
     static public PlayersCollection getLeaderboard() throws IOException {
+        SerializatorFactory sf = new SerializatorFactoryImpl();
+        Serializator<Player> sp = sf.playerSerializator();
+        Player p = new PlayerFactoryImpl().standardPlayer("Daniele");
+        sp.serialize(System.getenv("APPDATA")+"/BBTAN/player.json", p);
+
         //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard")) System.getenv("APPDATA")+"/BBTAN
         String path = getPath();
 
@@ -152,6 +166,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public void update() {
+
         //TODO serializzazione di se stesso
         String path = getPath();
         try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(path))){

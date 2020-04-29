@@ -59,8 +59,10 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
     public Player completePlayer(final String pName, final int score) {
         Pair<Integer, Integer> firstPair =
                 new Pair<>(INITIAL_RADIUS, INITIAL_DAMAGE);
-        Set<Pair<Integer, Integer>> firstBallsList = new HashSet<>();
-        firstBallsList.add(firstPair);
+        Set<Integer> firstRadiusSet = new HashSet<>();
+        firstRadiusSet.add(INITIAL_RADIUS);
+        Set<Integer> firstDamageSet = new HashSet<>();
+        firstDamageSet.add(INITIAL_DAMAGE);
         Set<BallColor> firstColorsList = new HashSet<>();
         firstColorsList.add(BallColor.WHITE);
         return new Player() {
@@ -71,7 +73,8 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             private int lastScore = 0;
             private Set<BallColor> colors = firstColorsList;
             private BallColor currentColor = BallColor.WHITE;
-            private Set<Pair<Integer, Integer>> unlockedBalls = firstBallsList;
+            private Set<Integer> unlockedRadius = firstRadiusSet;
+            private Set<Integer> unlockedDamage = firstDamageSet;
             /**
              * Pair with key equals to radius, value equals to damage
              */
@@ -88,9 +91,9 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
             }
 
             @Override
-            public void setCurrentBall(final Pair<Integer, Integer> ball) {
-                if (this.unlockedBalls.contains(ball)) {
-                    this.currentBall = ball;
+            public void setCurrentBall(final int radius, final int damage) {
+                if (this.unlockedRadius.contains(radius) && this.unlockedRadius.contains(damage)) {
+                    this.currentBall = new Pair<>(radius, damage);
                 } else {
                     throw new IllegalStateException();
                 }
@@ -119,24 +122,22 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
             @Override
             public Set<Integer> getUnlockedDamage() {
-                return this.unlockedBalls.stream()
-                        .map(i -> i.getValue()).collect(Collectors.toSet());
+                return this.unlockedDamage;
             }
 
             @Override
             public Set<Integer> getUnlockedRadius() {
-                return this.unlockedBalls.stream()
-                        .map(i -> i.getKey()).collect(Collectors.toSet());
+                return this.unlockedRadius;
             }
 
             @Override
-            public Set<Pair<Integer, Integer>> getUnlockedBalls() {
-                return this.unlockedBalls;
+            public void addUnlockedRadius(final int radius) {
+                this.unlockedRadius.add(radius);
             }
 
             @Override
-            public void addUnlockedBall(final Pair<Integer, Integer> ball) {
-                this.unlockedBalls.add(ball);
+            public void addUnlockedDamage(final int damage) {
+                this.unlockedRadius.add(damage);
             }
 
             @Override
@@ -176,8 +177,7 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
             @Override
             public void modifyCurrentBallDamage(final int damage) {
-                if (this.unlockedBalls.stream()
-                        .filter(i -> i.getValue().equals(damage)).count() > 0) {
+                if (this.unlockedDamage.contains(damage)) {
                     this.currentBall = new Pair<>(this.currentBall.getKey(), damage);
                 } else {
                     throw new IllegalArgumentException();
@@ -186,8 +186,7 @@ public class PlayerFactoryImpl implements PlayerFactory, Serializable {
 
             @Override
             public void modifyCurrentBallRadius(final int radius) {
-                if (this.unlockedBalls.stream()
-                        .filter(i -> i.getKey().equals(radius)).count() > 0) {
+                if (this.unlockedRadius.contains(radius)) {
                     this.currentBall = new Pair<>(this.currentBall.getKey(), radius);
                 } else {
                     throw new IllegalArgumentException();
