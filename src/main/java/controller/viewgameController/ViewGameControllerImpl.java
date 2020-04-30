@@ -83,8 +83,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
-        this.pauseController.setMainController(this.mainController);
-        this.helpController.setMainController(this.mainController);
 
         Set<Point2D> firstPosition = new HashSet<>();
         firstPosition.add(this.mainController.getBallsStartPosition().isPresent() ? this.mainController.getBallsStartPosition().get() : null);
@@ -112,6 +110,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../../layouts/pause.fxml"));
         Pane panePause = (Pane) loaderPause.load();
         this.pauseController = loaderPause.<PauseController>getController();
+        this.pauseController.init(() -> this.mainController.restartGame());
         this.MainPane.getChildren().add(panePause);
     }
 
@@ -120,7 +119,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         FXMLLoader loaderHelp = new FXMLLoader(getClass().getResource("./../../layouts/helpPage.fxml"));
         Pane paneHelp = (Pane) loaderHelp.load();
         this.helpController = loaderHelp.<HelpController>getController();
-        this.helpController.init(false);
+        this.helpController.init(false, () -> this.mainController.restartGame());
         this.MainPane.getChildren().add(paneHelp);
     }
 
