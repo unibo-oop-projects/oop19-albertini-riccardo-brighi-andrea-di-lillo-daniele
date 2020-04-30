@@ -95,6 +95,8 @@ public class BlockView extends Rectangle {
         this.bi.setValueBlock(this.bi.getValueBlock()-value);
         this.setBlockColor();
         this.updateBrightenColor(0.20f);
+        this.setTextFormat();
+        this.updateTextCoordination();
     }
 
 }

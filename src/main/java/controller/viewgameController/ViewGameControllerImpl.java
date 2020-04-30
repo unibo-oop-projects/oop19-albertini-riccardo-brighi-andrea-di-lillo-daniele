@@ -181,13 +181,12 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.isEmpty(); x += 50) {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
             else*/
-
-            Shape block = new BlockView(x, 50 + this.headerY, 1);
             if (this.setNormalBlock()) {
+                Shape block = new BlockView(x, 50 + this.headerY, 1);
                 this.myBlock.add(block);
             }
         }
@@ -218,7 +217,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x < this.maxBlockOnLine * 50; x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.isEmpty(); x += 50) {
             /* BLOCCHI SPECIALI
             if (setSpecialBlock())
                 tmpLine.add(
@@ -277,9 +276,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 this.BlockPane.getChildren().remove(blockHitted);
                 this.BlockPane.getChildren().remove(blockHitted.getText());
                 this.myBlock.remove(block);
-            } else {
-                blockHitted.setTextFormat();
-                blockHitted.updateTextCoordination();
             }
         });
     }
