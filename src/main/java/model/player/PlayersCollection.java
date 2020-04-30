@@ -85,4 +85,6 @@ public interface PlayersCollection {
      * reset method that restore the leaderboard as empty collection
      */
     void reset();
+
+    void setPlayers(List<Player> list);
 }
