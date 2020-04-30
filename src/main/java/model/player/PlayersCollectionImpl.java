@@ -36,15 +36,12 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      * @throws IOException if any error occurred
      */
     static public PlayersCollection getLeaderboard() throws IOException {
-        SerializatorFactory sf = new SerializatorFactoryImpl();
-        Serializator<PlayersCollection> spc = sf.playersCollectionSerializator();
 
         //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard")) System.getenv("APPDATA")+"/BBTAN
         String path = getPath();
 
         try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream(path))){
             PlayersCollection coll = (PlayersCollection)in.readObject();
-            spc.serialize(System.getenv("APPDATA")+"/BBTAN/filePC.json", coll);
             return coll;
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("File non trovato");
