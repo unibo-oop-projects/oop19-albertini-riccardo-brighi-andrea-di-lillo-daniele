@@ -10,6 +10,9 @@ import java.lang.reflect.Method;
 
 public interface Serializator<X> {
 
+    //TODO aggiungere metodo deserializeFromFile
+    //TODO cambiare deserialize con input un JSONObject
+
     JSONObject convertIntoJSONObject(X object);
 
     void serialize(final String path, final X object);

@@ -6,6 +6,7 @@ import model.jsonBuilder.JSONObjectBuilderImpl;
 import model.player.Player;
 import model.player.PlayerFactoryImpl;
 import model.player.PlayersCollection;
+import model.player.PlayersCollectionImpl;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -16,9 +17,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class SerializatorFactoryImpl implements SerializatorFactory {
@@ -43,12 +42,12 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 });
                 JSONObjectBuilder jsonBuilder = new JSONObjectBuilderImpl();
                 jsonBuilder.put("Name", player.getName())
-                        .put("BestScore", player.getBestScore())
-                        .put("LastScore", player.getLastScore())
-                        .put("Money", player.getCurrentMoney())
-                        .put("CurrentBallRadius", player.getCurrentBallRadius())
-                        .put("CurrentBallDamage", player.getCurrentBallDamage())
-                        .put("CurrentColor", player.getCurrentColor().getIndex())
+                        .put("BestScore", (Integer)player.getBestScore())
+                        .put("LastScore", (Integer)player.getLastScore())
+                        .put("Money", (Integer)player.getCurrentMoney())
+                        .put("CurrentBallRadius", (Integer)player.getCurrentBallRadius())
+                        .put("CurrentBallDamage", (Integer)player.getCurrentBallDamage())
+                        .put("CurrentColor", (Integer)player.getCurrentColor().getIndex())
                         .put("UnlockedRadius", jsonUnlockedRadius)
                         .put("UnlockedDamage", jsonUnlockedDamage)
                         .put("UnlockedColors", jsonUnlockedColors);
@@ -77,34 +76,35 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                     JSONObject jsonObject = (JSONObject) parser.parse(reader);
 
                     String name = (String) jsonObject.get("Name");
-                    int score = (int) jsonObject.get("BestScore");
-                    int lastScore = (int) jsonObject.get("LastScore");
-                    int money = (int) jsonObject.get("Money");
-                    int currentBallRadius = (int) jsonObject.get("CurrentBallRadius");
-                    int currentBallDamage = (int) jsonObject.get("CurrentBallDamage");
-                    BallColor currentColor = BallColor.getColorByIndex((int) jsonObject.get("CurrentColor"));
+                    int score = ((Long) jsonObject.get("BestScore")).intValue();
+                    int lastScore = ((Long) jsonObject.get("LastScore")).intValue();
+                    int money = ((Long) jsonObject.get("Money")).intValue();
+                    int currentBallRadius = ((Long) jsonObject.get("CurrentBallRadius")).intValue();
+                    int currentBallDamage = ((Long) jsonObject.get("CurrentBallDamage")).intValue();
+                    BallColor currentColor = BallColor.getColorByIndex(((Long) jsonObject.get("CurrentColor")).intValue());
                     //TODO fare deserializzatore di array con generici
                     Set<Integer> radiusSet = new HashSet<>();
-                    Set<Integer> damageSet = new HashSet<>();;
-                    Set<BallColor> colorsSet = new HashSet<>();;
+                    Set<Integer> damageSet = new HashSet<>();
+                    Set<BallColor> colorsSet = new HashSet<>();
                     JSONArray radiusSetArray = (JSONArray) jsonObject.get("UnlockedRadius");
-                    Iterator<Integer> iterator = radiusSetArray.iterator();
+                    Iterator<Long> iterator = radiusSetArray.iterator();
                     while (iterator.hasNext()) {
-                        radiusSet.add(iterator.next());
+                        radiusSet.add(((Long)iterator.next()).intValue());
                     }
                     JSONArray damageSetArray = (JSONArray) jsonObject.get("jsonUnlockedDamage");
-                    Iterator<Integer> iterator1 = radiusSetArray.iterator();
+                    Iterator<Long> iterator1 = radiusSetArray.iterator();
                     while (iterator.hasNext()) {
-                        damageSet.add(iterator1.next());
+                        damageSet.add(((Long)iterator1.next()).intValue());
                     }
                     JSONArray colorsSetArray = (JSONArray) jsonObject.get("jsonUnlockedColors");
-                    Iterator<Integer> iterator2 = radiusSetArray.iterator();
+                    Iterator<Long> iterator2 = radiusSetArray.iterator();
                     while (iterator.hasNext()) {
-                        colorsSet.add(BallColor.getColorByIndex(iterator2.next()));
+                        colorsSet.add(BallColor.getColorByIndex(((Long)iterator2.next()).intValue()));
                     }
 
                     Player player = new PlayerFactoryImpl().completePlayer(name, score);
                     System.out.println(player.toString());
+                    return player;
 
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -118,7 +118,60 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
 
     @Override
     public Serializator<PlayersCollection> playersCollectionSerializator() {
-        return null;
+        return new Serializator<PlayersCollection>() {
+            @Override
+            public JSONObject convertIntoJSONObject(PlayersCollection object) {
+                JSONObjectBuilder jsonObjectBuilder = new JSONObjectBuilderImpl();
+                jsonObjectBuilder.put("CurrentPlayer", object.getCurrentPlayerName());
+                JSONArray jsonPlayers = new JSONArray();
+                object.getPlayers().get().forEach(i -> {
+                    jsonPlayers.add(playerSerializator().convertIntoJSONObject(i));
+                });
+                jsonObjectBuilder.put("Players", jsonPlayers);
+                return jsonObjectBuilder.build();
+            }
+
+            @Override
+            public void serialize(String path, PlayersCollection object) {
+                JSONObject jo = convertIntoJSONObject(object);
+
+                try {
+                    FileWriter file = new FileWriter(path);
+                    file.write(jo.toJSONString());
+                    file.close();
+                } catch (IOException e) {
+                    //TODO file non trovato
+                    e.printStackTrace();
+                }
+            }
+
+            @Override
+            public PlayersCollection deserialize(String path) {
+                JSONParser parser = new JSONParser();
+                PlayersCollection pc = new PlayersCollectionImpl();
+                try (Reader reader = new FileReader(path)) {
+
+                    JSONObject jsonObject = (JSONObject) parser.parse(reader);
+                    String name = (String) jsonObject.get("CurrentPlayer");
+                    List<Player> playersList = new ArrayList<>();;
+                    JSONArray playersListArray = (JSONArray) jsonObject.get("Players");
+                    Iterator<JSONObject> iterator = playersListArray.iterator();
+                    while (iterator.hasNext()) {
+                        //TODO iterator ha un insieme di jsonobject, perché sono oggetti json
+                        playersList.add(null);
+                    }
+
+                    pc.setCurrentPlayer(name);
+                    pc.setPlayers(playersList);
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                } catch (ParseException e) {
+                    e.printStackTrace();
+                }
+                return pc;
+            }
+        };
     }
 
     @Override
@@ -128,23 +181,7 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
 
     @Override
     public Serializator<PlayersCollection> securePlayersCollectionSerializator() {
-        return new Serializator<PlayersCollection>() {
-
-            @Override
-            public JSONObject convertIntoJSONObject(PlayersCollection object) {
-                return null;
-            }
-
-            @Override
-            public void serialize(String path, PlayersCollection object) {
-
-            }
-
-            @Override
-            public PlayersCollection deserialize(String path) {
-                return null;
-            }
-        };
+        return null;
     }
 
     @Override

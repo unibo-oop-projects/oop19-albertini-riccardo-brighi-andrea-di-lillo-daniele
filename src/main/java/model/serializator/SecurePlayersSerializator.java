@@ -16,11 +16,13 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
 
     @Override
     public void serialize(String path, PlayersCollection object) {
-        //usare this.convertIntoJSONObject aggiungendo il valore di sicurezza e serializzando
+        //TODO usare this.convertIntoJSONObject aggiungendo il valore di sicurezza e serializzando
     }
 
     @Override
     public PlayersCollection deserialize(String path) {
+        //TODO deserializzo ogni singolo player, se il valore di sicurezza corrisponde lo aggiungo, altrimenti
+        //TODO non lo aggiungo alla collezione
         return null;
     }
 }
