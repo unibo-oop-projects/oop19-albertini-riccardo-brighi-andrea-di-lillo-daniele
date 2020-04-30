@@ -277,9 +277,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 this.BlockPane.getChildren().remove(blockHitted);
                 this.BlockPane.getChildren().remove(blockHitted.getText());
                 this.myBlock.remove(block);
-            } else {
-                blockHitted.setTextFormat();
-                blockHitted.updateTextCoordination();
             }
         });
     }
