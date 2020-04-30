@@ -10,10 +10,9 @@ import javafx.scene.layout.Pane;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+public class PauseController {
 
-public class PauseController implements Initializable {
-
-    MainController c;
+    private Runnable r;
     @FXML
     private Pane mainPane;
 
@@ -23,17 +22,13 @@ public class PauseController implements Initializable {
     @FXML
     private ImageView homeIcon;
 
-    public void setMainController(MainController c) {
-        this.c = c;
-    }
 
     public void apriPause() {
-        c.pauseGame();
         this.mainPane.setVisible(true);
     }
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
+    public void init(Runnable r) {
+        this.r = r;
         this.mainPane.setVisible(false);
     }
 
@@ -55,6 +50,6 @@ public class PauseController implements Initializable {
     @FXML
     private void closePause() {
         this.mainPane.setVisible(false);
-        c.restartGame();
+        r.run();
     }
 }
