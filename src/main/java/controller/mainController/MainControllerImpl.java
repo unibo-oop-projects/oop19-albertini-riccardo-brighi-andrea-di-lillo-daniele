@@ -275,8 +275,8 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void pauseGame() {
-        this.gameState = GameState.PAUSED;
         this.oldGameState = this.gameState;
+        this.gameState = GameState.PAUSED;
         this.threa.pauseGame();
         this.ballsController.pause();
     }
