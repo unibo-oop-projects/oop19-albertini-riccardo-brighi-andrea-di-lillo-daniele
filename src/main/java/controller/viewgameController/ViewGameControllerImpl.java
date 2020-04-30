@@ -185,9 +185,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
             /*if (this.setSpecialBlock())
                 block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
             else*/
-
-            Shape block = new BlockView(x, 50 + this.headerY, 1);
             if (this.setNormalBlock()) {
+                Shape block = new BlockView(x, 50 + this.headerY, 1);
                 this.myBlock.add(block);
             }
         }
