@@ -62,7 +62,7 @@ public final class UIController implements Initializable  {
         Pane pane1 = loader.load();
         HelpController controller = loader.getController();
         container.getChildren().setAll(pane1);
-        controller.init(true);
+        controller.init(true, null);
     }
 
     /**
