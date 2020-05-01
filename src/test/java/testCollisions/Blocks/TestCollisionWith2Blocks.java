@@ -50,7 +50,7 @@ public class TestCollisionWith2Blocks {
 
     @Test
     void testCollisionWith2BlocksFromTop() {
-        //from bottom
+        //from top
         setTwoBlocks(0, 50, 50, 50);
         setBall(50, 30, 8, new Vector2DImpl(0, 1));
         Optional<CollisionDetectedImpl> tmp;
@@ -61,6 +61,38 @@ public class TestCollisionWith2Blocks {
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in y wrong!!!
-        System.out.print("Vertical Collision From Bottom");
+        System.out.print("Vertical Collision From Top");
+    }
+
+    @Test
+    void testCollisionWith2BlocksFromLeft() {
+        //from left
+        setTwoBlocks(50, 50, 50, 100);
+        setBall(30, 100, 8, new Vector2DImpl(1, 0));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        assertEquals(tmp.get().getBlocks().get().size(), 2);
+        //TODO replace in x wrong!!!
+        System.out.print("Horizontal Collision From Left");
+    }
+
+    @Test
+    void testCollisionWith2BlocksFromRight() {
+        //from right
+        setTwoBlocks(50, 50, 50, 100);
+        setBall(130, 100, 8, new Vector2DImpl(-1, 0));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        assertEquals(tmp.get().getBlocks().get().size(), 2);
+        //TODO replace in x wrong!!!
+        System.out.print("Horizontal Collision From Right");
     }
 }
