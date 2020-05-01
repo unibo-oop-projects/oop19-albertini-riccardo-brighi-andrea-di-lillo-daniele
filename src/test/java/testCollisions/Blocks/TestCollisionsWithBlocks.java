@@ -1,13 +1,11 @@
 package testCollisions.Blocks;
 
-import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.collision.Collision;
-import model.collision.CollisionDetected;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.ball.Ball;
