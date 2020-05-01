@@ -14,6 +14,7 @@ import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestCollisionsWithBlocks {
     private final BallBuilder builder = new BallBuilderImpl();
@@ -44,6 +45,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Vertical Collision From Bottom");
     }
 
@@ -58,6 +61,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Bottom Left");
     }
 
@@ -72,6 +77,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Bottom Left");
     }
 
@@ -88,6 +95,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Vertical Collision From Top");
     }
 
@@ -102,6 +111,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Top Left");
     }
 
@@ -116,6 +127,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Top Right");
     }
 
@@ -132,6 +145,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Vertical Collision From Right");
     }
 
@@ -146,6 +161,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Right Top");
     }
 
@@ -160,6 +177,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Right Bottom");
     }
 
@@ -176,6 +195,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Vertical Collision From Left");
     }
 
@@ -190,6 +211,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Left Top");
     }
 
@@ -204,6 +227,8 @@ public class TestCollisionsWithBlocks {
             tmp = collisionCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Not Vertical Collision From Left Bottom");
     }
 
