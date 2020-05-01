@@ -69,6 +69,9 @@ public enum BallColor {
             case 11:{
                 return ORANGE;
             }
+            case 12:{
+                return WHITE;
+            }
         }
         throw new IllegalStateException();
     }
