@@ -142,7 +142,8 @@ class BlocksCollision {
         } else if (ball.getDirection().getYComponent() == 0) {
             tmpPenetration = new Vector2DImpl(penetration.getXComponent(), penetration.getXComponent());
         }*/
-        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
+        //TODO insert 1.2 temporary fix
+        final var gino = tmpPenetration.scalarMultiplication(1.2).getModulus() / ball.getDirection().getModulus();
         final var err = ball.getDirection().scalarMultiplication(-gino);
         return new Point2DImpl(currBall.getCenterX() + err.getXComponent(),
                 currBall.getCenterY() + err.getYComponent());
