@@ -17,7 +17,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class TestCollisionWithCornersCorrectOrigin {
+public class TestCollisionWithCorners {
     private final BallBuilder builder = new BallBuilderImpl();
     Collision collisionCheck = new CollisionImpl(null, 500, 350, 0, 0);
 
