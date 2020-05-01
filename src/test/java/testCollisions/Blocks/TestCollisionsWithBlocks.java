@@ -1,4 +1,4 @@
-package testCollisions;
+package testCollisions.Blocks;
 
 import element.Point2D;
 import element.Point2DImpl;

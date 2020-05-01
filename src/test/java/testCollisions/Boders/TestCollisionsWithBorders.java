@@ -1,4 +1,4 @@
-package testCollisions;
+package testCollisions.Boders;
 
 import model.ball.Ball;
 import model.ball.BallBuilder;
