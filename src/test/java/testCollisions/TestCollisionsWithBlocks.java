@@ -2,80 +2,216 @@ package testCollisions;
 
 import element.Point2D;
 import element.Point2DImpl;
+import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.collision.Collision;
+import model.collision.CollisionDetected;
+import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
 import java.util.List;
+import java.util.Optional;
 
 public class TestCollisionsWithBlocks {
     private final BallBuilder builder = new BallBuilderImpl();
-    List<Shape> blocks = List.of(new Rectangle(0,50,50,50));
+    List<Shape> blocks;
+    Ball ball;
     Collision collisionCheck = new CollisionImpl(blocks, 600, 0, 0, 350);
 
+    private void setOneBlock(final int x, final int y) {
+        blocks = List.of(new Rectangle(x,y,50,50));
+        collisionCheck.updateBlocks(blocks);
+    }
+
+    private void setTwoBlocks(final int x1, final int y1, final int x2, final int y2) {
+        blocks = List.of(new Rectangle(x1,y1,50,50), new Rectangle(x2, y2, 50, 50));
+        collisionCheck.updateBlocks(blocks);
+    }
+
+    private void setBall(final int x, final int y, final int radius, final Vector2D dir) {
+        ball = builder.addStartPosition(new Point2DImpl(x, y)).setRadius(radius).build();
+        ball.setDirection(dir);
+    }
+
+    //------------------ BOTTOM COLLISION -------------------------------------
+
     @Test
-    void testVerticalCollisionWithBlockFromTop(){
+    void testVerticalCollisionFromBottom() {
+        //from bottom
+        setOneBlock(0, 50);
+        setBall(25, 110, 8, new Vector2DImpl(0, -1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Vertical Collision From Bottom");
+    }
+
+    @Test
+    void testNotVerticalCollisionFromBottomLeft() {
+        //from bottom
+        setOneBlock(0, 50);
+        setBall(15, 110, 8, new Vector2DImpl(1, -1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Bottom Left");
+    }
+
+    @Test
+    void testNotVerticalCollisionFromBottomRight() {
+        //from bottom
+        setOneBlock(0, 50);
+        setBall(40, 110, 8, new Vector2DImpl(-1, -1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Bottom Left");
+    }
+
+    //------------------ TOP COLLISION -------------------------------------
+
+    @Test
+    void testVerticalCollisionFromTop() {
         //from top
-        Point2D position = new Point2DImpl(26, 123);
-        Ball ball = builder.addStartPosition(position).setRadius(25).build();
-        ball.setDirection(new Vector2DImpl(0, -1));
-        var tmp = collisionCheck.checkCollision(ball).get();
-        System.out.println(tmp.getNewCenterPosition());
-        System.out.println(tmp.getNewDirection());
-        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
+        setOneBlock(0, 50);
+        setBall(25, 30, 8, new Vector2DImpl(0, 1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Vertical Collision From Top");
     }
 
     @Test
-    void testNotVerticalCollisionWithBlockFromTop(){
-        //from top different angle
-        Point2D position = new Point2DImpl(26, 123);
-        Ball ball = builder.addStartPosition(position).setRadius(25).build();
-        ball.setDirection(new Vector2DImpl(-1, -1));
-        var tmp = collisionCheck.checkCollision(ball).get();
-        System.out.println(tmp.getNewCenterPosition());
-        System.out.println(tmp.getNewDirection());
-        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
+    void testNotVerticalCollisionFromTopLeft() {
+        //from top
+        setOneBlock(0, 50);
+        setBall(15, 30, 8, new Vector2DImpl(1, 1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Top Left");
     }
 
     @Test
-    void testHorizontalCollisionWithBlockFromLeft(){
+    void testNotVerticalCollisionFromTopRight() {
+        //from top
+        setOneBlock(0, 50);
+        setBall(40, 30, 8, new Vector2DImpl(-1, 1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Top Right");
+    }
+
+    //------------------ RIGHT COLLISION -------------------------------------
+
+    @Test
+    void testHorizontalCollisionFromRight() {
+        //from right
+        setOneBlock(0, 50);
+        setBall(70, 75, 8, new Vector2DImpl(-1, 0));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Vertical Collision From Right");
+    }
+
+    @Test
+    void testNotHorizontalCollisionFromRightTop() {
+        //from right
+        setOneBlock(0, 50);
+        setBall(70, 75, 8, new Vector2DImpl(-1, 1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Right Top");
+    }
+
+    @Test
+    void testNotHorizontalCollisionFromRightBottom() {
+        //from right
+        setOneBlock(0, 50);
+        setBall(70, 75, 8, new Vector2DImpl(-1, -1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Right Bottom");
+    }
+
+    //------------------ LEFT COLLISION -------------------------------------
+
+    @Test
+    void testHorizontalCollisionFromLeft() {
         //from left
-        Point2D position = new Point2DImpl(74, 75);
-        Ball ball = builder.addStartPosition(position).setRadius(25).build();
-        ball.setDirection(new Vector2DImpl(-1, 0));
-        var tmp = collisionCheck.checkCollision(ball).get();
-        System.out.println(tmp.getNewCenterPosition());
-        System.out.println(tmp.getNewDirection());
-        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
+        setOneBlock(50, 50);
+        setBall(20, 75, 8, new Vector2DImpl(1, 0));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Vertical Collision From Left");
     }
 
     @Test
-    void testAngleTopLeftWithPrecisionDirection(){
-        //bad
-        //angle
-        Point2D position = new Point2DImpl(65, 115);
-        Ball ball = builder.addStartPosition(position).setRadius(25).build();
-        ball.setDirection(new Vector2DImpl(-1, -1));
-        var tmp = collisionCheck.checkCollision(ball).get();
-        System.out.println(tmp.getNewCenterPosition());
-        System.out.println(tmp.getNewDirection());
-        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
+    void testNotHorizontalCollisionFromLeftTop() {
+        //from left
+        setOneBlock(50, 50);
+        setBall(20, 75, 8, new Vector2DImpl(1, 1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Left Top");
     }
 
     @Test
-    void testAngleTopLeft(){
-        //angle
-        Point2D position = new Point2DImpl(65, 117);
-        Ball ball = builder.addStartPosition(position).setRadius(25).build();
-        ball.setDirection(new Vector2DImpl(-1, -1));
-        var tmp = collisionCheck.checkCollision(ball).get();
-        System.out.println(tmp.getNewCenterPosition());
-        System.out.println(tmp.getNewDirection());
-        ball.collision(tmp.getNewCenterPosition().get(), tmp.getNewDirection().get());
+    void testNotHorizontalCollisionFromLeftBottom() {
+        //from right
+        setOneBlock(50, 50);
+        setBall(20, 75, 8, new Vector2DImpl(1, -1));
+        Optional<CollisionDetectedImpl> tmp;
+        do {
+            ball.moveByDistance(1);
+            tmp = collisionCheck.checkCollision(ball);
+        } while (tmp.isEmpty());
+        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
+        System.out.print("Not Vertical Collision From Left Bottom");
     }
+
 }
