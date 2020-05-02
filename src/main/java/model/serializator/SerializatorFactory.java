@@ -16,6 +16,4 @@ public interface SerializatorFactory {
 
     Serializator<PlayersCollection> securePlayersCollectionSerializator();
 
-    Serializator<Set<Pair<Integer, Integer>>> integerSetSerializator();
-
 }
