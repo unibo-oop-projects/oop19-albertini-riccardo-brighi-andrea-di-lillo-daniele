@@ -1,74 +1,46 @@
 package model.serializator;
 
+import javafx.util.Pair;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
-
 import java.io.FileWriter;
-import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Optional;
 
 public interface Serializator<X> {
-
-    //TODO aggiungere metodo deserializeFromFile
-    //TODO cambiare deserialize con input un JSONObject
 
     JSONObject convertIntoJSONObject(X object);
 
     void serialize(final String path, final X object);
 
-    X deserialize(String path);
+    X deserializeJSONObject(final JSONObject object);
 
-    //TODO potrebbe tornare valore di ritorno booleano
-    static void serializeSimpleObject(final Object object, String path, String... getters) {
+    Optional<X> deserialize(final String path);
 
-        try {
-            for(String getter : getters) {
-                String out = object.getClass().getSimpleName();
-                Method meth = object.getClass().getMethod("get"+getter);
-                Object res = meth.invoke(object);
-                String output = new StringBuilder().append(out+"-").append(meth.getName()+"-").append(res).toString();
-                System.out.println(output);
-
+    static void serializeSimpleArray(final Object object, String path, String... getters) {
+        if(object.getClass().isArray()) {
+            System.out.println("IM AN ARRAY. LENGHT: "+Array.getLength(object));
+            try {
                 JSONObject obj = new JSONObject();
-                obj.put(meth.getName(), res);
-
+                for (int i = 0; i < Array.getLength(object); i++) {
+                    System.out.println(Array.get(object, i));
+                    Object[] attributes = new Object[2];
+                    int cont = 0;
+                    for (String getter : getters) {
+                        Object o = Array.get(object, i);
+                        Method m = Array.get(object, i).getClass().getMethod("get"+getter);
+                        attributes[cont] = m.invoke(o);
+                        cont++;
+                    }
+                    obj.put(attributes[0], attributes[1]);
+                }
                 FileWriter file = new FileWriter(path);
                 file.write(obj.toJSONString());
                 file.close();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
     }
-
-
-
-/*
-    static String simpleObjectToJson(Object object, String... getters) throws ParseException {
-        StringBuilder output = new StringBuilder();
-        output.append("{");
-        try {
-            String out = object.getClass().getSimpleName();
-
-            for(String getter : getters) {
-                Method meth = object.getClass().getMethod("get"+getter);
-                Object res = meth.invoke(object);
-                output.append("\""+getter+"\":"+res);
-                System.out.println(output);
-
-                JSONObject obj = new JSONObject();
-                obj.put(meth.getName(), res);
-
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        output.append("}");
-        JSONParser jp = new JSONParser();
-        JSONObject jo = (JSONObject)jp.parse(jp.toString());
-        System.out.println(jo.toString());
-        return null;
-    }
-*/
 }
