@@ -268,6 +268,20 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.addNewBlockLine(this.newBlockLine());
     }
 
+    private void columnHit(double index) {
+        this.myBlock.stream()
+                .filter(i -> i instanceof BlockView)
+                .filter(i -> ((BlockView) i).getX() == index)
+                .forEach(i -> this.normalBlockHit(i, 1));
+    }
+
+    private void rowHit(double index) {
+        this.myBlock.stream()
+                .filter(i -> i instanceof BlockView)
+                .filter(i -> ((BlockView) i).getY() == index)
+                .forEach(i -> this.normalBlockHit(i, 1));
+    }
+
     public void normalBlockHit(Shape block, int amount) {
         Platform.runLater(() -> {
             BlockView blockHitted = (BlockView) block;
@@ -300,19 +314,21 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return false;
     }
 
+    private void addCredit() throws IOException {
+        this.mainController.addMoney(1);
+    }
+
+    private void addBall() {
+        this.mainController.addBall();
+    }
+
     public void clickPause(MouseEvent mouseEvent) throws IOException {
-        //this.newLine();
         System.out.println("Pause.");
         this.mainController.pauseGame();
         this.pauseController.apriPause();
     }
 
     public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        /*List<Shape> prova = new ArrayList<>();
-        for(Shape s : this.myBlock){
-            prova.add(s);
-        }
-        this.normalBlockHit(prova.get(1), 1);*/
         System.out.println("Help.");
         this.mainController.pauseGame();
         this.helpController.openHelp();
