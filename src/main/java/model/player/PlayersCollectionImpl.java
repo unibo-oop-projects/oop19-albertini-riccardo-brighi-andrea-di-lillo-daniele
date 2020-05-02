@@ -1,9 +1,11 @@
 package model.player;
 import element.Point2D;
 import element.Point2DImpl;
+import javafx.util.Pair;
 import model.serializator.Serializator;
 import model.serializator.SerializatorFactory;
 import model.serializator.SerializatorFactoryImpl;
+import org.checkerframework.checker.nullness.Opt;
 import org.json.simple.JSONObject;
 import utility.BallColor;
 
@@ -36,15 +38,14 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      * @throws IOException if any error occurred
      */
     static public PlayersCollection getLeaderboard() throws IOException {
-
         //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard")) System.getenv("APPDATA")+"/BBTAN
         String path = getPath();
 
-        try(final ObjectInputStream in = new ObjectInputStream(new FileInputStream(path))){
-            PlayersCollection coll = (PlayersCollection)in.readObject();
-            return coll;
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("File non trovato");
+        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
+        Optional<PlayersCollection> optCollection = ser.deserialize(path+"testPlayerSer.json");
+        if(optCollection.isPresent()) {
+            return optCollection.get();
+        } else {
             return createNewSerialization();
         }
     }
@@ -56,17 +57,10 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      */
     static private PlayersCollection createNewSerialization() throws IOException {
         String path = getPath();
-        try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(path))){
-            PlayersCollectionImpl list = new PlayersCollectionImpl();
-            out.writeObject(list);
-            System.out.println("File creato");
-            return list;
-        }
-        catch (IOException e1){
-            System.out.println("ERRORE");
-            e1.printStackTrace();
-            return null;
-        }
+        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
+        PlayersCollection newCollection = new PlayersCollectionImpl();
+        ser.serialize(path+"testPlayerSer.json", newCollection);
+        return newCollection;
     }
 
     /**
@@ -77,9 +71,9 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     static private String getPath(){
         String path;
         if(System.getProperty("os.name").contains("Windows")){
-            path = System.getenv("APPDATA")+"/BBTAN/fileLeaderboard.ser";
+            path = System.getenv("APPDATA")+"/BBTAN/";
         } else {
-            path = System.getenv("HOME")+"/BBTAN/fileLeaderboard.ser";
+            path = System.getenv("HOME")+"/BBTAN/r";
         }
         return path;
     }
@@ -167,15 +161,10 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public void update() {
-
         //TODO serializzazione di se stesso
         String path = getPath();
-        try(final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(path))){
-            out.writeObject(this);
-        }
-        catch (IOException e1){
-            System.out.println("ERRORE");
-        }
+        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
+        ser.serialize(path+"testPlayerSer.json", this);
     }
 
     @Override
