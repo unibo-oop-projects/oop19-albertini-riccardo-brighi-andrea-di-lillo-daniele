@@ -3,26 +3,27 @@ import model.player.*;
 import model.serializator.Serializator;
 import model.serializator.SerializatorFactory;
 import model.serializator.SerializatorFactoryImpl;
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import utility.BallColor;
 
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Reader;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.Optional;
 
 public class testSerialization {
 
     String path = System.getenv("APPDATA")+"/BBTAN/testPlayerSer.json";
     SerializatorFactory sf = new SerializatorFactoryImpl();
     PlayerFactory pf = new PlayerFactoryImpl();
+    PlayersCollection collection = new PlayersCollectionImpl();
+
+    void init() {
+        collection.addPlayer(pf.completePlayer("Daniele",45));
+        collection.addPlayer(pf.completePlayer("Gianluca",50));
+        collection.addPlayer(pf.completePlayer("Andrea", 60));
+        collection.addPlayer(pf.completePlayer("Riccardo", 40));
+        collection.addPlayer(pf.completePlayer("Alex", 35));
+    }
 
     @Test
     void testPlayerSerialization() {
@@ -35,26 +36,33 @@ public class testSerialization {
         player.addUnlockedRadius(10);
 
         spc.serialize(path, player);
-        Player playerDeserialized = spc.deserialize(path);
+        Optional<Player> playerDeserialized = spc.deserialize(path);
 
-        assertEquals(playerDeserialized.getBestScore(), player.getBestScore());
-        assertEquals(playerDeserialized.getName(), player.getName());
+        assertEquals(playerDeserialized.get().getBestScore(), player.getBestScore());
+        assertEquals(playerDeserialized.get().getName(), player.getName());
     }
 
     @Test
     void testPlayersCollection() {
         Serializator<PlayersCollection> serializator = this.sf.playersCollectionSerializator();
-        PlayersCollection collection = new PlayersCollectionImpl();
-        collection.addPlayer(pf.completePlayer("Daniele",45));
-        collection.addPlayer(pf.completePlayer("Gianluca",50));
-        collection.addPlayer(pf.completePlayer("Andrea", 60));
-        collection.addPlayer(pf.completePlayer("Riccardo", 40));
-        collection.addPlayer(pf.completePlayer("Alex", 35));
+        init();
         serializator.serialize(path, collection);
+        Optional<PlayersCollection> collDeserialized = serializator.deserialize(path);
+        assertEquals(collDeserialized.get().getBestPlayer().get().getName(), "Andrea");
+    }
 
-        PlayersCollection collDeserialized = serializator.deserialize(path);
-        assertEquals(collDeserialized.getBestPlayer().get().getName(), "Andrea");
+    @Test
+    void testSecureSerialization() {
+        Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
+        init();
+        serializator.serialize(path, collection);
+    }
 
+    @Test
+    void testSecureDeserialization() {
+        Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
+        Optional<PlayersCollection> collDeserialized = serializator.deserialize(path);
+        assertFalse(collDeserialized.get().containsPlayer("Alex"));
     }
 
 }
