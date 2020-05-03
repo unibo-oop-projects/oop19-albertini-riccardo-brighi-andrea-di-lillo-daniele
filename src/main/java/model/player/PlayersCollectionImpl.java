@@ -42,7 +42,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         String path = getPath();
 
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
-        Optional<PlayersCollection> optCollection = ser.deserialize(path+"testPlayerSer.json");
+        Optional<PlayersCollection> optCollection = ser.deserialize(path);
         if(optCollection.isPresent()) {
             return optCollection.get();
         } else {
@@ -59,7 +59,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         String path = getPath();
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
         PlayersCollection newCollection = new PlayersCollectionImpl();
-        ser.serialize(path+"testPlayerSer.json", newCollection);
+        ser.serialize(path, newCollection);
         return newCollection;
     }
 
@@ -71,9 +71,9 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     static private String getPath(){
         String path;
         if(System.getProperty("os.name").contains("Windows")){
-            path = System.getenv("APPDATA")+"/BBTAN/";
+            path = System.getenv("APPDATA")+"/BBTAN/testPlayerSer.json";
         } else {
-            path = System.getenv("HOME")+"/BBTAN/r";
+            path = System.getenv("HOME")+"/BBTAN/testPlayerSer.json";
         }
         return path;
     }
@@ -164,7 +164,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         //TODO serializzazione di se stesso
         String path = getPath();
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
-        ser.serialize(path+"testPlayerSer.json", this);
+        ser.serialize(path, this);
     }
 
     @Override
