@@ -70,6 +70,12 @@ public class FortuneWheelController implements Initializable {
             @Override
             public void handle(ActionEvent actionEvent) {
                 lblColor.setText("Colore: "+ name);
+                try {
+                    listPlayers = PlayersCollectionImpl.getLeaderboard();
+                    listPlayers.getCurrentPlayer().get().addNewColor(color);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
         });
     }
