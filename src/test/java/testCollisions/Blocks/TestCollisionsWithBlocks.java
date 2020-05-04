@@ -154,7 +154,7 @@ public class TestCollisionsWithBlocks {
     void testNotHorizontalCollisionFromRightTop() {
         //from right
         setOneBlock(0, 50);
-        setBall(70, 75, 8, new Vector2DImpl(-1, 1));
+        setBall(60, 75, 8, new Vector2DImpl(-0.3, 1.5).getNormalizedVector());
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
