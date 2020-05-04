@@ -115,7 +115,7 @@ public class MainControllerImpl implements MainController {
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(TimeType.EFFECTIVE_TIME)
                                                         .addTimeMeasures(TimeConverterUnit.SECOND)
-                                                        .addStartPosition(new Point2DImpl(150,520))
+                                                        .addStartPosition(new Point2DImpl(150,530))
                                                         .addTimeInterval(20)
                                                         .build();
         this.threa = new GameThreadImpl() {
