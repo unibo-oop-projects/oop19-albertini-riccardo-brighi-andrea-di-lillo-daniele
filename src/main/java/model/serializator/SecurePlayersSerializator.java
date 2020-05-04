@@ -54,7 +54,11 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
     public Optional<PlayersCollection> deserialize(String path) {
         //TODO deserializzo ogni singolo player, se il valore di sicurezza corrisponde lo aggiungo, altrimenti
         //TODO non lo aggiungo alla collezione
-        PlayersCollection pc = serializator.deserialize(path).get();
+        Optional<PlayersCollection> optOc = serializator.deserialize(path);
+        if(optOc.isEmpty()) {
+            return Optional.empty();
+        }
+        PlayersCollection pc = optOc.get();
         PlayersCollection secureCollection = new PlayersCollectionImpl();
 
         JSONParser parser = new JSONParser();
@@ -75,8 +79,8 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
             return Optional.of(secureCollection);
         } catch (Exception e) {
             e.printStackTrace();
+            return Optional.empty();
         }
-        return Optional.empty();
     }
 
     private int getSecureValue(final Player player) {

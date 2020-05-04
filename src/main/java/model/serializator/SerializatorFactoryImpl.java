@@ -170,12 +170,9 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 try (Reader reader = new FileReader(path)) {
                     JSONObject jsonObject = (JSONObject) parser.parse(reader);
                     return Optional.of(this.deserializeJSONObject(jsonObject));
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (ParseException e) {
-                    e.printStackTrace();
+                } catch (Exception e) {
+                    return Optional.empty();
                 }
-                return Optional.empty();
             }
         };
     }

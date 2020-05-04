@@ -41,7 +41,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
         //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard")) System.getenv("APPDATA")+"/BBTAN
         String path = getPath();
 
-        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
+        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         Optional<PlayersCollection> optCollection = ser.deserialize(path);
         if(optCollection.isPresent()) {
             return optCollection.get();
@@ -57,7 +57,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      */
     static private PlayersCollection createNewSerialization() throws IOException {
         String path = getPath();
-        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
+        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         PlayersCollection newCollection = new PlayersCollectionImpl();
         ser.serialize(path, newCollection);
         return newCollection;
@@ -163,7 +163,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     public void update() {
         //TODO serializzazione di se stesso
         String path = getPath();
-        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().playersCollectionSerializator();
+        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         ser.serialize(path, this);
     }
 
