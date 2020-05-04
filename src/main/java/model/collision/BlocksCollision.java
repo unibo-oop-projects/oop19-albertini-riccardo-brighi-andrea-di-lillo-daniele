@@ -133,6 +133,29 @@ class BlocksCollision {
     //problem if the ball current position is change from correct position!! not at the moment
     private Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
         Vector2D tmpPenetration = penetration;
+        Vector2D dirBall = ball.getDirection();
+        if (tmpPenetration.getXComponent() == 0) {
+            if (tmpPenetration.getYComponent() == 0) {
+                return ball.getPosition();
+            }
+            var tmpX = tmpPenetration.getYComponent() * dirBall.getXComponent() / dirBall.getYComponent();
+            tmpPenetration = new Vector2DImpl(tmpX, tmpPenetration.getYComponent());
+        } else if (tmpPenetration.getYComponent() == 0) {
+            var tmpY = tmpPenetration.getXComponent() * dirBall.getYComponent() / dirBall.getXComponent();
+            tmpPenetration =
+                    new Vector2DImpl(tmpPenetration.getXComponent(), tmpY);
+        }
+
+        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
+        final var err = ball.getDirection().scalarMultiplication(-gino);
+        return new Point2DImpl(currBall.getCenterX() + err.getXComponent(),
+                currBall.getCenterY() + err.getYComponent());
+    }
+
+    @Deprecated
+    //problem if the ball current position is change from correct position!! not at the moment
+    private Point2D oldGetNewPositionOfBall(final Vector2D penetration, final Ball ball) {
+        Vector2D tmpPenetration = penetration;
         /*if (ball.getDirection().getXComponent() == 0) {
             if (ball.getDirection().getYComponent() == 0) {
                 return null;
