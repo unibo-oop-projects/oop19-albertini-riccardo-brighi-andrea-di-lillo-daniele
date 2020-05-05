@@ -1,6 +1,6 @@
 package utility;
 
-public interface CounterFactory<T extends Number> {
+public interface CounterFactory<T extends Number & Comparable<T>> {
 
     /**
      * @return a Counter that start from 0 with step 1
