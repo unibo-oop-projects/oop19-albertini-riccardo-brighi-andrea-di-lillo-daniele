@@ -27,16 +27,6 @@ public class SpecialCounterFactoryImpl implements SpecialCounterFactory {
             }
 
             @Override
-            public T getStart() {
-                return counter.getStart();
-            }
-
-            @Override
-            public T getStep() {
-                return counter.getStep();
-            }
-
-            @Override
             public void increment() {
                 if (counter.getValue().compareTo(limit) < 0) {
                     counter.increment();
