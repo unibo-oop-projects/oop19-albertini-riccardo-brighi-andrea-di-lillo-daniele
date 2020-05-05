@@ -9,6 +9,8 @@ import utility.RangeFactory;
 import utility.RangeFactoryImpl;
 import utility.Source;
 import utility.SourceImpl;
+import utility.SpecialCounterFactory;
+import utility.SpecialCounterFactoryImpl;
 
 import java.util.Iterator;
 import java.util.Set;
@@ -70,6 +72,38 @@ public class TestUtility {
         assertEquals(start + iteration, counter.getValue());
         counter.reset();
         assertEquals(start, counter.getValue());
+    }
+
+    @Test
+    void testCountLimit() {
+        final int start = 3;
+        final int iteration = 3;
+        final int max = 5;
+        SpecialCounterFactory specialCounterFactory = new SpecialCounterFactoryImpl();
+        final Counter<Integer> counter = specialCounterFactory.limitCounter(integerCounterFactory.standardCounterFromValue(start), max);
+        assertEquals(start, counter.getValue());
+        for (final int ignored : rangeFactory.standardRange(iteration)) {
+            counter.increment();
+        }
+        assertEquals(max, counter.getValue());
+        counter.reset();
+        assertEquals(start, counter.getValue());
+    }
+
+    @Test
+    void testCountLimitReset() {
+        final int start = 3;
+        final int iteration = 3;
+        final int max = 5;
+        SpecialCounterFactory specialCounterFactory = new SpecialCounterFactoryImpl();
+        final Counter<Integer> counter = specialCounterFactory.limitCounterResetAndNotify(integerCounterFactory.standardCounterFromValue(start), max, ((source, argument) ->
+                assertEquals(max, argument.getValue())));
+        assertEquals(start, counter.getValue());
+        for (final int ignored : rangeFactory.standardRange(iteration)) {
+            counter.increment();
+        }
+        final int actual = 2 * start + iteration - max;
+        assertEquals(actual, counter.getValue());
     }
 
     @Test
