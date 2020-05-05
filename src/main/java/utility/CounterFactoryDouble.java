@@ -1,6 +1,6 @@
 package utility;
 
-public class CounterFactoryDouble implements CounterFactory<Double> {
+public class CounterFactoryDouble extends CounterFactoryAbstract<Double> implements CounterFactory<Double> {
     @Override
     public final Counter<Double> standardCounter() {
         final double start = 0.0;
@@ -21,24 +21,6 @@ public class CounterFactoryDouble implements CounterFactory<Double> {
 
     @Override
     public final Counter<Double> counterFromValueWithStep(final Double startValue, final Double step) {
-        return new Counter<>() {
-
-            private double value = startValue;
-
-            @Override
-            public Double getValue() {
-                return this.value;
-            }
-
-            @Override
-            public void increment() {
-                this.value = this.value + step;
-            }
-
-            @Override
-            public void reset() {
-                this.value = startValue;
-            }
-        };
+        return this.counterFromValueWithStep(startValue, step, (value) -> value + step);
     }
 }

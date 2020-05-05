@@ -1,6 +1,6 @@
 package utility;
 
-public class CounterFactoryInteger implements CounterFactory<Integer> {
+public class CounterFactoryInteger extends CounterFactoryAbstract<Integer> implements CounterFactory<Integer> {
 
     @Override
     public final Counter<Integer> standardCounter() {
@@ -22,24 +22,6 @@ public class CounterFactoryInteger implements CounterFactory<Integer> {
 
     @Override
     public final Counter<Integer> counterFromValueWithStep(final Integer startValue, final Integer step) {
-        return new Counter<>() {
-
-            private int value = startValue;
-
-            @Override
-            public Integer getValue() {
-                return this.value;
-            }
-
-            @Override
-            public void increment() {
-                this.value = this.value + step;
-            }
-
-            @Override
-            public void reset() {
-                this.value = startValue;
-            }
-        };
+        return this.counterFromValueWithStep(startValue, step, (value) -> value + step);
     }
 }
