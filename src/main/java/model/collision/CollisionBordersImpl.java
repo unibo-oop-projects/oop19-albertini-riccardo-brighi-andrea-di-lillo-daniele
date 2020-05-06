@@ -7,7 +7,7 @@ import model.ball.Ball;
 import java.util.Optional;
 
 /**
- * Class to implement all collision with blocks.
+ * Class to implement all collision with borders.
  */
 final class CollisionBordersImpl extends ReallocationImpl implements CollisionBorders {
     private final double top;

@@ -13,6 +13,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Class to implement all collision with blocks.
+ */
 final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlocks {
     private static final double THRESHOLD = .0001;
     private List<Shape> nodes;
