@@ -10,6 +10,8 @@ import java.util.Optional;
  */
 public interface Collision {
     /**
+     * Method to check if there is any collision.
+     *
      * @param ball the ball that i need to check
      * @return CollisionDetectedImpl with different cases:
      * <ul>
