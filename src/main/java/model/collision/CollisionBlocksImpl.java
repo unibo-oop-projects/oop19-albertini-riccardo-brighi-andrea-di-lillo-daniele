@@ -116,21 +116,19 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
         return true;
     }
 
-    //the first is the block, the second is th intersection
     private Vector2D getPenetration(final Shape intersection) {
-        final var gino = intersection.getBoundsInLocal();
-        if (Math.abs(gino.getCenterX() - currBall.getCenterX()) < THRESHOLD) {
-            System.out.println("Collisione asse Y");
-            System.out.println("eiiiiiiiiii sono dentro di " + gino.getHeight() + " rispetto Y");
-            return new Vector2DImpl(0, gino.getHeight());
-        } else if (Math.abs(gino.getCenterY() - currBall.getCenterY()) < THRESHOLD) {
-            System.out.println("Collisione asse X");
-            System.out.println("eiiiiiiiiii sono dentro di " + gino.getWidth() + " rispetto X");
-            return new Vector2DImpl(gino.getWidth(), 0);
+        final var penetration = intersection.getBoundsInLocal();
+        if (Math.abs(penetration.getCenterX() - currBall.getCenterX()) < THRESHOLD) {
+            System.out.println("Collision Y Axis");
+            System.out.println("i'm inside of  " + penetration.getHeight() + " in Y");
+            return new Vector2DImpl(0, penetration.getHeight());
+        } else if (Math.abs(penetration.getCenterY() - currBall.getCenterY()) < THRESHOLD) {
+            System.out.println("Collision X Axis");
+            System.out.println("i'm inside of " + penetration.getWidth() + " in X");
+            return new Vector2DImpl(penetration.getWidth(), 0);
         }
-        System.out.println("Collisione angolo");
-        System.out.println("eiiiiiiiiii sono dentro di " + gino.getWidth() + " rispetto X e "  + gino.getHeight()
-                + " rispetto Y");
-        return new Vector2DImpl(gino.getWidth(), gino.getHeight());
+        System.out.println("angle collision");
+        System.out.println("i'm inside of " + penetration.getWidth() + " in X and "  + penetration.getHeight() + " in Y");
+        return new Vector2DImpl(penetration.getWidth(), penetration.getHeight());
     }
 }
