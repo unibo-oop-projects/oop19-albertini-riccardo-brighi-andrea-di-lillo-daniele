@@ -130,7 +130,6 @@ class BlocksCollision {
         return new Vector2DImpl(gino.getWidth(), gino.getHeight());
     }
 
-    //problem if the ball current position is change from correct position!! not at the moment
     private Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
         Vector2D tmpPenetration = penetration;
         Vector2D dirBall = ball.getDirection();
@@ -147,26 +146,6 @@ class BlocksCollision {
         }
 
         final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
-        final var err = ball.getDirection().scalarMultiplication(-gino);
-        return new Point2DImpl(currBall.getCenterX() + err.getXComponent(),
-                currBall.getCenterY() + err.getYComponent());
-    }
-
-    @Deprecated
-    //problem if the ball current position is change from correct position!! not at the moment
-    private Point2D oldGetNewPositionOfBall(final Vector2D penetration, final Ball ball) {
-        Vector2D tmpPenetration = penetration;
-        /*if (ball.getDirection().getXComponent() == 0) {
-            if (ball.getDirection().getYComponent() == 0) {
-                return null;
-            } else {
-                tmpPenetration = new Vector2DImpl(penetration.getYComponent(), penetration.getYComponent());
-            }
-        } else if (ball.getDirection().getYComponent() == 0) {
-            tmpPenetration = new Vector2DImpl(penetration.getXComponent(), penetration.getXComponent());
-        }*/
-        //TODO insert 1.2 temporary fix
-        final var gino = tmpPenetration.scalarMultiplication(1.2).getModulus() / ball.getDirection().getModulus();
         final var err = ball.getDirection().scalarMultiplication(-gino);
         return new Point2DImpl(currBall.getCenterX() + err.getXComponent(),
                 currBall.getCenterY() + err.getYComponent());
@@ -194,22 +173,5 @@ class BlocksCollision {
             return ball.getDirection().scalarMultiplication(-1);
         }
         return null;
-    }
-
-    protected Optional<CollisionDetectedImpl> collisionWithBlocks(final Ball ball) {
-        //TODO collisionWithBlocks
-
-        //blocks.get(new Pair<>(0,0)).
-        return Optional.empty();
-    }
-
-    protected Optional<CollisionDetectedImpl> collisionWithBlocksNormal(final Ball ball) {
-        //TODO collisionWithBlocksNormal
-        return Optional.empty();
-    }
-
-    protected Optional<CollisionDetectedImpl> collisionWithBlocksBonus(final Ball ball) {
-        //TODO collisionWithBlocksBonus
-        return Optional.empty();
     }
 }
