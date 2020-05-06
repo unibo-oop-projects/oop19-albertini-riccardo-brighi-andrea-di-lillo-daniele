@@ -50,7 +50,7 @@ class BordersCollision extends CollisionImpl {
     }
 
     private double getDistancePlusRadius(final double from, final double to, final double radius) {
-        return Math.abs(from - to) - radius;
+        return Math.abs(from - to - radius);
     }
 
     /**
@@ -65,17 +65,17 @@ class BordersCollision extends CollisionImpl {
         //bottom top
         if (checkBallOutYComponent(ball)) {
             if (pos.getY() - ball.getRadius() < super.getBottom()) {
-                penetration = new Vector2DImpl(0, Math.abs(pos.getY() - ball.getRadius() - super.getBottom()));
+                penetration = new Vector2DImpl(0, getDistancePlusRadius(pos.getY(), super.getBottom(), ball.getRadius()));
             } else if (pos.getY() + ball.getRadius() > super.getTop()) {
-                penetration = new Vector2DImpl(0, Math.abs(pos.getY() + ball.getRadius() - super.getTop()));
+                penetration = new Vector2DImpl(0, getDistancePlusRadius(pos.getY(), super.getTop(), -ball.getRadius()));
             }
         } else if (checkBallOutXComponent(ball)) { //dx sx
             if (pos.getX() - ball.getRadius() < super.getRight()) {
-                penetration = new Vector2DImpl(Math.abs(pos.getX() - ball.getRadius() - super.getRight()),
+                penetration = new Vector2DImpl(getDistancePlusRadius(pos.getX(), super.getRight(), ball.getRadius()),
                         penetration.getYComponent());
             } else if (pos.getX() + ball.getRadius() > super.getLeft()) {
-                penetration = new Vector2DImpl(Math.abs(pos.getX() + ball.getRadius() - super.getLeft()),
-                        penetration.getXComponent());
+                penetration = new Vector2DImpl(getDistancePlusRadius(pos.getX(), super.getLeft(), -ball.getRadius()),
+                        penetration.getYComponent());
             }
         }
         return getNewPositionOfBall(penetration, ball);
