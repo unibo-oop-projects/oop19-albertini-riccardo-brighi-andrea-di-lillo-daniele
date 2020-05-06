@@ -25,4 +25,11 @@ interface CollisionBorders extends Reallocation {
      * @return the collision if is present or empty
      */
     Optional<CollisionDetectedImpl> collisionWithBorders(Ball ball, Point2D relocatedPosition);
+
+    /**
+     * Method to check if a ball in Field.
+     * @param ball current ball
+     * @return return true or false if the ball is or not in field
+     */
+    boolean checkBallInField(Ball ball);
 }

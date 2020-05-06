@@ -7,7 +7,7 @@ import element.Vector2DImpl;
 import model.ball.Ball;
 import java.util.Optional;
 
-final class BordersCollision extends ReallocationImpl implements CollisionBorders {
+final class CollisionBordersImpl extends ReallocationImpl implements CollisionBorders {
     private final double top;
     private final double left;
     private final double bottom;
@@ -19,7 +19,7 @@ final class BordersCollision extends ReallocationImpl implements CollisionBorder
      * @param topLeft the point that represent top left angle
      * @param bottomRight the point that represent bottom right angle
      */
-    protected BordersCollision(final Point2D topLeft, final Point2D bottomRight) {
+    protected CollisionBordersImpl(final Point2D topLeft, final Point2D bottomRight) {
         this.top = topLeft.getX();
         this.left = topLeft.getY();
         this.bottom = bottomRight.getX();
@@ -60,7 +60,8 @@ final class BordersCollision extends ReallocationImpl implements CollisionBorder
         return Math.abs(from - to - radius);
     }
 
-    protected boolean checkBallInField(final Ball ball) {
+    @Override
+    public boolean checkBallInField(final Ball ball) {
         return !(checkBallOutYComponent(ball) || checkBallOutXComponent(ball));
     }
 

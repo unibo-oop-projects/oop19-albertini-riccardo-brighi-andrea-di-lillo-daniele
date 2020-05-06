@@ -11,8 +11,8 @@ import java.util.Optional;
  * Class that implement the Collision and manage all type of collision.
  */
 public final class CollisionImpl implements Collision {
-    private final BlocksCollision blocksCollision;
-    private final BordersCollision bordersCollision;
+    private final CollisionBlocks blocksCollision;
+    private final CollisionBorders bordersCollision;
 
     /**
      *Default empty Constructor.
@@ -29,7 +29,7 @@ public final class CollisionImpl implements Collision {
      * @param bottomRight position of bottom right corner
      */
     public CollisionImpl(final List<Shape> blocks, final Point2D topLeft, final Point2D bottomRight) {
-        bordersCollision = new BordersCollision(topLeft, bottomRight);
+        bordersCollision = new CollisionBordersImpl(topLeft, bottomRight);
         blocksCollision = new BlocksCollision(blocks);
 
     }
