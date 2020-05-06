@@ -1,7 +1,6 @@
 package model.collision;
 
 import element.Point2D;
-import element.Point2DImpl;
 import element.Vector2D;
 import element.Vector2DImpl;
 import model.ball.Ball;
@@ -30,13 +29,6 @@ final class CollisionBordersImpl extends ReallocationImpl implements CollisionBo
         return Optional.of(new CollisionDetectedImpl(newPosition));
     }
 
-    /**
-     * Method to return the collision.
-     *
-     * @param ball current ball
-     * @param relocatedPosition new position of ball (where was the collision)
-     * @return the collision if is present or empty
-     */
     @Override
     public Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition) {
         Vector2D newDirection = ball.getDirection();
