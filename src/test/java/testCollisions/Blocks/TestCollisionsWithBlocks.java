@@ -20,7 +20,7 @@ public class TestCollisionsWithBlocks {
     private final BallBuilder builder = new BallBuilderImpl();
     List<Shape> blocks;
     Ball ball;
-    Collision collisionCheck = new CollisionImpl(null, 600, 0, 0, 350);
+    Collision collisionCheck = new CollisionImpl(null, 600, 350, 0, 0);
 
     private void setOneBlock(final int x, final int y) {
         blocks = List.of(new Rectangle(x,y,50,50));
