@@ -23,7 +23,7 @@ public class SpecialCounterFactoryImpl implements SpecialCounterFactory {
 
             @Override
             public T getValue() {
-                return counter.getValue();
+                return counter.getValue().compareTo(limit) < 0 ? counter.getValue() : limit;
             }
 
             @Override
