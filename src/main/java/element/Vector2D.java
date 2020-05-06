@@ -69,4 +69,10 @@ public interface Vector2D {
      * @throws IllegalStateException if either of them is arithmetic null
      */
     boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException;
+
+    /**
+     * @param vector2D the Vector value of the multiplication
+     * @return a new vector resulting from multiplication between current Vector and another
+     */
+    Vector2D vectorMultiplication(Vector2D vector2D);
 }

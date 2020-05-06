@@ -111,4 +111,9 @@ public class Vector2DImpl implements Vector2D {
         return result;
     }
 
+    @Override
+    public final Vector2D vectorMultiplication(final Vector2D vector2D) {
+        return new Vector2DImpl(this.getXComponent() * vector2D.getXComponent(),
+                this.getYComponent() * vector2D.getYComponent());
+    }
 }
