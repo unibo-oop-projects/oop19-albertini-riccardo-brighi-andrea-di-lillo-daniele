@@ -35,19 +35,15 @@ final class CollisionBordersImpl extends ReallocationImpl implements CollisionBo
     @Override
     public Optional<CollisionDetectedImpl> collisionWithBorders(final Ball ball, final Point2D relocatedPosition) {
         Vector2D newDirection = ball.getDirection();
-
         if (relocatedPosition.getY() + ball.getRadius() == top) {
             return this.collisionWithBottomBorder(relocatedPosition);
         }
-
         if (relocatedPosition.getY() - ball.getRadius() == bottom) {
             newDirection = new Vector2DImpl(newDirection.getXComponent(), newDirection.getYComponent() * -1);
         }
-
         if (relocatedPosition.getX() + ball.getRadius() == left || relocatedPosition.getX() - ball.getRadius() == right) {
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1, newDirection.getYComponent());
         }
-
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
 
