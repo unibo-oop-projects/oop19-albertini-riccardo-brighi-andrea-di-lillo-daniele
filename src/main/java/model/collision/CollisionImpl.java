@@ -55,24 +55,23 @@ public final class CollisionImpl implements Collision {
 
     @Override
     public Optional<CollisionDetectedImpl> checkCollision(final Ball ball) {
+        //check only if the ball is block
         if (ball.getSpeed() == 0) {
             return Optional.empty();
         }
-
-        Point2D correctPosition = ball.getPosition();
+        Point2D ballCorrectPosition = ball.getPosition();
         boolean outBound = false;
-
         if (!bordersCollision.checkBallInField(ball)) {
             //reallocate the ball that is out of bound
-            correctPosition = bordersCollision.relocateBall(ball);
+            ballCorrectPosition = bordersCollision.relocateBall(ball);
             outBound = true;
         }
-
-        //error case change correct position!! thing how to do!! FIXED!!!
-        var collision = this.blocksCollision.checkCollisionWithBlocks(ball, correctPosition);
+        //check also if there is any collision with all current blocks
+        var collision = this.blocksCollision.checkCollisionWithBlocks(ball, ballCorrectPosition);
         if (collision.isEmpty()) {
+            //check if the ball was out of bounds
             if (outBound) {
-                return bordersCollision.collisionWithBorders(ball, correctPosition);
+                return bordersCollision.collisionWithBorders(ball, ballCorrectPosition);
             }
             return Optional.empty();
         }
