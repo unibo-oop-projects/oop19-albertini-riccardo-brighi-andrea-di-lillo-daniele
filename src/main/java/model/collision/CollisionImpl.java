@@ -1,7 +1,5 @@
 package model.collision;
 
-import element.Vector2D;
-import element.Vector2DImpl;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import element.Point2D;
@@ -10,14 +8,11 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Class that implement the Collision.
+ * Class that implement the Collision and manage all type of collision.
  */
-public class CollisionImpl implements Collision {
-    private final double top;
-    private final double left;
-    private final double bottom;
-    private final double right;
+public final class CollisionImpl implements Collision {
     private final BlocksCollision blocksCollision;
+    private final BordersCollision bordersCollision;
 
     /**
      *Default empty Constructor.
@@ -34,7 +29,9 @@ public class CollisionImpl implements Collision {
      * @param bottomRight position of bottom right corner
      */
     public CollisionImpl(final List<Shape> blocks, final Point2D topLeft, final Point2D bottomRight) {
-        this(blocks, topLeft.getY(), topLeft.getX(), bottomRight.getY(), bottomRight.getX());
+        bordersCollision = new BordersCollision(topLeft, bottomRight);
+        blocksCollision = new BlocksCollision(blocks);
+
     }
 
     /**
@@ -48,66 +45,24 @@ public class CollisionImpl implements Collision {
      */
     public CollisionImpl(final List<Shape> blocks, final double top, final double left, final double bottom,
                          final double right) {
-        this.top = top;
-        this.left = left;
-        this.bottom = bottom;
-        this.right = right;
-        blocksCollision = new BlocksCollision(blocks);
-    }
-
-    /**
-     * Getter for top field.
-     *
-     * @return top field
-     */
-    protected final double getTop() {
-        return top;
-    }
-
-    /**
-     * Getter for left field.
-     *
-     * @return left field
-     */
-    protected final double getLeft() {
-        return left;
-    }
-
-    /**
-     * Getter for bottom field.
-     *
-     * @return bottom field
-     */
-    protected final double getBottom() {
-        return bottom;
-    }
-
-    /**
-     * Getter for right field.
-     *
-     * @return right field
-     */
-    protected final double getRight() {
-        return right;
+        this(blocks, new Point2DImpl(top, left), new Point2DImpl(bottom, right));
     }
 
     @Override
-    public final void updateBlocks(final List<Shape> blocks) {
+    public void updateBlocks(final List<Shape> blocks) {
         this.blocksCollision.updateBlocks(blocks);
     }
 
     @Override
-    public final Optional<CollisionDetectedImpl> checkCollision(final Ball ball) {
+    public Optional<CollisionDetectedImpl> checkCollision(final Ball ball) {
         if (ball.getSpeed() == 0) {
             return Optional.empty();
         }
 
         Point2D correctPosition = ball.getPosition();
-        final BordersCollision bordersCollision = new BordersCollision(new Point2DImpl(left, top),
-                new Point2DImpl(right, bottom));
         boolean outBound = false;
 
-        if (!checkBallInField(ball)) {
+        if (!bordersCollision.checkBallInField(ball)) {
             //reallocate the ball that is out of bound
             correctPosition = bordersCollision.relocateBall(ball);
             outBound = true;
@@ -122,58 +77,5 @@ public class CollisionImpl implements Collision {
             return Optional.empty();
         }
         return collision;
-    }
-
-    private boolean checkBallInField(final Ball ball) {
-        return !(checkBallOutYComponent(ball) || checkBallOutXComponent(ball));
-    }
-
-    /**
-     * Method to check if the ball is out of top or bottom.
-     *
-     * @param ball current ball
-     * @return true or false
-     */
-    protected final boolean checkBallOutYComponent(final Ball ball) {
-        return ball.getPosition().getY() - ball.getRadius() <= bottom || ball.getPosition().getY() + ball.getRadius() >= top;
-    }
-
-    /**
-     * Method to check if the ball is out of left or right.
-     *
-     * @param ball current ball
-     * @return true or false
-     */
-    protected final boolean checkBallOutXComponent(final Ball ball) {
-        return left < right
-                ? ball.getPosition().getX() - ball.getRadius() <= left || ball.getPosition().getX() + ball.getRadius() >= right
-                : ball.getPosition().getX() - ball.getRadius() <= right || ball.getPosition().getX() + ball.getRadius() >= left;
-    }
-
-    /**
-     * Method to calculate the new position of ball, after a collision with specific penetration.
-     *
-     * @param penetration Vector of the penetration of ball in something
-     * @param ball the current ball
-     * @return the new position of the ball
-     */
-    protected final Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
-        Vector2D tmpPenetration = penetration;
-        Vector2D dirBall = ball.getDirection();
-        if (tmpPenetration.getXComponent() == 0) {
-            if (tmpPenetration.getYComponent() == 0) {
-                return ball.getPosition();
-            }
-            var tmpX = tmpPenetration.getYComponent() * dirBall.getXComponent() / dirBall.getYComponent();
-            tmpPenetration = new Vector2DImpl(tmpX, tmpPenetration.getYComponent());
-        } else if (tmpPenetration.getYComponent() == 0) {
-            var tmpY = tmpPenetration.getXComponent() * dirBall.getYComponent() / dirBall.getXComponent();
-            tmpPenetration =
-                    new Vector2DImpl(tmpPenetration.getXComponent(), tmpY);
-        }
-        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
-        final var err = ball.getDirection().scalarMultiplication(-gino);
-        return new Point2DImpl(ball.getPosition().getX() + err.getXComponent(),
-                ball.getPosition().getY() + err.getYComponent());
     }
 }
