@@ -3,11 +3,7 @@ package model.ball;
 import element.Elements;
 import element.Point2D;
 import element.Vector2D;
-import utility.Counter;
-import utility.CounterFactoryDouble;
-import utility.Observer;
-import utility.Source;
-import utility.SourceImpl;
+import utility.*;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -17,18 +13,24 @@ public class BallBuilderImpl implements BallBuilder {
     private double radius = 1;
     private int damage = 1;
     private double startSpeed = 1;
+    private double incrementSpeed = 5;
+    private double speedLimit = 200;
+    private int incrementSpeedStep = 20;
     private final Source<Ball> movementUpdate = new SourceImpl<>();
     private final Source<Ball> stopUpdate = new SourceImpl<>();
     private Point2D startPosition;
 
     @Override
     public final Ball build() {
-        if (Objects.isNull(this.startPosition)) {
+        if (Objects.isNull(this.startPosition) || (speedLimit < this.startSpeed)) {
             throw new IllegalStateException();
         }
+        SpecialCounterFactory special = new SpecialCounterFactoryImpl();
+        double speedIncrement = startSpeed * incrementSpeed / 100;
         return new Ball() {
 
-            private final Counter<Double> speed = new CounterFactoryDouble().standardCounterFromValue(startSpeed);
+            private final Counter<Double> speed = special.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
+            private final Counter<Integer> step = special.limitCounterResetAndNotify(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
@@ -46,6 +48,11 @@ public class BallBuilderImpl implements BallBuilder {
             @Override
             public synchronized void incrementSpeed() {
                 this.speed.increment();
+            }
+
+            @Override
+            synchronized public void resetSpeed() {
+                this.speed.reset();
             }
 
             @Override
@@ -71,7 +78,9 @@ public class BallBuilderImpl implements BallBuilder {
                 if (!this.direction.equals(newDirection)) {
                     this.direction = newDirection;
                     if (this.direction.isNullVector()) {
-                        this.speed.reset();
+                        System.out.println(this.speed.getValue());
+                        this.resetSpeed();
+                        this.step.reset();
                         stopUpdate.notifyObservers(this);
                     } else {
                         this.direction = this.direction.getNormalizedVector();
@@ -86,7 +95,10 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public synchronized void moveByTime(final double timeInterval) {
-                this.moveByDistance(timeInterval * this.getSpeed());
+                if (!this.isStationary() && timeInterval != 0) {
+                    this.moveByDistance(timeInterval * this.getSpeed());
+                    this.step.increment();
+                }
             }
 
             @Override
@@ -175,6 +187,33 @@ public class BallBuilderImpl implements BallBuilder {
             throw new IllegalArgumentException();
         }
         this.startSpeed = startSpeed;
+        return this;
+    }
+
+    @Override
+    public BallBuilder addIncrementSpeed(final double incrementSpeedPercent) {
+        if (startSpeed <= 0 && incrementSpeedPercent < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.incrementSpeed = incrementSpeedPercent;
+        return this;
+    }
+
+    @Override
+    public BallBuilder addIncrementSpeedStep(final int incrementSpeedStep) {
+        if (incrementSpeedStep <= 10) {
+            throw new IllegalArgumentException();
+        }
+        this.incrementSpeedStep = incrementSpeedStep;
+        return this;
+    }
+
+    @Override
+    public BallBuilder addSpeedLimit(double speedLimit) {
+        if (speedLimit < this.startSpeed) {
+            throw new IllegalArgumentException();
+        }
+        this.speedLimit = speedLimit;
         return this;
     }
 
