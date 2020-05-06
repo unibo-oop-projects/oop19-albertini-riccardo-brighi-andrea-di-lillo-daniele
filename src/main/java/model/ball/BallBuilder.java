@@ -33,6 +33,25 @@ public interface BallBuilder {
     BallBuilder addStartSpeed(double startSpeed);
 
     /**
+     * @param incrementSpeedPercent the percent of the initial speed to increment
+     * @return a BallBuilder
+     */
+    BallBuilder addIncrementSpeed(double incrementSpeedPercent);
+
+    /**
+     * @param incrementSpeedStep the number of the step after that the speed is increment
+     * @return a BallBuilder
+     */
+    BallBuilder addIncrementSpeedStep(int incrementSpeedStep);
+
+    /**
+     *
+     * @param speedLimit the limit of the ball speed
+     * @return a BallBuilder
+     */
+    BallBuilder addSpeedLimit(double speedLimit);
+
+    /**
      * @param startPosition the start position of the ball
      * @return a BallBuilder
      */
