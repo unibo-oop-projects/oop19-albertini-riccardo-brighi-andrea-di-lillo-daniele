@@ -26,6 +26,11 @@ public interface Ball {
     void incrementSpeed();
 
     /**
+     * reset the speed of the ball
+     */
+    void resetSpeed();
+
+    /**
      * @return damage inflicted by the ball to blocks
      */
 
