@@ -30,7 +30,7 @@ public final class CollisionImpl implements Collision {
      */
     public CollisionImpl(final List<Shape> blocks, final Point2D topLeft, final Point2D bottomRight) {
         bordersCollision = new CollisionBordersImpl(topLeft, bottomRight);
-        blocksCollision = new BlocksCollision(blocks);
+        blocksCollision = new CollisionBlocksImpl(blocks);
 
     }
 

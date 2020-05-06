@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-final class BlocksCollision extends ReallocationImpl implements CollisionBlocks {
+final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlocks {
     private static final double THRESHOLD = .0001;
     private List<Shape> nodes;
     private Circle currBall;
@@ -23,7 +23,7 @@ final class BlocksCollision extends ReallocationImpl implements CollisionBlocks 
      *
      * @param blocks all current blocks
      */
-    protected BlocksCollision(final List<Shape> blocks) {
+    protected CollisionBlocksImpl(final List<Shape> blocks) {
         this.updateBlocks(blocks);
     }
 
