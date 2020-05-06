@@ -94,7 +94,6 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
         if (checkPresentNearShapes()) {
             final var blockWithCollision = checkShapeIntersection();
             if (blockWithCollision.isPresent()) {
-                //checkShapeIntersection();
                 System.out.println("Collision!!!");
                 if (blockWithCollision.get().getKey().isPresent()) {
                     var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
