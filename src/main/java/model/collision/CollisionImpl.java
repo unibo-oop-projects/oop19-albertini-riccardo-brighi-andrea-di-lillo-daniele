@@ -1,5 +1,7 @@
 package model.collision;
 
+import element.Vector2D;
+import element.Vector2DImpl;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import element.Point2D;
@@ -132,7 +134,7 @@ public class CollisionImpl implements Collision {
      * @param ball current ball
      * @return true or false
      */
-    protected boolean checkBallOutYComponent(final Ball ball) {
+    protected final boolean checkBallOutYComponent(final Ball ball) {
         return ball.getPosition().getY() - ball.getRadius() <= bottom || ball.getPosition().getY() + ball.getRadius() >= top;
     }
 
@@ -142,9 +144,36 @@ public class CollisionImpl implements Collision {
      * @param ball current ball
      * @return true or false
      */
-    protected boolean checkBallOutXComponent(final Ball ball) {
+    protected final boolean checkBallOutXComponent(final Ball ball) {
         return left < right
                 ? ball.getPosition().getX() - ball.getRadius() <= left || ball.getPosition().getX() + ball.getRadius() >= right
                 : ball.getPosition().getX() - ball.getRadius() <= right || ball.getPosition().getX() + ball.getRadius() >= left;
+    }
+
+    /**
+     * Method to calculate the new position of ball, after a collision with specific penetration.
+     *
+     * @param penetration Vector of the penetration of ball in something
+     * @param ball the current ball
+     * @return the new position of the ball
+     */
+    protected final Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
+        Vector2D tmpPenetration = penetration;
+        Vector2D dirBall = ball.getDirection();
+        if (tmpPenetration.getXComponent() == 0) {
+            if (tmpPenetration.getYComponent() == 0) {
+                return ball.getPosition();
+            }
+            var tmpX = tmpPenetration.getYComponent() * dirBall.getXComponent() / dirBall.getYComponent();
+            tmpPenetration = new Vector2DImpl(tmpX, tmpPenetration.getYComponent());
+        } else if (tmpPenetration.getYComponent() == 0) {
+            var tmpY = tmpPenetration.getXComponent() * dirBall.getYComponent() / dirBall.getXComponent();
+            tmpPenetration =
+                    new Vector2DImpl(tmpPenetration.getXComponent(), tmpY);
+        }
+        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
+        final var err = ball.getDirection().scalarMultiplication(-gino);
+        return new Point2DImpl(ball.getPosition().getX() + err.getXComponent(),
+                ball.getPosition().getY() + err.getYComponent());
     }
 }

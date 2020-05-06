@@ -78,26 +78,6 @@ class BordersCollision extends CollisionImpl {
                         penetration.getYComponent());
             }
         }
-        return getNewPositionOfBall(penetration, ball);
-    }
-
-    private Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
-        Vector2D tmpPenetration = penetration;
-        Vector2D dirBall = ball.getDirection();
-        if (tmpPenetration.getXComponent() == 0) {
-            if (tmpPenetration.getYComponent() == 0) {
-                return ball.getPosition();
-            }
-            var tmpX = tmpPenetration.getYComponent() * dirBall.getXComponent() / dirBall.getYComponent();
-            tmpPenetration = new Vector2DImpl(tmpX, tmpPenetration.getYComponent());
-        } else if (tmpPenetration.getYComponent() == 0) {
-            var tmpY = tmpPenetration.getXComponent() * dirBall.getYComponent() / dirBall.getXComponent();
-            tmpPenetration =
-                    new Vector2DImpl(tmpPenetration.getXComponent(), tmpY);
-        }
-        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
-        final var err = ball.getDirection().scalarMultiplication(-gino);
-        return new Point2DImpl(ball.getPosition().getX() + err.getXComponent(),
-                ball.getPosition().getY() + err.getYComponent());
+        return super.getNewPositionOfBall(penetration, ball);
     }
 }
