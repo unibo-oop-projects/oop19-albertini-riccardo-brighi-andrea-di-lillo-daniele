@@ -49,57 +49,6 @@ class BordersCollision extends CollisionImpl {
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
 
-    //calculate X axis and fix y
-    private Point2D changeXAxis(final Ball ball, final double pos, final double newY) {
-        double newX = Math.abs(getCorrectPosition(pos, ball.getPosition().getY(), ball.getRadius(), false,
-                ball.getPosition().getX(), ball.getDirection()));
-        newX = ball.getDirection().getXComponent() <= 0 ? ball.getPosition().getX() + newX
-                : ball.getPosition().getX() - newX;
-        return new Point2DImpl(newX, newY);
-    }
-
-    //calculate y axis and fix x
-    private Point2D changeYAxis(final Ball ball, final double pos, final double newX) {
-        double newY = Math.abs(getCorrectPosition(pos, ball.getPosition().getX(), ball.getRadius(), true,
-                ball.getPosition().getY(), ball.getDirection()));
-        newY = ball.getDirection().getYComponent() <= 0 ? ball.getPosition().getY() + newY
-                : ball.getPosition().getY() - newY;
-        return new Point2DImpl(newX, newY);
-    }
-
-    private double getCorrectPosition(final double from, final double to, final double radius, final boolean xAxis,
-                                      final double currentPosition,  final Vector2D currentDirection) {
-        //double x1 = getBadMovementWithAngle(from, to, radius, radiansAngle);
-        return fixNanOrInfinityValue(getBadMovementWithoutAngle(from, to, radius, xAxis, currentDirection));
-    }
-
-    /**
-     * calculate the distance with trigonometric, not good idea!!
-     *
-     * @deprecated use {@link #getDistancePlusRadius(double, double, double)} instead.
-     */
-    @Deprecated
-    private double getBadMovementWithAngle(final double from, final double to, final double radius,
-                                           final double radiansAngle) {
-        return getDistancePlusRadius(from, to, radius) * tan(Math.PI / 2 - Math.abs(radiansAngle));
-    }
-
-    private double fixNanOrInfinityValue(final Double distance) {
-        if (distance.isNaN() || distance.isInfinite()) {
-            return 0;
-        }
-        return distance;
-    }
-
-    private double getBadMovementWithoutAngle(final double from, final double to, final double radius,
-                                              final boolean x, final Vector2D direction) {
-        if (x) {
-            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getYComponent() / direction.getNormalizedVector().getXComponent();
-        } else {
-            return getDistancePlusRadius(from, to, radius) * direction.getNormalizedVector().getXComponent() / direction.getNormalizedVector().getYComponent();
-        }
-    }
-
     private double getDistancePlusRadius(final double from, final double to, final double radius) {
         return Math.abs(from - to) - radius;
     }
@@ -112,20 +61,43 @@ class BordersCollision extends CollisionImpl {
      */
     protected Point2D relocateBall(final Ball ball) {
         Point2D pos = ball.getPosition();
+        Vector2D penetration = new Vector2DImpl(0, 0);
         //bottom top
         if (checkBallOutYComponent(ball)) {
-            if (ball.getPosition().getY() - ball.getRadius() < super.getBottom()) {
-                pos = changeXAxis(ball, super.getBottom(), super.getBottom() + ball.getRadius());
-            } else if (ball.getPosition().getY() + ball.getRadius() > super.getTop()) {
-                pos = changeXAxis(ball, super.getTop(), super.getTop() - ball.getRadius());
+            if (pos.getY() - ball.getRadius() < super.getBottom()) {
+                penetration = new Vector2DImpl(0, Math.abs(pos.getY() - ball.getRadius() - super.getBottom()));
+            } else if (pos.getY() + ball.getRadius() > super.getTop()) {
+                penetration = new Vector2DImpl(0, Math.abs(pos.getY() + ball.getRadius() - super.getTop()));
             }
         } else if (checkBallOutXComponent(ball)) { //dx sx
-            if (ball.getPosition().getX() - ball.getRadius() < super.getRight()) {
-                pos = changeYAxis(ball, super.getRight(), super.getRight() + ball.getRadius());
-            } else if (ball.getPosition().getX() + ball.getRadius() > super.getLeft()) {
-                pos = changeYAxis(ball, super.getLeft(), super.getLeft() - ball.getRadius());
+            if (pos.getX() - ball.getRadius() < super.getRight()) {
+                penetration = new Vector2DImpl(Math.abs(pos.getX() - ball.getRadius() - super.getRight()),
+                        penetration.getYComponent());
+            } else if (pos.getX() + ball.getRadius() > super.getLeft()) {
+                penetration = new Vector2DImpl(Math.abs(pos.getX() + ball.getRadius() - super.getLeft()),
+                        penetration.getXComponent());
             }
         }
-        return pos;
+        return getNewPositionOfBall(penetration, ball);
+    }
+
+    private Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
+        Vector2D tmpPenetration = penetration;
+        Vector2D dirBall = ball.getDirection();
+        if (tmpPenetration.getXComponent() == 0) {
+            if (tmpPenetration.getYComponent() == 0) {
+                return ball.getPosition();
+            }
+            var tmpX = tmpPenetration.getYComponent() * dirBall.getXComponent() / dirBall.getYComponent();
+            tmpPenetration = new Vector2DImpl(tmpX, tmpPenetration.getYComponent());
+        } else if (tmpPenetration.getYComponent() == 0) {
+            var tmpY = tmpPenetration.getXComponent() * dirBall.getYComponent() / dirBall.getXComponent();
+            tmpPenetration =
+                    new Vector2DImpl(tmpPenetration.getXComponent(), tmpY);
+        }
+        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
+        final var err = ball.getDirection().scalarMultiplication(-gino);
+        return new Point2DImpl(ball.getPosition().getX() + err.getXComponent(),
+                ball.getPosition().getY() + err.getYComponent());
     }
 }
