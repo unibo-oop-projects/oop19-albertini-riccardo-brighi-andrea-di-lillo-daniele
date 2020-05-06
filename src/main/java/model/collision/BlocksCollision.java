@@ -1,7 +1,6 @@
 package model.collision;
 
 import element.Point2D;
-import element.Point2DImpl;
 import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.scene.shape.Circle;
@@ -14,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-class BlocksCollision {
+final class BlocksCollision extends ReallocationImpl implements CollisionBlocks {
     private static final double THRESHOLD = .0001;
     private List<Shape> nodes;
     private Circle currBall;
@@ -33,7 +32,8 @@ class BlocksCollision {
      *
      * @param blocks all new current blocks
      */
-    protected void updateBlocks(final List<Shape> blocks) {
+    @Override
+    public void updateBlocks(final List<Shape> blocks) {
         if (blocks != null) {
             nodes = new ArrayList<>(blocks);
         } else {
@@ -84,7 +84,8 @@ class BlocksCollision {
      * @param correctPosition correct position of ball
      * @return empty if there isn't any collision or Optional<CollisionDetectedImpl> if there is one
      */
-    protected synchronized Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball,
+    @Override
+    public synchronized Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball,
                                                                         final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
         if (checkPresentNearShapes()) {
@@ -128,50 +129,5 @@ class BlocksCollision {
         System.out.println("eiiiiiiiiii sono dentro di " + gino.getWidth() + " rispetto X e "  + gino.getHeight()
                 + " rispetto Y");
         return new Vector2DImpl(gino.getWidth(), gino.getHeight());
-    }
-
-    private Point2D getNewPositionOfBall(final Vector2D penetration, final Ball ball) {
-        Vector2D tmpPenetration = penetration;
-        Vector2D dirBall = ball.getDirection();
-        if (tmpPenetration.getXComponent() == 0) {
-            if (tmpPenetration.getYComponent() == 0) {
-                return ball.getPosition();
-            }
-            var tmpX = tmpPenetration.getYComponent() * dirBall.getXComponent() / dirBall.getYComponent();
-            tmpPenetration = new Vector2DImpl(tmpX, tmpPenetration.getYComponent());
-        } else if (tmpPenetration.getYComponent() == 0) {
-            var tmpY = tmpPenetration.getXComponent() * dirBall.getYComponent() / dirBall.getXComponent();
-            tmpPenetration =
-                    new Vector2DImpl(tmpPenetration.getXComponent(), tmpY);
-        }
-
-        final var gino = tmpPenetration.getModulus() / ball.getDirection().getModulus();
-        final var err = ball.getDirection().scalarMultiplication(-gino);
-        return new Point2DImpl(currBall.getCenterX() + err.getXComponent(),
-                currBall.getCenterY() + err.getYComponent());
-    }
-
-    private Vector2D getNewDirectionOfBall(final Vector2D penetration, final Ball ball) {
-        if (penetration.getXComponent() == 0) {
-            //y
-            return new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
-        }
-        if (penetration.getYComponent() == 0) {
-            //x
-            return new Vector2DImpl(ball.getDirection().getXComponent() * -1, ball.getDirection().getYComponent());
-        }
-        if (penetration.getXComponent() > penetration.getYComponent()) {
-            //y
-            return new Vector2DImpl(ball.getDirection().getXComponent(), ball.getDirection().getYComponent() * -1);
-        }
-        if (penetration.getXComponent() < penetration.getYComponent()) {
-            //x
-            return new Vector2DImpl(ball.getDirection().getXComponent() * -1, ball.getDirection().getYComponent());
-        }
-        //angolo!!
-        if (penetration.getXComponent() == penetration.getYComponent()) {
-            return ball.getDirection().scalarMultiplication(-1);
-        }
-        return null;
     }
 }
