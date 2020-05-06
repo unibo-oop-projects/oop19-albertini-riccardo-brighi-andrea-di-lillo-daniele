@@ -6,6 +6,9 @@ import element.Vector2DImpl;
 import model.ball.Ball;
 import java.util.Optional;
 
+/**
+ * Class to implement all collision with blocks.
+ */
 final class CollisionBordersImpl extends ReallocationImpl implements CollisionBorders {
     private final double top;
     private final double left;
@@ -54,29 +57,30 @@ final class CollisionBordersImpl extends ReallocationImpl implements CollisionBo
 
     @Override
     public boolean checkBallInField(final Ball ball) {
-        return !(checkBallOutYComponent(ball) || checkBallOutXComponent(ball));
+        return !(checkBallOutYComponent(ball.getPosition(), ball.getRadius()) ||
+                checkBallOutXComponent(ball.getPosition(), ball.getRadius()));
     }
 
     /**
      * Method to check if the ball is out of top or bottom.
      *
-     * @param ball current ball
-     * @return true or false
+     * @param posBall position of current ball
+     * @param radius radius of current ball
+     * @return true or false is the ball is out of bottom or top
      */
-    private boolean checkBallOutYComponent(final Ball ball) {
-        return ball.getPosition().getY() - ball.getRadius() <= bottom || ball.getPosition().getY() + ball.getRadius() >= top;
+    private boolean checkBallOutYComponent(final Point2D posBall, final double radius) {
+        return posBall.getY() - radius <= bottom || posBall.getY() + radius >= top;
     }
 
     /**
      * Method to check if the ball is out of left or right.
      *
-     * @param ball current ball
-     * @return true or false
+     * @param posBall position of current ball
+     * @param radius radius of current ball
+     * @return true or false is the ball is out of right or left
      */
-    private boolean checkBallOutXComponent(final Ball ball) {
-        return left < right
-                ? ball.getPosition().getX() - ball.getRadius() <= left || ball.getPosition().getX() + ball.getRadius() >= right
-                : ball.getPosition().getX() - ball.getRadius() <= right || ball.getPosition().getX() + ball.getRadius() >= left;
+    private boolean checkBallOutXComponent(final Point2D posBall, final double radius) {
+        return posBall.getX() - radius <= right || posBall.getX() + radius >= left;
     }
 
     /**
@@ -87,24 +91,24 @@ final class CollisionBordersImpl extends ReallocationImpl implements CollisionBo
      */
     @Override
     public Point2D relocateBall(final Ball ball) {
-        Point2D pos = ball.getPosition();
+        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball);
+    }
+
+    private Vector2D getPenetration(final Point2D pos, final double radius) {
         Vector2D penetration = new Vector2DImpl(0, 0);
-        //bottom top
-        if (checkBallOutYComponent(ball)) {
-            if (pos.getY() - ball.getRadius() < bottom) {
-                penetration = new Vector2DImpl(0, getDistancePlusRadius(pos.getY(), bottom, ball.getRadius()));
-            } else if (pos.getY() + ball.getRadius() > top) {
-                penetration = new Vector2DImpl(0, getDistancePlusRadius(pos.getY(), top, -ball.getRadius()));
+        if (checkBallOutYComponent(pos, radius)) { //bottom top
+            if (pos.getY() - radius < bottom) {
+                penetration = new Vector2DImpl(0, getDistancePlusRadius(pos.getY(), bottom, radius));
+            } else if (pos.getY() + radius > top) {
+                penetration = new Vector2DImpl(0, getDistancePlusRadius(pos.getY(), top, -radius));
             }
-        } else if (checkBallOutXComponent(ball)) { //dx sx
-            if (pos.getX() - ball.getRadius() < right) {
-                penetration = new Vector2DImpl(getDistancePlusRadius(pos.getX(), right, ball.getRadius()),
-                        penetration.getYComponent());
-            } else if (pos.getX() + ball.getRadius() > left) {
-                penetration = new Vector2DImpl(getDistancePlusRadius(pos.getX(), left, -ball.getRadius()),
-                        penetration.getYComponent());
+        } else if (checkBallOutXComponent(pos, radius)) { //dx sx
+            if (pos.getX() - radius < right) {
+                penetration = new Vector2DImpl(getDistancePlusRadius(pos.getX(), right, radius), penetration.getYComponent());
+            } else if (pos.getX() + radius > left) {
+                penetration = new Vector2DImpl(getDistancePlusRadius(pos.getX(), left, -radius), penetration.getYComponent());
             }
         }
-        return super.getNewPositionOfBall(penetration, ball);
+        return penetration;
     }
 }
