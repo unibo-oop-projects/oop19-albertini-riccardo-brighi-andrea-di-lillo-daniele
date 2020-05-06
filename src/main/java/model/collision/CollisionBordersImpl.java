@@ -21,7 +21,7 @@ final class CollisionBordersImpl extends ReallocationImpl implements CollisionBo
      * @param topLeft the point that represent top left angle
      * @param bottomRight the point that represent bottom right angle
      */
-    protected CollisionBordersImpl(final Point2D topLeft, final Point2D bottomRight) {
+    CollisionBordersImpl(final Point2D topLeft, final Point2D bottomRight) {
         this.top = topLeft.getX();
         this.left = topLeft.getY();
         this.bottom = bottomRight.getX();

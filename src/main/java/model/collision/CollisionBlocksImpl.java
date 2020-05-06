@@ -26,7 +26,7 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
      *
      * @param blocks all current blocks
      */
-    protected CollisionBlocksImpl(final List<Shape> blocks) {
+    CollisionBlocksImpl(final List<Shape> blocks) {
         this.updateBlocks(blocks);
     }
 
