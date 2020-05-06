@@ -57,8 +57,8 @@ final class CollisionBordersImpl extends ReallocationImpl implements CollisionBo
 
     @Override
     public boolean checkBallInField(final Ball ball) {
-        return !(checkBallOutYComponent(ball.getPosition(), ball.getRadius()) ||
-                checkBallOutXComponent(ball.getPosition(), ball.getRadius()));
+        return !(checkBallOutYComponent(ball.getPosition(), ball.getRadius())
+                || checkBallOutXComponent(ball.getPosition(), ball.getRadius()));
     }
 
     /**
