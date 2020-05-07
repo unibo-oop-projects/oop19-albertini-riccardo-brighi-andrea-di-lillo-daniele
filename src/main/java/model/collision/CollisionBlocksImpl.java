@@ -49,14 +49,31 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
     }
 
     /**
-     * Method to check more shape intersection.
+     * Method to check all shape intersection, also more than one.
      *
-     * @return an optional pair of the block hit and the intersection with the ball and all list of hit blocks
+     * @return an optional of pair of the block hit and the intersection with the ball, and all list of hit blocks.
      */
     private Optional<Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkShapeIntersection() {
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
+        var collisions = checkBallIntersectWithShape();
+        //is the flag of is First collision true => no collisions
+        if (collisions.getKey()) {
+            return Optional.empty();
+        } else {
+            return Optional.of(collisions.getValue());
+        }
+    }
+
+    /**
+     * Method to check all shape intersection, also more than one.
+     *
+     * @return a Pair of
+     *              - boolean that is true if no collision and
+     *              - a Pair of the block hit and the intersection with the ball, and all list of hit blocks.
+     */
+    private Pair<Boolean, Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkBallIntersectWithShape() {
         Pair<Optional<Pair<Shape, Shape>>, List<Shape>> allCollisionWithExplicitFirst = new Pair<>(Optional.empty(),
                 new ArrayList<>());
         boolean isFirst = true;
@@ -73,16 +90,11 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
                 }
             }
         }
-        if (isFirst) {
-            return Optional.empty();
-        } else {
-            return Optional.of(allCollisionWithExplicitFirst);
-        }
+        return new Pair<>(isFirst, allCollisionWithExplicitFirst);
     }
 
     @Override
-    public synchronized Optional<CollisionDetectedImpl> checkCollision(final Ball ball,
-                                                                        final Point2D correctPosition) {
+    public synchronized Optional<CollisionDetectedImpl> checkCollision(final Ball ball, final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
         if (checkPresentNearShapes()) {
             final var blockWithCollision = checkShapeIntersection();
@@ -90,6 +102,7 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
                 System.out.println("Collision!!!");
                 if (blockWithCollision.get().getKey().isPresent()) {
                     var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
+                    //TODO fix case with collision fo 2 blocks!!
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
                             getNewDirectionOfBall(penetration, ball), getNewPositionOfBall(penetration, ball)));
                 } else {

@@ -75,6 +75,8 @@ public final class CollisionImpl implements Collision {
             }
             return Optional.empty();
         }
+        //TODO fix second collision check for security
+        //var secondCollisionCheck = blocksCollision.checkCollision(ball, collision.get().getNewCenterPosition().get());
         return collision;
     }
 }
