@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -12,7 +13,10 @@
          <content>
            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                   <children>
-                     <ColorPicker layoutX="14.0" layoutY="51.0" prefHeight="34.0" prefWidth="115.0" />
+                     <ColorPicker layoutX="14.0" layoutY="48.0" prefHeight="34.0" prefWidth="115.0">
+                        <cursor>
+                           <Cursor fx:constant="HAND" />
+                        </cursor></ColorPicker>
                   </children>
                </AnchorPane>
          </content>
