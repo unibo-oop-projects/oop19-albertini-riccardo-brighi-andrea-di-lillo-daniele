@@ -56,7 +56,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     ;
 
-    BonusFactoryImpl(Map<bonusType, Observer<BonusBlock>> map) {
+    public BonusFactoryImpl(Map<bonusType, Observer<BonusBlock>> map) {
         this.map = map;
     }
 
