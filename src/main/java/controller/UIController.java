@@ -110,8 +110,8 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickShop() throws IOException {
-        Logger.info("SHOP!!");
-        //re-direct to the future shop page
+        Logger.info("click Login in page");
+        changeScene("layouts/shop.fxml");
     }
 
     private void changeScene(final String location) throws IOException {
