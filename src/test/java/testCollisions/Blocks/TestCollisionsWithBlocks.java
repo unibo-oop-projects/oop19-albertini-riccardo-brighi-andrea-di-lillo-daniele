@@ -11,6 +11,8 @@ import model.collision.CollisionImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
@@ -32,13 +34,11 @@ public class TestCollisionsWithBlocks {
         ball.setDirection(dir);
     }
 
-    //------------------ BOTTOM COLLISION -------------------------------------
-
-    @Test
-    void testVerticalCollisionFromBottom() {
-        //from bottom
-        setOneBlock(0, 50);
-        setBall(25, 110, 8, new Vector2DImpl(0, -1));
+    private void defaultTest(final Pair<Integer, Integer> blockPosition, final Pair<Integer, Integer> ballPosition,
+                             final int ballRadius, final Vector2D ballDirection) {
+        //default
+        setOneBlock(blockPosition.getLeft(), blockPosition.getRight());
+        setBall(ballPosition.getLeft(), ballPosition.getRight(), ballRadius, ballDirection);
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
@@ -47,39 +47,29 @@ public class TestCollisionsWithBlocks {
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         tmp = collisionCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
+    }
+
+    //------------------ BOTTOM COLLISION -------------------------------------
+
+    @Test
+    void testVerticalCollisionFromBottom() {
+        //from bottom
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(25, 110), 8, new Vector2DImpl(0, -1));
         System.out.print("Vertical Collision From Bottom");
     }
 
     @Test
     void testNotVerticalCollisionFromBottomLeft() {
         //from bottom
-        setOneBlock(0, 50);
-        setBall(15, 110, 8, new Vector2DImpl(1, -1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(15, 110), 8, new Vector2DImpl(1, -1));
         System.out.print("Not Vertical Collision From Bottom Left");
     }
 
     @Test
     void testNotVerticalCollisionFromBottomRight() {
         //from bottom
-        setOneBlock(0, 50);
-        setBall(40, 110, 8, new Vector2DImpl(-1, -1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
-        System.out.print("Not Vertical Collision From Bottom Left");
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(40, 110), 8, new Vector2DImpl(-1, -1));
+        System.out.print("Not Vertical Collision From Bottom Right");
     }
 
     //------------------ TOP COLLISION -------------------------------------
@@ -87,48 +77,21 @@ public class TestCollisionsWithBlocks {
     @Test
     void testVerticalCollisionFromTop() {
         //from top
-        setOneBlock(0, 50);
-        setBall(25, 30, 8, new Vector2DImpl(0, 1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(25, 30), 8, new Vector2DImpl(0, 1));
         System.out.print("Vertical Collision From Top");
     }
 
     @Test
     void testNotVerticalCollisionFromTopLeft() {
         //from top
-        setOneBlock(0, 50);
-        setBall(15, 30, 8, new Vector2DImpl(1, 1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(15, 30), 8, new Vector2DImpl(1, 1));
         System.out.print("Not Vertical Collision From Top Left");
     }
 
     @Test
     void testNotVerticalCollisionFromTopRight() {
         //from top
-        setOneBlock(0, 50);
-        setBall(40, 30, 8, new Vector2DImpl(-1, 1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(40, 30), 8, new Vector2DImpl(-1, 1));
         System.out.print("Not Vertical Collision From Top Right");
     }
 
@@ -137,48 +100,21 @@ public class TestCollisionsWithBlocks {
     @Test
     void testHorizontalCollisionFromRight() {
         //from right
-        setOneBlock(0, 50);
-        setBall(70, 75, 8, new Vector2DImpl(-1, 0));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(70, 75), 8, new Vector2DImpl(-1, 0));
         System.out.print("Vertical Collision From Right");
     }
 
     @Test
     void testNotHorizontalCollisionFromRightTop() {
         //from right
-        setOneBlock(0, 50);
-        setBall(60, 75, 8, new Vector2DImpl(-0.3, 1.5).getNormalizedVector());
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(60, 75), 8, new Vector2DImpl(-0.3, 1.5));
         System.out.print("Not Vertical Collision From Right Top");
     }
 
     @Test
     void testNotHorizontalCollisionFromRightBottom() {
         //from right
-        setOneBlock(0, 50);
-        setBall(70, 75, 8, new Vector2DImpl(-1, -1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(0,50), new ImmutablePair<>(70, 75), 8, new Vector2DImpl(-1, -1));
         System.out.print("Not Vertical Collision From Right Bottom");
     }
 
@@ -187,48 +123,21 @@ public class TestCollisionsWithBlocks {
     @Test
     void testHorizontalCollisionFromLeft() {
         //from left
-        setOneBlock(50, 50);
-        setBall(20, 75, 8, new Vector2DImpl(1, 0));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(50,50), new ImmutablePair<>(20, 75), 8, new Vector2DImpl(1, 0));
         System.out.print("Vertical Collision From Left");
     }
 
     @Test
     void testNotHorizontalCollisionFromLeftTop() {
         //from left
-        setOneBlock(50, 50);
-        setBall(20, 75, 8, new Vector2DImpl(1, 1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(50,50), new ImmutablePair<>(20, 75), 8, new Vector2DImpl(1, 1));
         System.out.print("Not Vertical Collision From Left Top");
     }
 
     @Test
     void testNotHorizontalCollisionFromLeftBottom() {
         //from right
-        setOneBlock(50, 50);
-        setBall(20, 75, 8, new Vector2DImpl(1, -1));
-        Optional<CollisionDetectedImpl> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest(new ImmutablePair<>(50,50), new ImmutablePair<>(20, 75), 8, new Vector2DImpl(1, -1));
         System.out.print("Not Vertical Collision From Left Bottom");
     }
 
