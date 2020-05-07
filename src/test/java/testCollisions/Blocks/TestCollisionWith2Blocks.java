@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestCollisionWith2Blocks {
     private final BallBuilder builder = new BallBuilderImpl();
@@ -45,6 +46,8 @@ public class TestCollisionWith2Blocks {
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in y wrong!!!
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Vertical Collision From Bottom");
     }
 
@@ -61,6 +64,8 @@ public class TestCollisionWith2Blocks {
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in y wrong!!!
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Vertical Collision From Top");
     }
 
@@ -77,6 +82,8 @@ public class TestCollisionWith2Blocks {
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in x wrong!!!
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Horizontal Collision From Left");
     }
 
@@ -93,6 +100,8 @@ public class TestCollisionWith2Blocks {
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in x wrong!!!
+        tmp = collisionCheck.checkCollision(ball);
+        assertTrue(tmp.isEmpty());
         System.out.print("Horizontal Collision From Right");
     }
 }
