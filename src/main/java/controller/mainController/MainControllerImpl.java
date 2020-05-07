@@ -10,6 +10,7 @@ import javafx.util.Pair;
 import model.ball.Ball;
 import model.ball.BallBuilderImpl;
 import model.block.Block;
+import model.collision.Collision;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionImpl;
 import model.player.Player;
@@ -35,9 +36,15 @@ public class MainControllerImpl implements MainController {
         READY_TO_LAUNCH
     }
 
-    private Optional<Player> player;
+    private static final int TOP = 540;
+    private static final int BOTTOM = 110;
+    private static final int RIGHT = 0;
+    private static final int LEFT = 350;
+    private static final int START_X = 150;
+    private static final int START_Y = 410;
+
+    private Player player;
     private int currentScore;
-    private int maxRows;
     private int currentRow = 0;
     private boolean gameOver = false;
     private Map<Pair<Integer, Integer>, Block> blocks;
@@ -48,17 +55,19 @@ public class MainControllerImpl implements MainController {
     private Supplier<MainController> sup;
     private int moneyEarned = 0;
     private GameThreadImpl threa;
+    private Collision collManager;
 
-    public MainControllerImpl(ViewGameController gameController){
+    public MainControllerImpl(ViewGameController gameController) throws IOException {
         //TODO fillare con argomenti corretti
         System.getProperties().list(System.out);
-
+        this.player = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get();
         this.gameController = gameController;
+        collManager = new CollisionImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
 
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
-                CollisionImpl collManager = new CollisionImpl(getBlocks(), 540, 350, 120, 0);
+                collManager.updateBlocks(getBlocks());
                 Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
@@ -66,16 +75,13 @@ public class MainControllerImpl implements MainController {
                         //TODO politiche di gestione bonus
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                        System.out.println("COLLISIONEEEEEEEEEEEEEEEEEEEEEE");
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                         notifyHittedBlocks(cd.getBlocks().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
-                        System.out.println("COLLISIONE CON BORDO");
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                     }
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
-                        System.out.println("ERRORE-------------"+cd.getNewCenterPosition().get());
                         arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                     }
                 }
@@ -88,7 +94,7 @@ public class MainControllerImpl implements MainController {
                 try{
                     allBallsBackToHome();
                 } catch(IOException e){
-
+                    e.printStackTrace();
                 }
             }
         };
@@ -103,7 +109,7 @@ public class MainControllerImpl implements MainController {
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl()
                                                                 .addDamage(1)
-                                                                .setRadius(8)
+                                                                .setRadius(getRadius())
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(150)
                                                                 .addStopObserver(stopObserver)
@@ -115,7 +121,7 @@ public class MainControllerImpl implements MainController {
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(TimeType.EFFECTIVE_TIME)
                                                         .addTimeMeasures(TimeConverterUnit.SECOND)
-                                                        .addStartPosition(new Point2DImpl(150,530))
+                                                        .addStartPosition(new Point2DImpl(START_X,TOP-getRadius()))
                                                         .addTimeInterval(20)
                                                         .build();
         this.threa = new GameThreadImpl() {
@@ -148,23 +154,23 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public BallColor getColor(){
-        return BallColor.WHITE;
+        return this.player.getCurrentColor();
+    }
+    //TODO modificare radius
+    @Override
+    public int getRadius() {
+        return this.player.getCurrentBallRadius();
     }
 
     @Override
-    public int getRadius(){
-        return 8;
-    }
-
-    @Override
-    public Optional<Point2D> getBallsStartPosition(){
-        return Optional.of(new Point2DImpl(150,530));
+    public Optional<Point2D> getBallsStartPosition() {
+        return Optional.of(new Point2DImpl(START_X,TOP-getRadius()));
     }
 
     @Override
     public Optional<Point2D> getStartPosition(){
         if (this.isLaunchPossible()) {
-            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),410));
+            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),START_Y));
         } else {
             return Optional.empty();
         }
@@ -172,7 +178,7 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public int getEarnedMoney() {
-        return 0;
+        return this.moneyEarned;
     }
 
     @Override
@@ -202,7 +208,6 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void notifyHittedBlocks(List<Shape> blocks) {
-        boolean response;
         int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
         for (Shape p : blocks) {
             this.gameController.normalBlockHit(p, damage);
@@ -220,7 +225,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void addMoney(int money) throws IOException {
+    public void addMoney(int money) {
         this.moneyEarned ++;
     }
 
@@ -238,7 +243,6 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void setPositionLaunch(Vector2D vector) {
-        Vector2D vectorTest = new Vector2DImpl(vector.getXComponent()*(-1), vector.getYComponent()*(-1));
         if(ballsController.isValidLaunch(vector)){
             ballsController.launchBalls(vector.getNormalizedVector());
             this.Launch();
@@ -260,7 +264,6 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void allBallsBackToHome() throws IOException {
-        //TODO gestire incremento dello score
         this.incrementScore();
         this.threa.pauseGame();
         this.gameState = GameState.READY_TO_LAUNCH;
