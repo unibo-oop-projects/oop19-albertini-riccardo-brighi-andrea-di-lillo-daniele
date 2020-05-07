@@ -90,6 +90,6 @@ public interface MainController {
 
     int getRadius();
 
-    Optional<Point2D> getBallsStartPosition();
+    Optional<Point2D> getBallsStartPosition() throws IOException;
 
 }
