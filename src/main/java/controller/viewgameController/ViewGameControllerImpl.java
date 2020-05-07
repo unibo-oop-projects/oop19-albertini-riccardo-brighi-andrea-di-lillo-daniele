@@ -28,7 +28,13 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import model.block.BlockView;
+import model.bonusBlock.BonusBlock;
+import model.bonusBlock.BonusFactory;
+import model.bonusBlock.BonusFactoryImpl;
+import model.bonusBlock.BonusType;
 import utility.BallColor;
+import utility.Observer;
+import utility.Source;
 import view.ball.BallView;
 import view.ball.BallViewFactoryImpl;
 
@@ -71,6 +77,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private final int headerY = 120;
 
+    private BonusFactory bonus;
+
     private List<Shape> myBlock = new ArrayList<>();
 
     public void initialize() throws IOException {
@@ -95,6 +103,40 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.setMap();
 
         new MouseMovement(this.GameBorderPane, this.mainController);
+
+        Map<BonusFactoryImpl.bonusType, Observer<BonusBlock>> bonusMap = new HashMap<BonusFactoryImpl.bonusType, Observer<BonusBlock>>(){
+            {
+                put(BonusFactoryImpl.bonusType.ADDBALL, new Observer<BonusBlock>() {
+                    @Override
+                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
+                        addBall();
+                    }
+                });
+
+                put(BonusFactoryImpl.bonusType.BOUNCING, new Observer<BonusBlock>() {
+                    @Override
+                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
+                        //
+                    }
+                });
+
+                put(BonusFactoryImpl.bonusType.HORIZONTAL, new Observer<BonusBlock>() {
+                    @Override
+                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
+                        rowHit(argument.getPosition().getY());
+                    }
+                });
+
+                put(BonusFactoryImpl.bonusType.VERTICAL, new Observer<BonusBlock>() {
+                    @Override
+                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
+                        columnHit(argument.getPosition().getX());
+                    }
+                });
+            }
+        };
+
+        bonus = new BonusFactoryImpl(bonusMap);
     }
 
     private Pair<Integer, Integer> getPosition(Shape sh) {
@@ -174,10 +216,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return new Random().nextInt(100) % 20 == 0;
     }
 
-    private Shape newSpecialBlock(int x, int y, String type) {
-        return new BallViewFactoryImpl().standardBalls(
-                new Point2DImpl(x, y), 8, BallColor.AQUA_MARINE
-        );
+    private Shape newSpecialBlock(int x, int y) {
+        //return bonus.random(new Point2DImpl(x, y));
+        return null;
     }
 
     private void createMap() {
