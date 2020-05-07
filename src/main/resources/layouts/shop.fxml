@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane prefHeight="600.0" prefWidth="343.0" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="layouts.Shop">
+<Pane prefHeight="600.0" prefWidth="343.0" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ShopController">
 
     <Label alignment="TOP_CENTER" layoutX="114.0" layoutY="14.0" prefHeight="34.0" prefWidth="115.0" styleClass="buttonWheel_style" stylesheets="@../css/style.css" text="NEGOZIO" />
    <TabPane layoutX="9.0" layoutY="135.0" prefHeight="415.0" prefWidth="325.0" tabClosingPolicy="UNAVAILABLE">
