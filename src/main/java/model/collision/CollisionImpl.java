@@ -67,11 +67,11 @@ public final class CollisionImpl implements Collision {
             outBound = true;
         }
         //check also if there is any collision with all current blocks
-        var collision = this.blocksCollision.checkCollisionWithBlocks(ball, ballCorrectPosition);
+        var collision = blocksCollision.checkCollision(ball, ballCorrectPosition);
         if (collision.isEmpty()) {
             //check if the ball was out of bounds
             if (outBound) {
-                return bordersCollision.collisionWithBorders(ball, ballCorrectPosition);
+                return bordersCollision.checkCollision(ball, ballCorrectPosition);
             }
             return Optional.empty();
         }

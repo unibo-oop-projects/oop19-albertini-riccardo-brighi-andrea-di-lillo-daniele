@@ -80,15 +80,8 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
         }
     }
 
-    /**
-     * Method to check if there is any collision with block.
-     *
-     * @param ball current ball
-     * @param correctPosition correct position of ball
-     * @return empty if there isn't any collision or Optional<CollisionDetectedImpl> if there is one
-     */
     @Override
-    public synchronized Optional<CollisionDetectedImpl> checkCollisionWithBlocks(final Ball ball,
+    public synchronized Optional<CollisionDetectedImpl> checkCollision(final Ball ball,
                                                                         final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
         if (checkPresentNearShapes()) {
