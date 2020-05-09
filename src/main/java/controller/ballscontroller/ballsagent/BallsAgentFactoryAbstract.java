@@ -37,12 +37,12 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
     }
 
     @Override
-    public final BallsAgent ballAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
-        return new BallsAgentThreadNoPause(this.pauseBallAgent(startPoint, timeConverter, timeInterval, time));
+    public final BallsAgent ballsAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
+        return new BallsAgentThreadNoPause(this.pauseBallsAgent(startPoint, timeConverter, timeInterval, time));
     }
 
     @Override
-    public final BallsAgent pauseBallAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
+    public final BallsAgent pauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
         return new BallsAgent() {
 
             private Point2D startPosition = startPoint;
