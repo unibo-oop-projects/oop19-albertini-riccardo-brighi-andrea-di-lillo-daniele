@@ -8,7 +8,7 @@ import java.util.Optional;
 /**
  * Interface to checking the collisions.
  */
-public interface Collision {
+public interface CollisionManager {
     /**
      * Method to check if there is any collision.
      *

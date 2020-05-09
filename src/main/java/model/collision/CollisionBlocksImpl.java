@@ -99,7 +99,7 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
         if (checkPresentNearShapes()) {
             final var blockWithCollision = checkShapeIntersection();
             if (blockWithCollision.isPresent()) {
-                System.out.println("Collision!!!");
+                System.out.println("CollisionManager!!!");
                 if (blockWithCollision.get().getKey().isPresent()) {
                     var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
                     //TODO fix case with collision fo 2 blocks!!
@@ -124,11 +124,11 @@ final class CollisionBlocksImpl extends ReallocationImpl implements CollisionBlo
     private Vector2D getPenetration(final Shape intersection) {
         final var penetration = intersection.getBoundsInLocal();
         if (Math.abs(penetration.getCenterX() - currBall.getCenterX()) < THRESHOLD) {
-            System.out.println("Collision Y Axis");
+            System.out.println("CollisionManager Y Axis");
             System.out.println("i'm inside of  " + penetration.getHeight() + " in Y");
             return new Vector2DImpl(0, penetration.getHeight());
         } else if (Math.abs(penetration.getCenterY() - currBall.getCenterY()) < THRESHOLD) {
-            System.out.println("Collision X Axis");
+            System.out.println("CollisionManager X Axis");
             System.out.println("i'm inside of " + penetration.getWidth() + " in X");
             return new Vector2DImpl(penetration.getWidth(), 0);
         }

@@ -8,9 +8,9 @@ import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
-import model.collision.Collision;
+import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
-import model.collision.CollisionImpl;
+import model.collision.CollisionManagerImpl;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Test;
@@ -23,11 +23,11 @@ public class TestCollisionsWithAngleOfBlocks {
     private final BallBuilder builder = new BallBuilderImpl();
     List<Shape> blocks;
     Ball ball;
-    Collision collisionCheck = new CollisionImpl(null, 600, 350, 0, 0);
+    CollisionManager collisionManagerCheck = new CollisionManagerImpl(null, 600, 350, 0, 0);
 
     private void setOneBlock(final int x, final int y) {
         blocks = List.of(new Rectangle(x,y,50,50));
-        collisionCheck.updateBlocks(blocks);
+        collisionManagerCheck.updateBlocks(blocks);
     }
 
     private void setBall(final int x, final int y, final int radius, final Vector2D dir) {
@@ -43,10 +43,10 @@ public class TestCollisionsWithAngleOfBlocks {
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
+            tmp = collisionManagerCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        tmp = collisionCheck.checkCollision(ball);
+        tmp = collisionManagerCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
     }
 

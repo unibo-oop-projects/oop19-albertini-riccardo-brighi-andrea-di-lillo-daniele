@@ -8,34 +8,34 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Class that implement the Collision and manage all type of collision.
+ * Class that implement the CollisionManager and manage all type of collision.
  */
-public final class CollisionImpl implements Collision {
+public final class CollisionManagerImpl implements CollisionManager {
     private final CollisionBlocks blocksCollision;
     private final CollisionBorders bordersCollision;
 
     /**
      *Default empty Constructor.
      */
-    public CollisionImpl() {
+    public CollisionManagerImpl() {
         this(null, 0, 0, 0, 0);
     }
 
     /**
-     * Constructor of CollisionImpl with List of Shape and 2 opposite corner.
+     * Constructor of CollisionManagerImpl with List of Shape and 2 opposite corner.
      *
      * @param blocks all the current blocks
      * @param topLeft position of top left corner
      * @param bottomRight position of bottom right corner
      */
-    public CollisionImpl(final List<Shape> blocks, final Point2D topLeft, final Point2D bottomRight) {
+    public CollisionManagerImpl(final List<Shape> blocks, final Point2D topLeft, final Point2D bottomRight) {
         bordersCollision = new CollisionBordersImpl(topLeft, bottomRight);
         blocksCollision = new CollisionBlocksImpl(blocks);
 
     }
 
     /**
-     * Constructor of CollisionImpl with List of Shape and the 4 different location (top, left, bottom, right).
+     * Constructor of CollisionManagerImpl with List of Shape and the 4 different location (top, left, bottom, right).
      *
      * @param blocks all the current blocks
      * @param top the current position of top of the filed
@@ -43,8 +43,8 @@ public final class CollisionImpl implements Collision {
      * @param bottom the current position of bottom of the filed
      * @param right the current position of right of the filed
      */
-    public CollisionImpl(final List<Shape> blocks, final double top, final double left, final double bottom,
-                         final double right) {
+    public CollisionManagerImpl(final List<Shape> blocks, final double top, final double left, final double bottom,
+                                final double right) {
         this(blocks, new Point2DImpl(top, left), new Point2DImpl(bottom, right));
     }
 

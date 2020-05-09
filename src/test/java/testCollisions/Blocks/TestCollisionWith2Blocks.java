@@ -8,9 +8,9 @@ import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
-import model.collision.Collision;
+import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
-import model.collision.CollisionImpl;
+import model.collision.CollisionManagerImpl;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
@@ -21,11 +21,11 @@ public class TestCollisionWith2Blocks {
     private final BallBuilder builder = new BallBuilderImpl();
     List<Shape> blocks;
     Ball ball;
-    Collision collisionCheck = new CollisionImpl(null, 600, 350, 0, 0);
+    CollisionManager collisionManagerCheck = new CollisionManagerImpl(null, 600, 350, 0, 0);
 
     private void setTwoBlocks(final int x1, final int y1, final int x2, final int y2) {
         blocks = List.of(new Rectangle(x1,y1,50,50), new Rectangle(x2, y2, 50, 50));
-        collisionCheck.updateBlocks(blocks);
+        collisionManagerCheck.updateBlocks(blocks);
     }
 
     private void setBall(final int x, final int y, final int radius, final Vector2D dir) {
@@ -41,14 +41,14 @@ public class TestCollisionWith2Blocks {
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
+            tmp = collisionManagerCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in y wrong!!!
-        tmp = collisionCheck.checkCollision(ball);
+        tmp = collisionManagerCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
-        System.out.print("Vertical Collision From Bottom");
+        System.out.print("Vertical CollisionManager From Bottom");
     }
 
     @Test
@@ -59,14 +59,14 @@ public class TestCollisionWith2Blocks {
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
+            tmp = collisionManagerCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in y wrong!!!
-        tmp = collisionCheck.checkCollision(ball);
+        tmp = collisionManagerCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
-        System.out.print("Vertical Collision From Top");
+        System.out.print("Vertical CollisionManager From Top");
     }
 
     @Test
@@ -77,14 +77,14 @@ public class TestCollisionWith2Blocks {
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
+            tmp = collisionManagerCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in x wrong!!!
-        tmp = collisionCheck.checkCollision(ball);
+        tmp = collisionManagerCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
-        System.out.print("Horizontal Collision From Left");
+        System.out.print("Horizontal CollisionManager From Left");
     }
 
     @Test
@@ -95,13 +95,13 @@ public class TestCollisionWith2Blocks {
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
-            tmp = collisionCheck.checkCollision(ball);
+            tmp = collisionManagerCheck.checkCollision(ball);
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
         //TODO replace in x wrong!!!
-        tmp = collisionCheck.checkCollision(ball);
+        tmp = collisionManagerCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
-        System.out.print("Horizontal Collision From Right");
+        System.out.print("Horizontal CollisionManager From Right");
     }
 }
