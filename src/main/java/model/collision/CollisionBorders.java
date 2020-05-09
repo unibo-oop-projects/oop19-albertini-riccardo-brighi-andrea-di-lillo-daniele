@@ -6,7 +6,7 @@ import model.ball.Ball;
 /**
  * Interface to manage the collisions with borders.
  */
-interface CollisionBorders extends Reallocation {
+interface CollisionBorders extends Collision {
 
     /**
      * Relocate the ball if is out of bounds.
