@@ -170,7 +170,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                 launchController = this.launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, this.timeConverter, this.timeInterval * this.stepBetweenBalls, angle);
                 break;
             case UNPAUSE:
-                ballsAgent = ballsAgentFactory.ballsAgent(this.startPoint, this.timeConverter, this.timeInterval, this.time);
+                ballsAgent = ballsAgentFactory.unPauseBallsAgent(this.startPoint, this.timeConverter, this.timeInterval, this.time);
                 launchController = this.launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, this.timeConverter, this.timeInterval * this.stepBetweenBalls, this.angle);
                 break;
             default:
