@@ -31,12 +31,13 @@ import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
 import model.bonusBlock.BonusFactoryImpl;
-import model.bonusBlock.BonusType;
-import utility.BallColor;
 import utility.Observer;
 import utility.Source;
 import view.ball.BallView;
 import view.ball.BallViewFactoryImpl;
+import view.bonus.BonusView;
+import view.bonus.BonusViewFactoryImpl;
+import view.bonus.BonusViewImpl;
 
 /**
  * The Controller related to the gamePage.fxml GUI.
@@ -99,11 +100,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.playerBestScore = this.mainController.getPlayerBestScore();
         this.lblTopScore.setText(Integer.toString(this.playerBestScore));
 
-        this.createMap();
-        this.setMap();
-
-        new MouseMovement(this.GameBorderPane, this.mainController);
-
         Map<BonusFactoryImpl.bonusType, Observer<BonusBlock>> bonusMap = new HashMap<BonusFactoryImpl.bonusType, Observer<BonusBlock>>(){
             {
                 put(BonusFactoryImpl.bonusType.ADDBALL, new Observer<BonusBlock>() {
@@ -137,14 +133,17 @@ public final class ViewGameControllerImpl implements ViewGameController {
         };
 
         bonus = new BonusFactoryImpl(bonusMap);
+
+        this.createMap();
+        this.setMap();
+
+        new MouseMovement(this.GameBorderPane, this.mainController);
     }
 
     private Pair<Integer, Integer> getPosition(Shape sh) {
         if (sh instanceof BlockView)
             return new Pair<>((int) ((BlockView) sh).getX(), (int) ((BlockView) sh).getY());
-        /*else    return new Pair<>(Integer.valueOf((int) ((BlockView) sh).getX()),Integer.valueOf((int) ((BlockView) sh).getY()));*/
-
-        return null;
+        else    return new Pair<>((int)((BonusView) sh).getPosition().getX(), (int)((BonusView) sh).getPosition().getY());
     }
 
     private void addPausePage() throws IOException {
@@ -212,21 +211,24 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return new Random().nextInt(100) % 2 == 0;
     }
 
-    private boolean setSpecialBlock() {
+    private boolean setBonusBlock() {
         return new Random().nextInt(100) % 20 == 0;
     }
 
-    private Shape newSpecialBlock(int x, int y) {
-        //return bonus.random(new Point2DImpl(x, y));
-        return null;
+    private Shape newBonusBlock(int x, int y) {
+        return new BonusViewFactoryImpl().bonusBlock(
+                new Point2DImpl(x, y),
+                10,
+                "",
+                bonus.bouncing(new Point2DImpl(x, y))
+        );
     }
 
     private void createMap() {
         for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.isEmpty(); x += 50) {
-            /*if (this.setSpecialBlock())
-                block = new Pair<>(this.newSpecialBlock(x, y, null), new Text());
-            else*/
-            if (this.setNormalBlock()) {
+            if (this.setBonusBlock()) {
+                this.myBlock.add(this.newBonusBlock(x + 25, 75 + this.headerY));
+            }else if (this.setNormalBlock()) {
                 Shape block = new BlockView(x, 50 + this.headerY, 1);
                 this.myBlock.add(block);
             }
@@ -238,7 +240,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         for (Shape block : this.myBlock) {
             if (block instanceof BlockView)
                 this.BlockPane.getChildren().addAll(block, ((BlockView) block).getText());
-            else { /*METTERE BLOCCHI SPECIALI*/ }
+            else { this.BlockPane.getChildren().add(block); }
         }
     }
 
@@ -259,14 +261,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
         for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.isEmpty(); x += 50) {
-            /* BLOCCHI SPECIALI
-            if (setSpecialBlock())
-                tmpLine.add(
-                        new Pair<>(
-                                new Pair<>(this.newSpecialBlock(x, y, null), new Text()),
-                                new Pair<>(x, y)));
-            else*/
-            if (this.setNormalBlock())
+            if (setBonusBlock() )
+                tmpLine.add(this.newBonusBlock(x+25, 75+this.headerY));
+            else if (this.setNormalBlock())
                 tmpLine.add(new BlockView(x, 50 + this.headerY, Integer.parseInt(this.lblPoint.getText())+1));
         }
         return tmpLine;
@@ -277,14 +274,16 @@ public final class ViewGameControllerImpl implements ViewGameController {
             this.deleteAllBlocks();
 
             for (Shape block : this.myBlock) {
-                int y = this.getPosition(block).getValue() + 50;
-                if (block instanceof BlockView) {
+                int y = this.getPosition(block).getValue();
+                y+= 50;
+                if(block instanceof BlockView){
                     BlockView selectedBlock = (BlockView) block;
                     selectedBlock.updateBrightenColor(0.12f);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
-                } else {
-                    /*FARE BLOCCHI SPECIALI*/
+                }else {
+                    BonusView selectedBonus = (BonusView) block;
+                    selectedBonus.setPosition(new Point2DImpl(selectedBonus.getPosition().getX(), y));
                 }
                 list.add(block);
             }
@@ -335,8 +334,13 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
-    public void specialBlockHit(Shape specialBlock, String type) {
-        /*ASPETTIAMO STI BLOCCHI*/
+    public void bonusBlockHit(Shape bonusBlock) {
+        Platform.runLater(() -> {
+            BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
+            bonusHitted.hit();
+            this.BlockPane.getChildren().remove(bonusBlock);
+            this.myBlock.remove(bonusBlock);
+        });
     }
 
     private void incrementPointLabel() {

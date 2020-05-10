@@ -42,10 +42,9 @@ public interface ViewGameController {
     void normalBlockHit(Shape block, int amount);
 
     /**
-     * @param specialBlock one special block
-     * @param type what type of special block is (+ ball, Vertical, horizontal ecc)
+     * @param bonusBlock one special block
      * when ball hit a special block
      */
-    void specialBlockHit(Shape specialBlock, String type);
+    void bonusBlockHit(Shape bonusBlock);
 
 }
