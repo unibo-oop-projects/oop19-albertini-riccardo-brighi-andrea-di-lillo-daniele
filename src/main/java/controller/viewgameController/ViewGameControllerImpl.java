@@ -27,6 +27,7 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import model.block.Block;
 import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
@@ -320,6 +321,13 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 .filter(i -> i instanceof BlockView)
                 .filter(i -> ((BlockView) i).getY() == index)
                 .forEach(i -> this.normalBlockHit(i, 1));
+    }
+
+    public void blockHit (List<Shape> blockList){
+        for (Shape block : blockList)
+            if(block instanceof BlockView)
+                this.normalBlockHit(block, 1);
+            else this.bonusBlockHit(block);
     }
 
     public void normalBlockHit(Shape block, int amount) {
