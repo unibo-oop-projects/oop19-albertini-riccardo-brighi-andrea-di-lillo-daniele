@@ -62,7 +62,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     @Override
     public BonusBlock random(Point2D pos) {
-        return createBonus(bonusType.getBonusByIndex(new Random().nextInt(bonusType.values().length + 1)), pos);
+        return createBonus(bonusType.getBonusByIndex(new Random().nextInt(bonusType.values().length)), pos);
     }
 
     @Override
