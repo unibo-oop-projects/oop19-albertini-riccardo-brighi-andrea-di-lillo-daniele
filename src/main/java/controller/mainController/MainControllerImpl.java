@@ -111,7 +111,7 @@ public class MainControllerImpl implements MainController {
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl()
                                                                 .addDamage(1)
-                                                                .setRadius(getRadius()+20)
+                                                                .setRadius(getRadius())
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(150)
                                                                 .addStopObserver(stopObserver)
@@ -161,7 +161,7 @@ public class MainControllerImpl implements MainController {
     //TODO modificare radius
     @Override
     public int getRadius() {
-        return this.player.getCurrentBallRadius()+20;
+        return this.player.getCurrentBallRadius();
     }
 
     @Override
