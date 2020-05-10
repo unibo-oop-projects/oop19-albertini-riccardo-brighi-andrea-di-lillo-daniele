@@ -10,9 +10,9 @@ import javafx.util.Pair;
 import model.ball.Ball;
 import model.ball.BallBuilderImpl;
 import model.block.Block;
-import model.collision.Collision;
+import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
-import model.collision.CollisionImpl;
+import model.collision.CollisionManagerImpl;
 import model.player.Player;
 import model.player.PlayersCollectionImpl;
 import utility.BallColor;
@@ -55,14 +55,16 @@ public class MainControllerImpl implements MainController {
     private Supplier<MainController> sup;
     private int moneyEarned = 0;
     private GameThreadImpl threa;
-    private Collision collManager;
+    private CollisionManager collManager;
 
     public MainControllerImpl(ViewGameController gameController) throws IOException {
         //TODO fillare con argomenti corretti
         System.getProperties().list(System.out);
         this.player = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get();
         this.gameController = gameController;
-        collManager = new CollisionImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
+        collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
+
+
 
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
@@ -109,7 +111,7 @@ public class MainControllerImpl implements MainController {
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl()
                                                                 .addDamage(1)
-                                                                .setRadius(getRadius())
+                                                                .setRadius(getRadius()+20)
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(150)
                                                                 .addStopObserver(stopObserver)
@@ -159,7 +161,7 @@ public class MainControllerImpl implements MainController {
     //TODO modificare radius
     @Override
     public int getRadius() {
-        return this.player.getCurrentBallRadius();
+        return this.player.getCurrentBallRadius()+20;
     }
 
     @Override
