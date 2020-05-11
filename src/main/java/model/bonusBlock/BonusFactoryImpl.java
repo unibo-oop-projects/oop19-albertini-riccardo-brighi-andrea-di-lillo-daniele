@@ -13,10 +13,10 @@ public class BonusFactoryImpl implements BonusFactory {
     private final Map<bonusType, Observer<BonusBlock>> map;
 
     public enum bonusType implements BonusType {
-        BOUNCING(10, ""),
-        ADDBALL(10, ""),
-        HORIZONTAL(10, ""),
-        VERTICAL(10, "");
+        COIN(15, "coin"),
+        ADDBALL(10, "add_ball"),
+        HORIZONTAL(10, "horizontal_row"),
+        VERTICAL(10, "vertical-row");
 
         private double radius;
         private String img;
@@ -29,7 +29,7 @@ public class BonusFactoryImpl implements BonusFactory {
         public static bonusType getBonusByIndex(final int index) {
             switch (index) {
                 case 0: {
-                    return BOUNCING;
+                    return COIN;
                 }
                 case 1: {
                     return ADDBALL;
@@ -66,8 +66,8 @@ public class BonusFactoryImpl implements BonusFactory {
     }
 
     @Override
-    public BonusBlock bouncing(Point2D pos) {
-        return createBonus(bonusType.BOUNCING, pos);
+    public BonusBlock coin(Point2D pos) {
+        return createBonus(bonusType.COIN, pos);
     }
 
     @Override
