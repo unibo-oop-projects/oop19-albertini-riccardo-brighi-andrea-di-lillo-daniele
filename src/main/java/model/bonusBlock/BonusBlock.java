@@ -10,7 +10,7 @@ public interface BonusBlock  {
 
     public double getRadius();
 
-    public String getImg();
+    public BonusType getType();
 
     public void hitted();
 
