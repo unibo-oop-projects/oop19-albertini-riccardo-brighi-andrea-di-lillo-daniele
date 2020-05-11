@@ -115,8 +115,8 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public String getImg() {
-                return this.type.getImg();
+            public BonusType getType () {
+                return this.type;
             }
 
             @Override

@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import model.bonusBlock.BonusBlock;
+import model.bonusBlock.BonusType;
 
 public class BonusViewImpl extends Circle implements BonusView{
 
@@ -32,7 +33,8 @@ public class BonusViewImpl extends Circle implements BonusView{
         this.block.setPosition(newPosition);
     }
 
-    public void hit(){
+    public BonusType hit(){
         this.block.hitted();
+        return this.block.getType();
     }
 }
