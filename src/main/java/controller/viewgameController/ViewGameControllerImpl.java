@@ -330,7 +330,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
             else this.bonusBlockHit(block);
     }
 
-    public void normalBlockHit(Shape block, int amount) {
+    private void normalBlockHit(Shape block, int amount) {
         Platform.runLater(() -> {
             BlockView blockHitted = (BlockView) block;
             blockHitted.getHit(amount);
@@ -342,7 +342,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
-    public void bonusBlockHit(Shape bonusBlock) {
+    private void bonusBlockHit(Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
             bonusHitted.hit();

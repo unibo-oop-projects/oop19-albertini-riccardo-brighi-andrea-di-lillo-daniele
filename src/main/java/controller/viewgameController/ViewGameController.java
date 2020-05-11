@@ -35,16 +35,9 @@ public interface ViewGameController {
     void newLine() throws IOException;
 
     /**
-     * @param block one block
-     * @param amount how much decrise
+     * @param blockList all block hitted (normal and bonus)
      * when ball hit a normal block
      */
-    void normalBlockHit(Shape block, int amount);
-
-    /**
-     * @param bonusBlock one special block
-     * when ball hit a special block
-     */
-    void bonusBlockHit(Shape bonusBlock);
+    void blockHit(List<Shape> blockList);
 
 }
