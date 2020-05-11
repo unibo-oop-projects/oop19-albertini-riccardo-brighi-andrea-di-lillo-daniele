@@ -311,22 +311,22 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void columnHit(double index) {
         this.myBlock.stream()
                 .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getX() == index)
+                .filter(i -> ((BlockView) i).getX() == index+25)
                 .forEach(i -> this.normalBlockHit(i, 1));
     }
 
     private void rowHit(double index) {
         this.myBlock.stream()
                 .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getY() == index)
+                .filter(i -> ((BlockView) i).getY() == index+25)
                 .forEach(i -> this.normalBlockHit(i, 1));
     }
 
-    public void blockHit (List<Pair<Shape, Integer>> blockList){
-        for (Pair<Shape, Integer> block : blockList)
-            if(block.getKey() instanceof BlockView)
-                this.normalBlockHit(block.getKey(), block.getValue());
-            else this.bonusBlockHit(block.getKey());
+    public void blockHit (List<Shape> blockList, int amount){
+        for (Shape block : blockList)
+            if(block instanceof BlockView)
+                this.normalBlockHit(block, amount);
+            else this.bonusBlockHit(block);
     }
 
     private void normalBlockHit(Shape block, int amount) {
@@ -345,6 +345,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
             bonusHitted.hit();
+
+            /*todo
+            if(type === money) rimuovi se no niente*/
             this.BlockPane.getChildren().remove(bonusBlock);
             this.myBlock.remove(bonusBlock);
         });
