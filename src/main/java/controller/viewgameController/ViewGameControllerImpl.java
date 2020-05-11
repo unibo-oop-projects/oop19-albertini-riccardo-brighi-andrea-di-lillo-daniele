@@ -110,11 +110,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
                     }
                 });
 
-                put(BonusFactoryImpl.bonusType.BOUNCING, new Observer<BonusBlock>() {
+                put(BonusFactoryImpl.bonusType.COIN, new Observer<BonusBlock>() {
                     @Override
-                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
-                        //
-                    }
+                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) { addCoin(); }
                 });
 
                 put(BonusFactoryImpl.bonusType.HORIZONTAL, new Observer<BonusBlock>() {
@@ -270,7 +268,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return tmpLine;
     }
 
-    private void addNewBlockLine(List<Shape> list) throws IOException {
+    private void addNewBlockLine(List<Shape> list) {
         Platform.runLater(() -> {
             this.deleteAllBlocks();
 
@@ -351,7 +349,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
             BonusType bt = bonusHitted.hit();
-            if(bt == BonusFactoryImpl.bonusType.ADDBALL){
+            if(bt == BonusFactoryImpl.bonusType.ADDBALL || bt == BonusFactoryImpl.bonusType.COIN){
                 this.BlockPane.getChildren().remove(bonusBlock);
                 this.myBlock.remove(bonusBlock);
             }
@@ -383,7 +381,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return false;
     }
 
-    private void addMoney() throws IOException {
+    private void addCoin() {
         this.mainController.incrementMoney();
     }
 
