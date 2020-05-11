@@ -59,21 +59,20 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
         }
         var collisions = checkBallIntersectWithShape();
         //is the flag of is First collision true => no collisions
-        if (collisions.getKey()) {
+        if (collisions.getValue().isEmpty()) {
             return Optional.empty();
         } else {
-            return Optional.of(collisions.getValue());
+            return Optional.of(collisions);
         }
     }
 
     /**
      * Method to check all shape intersection, also more than one.
      *
-     * @return a Pair of
-     *              - boolean that is true if no collision and
-     *              - a Pair of the block hit and the intersection with the ball, and all list of hit blocks.
+     * @return a Pair of the block hit and the intersection with the ball (only if is a collision WIth Rectangle)
+     *                and all list of hit blocks.
      */
-    private Pair<Boolean, Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkBallIntersectWithShape() {
+    private Pair<Optional<Pair<Shape, Shape>>, List<Shape>> checkBallIntersectWithShape() {
         Pair<Optional<Pair<Shape, Shape>>, List<Shape>> allCollisionWithExplicitFirst = new Pair<>(Optional.empty(),
                 new ArrayList<>());
         boolean isFirst = true;
@@ -90,7 +89,7 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
                 }
             }
         }
-        return new Pair<>(isFirst, allCollisionWithExplicitFirst);
+        return allCollisionWithExplicitFirst;
     }
 
     @Override
@@ -99,13 +98,14 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
         if (checkPresentNearShapes()) {
             final var blockWithCollision = checkShapeIntersection();
             if (blockWithCollision.isPresent()) {
-                System.out.println("CollisionManager!!!");
                 if (blockWithCollision.get().getKey().isPresent()) {
+                    System.out.println("Collision with at least one Block!!!!!");
                     var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
                     //TODO fix case with collision fo 2 blocks!!
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
                             getNewDirectionOfBall(penetration, ball), getNewPositionOfBall(penetration, ball)));
                 } else {
+                    System.out.println("Collision with Bonus!!!");
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
                 }
             } else {
