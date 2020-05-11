@@ -311,17 +311,21 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void columnHit(double index) {
-        this.myBlock.stream()
-                .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getX() == index-23.5)
-                .forEach(i -> this.normalBlockHit(i, 1));
+        Platform.runLater(() -> {
+            this.myBlock.stream()
+                    .filter(i -> i instanceof BlockView)
+                    .filter(i -> ((BlockView) i).getX() == index-23.5)
+                    .forEach(i -> this.normalBlockHit(i, 1));
+        });
     }
 
     private void rowHit(double index) {
-        this.myBlock.stream()
-                .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getY() == index-23.5)
-                .forEach(i -> this.normalBlockHit(i, 1));
+        Platform.runLater(() -> {
+            this.myBlock.stream()
+                    .filter(i -> i instanceof BlockView)
+                    .filter(i -> ((BlockView) i).getY() == index-23.5)
+                    .forEach(i -> this.normalBlockHit(i, 1));
+        });
     }
 
     public void blockHit (List<Shape> blockList, int amount){
@@ -379,7 +383,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return false;
     }
 
-    private void addCredit() throws IOException {
+    private void addMoney() throws IOException {
         this.mainController.incrementMoney();
     }
 
