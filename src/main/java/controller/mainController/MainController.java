@@ -38,9 +38,9 @@ public interface MainController {
 
     /**
      *
-     * @param money money to be added
+     * money money to be added
      */
-    void addMoney(int money) throws IOException;
+    void incrementMoney() throws IOException;
 
     /**
      * add one score unity to the current score

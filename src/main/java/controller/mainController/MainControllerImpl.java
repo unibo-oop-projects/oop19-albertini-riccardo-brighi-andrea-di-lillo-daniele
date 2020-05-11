@@ -228,7 +228,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void addMoney(int money) {
+    public void incrementMoney() {
         this.moneyEarned ++;
     }
 
