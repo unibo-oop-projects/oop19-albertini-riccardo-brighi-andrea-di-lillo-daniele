@@ -2,6 +2,7 @@ package controller.viewgameController;
 
 import element.Point2D;
 import javafx.scene.shape.Shape;
+import javafx.util.Pair;
 
 import java.io.IOException;
 import java.util.List;
@@ -35,9 +36,9 @@ public interface ViewGameController {
     void newLine() throws IOException;
 
     /**
-     * @param blockList all block hitted (normal and bonus)
+     * @param blockList all block hitted (normal and bonus) with amount
      * when ball hit a normal block
      */
-    void blockHit(List<Shape> blockList);
+    void blockHit(List<Pair<Shape, Integer>> blockList);
 
 }
