@@ -75,6 +75,7 @@ public class MainControllerImpl implements MainController {
                     CollisionDetectedImpl cd = cdO.get();
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                         //TODO politiche di gestione bonus
+                        gameController.blockHit(cd.getBlocks().get());
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -212,7 +213,7 @@ public class MainControllerImpl implements MainController {
     public void notifyHittedBlocks(List<Shape> blocks) {
         int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
         for (Shape p : blocks) {
-            this.gameController.normalBlockHit(p, damage);
+            this.gameController.blockHit(blocks);
         }
     }
 
