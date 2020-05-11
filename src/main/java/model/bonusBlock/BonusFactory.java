@@ -6,7 +6,7 @@ public interface BonusFactory {
 
     public BonusBlock random(Point2D pos);
 
-    public BonusBlock bouncing(Point2D pos);
+    public BonusBlock coin(Point2D pos);
 
     public BonusBlock addBall(Point2D pos);
 
