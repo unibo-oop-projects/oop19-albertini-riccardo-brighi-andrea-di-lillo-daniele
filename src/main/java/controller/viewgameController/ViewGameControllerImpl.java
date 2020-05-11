@@ -31,6 +31,7 @@ import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
 import model.bonusBlock.BonusFactoryImpl;
+import model.bonusBlock.BonusType;
 import utility.Observer;
 import utility.Source;
 import view.ball.BallView;
@@ -220,7 +221,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 new Point2DImpl(x, y),
                 10,
                 "",
-                bonus.bouncing(new Point2DImpl(x, y))
+                bonus.random(new Point2DImpl(x, y))
         );
     }
 
@@ -292,6 +293,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
             this.setMap();
             this.incrementPointLabel();
+            this.removeBonus();
 
             if (this.checkLose()) {
                 this.mainController.gameOver();
@@ -311,14 +313,14 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void columnHit(double index) {
         this.myBlock.stream()
                 .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getX() == index+25)
+                .filter(i -> ((BlockView) i).getX() == index-23.5)
                 .forEach(i -> this.normalBlockHit(i, 1));
     }
 
     private void rowHit(double index) {
         this.myBlock.stream()
                 .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getY() == index+25)
+                .filter(i -> ((BlockView) i).getY() == index-23.5)
                 .forEach(i -> this.normalBlockHit(i, 1));
     }
 
@@ -344,18 +346,26 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void bonusBlockHit(Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
-            bonusHitted.hit();
-
-            /*todo
-            if(type === money) rimuovi se no niente*/
-            this.BlockPane.getChildren().remove(bonusBlock);
-            this.myBlock.remove(bonusBlock);
+            BonusType bt = bonusHitted.hit();
+            if(bt == BonusFactoryImpl.bonusType.ADDBALL){
+                this.BlockPane.getChildren().remove(bonusBlock);
+                this.myBlock.remove(bonusBlock);
+            }
         });
     }
 
     private void incrementPointLabel() {
         this.lblPoint.setText(
                 Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1));
+    }
+
+    private void removeBonus() {
+        for(Shape bonus : this.myBlock)
+            if(bonus instanceof BonusView)
+                if(((BonusView) bonus).getPosition().getY() == 395){
+                    this.BlockPane.getChildren().remove(bonus);
+                    this.myBlock.remove(bonus);
+                }
     }
 
     private boolean checkLose() {
@@ -370,7 +380,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void addCredit() throws IOException {
-        this.mainController.addMoney(1);
+        this.mainController.incrementMoney();
     }
 
     private void addBall() {
