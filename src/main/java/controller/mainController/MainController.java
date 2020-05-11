@@ -40,7 +40,7 @@ public interface MainController {
      *
      * money money to be added
      */
-    void incrementMoney() throws IOException;
+    void incrementMoney();
 
     /**
      * add one score unity to the current score
