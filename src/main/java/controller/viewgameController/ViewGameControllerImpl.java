@@ -211,7 +211,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private boolean setBonusBlock() {
-        return new Random().nextInt(100) % 20 == 0;
+        return new Random().nextInt(100) % 1 == 0;
     }
 
     private Shape newBonusBlock(int x, int y) {
@@ -300,7 +300,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
-    public void newLine() throws IOException {
+    public void newLine() {
         this.addNewBlockLine(this.newBlockLine());
     }
 
@@ -358,12 +358,15 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void removeBonus() {
+        List<Shape> tmpBonus = new ArrayList<>();
         for(Shape bonus : this.myBlock)
             if(bonus instanceof BonusView)
                 if(((BonusView) bonus).getPosition().getY() == 395){
                     this.BlockPane.getChildren().remove(bonus);
-                    this.myBlock.remove(bonus);
+                    tmpBonus.add(bonus);
                 }
+
+        tmpBonus.forEach(i -> this.myBlock.remove(i));
     }
 
     private boolean checkLose() {
