@@ -15,7 +15,7 @@ public class BonusFactoryImpl implements BonusFactory {
     public enum bonusType implements BonusType {
         COIN(15, "coin"),
         ADDBALL(10, "add_ball"),
-        HORIZONTAL(10, "horizontal_row"),
+        HORIZONTAL(10, "horizontal_row (1)"),
         VERTICAL(10, "vertical-row");
 
         private double radius;
