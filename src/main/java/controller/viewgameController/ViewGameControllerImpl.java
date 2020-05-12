@@ -245,10 +245,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void deleteAllBlocks() {
         for (Shape block : this.myBlock) {
-            if (block instanceof BlockView) {
-                this.BlockPane.getChildren().remove(block);
-                this.BlockPane.getChildren().remove(((BlockView) block).getText());
-            } else this.BlockPane.getChildren().remove(block);
+            this.BlockPane.getChildren().remove(block);
+            if (block instanceof BlockView) this.BlockPane.getChildren().remove(((BlockView) block).getText());
         }
     }
 
@@ -260,7 +258,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
         for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.isEmpty(); x += 50) {
-            if (setBonusBlock() )
+            if (setBonusBlock())
                 tmpLine.add(this.newBonusBlock(x+25, 75+this.headerY));
             else if (this.setNormalBlock())
                 tmpLine.add(new BlockView(x, 50 + this.headerY, Integer.parseInt(this.lblPoint.getText())+1));
@@ -270,8 +268,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void addNewBlockLine(List<Shape> list) {
         Platform.runLater(() -> {
-            this.deleteAllBlocks();
-
             for (Shape block : this.myBlock) {
                 int y = this.getPosition(block).getValue();
                 y+= 50;
@@ -389,16 +385,13 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.mainController.addBall();
     }
 
-    public void clickPause(MouseEvent mouseEvent) throws IOException {
-        System.out.println("Pause.");
+    public void clickPause(){
         this.mainController.pauseGame();
         this.pauseController.apriPause();
     }
 
-    public void clickHelp(MouseEvent mouseEvent) throws IOException {
-        System.out.println("Help.");
+    public void clickHelp(){
         this.mainController.pauseGame();
         this.helpController.openHelp();
     }
-
 }

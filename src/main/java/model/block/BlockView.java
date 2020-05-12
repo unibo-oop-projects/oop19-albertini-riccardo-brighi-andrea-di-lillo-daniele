@@ -4,13 +4,15 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 
+import java.util.Arrays;
+
 public class BlockView extends Rectangle {
 
     private final Block bi;
     private final Text text;
     private final double blockStroke = 3;
 
-    private int[] colorValue = new int[3];
+    private final int[] colorValue = new int[3];
 
     public BlockView(int x, int y, int number) {
         this.setStrokeWidth(this.blockStroke);
@@ -60,19 +62,19 @@ public class BlockView extends Rectangle {
     }
 
     public void setBlockColor() {
-        if (this.bi.getValueBlock() < 10 && this.colorValue != new int[] {255, 0, 0})
+        if (this.bi.getValueBlock() < 10 && !Arrays.equals(this.colorValue, new int[]{255, 0, 0}))
             this.setColorValue(255, 0, 0);      //rosso
-        else if (this.bi.getValueBlock() > 9 && this.bi.getValueBlock() < 20 && this.colorValue != new int[] {242, 255, 0})
+        else if (this.bi.getValueBlock() > 9 && this.bi.getValueBlock() < 20 && !Arrays.equals(this.colorValue, new int[]{242, 255, 0}))
             this.setColorValue(242, 255, 0);    //giallo
-        else if (this.bi.getValueBlock() > 19 && this.bi.getValueBlock() < 30 && this.colorValue != new int[] {184, 49, 191})
+        else if (this.bi.getValueBlock() > 19 && this.bi.getValueBlock() < 30 && !Arrays.equals(this.colorValue, new int[]{184, 49, 191}))
             this.setColorValue(184, 49, 191);   //viola
-        else if (this.bi.getValueBlock() > 29 && this.bi.getValueBlock() < 40 && this.colorValue != new int[] {64, 188, 1})
+        else if (this.bi.getValueBlock() > 29 && this.bi.getValueBlock() < 40 && !Arrays.equals(this.colorValue, new int[]{64, 188, 1}))
             this.setColorValue(64, 188, 1);     //verde
-        else if (this.bi.getValueBlock() > 39 && this.bi.getValueBlock() < 50 && this.colorValue != new int[] {255, 132, 0})
+        else if (this.bi.getValueBlock() > 39 && this.bi.getValueBlock() < 50 && !Arrays.equals(this.colorValue, new int[]{255, 132, 0}))
             this.setColorValue(255, 132, 0);    //arancione
-        else if (this.bi.getValueBlock() > 49 && this.bi.getValueBlock() < 60 && this.colorValue != new int[] {0, 255, 255})
+        else if (this.bi.getValueBlock() > 49 && this.bi.getValueBlock() < 60 && !Arrays.equals(this.colorValue, new int[]{0, 255, 255}))
             this.setColorValue(0, 255, 255);    //azzurro
-        else if (this.bi.getValueBlock() > 59 && this.bi.getValueBlock() < 70 && this.colorValue != new int[] {41, 84, 255})
+        else if (this.bi.getValueBlock() > 59 && this.bi.getValueBlock() < 70 && !Arrays.equals(this.colorValue, new int[]{41, 84, 255}))
             this.setColorValue(41, 84, 255);    //blu
         else    this.setColorValue(145, 0, 15); //marrone
 
