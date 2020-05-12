@@ -78,7 +78,6 @@ public class BallBuilderImpl implements BallBuilder {
                 if (!this.direction.equals(newDirection)) {
                     this.direction = newDirection;
                     if (this.direction.isNullVector()) {
-                        System.out.println(this.speed.getValue());
                         this.resetSpeed();
                         this.step.reset();
                         stopUpdate.notifyObservers(this);
