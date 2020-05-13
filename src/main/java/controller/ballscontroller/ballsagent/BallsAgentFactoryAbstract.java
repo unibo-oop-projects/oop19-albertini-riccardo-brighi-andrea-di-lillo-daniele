@@ -87,6 +87,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
                     ball.setDestination(this.getEndPoint().get());
                     final MoveThread thread = this.ballsAgentInternal.getBallThread(ball);
                     if (thread.isOver()) {
+                        ball.notAbleToCollide();
                         thread.start();
                     }
                 }

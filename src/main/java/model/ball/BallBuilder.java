@@ -45,7 +45,6 @@ public interface BallBuilder {
     BallBuilder addIncrementSpeedStep(int incrementSpeedStep);
 
     /**
-     *
      * @param speedLimit the limit of the ball speed
      * @return a BallBuilder
      */
@@ -71,4 +70,18 @@ public interface BallBuilder {
      */
 
     BallBuilder addStopObserver(Observer<Ball> observer);
+
+    /**
+     * the ball can collide with other Object.
+     *
+     * @return a BallBuilder
+     */
+    BallBuilder addBallCanCollide();
+
+    /**
+     * the ball can't collide with other Object.
+     *
+     * @return a BallBuilder
+     */
+    BallBuilder addBallCanNotCollide();
 }

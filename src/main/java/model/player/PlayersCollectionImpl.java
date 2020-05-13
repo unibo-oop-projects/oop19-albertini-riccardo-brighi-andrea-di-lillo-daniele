@@ -1,17 +1,8 @@
 package model.player;
-import element.Point2D;
-import element.Point2DImpl;
-import javafx.util.Pair;
 import model.serializator.Serializator;
-import model.serializator.SerializatorFactory;
 import model.serializator.SerializatorFactoryImpl;
-import org.checkerframework.checker.nullness.Opt;
-import org.json.simple.JSONObject;
-import utility.BallColor;
 
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -71,9 +62,9 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     static private String getPath(){
         String path;
         if(System.getProperty("os.name").contains("Windows")){
-            path = System.getenv("APPDATA")+"/BBTAN/testPlayerSer.json";
+            path = System.getenv("APPDATA") + "/BBTAN/testPlayerSer.json";
         } else {
-            path = System.getenv("HOME")+"/BBTAN/testPlayerSer.json";
+            path = System.getenv("HOME") + "/BBTAN/testPlayerSer.json";
         }
         return path;
     }

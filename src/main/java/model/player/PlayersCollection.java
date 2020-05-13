@@ -55,23 +55,23 @@ public interface PlayersCollection {
     /**
      *
      * @param name the name of the Player we want to check that's contained
-     * @return
+     * @return true if player with this name is present in list, false otherwise
      */
     boolean containsPlayer(String name);
 
     /**
-     * update method to save all modify performed
+     * Update method to save all modify performed.
      */
     void update();
 
     /**
      *
-     * @return return the ordered by score list of Player currently saved in leaderboard
+     * @return Return the ordered by score list of Player currently saved in leaderboard-
      */
     Optional<List<Player>> getPlayersInOrder();
 
     /**
-     * logout method
+     * Logout method, set empty the current player.
      */
     void logout();
 
@@ -82,9 +82,13 @@ public interface PlayersCollection {
     String getCurrentPlayerName();
 
     /**
-     * reset method that restore the leaderboard as empty collection
+     * Reset method that restore the leaderboard as empty collection.
      */
     void reset();
 
+    /**
+     *
+     * @param list List players to be set as current list of players registered
+     */
     void setPlayers(List<Player> list);
 }

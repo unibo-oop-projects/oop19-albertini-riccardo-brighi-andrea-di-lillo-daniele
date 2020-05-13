@@ -18,6 +18,7 @@ import javafx.scene.layout.Pane;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 public class PlayerInsertionPage implements Initializable {
@@ -58,7 +59,8 @@ public class PlayerInsertionPage implements Initializable {
             return;
         int presente = 0;
         //lettura file di dati sui Player
-
+        Random r = new Random();
+        int i = r.nextInt(3);
         PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboard();
         for(Player p:leaderboard.getPlayers().get()){
             if(p.getName().equals(name)){
