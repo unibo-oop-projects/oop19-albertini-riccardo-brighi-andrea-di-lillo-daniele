@@ -227,7 +227,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 new Point2DImpl(x, y),
                 10,
                 "",
-                bonus.horizontal(new Point2DImpl(x, y))
+                bonus.random(new Point2DImpl(x, y))
         );
     }
 
