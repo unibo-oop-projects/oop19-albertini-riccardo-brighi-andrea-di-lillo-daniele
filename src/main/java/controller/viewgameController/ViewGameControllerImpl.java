@@ -211,7 +211,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private boolean setBonusBlock() {
-        return new Random().nextInt(100) % 1 == 0;
+        return new Random().nextInt(100) % 20 == 0;
     }
 
     private Shape newBonusBlock(int x, int y) {
