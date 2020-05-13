@@ -95,4 +95,21 @@ public interface Ball {
      * @param destination the destination to reach
      */
     void setDestination(Point2D destination);
+
+    /**
+     * @return true if the ball is able to collide with other objects
+     */
+    boolean isAbleToCollide();
+
+    /**
+     * the ball is able to collide with other objects.
+     */
+    void notAbleToCollide();
+
+    /**
+     * the ball isn't able to collide with other objects
+     */
+    void ableToCollide();
+
+
 }
