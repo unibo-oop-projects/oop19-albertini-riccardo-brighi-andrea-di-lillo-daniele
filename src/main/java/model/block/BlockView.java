@@ -14,7 +14,7 @@ public class BlockView extends Rectangle {
 
     private final int[] colorValue = new int[3];
 
-    public BlockView(int x, int y, int number) {
+    public BlockView(double x, double y, int number) {
         this.setStrokeWidth(this.blockStroke);
 
         this.bi = new BlockImpl(number, this.getStrokeWidth());
@@ -31,7 +31,7 @@ public class BlockView extends Rectangle {
         this.setTextFormat();
     }
 
-    private void setTextCoordination(int x, int y, int number){
+    private void setTextCoordination(double x, double y, int number){
         if (number >= 10) {
             this.text.setX(x + 15);
         } else {
