@@ -74,8 +74,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private final double BlockPaneWidth = 350;
 
-    private final double BlockPaneHeight = 600;
-
     private final int differenceBonusNormal = 25;
 
     private final double headerY = 120;
@@ -87,7 +85,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     public void initialize() throws IOException {
 
         this.BlockPane.setPrefWidth(this.BlockPaneWidth);
-        this.BlockPane.setPrefHeight(this.BlockPaneHeight);
+        double blockPaneHeight = 600;
+        this.BlockPane.setPrefHeight(blockPaneHeight);
 
         this.addPausePage();
         this.addHelpPage();
