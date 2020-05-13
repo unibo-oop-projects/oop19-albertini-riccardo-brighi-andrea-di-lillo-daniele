@@ -48,6 +48,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             for (final Ball ball : balls) {
                 if (ball.isStationary()) {
                     ball.setDirection(this.getDirection().orElseThrow(IllegalStateException::new));
+                    ball.ableToCollide();
                     ballsAgent.move(ball);
                     try {
                         Thread.sleep((long) (timeConverter.getTimeToMillisecondFromSelected(2 * ball.getRadius() / ball.getSpeed()) + timeInterval));
