@@ -182,7 +182,7 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public void ableToCollide() {
-                this.isAbleToCollide = false;
+                this.isAbleToCollide = true;
             }
         };
     }
