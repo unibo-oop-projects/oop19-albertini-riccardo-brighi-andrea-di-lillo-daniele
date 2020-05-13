@@ -69,6 +69,9 @@ public class MainControllerImpl implements MainController {
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
             public void update(Source source, Ball arg) {
+                if(!arg.isAbleToCollide()) {
+                    return;
+                }
                 collManager.updateBlocks(getBlocks());
                 Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
                 if(cdO.isPresent()){
