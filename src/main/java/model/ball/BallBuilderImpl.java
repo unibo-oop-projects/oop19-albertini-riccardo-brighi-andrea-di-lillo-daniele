@@ -97,12 +97,6 @@ public class BallBuilderImpl implements BallBuilder {
             @Override
             public synchronized void moveByTime(final double timeInterval) {
                 if (!this.isStationary() && timeInterval != 0) {
-                    if (this.getSpeed() >= 190) {
-                        System.err.println(this.getSpeed());
-                    }
-                    if (timeInterval >= 20) {
-                        System.err.println(timeInterval);
-                    }
                     this.moveByDistance(timeInterval * this.getSpeed());
                     this.step.increment();
                 }
