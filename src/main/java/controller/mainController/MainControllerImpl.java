@@ -152,6 +152,7 @@ public class MainControllerImpl implements MainController {
                 System.out.println("Terminato");
             }
         };
+
         this.gameState = GameState.READY_TO_LAUNCH;
     }
 
@@ -234,7 +235,7 @@ public class MainControllerImpl implements MainController {
 
     private void newGameCycle(){
         this.ballsController.getBalls().forEach((i -> {
-            System.out.println(i.getPosition());
+            System.out.println("Oggetto: "+i+"Posizione: "+i.getPosition()+" - Vettore: "+i.getDirection());
         }));
         this.gameController.drawBalls(this.ballsController.getBalls().stream().map(i -> i.getPosition()).collect(Collectors.toSet()));
     }
