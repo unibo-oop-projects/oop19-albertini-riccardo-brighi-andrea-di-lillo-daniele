@@ -19,6 +19,7 @@ public class BallBuilderImpl implements BallBuilder {
     private final Source<Ball> movementUpdate = new SourceImpl<>();
     private final Source<Ball> stopUpdate = new SourceImpl<>();
     private Point2D startPosition;
+    private boolean ballAbleToCollide = true;
 
     @Override
     public final Ball build() {
@@ -34,6 +35,7 @@ public class BallBuilderImpl implements BallBuilder {
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
+            private boolean isAbleToCollide = ballAbleToCollide;
 
             @Override
             public double getRadius() {
@@ -95,6 +97,12 @@ public class BallBuilderImpl implements BallBuilder {
             @Override
             public synchronized void moveByTime(final double timeInterval) {
                 if (!this.isStationary() && timeInterval != 0) {
+                    if (this.getSpeed() >= 190) {
+                        System.err.println(this.getSpeed());
+                    }
+                    if (timeInterval >= 20) {
+                        System.err.println(timeInterval);
+                    }
                     this.moveByDistance(timeInterval * this.getSpeed());
                     this.step.increment();
                 }
@@ -135,14 +143,16 @@ public class BallBuilderImpl implements BallBuilder {
                 if (Objects.isNull(centerPoint) || Objects.isNull(newDirection)) {
                     throw new IllegalArgumentException();
                 }
-                if (!centerPoint.equals(this.position)) {
-                    final Vector2D distance = this.position.subtraction(centerPoint);
-                    if (this.isSameNormalizedVectorNotNull(distance)) {
-                        throw new IllegalArgumentException();
+                if (this.isAbleToCollide) {
+                    if (!centerPoint.equals(this.position)) {
+                        final Vector2D distance = this.position.subtraction(centerPoint);
+                        if (this.isSameNormalizedVectorNotNull(distance)) {
+                            throw new IllegalArgumentException();
+                        }
+                        this.position = centerPoint;
+                        this.setDirection(newDirection);
+                        this.moveByDistance(distance.getModulus());
                     }
-                    this.position = centerPoint;
-                    this.setDirection(newDirection);
-                    this.moveByDistance(distance.getModulus());
                 }
             }
 
@@ -158,6 +168,21 @@ public class BallBuilderImpl implements BallBuilder {
                 } else {
                     this.destination = Optional.of(destination);
                 }
+            }
+
+            @Override
+            public boolean isAbleToCollide() {
+                return this.isAbleToCollide;
+            }
+
+            @Override
+            public void notAbleToCollide() {
+                this.isAbleToCollide = false;
+            }
+
+            @Override
+            public void ableToCollide() {
+                this.isAbleToCollide = false;
             }
         };
     }
@@ -240,6 +265,18 @@ public class BallBuilderImpl implements BallBuilder {
             throw new IllegalArgumentException();
         }
         this.stopUpdate.addObserver(observer);
+        return this;
+    }
+
+    @Override
+    public BallBuilder addBallCanCollide() {
+        this.ballAbleToCollide = true;
+        return this;
+    }
+
+    @Override
+    public BallBuilder addBallCanNotCollide() {
+        this.ballAbleToCollide = false;
         return this;
     }
 }
