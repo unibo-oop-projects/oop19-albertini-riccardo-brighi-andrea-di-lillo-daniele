@@ -12,6 +12,8 @@ import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Shape;
 import javafx.fxml.FXML;
 
@@ -59,6 +61,18 @@ public final class ViewGameControllerImpl implements ViewGameController {
     @FXML
     private Label lblTopScore;
 
+    @FXML
+    public Button btnEasterEggRight;
+
+    @FXML
+    public Button btnEasterEggTop;
+
+    @FXML
+    public Button btnEasterEggLeft;
+
+    @FXML
+    public Button btnEasterEggBottom;
+
     /*Pause Controller*/
     private PauseController pauseController;
 
@@ -79,6 +93,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private final double headerY = 120;
 
     private final int lastRow = 7;
+
+    private int easterEgg = 0;
 
     private BonusFactory bonus;
 
@@ -415,4 +431,45 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.mainController.pauseGame();
         this.helpController.openHelp();
     }
+
+
+
+    /*EASTER EGG*/
+
+    public void clickRight(MouseEvent mouseEvent) {
+        this.btnEasterEggRight.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    public void clickLeft(MouseEvent mouseEvent) {
+        this.btnEasterEggLeft.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    public void clickTop(MouseEvent mouseEvent) {
+        this.btnEasterEggTop.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    public void clickBottom(MouseEvent mouseEvent) {
+        this.btnEasterEggBottom.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    private void runEasterEgg(){
+        for(int i = 0; i < 100; i++){ this.addBall(); this.incrementPointLabel();}
+    }
+
 }

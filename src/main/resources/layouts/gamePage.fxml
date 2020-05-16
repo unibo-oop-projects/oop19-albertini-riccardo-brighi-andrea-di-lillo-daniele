@@ -41,7 +41,7 @@
                             <Font size="25.0" />
                         </font>
                         <StackPane.margin>
-                            <Insets right="30.0" />
+                            <Insets right="15.0" />
                         </StackPane.margin>
                     </Label>
                 </StackPane>
@@ -51,7 +51,19 @@
             </VBox>
         </top>
         <center>
-            <BorderPane fx:id="GameBorderPane" />
+            <BorderPane fx:id="GameBorderPane">
+            <right>
+               <Button fx:id="btnEasterEggRight" mnemonicParsing="false" onMouseClicked="#clickRight" opacity="0.0" BorderPane.alignment="CENTER" />
+            </right>
+            <left>
+               <Button fx:id="btnEasterEggLeft" mnemonicParsing="false" onMouseClicked="#clickLeft" opacity="0.0" BorderPane.alignment="CENTER" />
+            </left>
+            <top>
+               <Button fx:id="btnEasterEggTop" mnemonicParsing="false" onMouseClicked="#clickTop" opacity="0.0" BorderPane.alignment="CENTER" />
+            </top>
+            <bottom>
+               <Button fx:id="btnEasterEggBottom" mnemonicParsing="false" onMouseClicked="#clickBottom" opacity="0.0" BorderPane.alignment="CENTER" />
+            </bottom></BorderPane>
         </center>
         <bottom>
             <VBox>
