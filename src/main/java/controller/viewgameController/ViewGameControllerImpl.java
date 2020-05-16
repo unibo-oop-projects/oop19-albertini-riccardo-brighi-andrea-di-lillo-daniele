@@ -12,6 +12,9 @@ import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.shape.Shape;
 import javafx.fxml.FXML;
 
@@ -59,6 +62,18 @@ public final class ViewGameControllerImpl implements ViewGameController {
     @FXML
     private Label lblTopScore;
 
+    @FXML
+    public Button btnEasterEggRight;
+
+    @FXML
+    public Button btnEasterEggTop;
+
+    @FXML
+    public Button btnEasterEggLeft;
+
+    @FXML
+    public Button btnEasterEggBottom;
+
     /*Pause Controller*/
     private PauseController pauseController;
 
@@ -79,6 +94,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private final double headerY = 120;
 
     private final int lastRow = 7;
+
+    private int easterEgg = 0;
 
     private BonusFactory bonus;
 
@@ -234,7 +251,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.isEmpty(); x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.size() == 0; x += 50) {
             if (this.setBonusBlock()) {
                 this.myBlock.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             }else if (this.setNormalBlock()) {
@@ -269,7 +286,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.isEmpty(); x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.size() == 0; x += 50) {
             if (setBonusBlock())
                 tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             else if (this.setNormalBlock())
@@ -415,4 +432,52 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.mainController.pauseGame();
         this.helpController.openHelp();
     }
+
+
+
+    /*EASTER EGG*/
+
+    public void clickRight() {
+        this.btnEasterEggRight.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    public void clickLeft() {
+        this.btnEasterEggLeft.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    public void clickTop() {
+        this.btnEasterEggTop.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    public void clickBottom() {
+        this.btnEasterEggBottom.setDisable(true);
+        this.easterEgg++;
+        if (this.easterEgg == 4) {
+            this.runEasterEgg();
+        }
+    }
+
+    private void runEasterEgg(){
+        ImageView img = new ImageView();
+        img.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/EasterEgg.png"))));
+        img.setFitHeight(225);
+        img.setFitWidth(400);
+        img.setX(-17.5);
+        img.setY(100);
+        this.GameBorderPane.getChildren().add(img);
+        for(int i = 0; i < 100; i++){ this.addBall(); this.incrementPointLabel();}
+    }
+
 }

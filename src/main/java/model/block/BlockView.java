@@ -32,17 +32,20 @@ public class BlockView extends Rectangle {
     }
 
     private void setTextCoordination(double x, double y, int number){
-        if (number >= 10) {
+        if (number >= 100) {
+            this.text.setX(x + 10);
+        } else if (number >= 10){
             this.text.setX(x + 15);
         } else {
             this.text.setX(x + 20);
         }
 
-        this.text.setY(y+30);
+        this.text.setY(y + 30);
     }
 
     public void updateTextCoordination(){
-        if(this.getBi().getValueBlock() < 10 && (this.getX()-this.blockStroke/2) == this.text.getX()-15)
+        if(this.getBi().getValueBlock() < 100 && (this.getX()-this.blockStroke/2) == this.text.getX()-10
+            || this.getBi().getValueBlock() < 10 && (this.getX()-this.blockStroke/2) == this.text.getX()-15)
             this.text.setX(this.text.getX()+5);
     }
 
@@ -62,19 +65,19 @@ public class BlockView extends Rectangle {
     }
 
     public void setBlockColor() {
-        if (this.bi.getValueBlock() < 10 && !Arrays.equals(this.colorValue, new int[]{255, 0, 0}))
+        if (this.bi.getValueBlock() <= 10 && !Arrays.equals(this.colorValue, new int[]{255, 0, 0}))
             this.setColorValue(255, 0, 0);      //rosso
-        else if (this.bi.getValueBlock() > 9 && this.bi.getValueBlock() < 20 && !Arrays.equals(this.colorValue, new int[]{242, 255, 0}))
+        else if (this.bi.getValueBlock() > 9 && this.bi.getValueBlock() <= 20 && !Arrays.equals(this.colorValue, new int[]{242, 255, 0}))
             this.setColorValue(242, 255, 0);    //giallo
-        else if (this.bi.getValueBlock() > 19 && this.bi.getValueBlock() < 30 && !Arrays.equals(this.colorValue, new int[]{184, 49, 191}))
+        else if (this.bi.getValueBlock() > 19 && this.bi.getValueBlock() <= 30 && !Arrays.equals(this.colorValue, new int[]{184, 49, 191}))
             this.setColorValue(184, 49, 191);   //viola
-        else if (this.bi.getValueBlock() > 29 && this.bi.getValueBlock() < 40 && !Arrays.equals(this.colorValue, new int[]{64, 188, 1}))
+        else if (this.bi.getValueBlock() > 29 && this.bi.getValueBlock() <= 40 && !Arrays.equals(this.colorValue, new int[]{64, 188, 1}))
             this.setColorValue(64, 188, 1);     //verde
-        else if (this.bi.getValueBlock() > 39 && this.bi.getValueBlock() < 50 && !Arrays.equals(this.colorValue, new int[]{255, 132, 0}))
+        else if (this.bi.getValueBlock() > 39 && this.bi.getValueBlock() <= 50 && !Arrays.equals(this.colorValue, new int[]{255, 132, 0}))
             this.setColorValue(255, 132, 0);    //arancione
-        else if (this.bi.getValueBlock() > 49 && this.bi.getValueBlock() < 60 && !Arrays.equals(this.colorValue, new int[]{0, 255, 255}))
+        else if (this.bi.getValueBlock() > 49 && this.bi.getValueBlock() <= 60 && !Arrays.equals(this.colorValue, new int[]{0, 255, 255}))
             this.setColorValue(0, 255, 255);    //azzurro
-        else if (this.bi.getValueBlock() > 59 && this.bi.getValueBlock() < 70 && !Arrays.equals(this.colorValue, new int[]{41, 84, 255}))
+        else if (this.bi.getValueBlock() > 59 && this.bi.getValueBlock() <= 70 && !Arrays.equals(this.colorValue, new int[]{41, 84, 255}))
             this.setColorValue(41, 84, 255);    //blu
         else    this.setColorValue(145, 0, 15); //marrone
 
