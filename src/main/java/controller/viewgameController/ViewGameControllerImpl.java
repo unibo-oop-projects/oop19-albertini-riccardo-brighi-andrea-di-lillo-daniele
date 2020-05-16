@@ -390,7 +390,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private boolean checkLose() {
         for (Shape elem : this.myBlock) {
             if (elem instanceof BlockView)
-                if (this.getPosition(elem).getY() == ((this.lastRow * 50) + this.headerY + 1) &&
+                if (this.getPosition(elem).getY() == ((this.lastRow * 50) + this.headerY + elem.getStrokeWidth()/2) &&
                         !((BlockView) elem).deletedBlock()) {
                     return true;
                 }
