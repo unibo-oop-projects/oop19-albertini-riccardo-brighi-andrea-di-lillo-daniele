@@ -11,9 +11,8 @@ import java.util.stream.Collectors;
 /**
  * Implementation of PlayersCollection interface
  */
-public class PlayersCollectionImpl implements java.io.Serializable, PlayersCollection{
+public class PlayersCollectionImpl implements PlayersCollection{
 
-    private static final long serialVersionUID = 1L;
     private List<Player> players;
     private String currentPlayer;
 
@@ -29,7 +28,7 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
      * @throws IOException if any error occurred
      */
     static public PlayersCollection getLeaderboard() throws IOException {
-        //TODO in caso di errori tornare Optional vuoto String.valueOf(ClassLoader.getSystemResource("files/fileLeaderboard")) System.getenv("APPDATA")+"/BBTAN
+        //TODO in caso di errori tornare Optional vuoto
         String path = getPath();
 
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
@@ -71,7 +70,6 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public void addPlayer(final Player player){
-        //TODO da testare aggiunta di più player con stesso nome
         if(containsPlayer(player.getName()))
             throw new IllegalStateException();
         players.add(player);
@@ -81,8 +79,8 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     public void addPlayer(String name) {
         if(containsPlayer(name))
             throw new IllegalStateException();
-        PlayerFactory plf = new PlayerFactoryImpl();
-        this.players.add(plf.standardPlayer(name));
+        PlayerBuilder builder = new PlayerBuilderImpl().setNamePlayer(name);
+        this.players.add(builder.build());
     }
 
     @Override
@@ -94,7 +92,6 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
     public Optional<Player> getBestPlayer() {
         if(this.players.isEmpty())
             return Optional.empty();
-
         return Optional.of(this.players.stream().max((o1, o2) -> o1.getBestScore() - o2.getBestScore()).get());
     }
 
@@ -152,7 +149,6 @@ public class PlayersCollectionImpl implements java.io.Serializable, PlayersColle
 
     @Override
     public void update() {
-        //TODO serializzazione di se stesso
         String path = getPath();
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         ser.serialize(path, this);
