@@ -78,6 +78,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private final double headerY = 120;
 
+    private final int lastRow = 7;
+
     private BonusFactory bonus;
 
     private List<Shape> myBlock = new ArrayList<>();
@@ -199,6 +201,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return this.myBlock;
     }
 
+    /*graph*/
     public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
             this.BlockPane.getChildren().removeIf(i -> i instanceof BallView);
@@ -210,7 +213,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private boolean setNormalBlock() {
-        return new Random().nextInt(100) % 2 == 0;
+        return new Random().nextInt(100) % 3 == 0;
     }
 
     private boolean setBonusBlock() {
@@ -241,6 +244,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         }
     }
 
+    /*graph*/
     private void setMap() {
         this.deleteAllBlocks();
         for (Shape block : this.myBlock) {
@@ -249,6 +253,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         }
     }
 
+    /*graph*/
     private void deleteAllBlocks() {
         for (Shape block : this.myBlock) {
             this.BlockPane.getChildren().remove(block);
@@ -256,6 +261,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         }
     }
 
+    /*graph*/
     private void updateBestScore() {
         this.lblTopScore.setText(this.lblPoint.getText());
         this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
@@ -272,6 +278,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return tmpLine;
     }
 
+    /*graph*/
     private void addNewBlockLine(List<Shape> list) {
         Platform.runLater(() -> {
             for (Shape block : this.myBlock) {
@@ -306,6 +313,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
+    /*graph*/
     public void newLine() {
         this.addNewBlockLine(this.newBlockLine());
     }
@@ -328,6 +336,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
+    /*graph*/
     public void blockHit (List<Shape> blockList, int amount) {
         for (Shape block : blockList)
             if(block instanceof BlockView)
@@ -335,6 +344,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
             else this.bonusBlockHit(block);
     }
 
+    /*graph*/
     private void normalBlockHit(Shape block, int amount) {
         Platform.runLater(() -> {
             BlockView blockHitted = (BlockView) block;
@@ -347,6 +357,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
+    /*graph*/
     private void bonusBlockHit(Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
@@ -363,11 +374,12 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1));
     }
 
+    /*graph*/
     private void removeBonus() {
         List<Shape> tmpBonus = new ArrayList<>();
         for(Shape bonus : this.myBlock)
             if(bonus instanceof BonusView)
-                if(((BonusView) bonus).getPosition().getY() == 395){
+                if(((BonusView) bonus).getPosition().getY() == 395 || ((BonusView) bonus).ishitted()){
                     this.BlockPane.getChildren().remove(bonus);
                     tmpBonus.add(bonus);
                 }
@@ -378,7 +390,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private boolean checkLose() {
         for (Shape elem : this.myBlock) {
             if (elem instanceof BlockView)
-                if (this.getPosition(elem).getY() == ((7 * 50) + this.headerY + 1) &&
+                if (this.getPosition(elem).getY() == ((this.lastRow * 50) + this.headerY + 1) &&
                         !((BlockView) elem).deletedBlock()) {
                     return true;
                 }
