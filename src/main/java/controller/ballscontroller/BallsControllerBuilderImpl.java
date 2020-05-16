@@ -246,9 +246,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
             @Override
             public boolean areBallsStationary() {
-                synchronized (balls) {
                     return ballsAgent.isOver() || (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped());
-                }
             }
 
             @Override

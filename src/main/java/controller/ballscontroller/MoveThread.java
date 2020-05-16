@@ -34,13 +34,13 @@ public abstract class MoveThread extends PauseThread {
     protected abstract void move(final double interval);
 
     @Override
-    public void start() {
+    public synchronized void start() {
         super.start();
         this.timer.reset();
     }
 
     @Override
-    public void restart() {
+    public synchronized void restart() {
         super.restart();
         this.timer.reset();
     }

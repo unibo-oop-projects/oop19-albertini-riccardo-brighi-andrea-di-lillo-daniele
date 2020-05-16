@@ -16,7 +16,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             private final Map<Ball, MoveThread> mapping = new HashMap<>();
 
             @Override
-            public void restart() {
+            public synchronized void restart() {
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.restart();
@@ -25,7 +25,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
-            public void pause() {
+            public synchronized void pause() {
                 if (!this.isOver()) {
                     for (final Pause pause : mapping.values()) {
                         pause.pause();
@@ -34,22 +34,22 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
             }
 
             @Override
-            public void endGame() {
+            public synchronized void endGame() {
                 mapping.values().forEach(PauseThread::endGame);
             }
 
             @Override
-            public boolean isPause() {
+            public synchronized boolean isPause() {
                 return !mapping.isEmpty() && mapping.values().stream().allMatch(PauseThread::isPause);
             }
 
             @Override
-            public boolean isOver() {
+            public synchronized boolean isOver() {
                 return !mapping.isEmpty() && mapping.values().stream().allMatch(PauseThread::isOver);
             }
 
             @Override
-            public boolean isEndGame() {
+            public synchronized boolean isEndGame() {
                 return !mapping.isEmpty() && mapping.values().stream().allMatch(PauseThread::isEndGame);
             }
 
