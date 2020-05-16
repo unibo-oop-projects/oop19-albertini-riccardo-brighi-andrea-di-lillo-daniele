@@ -105,12 +105,6 @@ public class MainControllerImpl implements MainController {
             }
         };
 
-        Observer<Ball> stopObserver = new Observer<Ball>() {
-            @Override
-            public void update(Source source, Ball argument) {
-
-            }
-        };
         //type time e pause non possono essere null
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl()
@@ -118,7 +112,6 @@ public class MainControllerImpl implements MainController {
                                                                 .setRadius(getRadius())
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(150)
-                                                                .addStopObserver(stopObserver)
                                                         )
                                                         .addEndLaunchObserver(endLaunchControl)
                                                         .addPause(BallsControllerBuilder.Pause.PAUSE)
@@ -271,6 +264,7 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void allBallsBackToHome() throws IOException {
+        this.newGameCycle();
         this.incrementScore();
         this.threa.pauseGame();
         this.gameState = GameState.READY_TO_LAUNCH;
