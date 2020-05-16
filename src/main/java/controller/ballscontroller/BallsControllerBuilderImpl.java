@@ -181,7 +181,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     private BallsController thread(final Set<Ball> balls, final BallsAgent ballsAgent, final LaunchController launchController) {
-        AtomicBoolean notify = new AtomicBoolean(false);
+        final AtomicBoolean notify = new AtomicBoolean(false);
         this.ballsBuilder = this.ballsBuilder.addStopObserver((source, arg) -> {
             ballsAgent.setEndPoint(arg.getPosition());
             ballsAgent.groupBall(arg);
@@ -247,7 +247,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             @Override
             public boolean areBallsStationary() {
                 synchronized (balls) {
-                    return ballsAgent.isOver() || ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped();
+                    return ballsAgent.isOver() || (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped());
                 }
             }
 

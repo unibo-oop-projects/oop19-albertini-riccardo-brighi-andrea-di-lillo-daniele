@@ -27,7 +27,7 @@ public class BallBuilderImpl implements BallBuilder {
             throw new IllegalStateException();
         }
         SpecialCounterFactory special = new SpecialCounterFactoryImpl();
-        double speedIncrement = startSpeed * incrementSpeed / 100;
+        final double speedIncrement = startSpeed * incrementSpeed / 100;
         return new Ball() {
 
             private final Counter<Double> speed = special.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
@@ -36,6 +36,7 @@ public class BallBuilderImpl implements BallBuilder {
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
             private boolean isAbleToCollide = ballAbleToCollide;
+            private boolean insideAnotherObject = false;
 
             @Override
             public double getRadius() {
@@ -177,6 +178,21 @@ public class BallBuilderImpl implements BallBuilder {
             @Override
             public void ableToCollide() {
                 this.isAbleToCollide = true;
+            }
+
+            @Override
+            public boolean isInsideAnotherObject() {
+                return insideAnotherObject;
+            }
+
+            @Override
+            public void insideAnotherObject() {
+                insideAnotherObject = true;
+            }
+
+            @Override
+            public void notInsideAnotherObject() {
+                insideAnotherObject = false;
             }
         };
     }
