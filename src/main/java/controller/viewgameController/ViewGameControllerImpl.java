@@ -11,9 +11,13 @@ import element.Point2DImpl;
 import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Shape;
 import javafx.fxml.FXML;
 
@@ -436,7 +440,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     /*EASTER EGG*/
 
-    public void clickRight(MouseEvent mouseEvent) {
+    public void clickRight() {
         this.btnEasterEggRight.setDisable(true);
         this.easterEgg++;
         if (this.easterEgg == 4) {
@@ -444,7 +448,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         }
     }
 
-    public void clickLeft(MouseEvent mouseEvent) {
+    public void clickLeft() {
         this.btnEasterEggLeft.setDisable(true);
         this.easterEgg++;
         if (this.easterEgg == 4) {
@@ -452,7 +456,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         }
     }
 
-    public void clickTop(MouseEvent mouseEvent) {
+    public void clickTop() {
         this.btnEasterEggTop.setDisable(true);
         this.easterEgg++;
         if (this.easterEgg == 4) {
@@ -460,7 +464,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         }
     }
 
-    public void clickBottom(MouseEvent mouseEvent) {
+    public void clickBottom() {
         this.btnEasterEggBottom.setDisable(true);
         this.easterEgg++;
         if (this.easterEgg == 4) {
@@ -469,6 +473,13 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void runEasterEgg(){
+        ImageView img = new ImageView();
+        img.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/EasterEgg.png"))));
+        img.setFitHeight(225);
+        img.setFitWidth(400);
+        img.setX(-17.5);
+        img.setY(100);
+        this.GameBorderPane.getChildren().add(img);
         for(int i = 0; i < 100; i++){ this.addBall(); this.incrementPointLabel();}
     }
 
