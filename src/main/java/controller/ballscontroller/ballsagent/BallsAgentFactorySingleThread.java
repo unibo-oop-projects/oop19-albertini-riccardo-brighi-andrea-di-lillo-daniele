@@ -11,7 +11,7 @@ import java.util.Set;
 public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
 
 
-    private static class BallsAgentThread extends MoveThread implements BallsAgentInternal {
+    private static class BallsAgentThread extends MoveThread implements BallsAgentMovement {
 
         private final Set<Ball> balls = new HashSet<>();
 
@@ -55,7 +55,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
     }
 
     @Override
-    protected final BallsAgentInternal ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+    protected final BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgentThread(timeConverter, timeInterval, calculateTime);
     }
 }

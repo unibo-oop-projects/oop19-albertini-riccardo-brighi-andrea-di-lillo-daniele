@@ -13,7 +13,7 @@ import java.util.Set;
 
 public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
-    protected interface BallsAgentInternal extends Pause {
+    protected interface BallsAgentMovement extends Pause {
 
         /**
          * method to move
@@ -47,7 +47,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             private Point2D startPosition = startPoint;
             private Optional<Point2D> endPoint = Optional.empty();
-            private final BallsAgentInternal ballsAgentInternal = ballsAgentInternal(timeConverter, timeInterval, time);
+            private final BallsAgentMovement ballsAgentInternal = ballsAgentInternal(timeConverter, timeInterval, time);
 
             @Override
 
@@ -148,6 +148,6 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
      * @param calculateTime the function to calculate the time
      * @return a BallsAgentInternal
      */
-    protected abstract BallsAgentInternal ballsAgentInternal(TimeConverter timeConverter, long timeInterval, Time calculateTime);
+    protected abstract BallsAgentMovement ballsAgentInternal(TimeConverter timeConverter, long timeInterval, Time calculateTime);
 }
 
