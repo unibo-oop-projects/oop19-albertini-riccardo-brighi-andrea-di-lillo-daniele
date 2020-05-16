@@ -111,5 +111,22 @@ public interface Ball {
      */
     void ableToCollide();
 
+    /**
+     * @return true if the ball is inside another objects
+     */
+    boolean isInsideAnotherObject();
+
+    /**
+     * the ball is inside another objects.
+     */
+    void insideAnotherObject();
+
+    /**
+     * the ball is inside another objects.
+     */
+    void notInsideAnotherObject();
+
+
+
 
 }
