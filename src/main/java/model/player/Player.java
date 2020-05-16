@@ -87,6 +87,8 @@ public interface Player extends Serializable{
 
     BallColor getCurrentColor();
 
+    void setCurrentColor(BallColor color);
+
     Integer getCurrentBallRadius();
 
     Integer getCurrentBallDamage();
