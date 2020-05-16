@@ -251,7 +251,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.size() != 0; x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.size() == 0; x += 50) {
             if (this.setBonusBlock()) {
                 this.myBlock.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             }else if (this.setNormalBlock()) {
@@ -286,7 +286,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.size() != 0; x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.size() == 0; x += 50) {
             if (setBonusBlock())
                 tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             else if (this.setNormalBlock())
