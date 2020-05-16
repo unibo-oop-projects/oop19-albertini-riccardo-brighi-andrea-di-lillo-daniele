@@ -47,12 +47,12 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             private Point2D startPosition = startPoint;
             private Optional<Point2D> endPoint = Optional.empty();
-            private final BallsAgentMovement ballsAgentInternal = ballsAgentInternal(timeConverter, timeInterval, time);
+            private final BallsAgentMovement ballsAgentMovement = ballsAgentInternal(timeConverter, timeInterval, time);
 
             @Override
 
             public void move(Ball ball) {
-                ballsAgentInternal.move(ball);
+                this.ballsAgentMovement.move(ball);
             }
 
             @Override
@@ -85,7 +85,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
                 if (!ball.getPosition().equals(this.getEndPoint().get())) {
                     ball.setDirection(this.getEndPoint().orElseThrow(IllegalStateException::new).subtraction(ball.getPosition()));
                     ball.setDestination(this.getEndPoint().get());
-                    final MoveThread thread = this.ballsAgentInternal.getBallThread(ball);
+                    final MoveThread thread = this.ballsAgentMovement.getBallThread(ball);
                     if (thread.isOver()) {
                         ball.notAbleToCollide();
                         thread.start();
@@ -101,46 +101,46 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             @Override
             public boolean areBallsStationary() {
-                synchronized (ballsAgentInternal) {
-                    return this.ballsAgentInternal.getBalls().isEmpty() || this.ballsAgentInternal.getBalls().stream().allMatch(Ball::isStationary);
+                synchronized (this.ballsAgentMovement) {
+                    return this.ballsAgentMovement.getBalls().isEmpty() || this.ballsAgentMovement.getBalls().stream().allMatch(Ball::isStationary);
                 }
             }
 
             @Override
             public boolean areBallsGrouped() {
-                synchronized (ballsAgentInternal) {
-                    return this.ballsAgentInternal.getBalls().isEmpty() || this.ballsAgentInternal.getBalls().stream().map(Ball::getPosition).distinct().count() == 1;
+                synchronized (this.ballsAgentMovement) {
+                    return this.ballsAgentMovement.getBalls().isEmpty() || this.ballsAgentMovement.getBalls().stream().map(Ball::getPosition).distinct().count() == 1;
                 }
             }
 
             @Override
             public void restart() {
-                this.ballsAgentInternal.restart();
+                this.ballsAgentMovement.restart();
             }
 
             @Override
             public void pause() {
-                this.ballsAgentInternal.pause();
+                this.ballsAgentMovement.pause();
             }
 
             @Override
             public void endGame() {
-                this.ballsAgentInternal.endGame();
+                this.ballsAgentMovement.endGame();
             }
 
             @Override
             public boolean isPause() {
-                return this.ballsAgentInternal.isPause();
+                return this.ballsAgentMovement.isPause();
             }
 
             @Override
             public boolean isOver() {
-                return this.ballsAgentInternal.isOver();
+                return this.ballsAgentMovement.isOver();
             }
 
             @Override
             public boolean isEndGame() {
-                return this.ballsAgentInternal.isEndGame();
+                return this.ballsAgentMovement.isEndGame();
             }
         };
     }
