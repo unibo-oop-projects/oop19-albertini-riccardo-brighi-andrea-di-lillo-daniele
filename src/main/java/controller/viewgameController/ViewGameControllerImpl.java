@@ -11,13 +11,10 @@ import element.Point2DImpl;
 import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Shape;
 import javafx.fxml.FXML;
 
@@ -254,7 +251,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.isEmpty(); x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.size() != 0; x += 50) {
             if (this.setBonusBlock()) {
                 this.myBlock.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             }else if (this.setNormalBlock()) {
@@ -289,7 +286,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private List<Shape> newBlockLine() {
         List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.isEmpty(); x += 50) {
+        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.size() != 0; x += 50) {
             if (setBonusBlock())
                 tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             else if (this.setNormalBlock())
