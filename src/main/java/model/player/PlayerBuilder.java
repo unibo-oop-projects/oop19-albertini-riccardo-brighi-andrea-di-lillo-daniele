@@ -64,6 +64,27 @@ public interface PlayerBuilder {
 
     /**
      *
+     * @param damage The damage to be set as current ball damage
+     * @return Return the PlayerBuilder with current ball damage set
+     */
+    PlayerBuilder setCurrentBallDamage(final int damage);
+
+    /**
+     *
+     * @param radius The radius to be set as current ball radius
+     * @return Return the PlayerBuilder with current ball radius set
+     */
+    PlayerBuilder setCurrentBallRadius(final int radius);
+
+    /**
+     *
+     * @param color The color to be set as current ball color
+     * @return Return the PlayerBuilder with current ball color set
+     */
+    PlayerBuilder setCurrentColor(BallColor color);
+
+    /**
+     *
      * @return Return if all ok the Player built, making this object useless
      */
     Player build();

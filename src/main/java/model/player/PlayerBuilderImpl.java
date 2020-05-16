@@ -76,7 +76,31 @@ public class PlayerBuilderImpl implements PlayerBuilder{
     }
 
     @Override
+    public PlayerBuilder setCurrentBallDamage(int damage) {
+        this.currentBall = new Pair<>(this.currentBall.getKey(), damage);
+        return this;
+    }
+
+    @Override
+    public PlayerBuilder setCurrentBallRadius(int radius) {
+        this.currentBall = new Pair<>(this.currentBall.getKey(), radius);
+        return this;
+    }
+
+    @Override
+    public PlayerBuilder setCurrentColor(BallColor color) {
+        this.currentColor = color;
+        return this;
+    }
+
+    @Override
     public Player build() {
+        if(!this.unlockedDamage.contains(currentBall.getKey())) {
+            this.unlockedDamage.add(currentBall.getKey());
+        }
+        if(!this.unlockedRadius.contains((this.currentBall.getValue()))) {
+            this.unlockedRadius.add(currentBall.getValue());
+        }
         return new Player() {
 
             @Override
@@ -107,6 +131,15 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             @Override
             public BallColor getCurrentColor() {
                 return currentColor;
+            }
+
+            @Override
+            public void setCurrentColor(BallColor color) {
+                if(this.getColors().contains(color)) {
+                    currentColor = color;
+                } else {
+                    throw new IllegalStateException();
+                }
             }
 
             @Override
