@@ -42,7 +42,7 @@ public class MainControllerImpl implements MainController {
     private static final int LEFT = 350;
     private static final int START_X = 150;
     private static final int START_Y = 410;
-    private static final double MINUS_ANGLE_DEGREE = -175.0;
+    private static final double MINUS_ANGLE_DEGREE = -170.0;
 
     private Player player;
     private int currentScore;
@@ -80,6 +80,7 @@ public class MainControllerImpl implements MainController {
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                         //TODO politiche di gestione bonus
                         gameController.blockHit(cd.getBlocks().get(), 0);
+
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
