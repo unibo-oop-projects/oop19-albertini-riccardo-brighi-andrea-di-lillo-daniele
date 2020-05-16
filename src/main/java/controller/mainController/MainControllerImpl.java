@@ -42,6 +42,7 @@ public class MainControllerImpl implements MainController {
     private static final int LEFT = 350;
     private static final int START_X = 150;
     private static final int START_Y = 410;
+    private static final double MINUS_ANGLE_DEGREE = -175.0;
 
     private Player player;
     private int currentScore;
@@ -79,6 +80,7 @@ public class MainControllerImpl implements MainController {
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                         //TODO politiche di gestione bonus
                         gameController.blockHit(cd.getBlocks().get(), 0);
+                        arg.notAbleToCollide();
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -90,6 +92,8 @@ public class MainControllerImpl implements MainController {
                     if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
                         arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                     }
+                } else {
+                    arg.ableToCollide();
                 }
             }
         };
@@ -116,7 +120,7 @@ public class MainControllerImpl implements MainController {
                                                         .addEndLaunchObserver(endLaunchControl)
                                                         .addPause(BallsControllerBuilder.Pause.PAUSE)
                                                         .addInitialBalls(5)
-                                                        .addMinusAngleDegrees(-160.0)
+                                                        .addMinusAngleDegrees(MINUS_ANGLE_DEGREE)
                                                         .addNumberOfStepBetweenBalls(1)
                                                         .addTime(TimeType.EFFECTIVE_TIME)
                                                         .addTimeMeasures(TimeConverterUnit.SECOND)
@@ -153,6 +157,11 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
+    public double getMinusAngleDegrees() {
+        return MINUS_ANGLE_DEGREE;
+    }
+
+    @Override
     public BallColor getColor(){
         return this.player.getCurrentColor();
     }
@@ -170,7 +179,7 @@ public class MainControllerImpl implements MainController {
     @Override
     public Optional<Point2D> getStartPosition(){
         if (this.isLaunchPossible()) {
-            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),START_Y));
+            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),START_Y+getRadius()));
         } else {
             return Optional.empty();
         }

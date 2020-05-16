@@ -92,4 +92,6 @@ public interface MainController {
 
     Optional<Point2D> getBallsStartPosition() throws IOException;
 
+    double getMinusAngleDegrees();
+
 }
