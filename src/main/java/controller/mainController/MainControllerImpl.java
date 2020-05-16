@@ -80,7 +80,6 @@ public class MainControllerImpl implements MainController {
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                         //TODO politiche di gestione bonus
                         gameController.blockHit(cd.getBlocks().get(), 0);
-                        arg.notAbleToCollide();
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -93,7 +92,6 @@ public class MainControllerImpl implements MainController {
                         arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                     }
                 } else {
-                    arg.ableToCollide();
                 }
             }
         };
