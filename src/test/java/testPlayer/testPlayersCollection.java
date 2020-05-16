@@ -1,10 +1,9 @@
 package testPlayer;
 
-import model.player.PlayerFactory;
-import model.player.PlayerFactoryImpl;
-import model.player.PlayersCollection;
-import model.player.PlayersCollectionImpl;
+import javafx.util.Pair;
+import model.player.*;
 import org.junit.jupiter.api.Test;
+import utility.BallColor;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -52,13 +51,12 @@ public class testPlayersCollection {
 
     @Test
     void testCurrentPlayer(){
-        PlayerFactory plFactory = new PlayerFactoryImpl();
         this.playersList.reset();
-        this.playersList.addPlayer(plFactory.standardPlayer("Daniele"));
-        this.playersList.addPlayer(plFactory.standardPlayer("Andrea"));
-        this.playersList.addPlayer(plFactory.standardPlayer("Riccardo"));
-        this.playersList.addPlayer(plFactory.standardPlayer("Gianluca"));
-        this.playersList.addPlayer(plFactory.standardPlayer("Alex"));
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Riccardo").build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Gianluca").build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Alex").build());
         this.playersList.setCurrentPlayer("Riccardo");
         assertEquals(this.playersList.getCurrentPlayer().get().getName(), this.playersList.getPlayer("Riccardo").get().getName());
         this.playersList.logout();
@@ -67,31 +65,43 @@ public class testPlayersCollection {
 
     @Test
     void testUpdatePlayersData() throws IOException {
-        PlayerFactory plFactory = new PlayerFactoryImpl();
         this.playersList.reset();
-        this.playersList.addPlayer(plFactory.completePlayer("Daniele", 50));
-        this.playersList.addPlayer(plFactory.completePlayer("Andrea", 40));
-        this.playersList.addPlayer(plFactory.completePlayer("Riccardo", 30));
-        this.playersList.addPlayer(plFactory.completePlayer("Gianluca", 20));
-        this.playersList.addPlayer(plFactory.completePlayer("Alex", 10));
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").setBestScore(50).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").setBestScore(40).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Riccardo").setBestScore(30).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Gianluca").setBestScore(20).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Alex").setBestScore(10).build());
         this.playersList.update();
         this.playersList = PlayersCollectionImpl.getLeaderboard();
         assertEquals(this.playersList.getPlayer("Alex").get().getBestScore(), 10);
     }
 
     @Test
-    void testContainsPlayer() throws IOException {
-        PlayerFactory plFactory = new PlayerFactoryImpl();
+    void testContainsPlayer() {
         this.playersList.reset();
-        this.playersList.addPlayer(plFactory.completePlayer("Daniele", 50));
-        this.playersList.addPlayer(plFactory.completePlayer("Andrea", 40));
-        this.playersList.addPlayer(plFactory.completePlayer("Riccardo", 30));
-        this.playersList.addPlayer(plFactory.completePlayer("Gianluca", 20));
-        this.playersList.addPlayer(plFactory.completePlayer("Alex", 10));
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").setBestScore(50).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").setBestScore(40).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Riccardo").setBestScore(30).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Gianluca").setBestScore(20).build());
+        this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Alex").setBestScore(10).build());
         assertTrue(this.playersList.containsPlayer("Daniele"));
         assertFalse(this.playersList.containsPlayer("Gianfrancioschio"));
         assertTrue(this.playersList.containsPlayer("Riccardo"));
     }
 
+    @Test
+    void testPlayerBuilder() {
+        PlayerBuilder builder = new PlayerBuilderImpl();
+        Player p = builder.setNamePlayer("Daniele").build();
+        p.setName("Alex");
+        p.addNewColor(BallColor.AQUA_MARINE);
+        p.addMoney(59);
+        p.addUnlockedRadius(5);
+        p.addUnlockedDamage(2);
+        p.setCurrentBall(5, 2);
+        assertTrue(p.getName().equals("Alex"));
+        assertEquals(p.getCurrentBall(), new Pair<>(5, 2));
+        assertEquals(p.getCurrentMoney(), 59);
+    }
 
 }
