@@ -27,17 +27,6 @@ public interface MainController {
 
     /**
      *
-     * @return the current score
-     */
-    int getScore();
-
-    /**
-     * add one score unity to the current score
-     */
-    void incrementScore();
-
-    /**
-     *
      * money money to be added
      */
     void incrementMoney();

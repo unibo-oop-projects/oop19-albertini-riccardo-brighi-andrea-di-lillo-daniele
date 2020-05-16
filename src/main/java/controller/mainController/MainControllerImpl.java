@@ -45,27 +45,18 @@ public class MainControllerImpl implements MainController {
     private static final double MINUS_ANGLE_DEGREE = -170.0;
 
     private Player player;
-    private int currentScore;
-    private int currentRow = 0;
-    private boolean gameOver = false;
-    private Map<Pair<Integer, Integer>, Block> blocks;
     private BallsController ballsController;
     private GameState gameState;
     private GameState oldGameState;
     private ViewGameController gameController;
-    private Supplier<MainController> sup;
     private int moneyEarned = 0;
     private GameThreadImpl threa;
     private CollisionManager collManager;
 
     public MainControllerImpl(ViewGameController gameController) throws IOException {
-        //TODO fillare con argomenti corretti
-        System.getProperties().list(System.out);
         this.player = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get();
         this.gameController = gameController;
-        collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
-
-
+        this.collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
 
         Observer<Ball> checkCollision = new Observer<Ball>() {
             @Override
@@ -79,8 +70,11 @@ public class MainControllerImpl implements MainController {
                     CollisionDetectedImpl cd = cdO.get();
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                         //TODO politiche di gestione bonus
+                        if(arg.isInsideAnotherObject()) {
+                            return;
+                        }
                         gameController.blockHit(cd.getBlocks().get(), 0);
-
+                        arg.insideAnotherObject();
                     }
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
                         arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
@@ -93,6 +87,7 @@ public class MainControllerImpl implements MainController {
                         arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                     }
                 } else {
+                    arg.notInsideAnotherObject();
                 }
             }
         };
@@ -108,13 +103,14 @@ public class MainControllerImpl implements MainController {
             }
         };
 
-        //type time e pause non possono essere null
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl()
                                                                 .addDamage(1)
                                                                 .setRadius(getRadius())
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(150)
+                                                                .addSpeedLimit(180)
+                                                                .addIncrementSpeedStep(50)
                                                         )
                                                         .addEndLaunchObserver(endLaunchControl)
                                                         .addPause(BallsControllerBuilder.Pause.PAUSE)
@@ -164,7 +160,7 @@ public class MainControllerImpl implements MainController {
     public BallColor getColor(){
         return this.player.getCurrentColor();
     }
-    //TODO modificare radius
+
     @Override
     public int getRadius() {
         return this.player.getCurrentBallRadius();
@@ -223,16 +219,6 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public int getScore() {
-        return this.currentScore;
-    }
-
-    @Override
-    public void incrementScore() {
-        this.currentScore++;
-    }
-
-    @Override
     public void incrementMoney() {
         this.moneyEarned ++;
     }
@@ -273,8 +259,7 @@ public class MainControllerImpl implements MainController {
     @Override
     public void allBallsBackToHome() throws IOException {
         this.newGameCycle();
-        this.incrementScore();
-        this.threa.pauseGame();
+        //this.threa.pauseGame();
         this.gameState = GameState.READY_TO_LAUNCH;
         gameController.newLine();
     }
@@ -282,7 +267,6 @@ public class MainControllerImpl implements MainController {
     @Override
     public void gameOver(){
         this.threa.endThread();
-        this.gameOver = true;
     }
 
     @Override
