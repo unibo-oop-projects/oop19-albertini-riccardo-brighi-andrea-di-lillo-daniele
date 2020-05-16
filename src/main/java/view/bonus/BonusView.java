@@ -8,5 +8,7 @@ public interface BonusView {
 
     public Point2D getPosition();
 
+    public boolean ishitted();
+
     public void setPosition(Point2D newPos);
 }

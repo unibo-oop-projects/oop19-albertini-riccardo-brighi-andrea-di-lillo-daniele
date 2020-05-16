@@ -12,17 +12,24 @@ public class BonusViewImpl extends Circle implements BonusView{
 
     double radius;
     BonusBlock block;
+    boolean hitted;
 
     public BonusViewImpl(Point2D position, double radius, String img, BonusBlock b) {
         super(position.getX(), position.getY(), radius);
         this.radius = radius;
         this.block = b;
+        this.hitted = false;
         this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/" + this.block.getType().getImg() + ".png")))));
     }
 
     @Override
     public Point2D getPosition() {
         return new Point2DImpl(this.getCenterX(), this.getCenterY());
+    }
+
+    @Override
+    public boolean ishitted() {
+        return this.hitted;
     }
 
     @Override
@@ -33,6 +40,7 @@ public class BonusViewImpl extends Circle implements BonusView{
     }
 
     public BonusType hit(){
+        this.hitted = true;
         this.block.hitted();
         return this.block.getType();
     }
