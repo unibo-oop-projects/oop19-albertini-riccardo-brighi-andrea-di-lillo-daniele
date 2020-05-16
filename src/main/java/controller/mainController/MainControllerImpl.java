@@ -259,7 +259,7 @@ public class MainControllerImpl implements MainController {
     @Override
     public void allBallsBackToHome() throws IOException {
         this.newGameCycle();
-        //this.threa.pauseGame();
+        this.threa.pauseGame();
         this.gameState = GameState.READY_TO_LAUNCH;
         gameController.newLine();
     }
