@@ -1,10 +1,8 @@
 package model.serializator;
 
-import javafx.util.Pair;
 import org.json.simple.JSONObject;
 import java.io.FileWriter;
 import java.lang.reflect.Array;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Optional;
 

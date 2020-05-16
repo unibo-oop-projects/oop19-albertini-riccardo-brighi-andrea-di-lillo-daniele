@@ -13,6 +13,9 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.Optional;
 
+/**
+ *
+ */
 public class SecurePlayersSerializator implements Serializator<PlayersCollection> {
 
     private Serializator<PlayersCollection> serializator;
@@ -28,7 +31,7 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
 
     @Override
     public void serialize(String path, PlayersCollection object) {
-
+        //TODO mettere getSecureValue(i)
         Serializator.serializeSimpleArray(object.getPlayers().get().stream().
                 map(i -> new Pair<>(i.getName(), i.getName().length()+i.getBestScore()+i.getCurrentMoney()))
                 .toArray(), path+"secureCodes.json", "Key", "Value");
@@ -70,6 +73,8 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
                 int secureValue = ((Long)jsonObject.get(player.getName())).intValue();
                 if (secureValue == getSecureValue(player)) {
                     secureCollection.addPlayer(player);
+                } else {
+                    System.out.println("Errore, utente corrotto");
                 }
             }
 
