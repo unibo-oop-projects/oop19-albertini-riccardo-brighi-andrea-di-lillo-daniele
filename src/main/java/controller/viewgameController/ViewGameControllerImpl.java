@@ -18,6 +18,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.shape.Shape;
 import javafx.fxml.FXML;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
@@ -251,14 +252,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        for (int x = 0; x < this.maxBlockOnLine * 50 || this.myBlock.size() == 0; x += 50) {
-            if (this.setBonusBlock()) {
-                this.myBlock.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
-            }else if (this.setNormalBlock()) {
-                Shape block = this.newNormalBlock(x, 50 + this.headerY, 1);
-                this.myBlock.add(block);
-            }
-        }
+        this.myBlock = newBlockLine(1);
     }
 
     /*graph*/
@@ -284,13 +278,13 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
     }
 
-    private List<Shape> newBlockLine() {
+    private List<Shape> newBlockLine(int value) {
         List<Shape> tmpLine = new ArrayList<>();
         for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.size() == 0; x += 50) {
             if (setBonusBlock())
                 tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
             else if (this.setNormalBlock())
-                tmpLine.add(this.newNormalBlock(x, 50 + this.headerY, Integer.parseInt(this.lblPoint.getText())+1));
+                tmpLine.add(this.newNormalBlock(x, 50 + this.headerY, value));
         }
         return tmpLine;
     }
@@ -332,7 +326,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     /*graph*/
     public void newLine() {
-        this.addNewBlockLine(this.newBlockLine());
+        this.addNewBlockLine(this.newBlockLine(Integer.parseInt(this.lblPoint.getText())+1));
     }
 
     private void columnHit(double index) {
