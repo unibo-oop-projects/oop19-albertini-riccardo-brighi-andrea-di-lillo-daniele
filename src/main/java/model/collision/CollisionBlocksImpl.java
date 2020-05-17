@@ -103,7 +103,8 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
                     var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
                     //TODO fix case with collision fo 2 blocks!!
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
-                            getNewDirectionOfBall(penetration, ball), getNewPositionOfBall(penetration, ball)));
+                            getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,
+                            correctPosition, ball.getDirection())));
                 } else {
                     System.out.println("Collision with Bonus!!!");
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
