@@ -90,7 +90,8 @@ final class CollisionBordersImpl extends Reallocation implements CollisionBorder
      */
     @Override
     public Point2D relocateBall(final Ball ball) {
-        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball);
+        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball.getPosition(),
+                ball.getDirection());
     }
 
     private Vector2D getPenetration(final Point2D pos, final double radius) {
