@@ -37,7 +37,7 @@ public class TestCollisionWith2Blocks {
     void testCollisionWith2BlocksFromBottom() {
         //from bottom
         setTwoBlocks(0, 50, 50, 50);
-        setBall(50, 100, 8, new Vector2DImpl(0, -1));
+        setBall(50, 115, 8, new Vector2DImpl(0, -1));
         Optional<CollisionDetectedImpl> tmp;
         do {
             ball.moveByDistance(1);
