@@ -29,6 +29,7 @@ final class CollisionBordersImpl extends Reallocation implements CollisionBorder
     }
 
     private Optional<CollisionDetectedImpl> collisionWithBottomBorder(final Point2D newPosition) {
+        System.out.print("Collision Bottom Border");
         return Optional.of(new CollisionDetectedImpl(newPosition));
     }
 
@@ -39,9 +40,11 @@ final class CollisionBordersImpl extends Reallocation implements CollisionBorder
             return this.collisionWithBottomBorder(relocatedPosition);
         }
         if (relocatedPosition.getY() - ball.getRadius() == bottom) {
+            System.out.print("Collision Top Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent(), newDirection.getYComponent() * -1);
         }
         if (relocatedPosition.getX() + ball.getRadius() == left || relocatedPosition.getX() - ball.getRadius() == right) {
+            System.out.print("Collision Lateral Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1, newDirection.getYComponent());
         }
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
