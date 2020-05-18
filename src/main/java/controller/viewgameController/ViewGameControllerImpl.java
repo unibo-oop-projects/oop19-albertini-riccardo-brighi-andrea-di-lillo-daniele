@@ -387,10 +387,10 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*graph*/
     private void removeBonus() {
         List<Shape> tmpBonus = new ArrayList<>();
-
+        final int rowDelete = 5;
         this.myBlock.stream()
                 .filter(i -> i instanceof BonusView)
-                .filter(i -> ((BonusView) i).getPosition().getY() == 395 || ((BonusView) i).ishitted())
+                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * 50) + this.headerY + this.differenceBonusNormal || ((BonusView) i).ishitted())
                 .forEach(i -> {
                     this.BlockPane.getChildren().remove(i);
                     tmpBonus.add(i);
@@ -400,7 +400,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private boolean checkLose() {
-        int lastRow = 7;
+        final int lastRow = 7;
         for (Node elem : this.BlockPane.getChildren()) {
             if (elem instanceof BlockView)
                 if (this.getPosition((Shape)elem).getY() == ((lastRow * 50) + this.headerY + ((Shape) elem).getStrokeWidth()/2)) {
