@@ -30,6 +30,7 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import model.block.Block;
 import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
@@ -252,7 +253,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        this.myBlock = newBlockLine(1);
+        this.myBlock = newBlockLine(12);
     }
 
     /*graph*/

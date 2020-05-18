@@ -9,7 +9,7 @@ public class BlockImpl implements Block{
 
     public BlockImpl(int valueBlock, double strokeWidth) {
         this.valueBlock = valueBlock;
-        this.blockSize = (new ViewGameControllerImpl().getBlockPaneWidth() /  new ViewGameControllerImpl().getMaxBlockOnLine())-strokeWidth;
+        this.blockSize = (new ViewGameControllerImpl().getBlockPaneWidth() / new ViewGameControllerImpl().getMaxBlockOnLine())-strokeWidth;
     }
 
     public double getBlockSize() { return this.blockSize; }
