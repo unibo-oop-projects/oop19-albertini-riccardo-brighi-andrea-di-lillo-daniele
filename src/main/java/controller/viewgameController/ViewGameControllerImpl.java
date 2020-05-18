@@ -253,7 +253,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void createMap() {
-        this.myBlock = newBlockLine(12);
+        this.myBlock = newBlockLine(1);
     }
 
     /*graph*/
