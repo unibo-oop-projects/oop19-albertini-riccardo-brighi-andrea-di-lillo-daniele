@@ -11,6 +11,7 @@ import element.Point2DImpl;
 import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -228,7 +229,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private boolean setNormalBlock() {
-        return new Random().nextInt(100) % 3 == 0;
+        return new Random().nextInt(100) % 2 == 0;
     }
 
     private boolean setBonusBlock() {
@@ -255,10 +256,10 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*graph*/
     private void setMap() {
         this.deleteAllBlocks();
-        for (Shape block : this.myBlock) {
-            this.BlockPane.getChildren().add(block);
-            if (block instanceof BlockView) this.BlockPane.getChildren().add(((BlockView) block).getText());
-        }
+        this.myBlock.forEach(i -> this.BlockPane.getChildren().add(i));
+        this.myBlock.stream()
+                .filter(i -> i instanceof BlockView)
+                .forEach(i -> this.BlockPane.getChildren().add(((BlockView) i).getText()));
     }
 
     /*graph*/
@@ -399,10 +400,10 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private boolean checkLose() {
-        for (Shape elem : this.myBlock) {
-            int lastRow = 7;
+        int lastRow = 7;
+        for (Node elem : this.BlockPane.getChildren()) {
             if (elem instanceof BlockView)
-                if (this.getPosition(elem).getY() == ((lastRow * 50) + this.headerY + elem.getStrokeWidth()/2)) {
+                if (this.getPosition((Shape)elem).getY() == ((lastRow * 50) + this.headerY + ((Shape) elem).getStrokeWidth()/2)) {
                     return true;
                 }
         }

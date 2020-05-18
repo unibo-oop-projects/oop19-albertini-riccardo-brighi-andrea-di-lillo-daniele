@@ -79,6 +79,8 @@ public class BlockView extends Rectangle {
             this.setColorValue(0, 255, 255);    //azzurro
         else if (this.bi.getValueBlock() > 59 && this.bi.getValueBlock() <= 70 && !Arrays.equals(this.colorValue, new int[]{41, 84, 255}))
             this.setColorValue(41, 84, 255);    //blu
+        else if (this.bi.getValueBlock() > 69 && !Arrays.equals(this.colorValue, new int[]{255, 0, 255}))
+            this.setColorValue(255, 0, 255);    //fucsia
     }
 
     private void setColorValue(int red, int green, int blue){
