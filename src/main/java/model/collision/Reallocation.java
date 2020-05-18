@@ -59,7 +59,7 @@ abstract class Reallocation implements Collision {
     }
 
     private Vector2D fixAnglePenetration(final Vector2D penetration, final Vector2D dirBall) {
-        if (Math.abs(dirBall.getXComponent()) > Math.abs(dirBall.getYComponent())) {
+        if (Math.abs(dirBall.getXComponent()) < Math.abs(dirBall.getYComponent())) {
             return fixYComponent(penetration, dirBall);
         } else {
             return fixXComponent(penetration, dirBall);
