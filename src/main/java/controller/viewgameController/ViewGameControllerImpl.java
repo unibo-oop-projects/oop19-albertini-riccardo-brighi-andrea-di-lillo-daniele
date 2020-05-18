@@ -18,7 +18,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.shape.Shape;
 import javafx.fxml.FXML;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
@@ -30,7 +29,6 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import model.block.Block;
 import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
@@ -94,8 +92,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private final int differenceBonusNormal = 25;
 
     private final double headerY = 120;
-
-    private final int lastRow = 7;
 
     private int easterEgg = 0;
 
@@ -267,10 +263,10 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     /*graph*/
     private void deleteAllBlocks() {
-        for (Shape block : this.myBlock) {
-            this.BlockPane.getChildren().remove(block);
-            if (block instanceof BlockView) this.BlockPane.getChildren().remove(((BlockView) block).getText());
-        }
+        this.myBlock.forEach(i -> this.BlockPane.getChildren().remove(i));
+        this.myBlock.stream()
+                .filter(i -> i instanceof BlockView)
+                .forEach(i -> this.BlockPane.getChildren().remove(((BlockView) i).getText()));
     }
 
     /*graph*/
@@ -293,6 +289,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*graph*/
     private void addNewBlockLine(List<Shape> list) {
         Platform.runLater(() -> {
+
             for (Shape block : this.myBlock) {
                 double y = this.getPosition(block).getY();
                 y+= 50;
@@ -389,20 +386,23 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*graph*/
     private void removeBonus() {
         List<Shape> tmpBonus = new ArrayList<>();
-        for(Shape bonus : this.myBlock)
-            if(bonus instanceof BonusView)
-                if(((BonusView) bonus).getPosition().getY() == 395 || ((BonusView) bonus).ishitted()){
-                    this.BlockPane.getChildren().remove(bonus);
-                    tmpBonus.add(bonus);
-                }
+
+        this.myBlock.stream()
+                .filter(i -> i instanceof BonusView)
+                .filter(i -> ((BonusView) i).getPosition().getY() == 395 || ((BonusView) i).ishitted())
+                .forEach(i -> {
+                    this.BlockPane.getChildren().remove(i);
+                    tmpBonus.add(i);
+                });
 
         tmpBonus.forEach(i -> this.myBlock.remove(i));
     }
 
     private boolean checkLose() {
         for (Shape elem : this.myBlock) {
+            int lastRow = 7;
             if (elem instanceof BlockView)
-                if (this.getPosition(elem).getY() == ((this.lastRow * 50) + this.headerY + elem.getStrokeWidth()/2)) {
+                if (this.getPosition(elem).getY() == ((lastRow * 50) + this.headerY + elem.getStrokeWidth()/2)) {
                     return true;
                 }
         }
