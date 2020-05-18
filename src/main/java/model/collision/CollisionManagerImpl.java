@@ -76,7 +76,12 @@ public final class CollisionManagerImpl implements CollisionManager {
             return Optional.empty();
         }
         //TODO fix second collision check for security
-        //var secondCollisionCheck = blocksCollision.checkCollision(ball, collision.get().getNewCenterPosition().get());
         return collision;
+        /*var secondCollisionCheck = blocksCollision.checkCollision(ball, collision.get().getNewCenterPosition().get());
+        if (secondCollisionCheck.isEmpty()) {
+            return collision;
+        } else {
+            return secondCollisionCheck;
+        }*/
     }
 }
