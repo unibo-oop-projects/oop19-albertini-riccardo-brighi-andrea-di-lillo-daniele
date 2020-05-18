@@ -298,7 +298,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 y+= 50;
                 if(block instanceof BlockView){
                     BlockView selectedBlock = (BlockView) block;
-                    selectedBlock.updateBrightenColor(0.12f);
+                    selectedBlock.updateBrightenColor(0.10f);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
                 }else {
@@ -402,8 +402,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private boolean checkLose() {
         for (Shape elem : this.myBlock) {
             if (elem instanceof BlockView)
-                if (this.getPosition(elem).getY() == ((this.lastRow * 50) + this.headerY + elem.getStrokeWidth()/2) &&
-                        !((BlockView) elem).deletedBlock()) {
+                if (this.getPosition(elem).getY() == ((this.lastRow * 50) + this.headerY + elem.getStrokeWidth()/2)) {
                     return true;
                 }
         }

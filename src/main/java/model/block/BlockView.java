@@ -79,14 +79,14 @@ public class BlockView extends Rectangle {
             this.setColorValue(0, 255, 255);    //azzurro
         else if (this.bi.getValueBlock() > 59 && this.bi.getValueBlock() <= 70 && !Arrays.equals(this.colorValue, new int[]{41, 84, 255}))
             this.setColorValue(41, 84, 255);    //blu
-
-        this.setStroke(Color.rgb(this.colorValue[0], this.colorValue[1], this.colorValue[2]));
     }
 
     private void setColorValue(int red, int green, int blue){
         this.colorValue[0] = red;
         this.colorValue[1] = green;
         this.colorValue[2] = blue;
+
+        this.setStroke(Color.rgb(red, green, blue));
     }
 
     public Text getText() { return this.text; }
@@ -98,7 +98,7 @@ public class BlockView extends Rectangle {
     public void getHit(int value) {
         this.bi.setValueBlock(this.bi.getValueBlock()-value);
         this.setBlockColor();
-        this.updateBrightenColor(0.40f);
+        this.updateBrightenColor(0.30f);
         this.setTextFormat();
         this.updateTextCoordination();
     }
