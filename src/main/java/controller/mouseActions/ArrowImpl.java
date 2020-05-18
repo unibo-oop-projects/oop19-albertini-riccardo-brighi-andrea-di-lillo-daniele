@@ -26,11 +26,10 @@ public class ArrowImpl implements Arrow {
         this.end = new Polygon();
 
         this.visible(false);
-        this.fixed.setStroke(Color.WHITE);
-        this.dotted.setStroke(Color.WHITE);
-        this.end.setStroke(Color.WHITE);
-        this.end.setFill(Color.WHITE);
         this.fixed.setStrokeWidth(5);
+
+        setColor(Color.WHITE);
+
         this.dotted.setStrokeLineCap(StrokeLineCap.ROUND);
     }
 
@@ -58,6 +57,14 @@ public class ArrowImpl implements Arrow {
     @Override
     public void Add(Pane p) {
         p.getChildren().addAll(this.end, this.dotted, this.fixed);
+    }
+
+    public void setColor(Color c){
+        if(!this.end.getFill().equals(c))
+            this.fixed.setStroke(c);
+            this.dotted.setStroke(c);
+            this.end.setStroke(c);
+            this.end.setFill(c);
     }
 
     private void setEndDotted(Vector2D v, double distance) {
@@ -92,6 +99,8 @@ public class ArrowImpl implements Arrow {
         double ratio = length / distance;
         return new Point2DImpl(this.dotted.getStartX() + ratio * v.getXComponent(), this.dotted.getStartY() + ratio * v.getYComponent());
     }
+
+
 }
 
 

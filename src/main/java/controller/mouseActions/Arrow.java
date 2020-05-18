@@ -3,6 +3,7 @@ package controller.mouseActions;
 import element.Point2D;
 import element.Vector2D;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public interface Arrow  {
 
@@ -13,5 +14,7 @@ public interface Arrow  {
     public void visible(boolean b);
 
     public void Add(Pane p);
+
+    public void setColor(Color c);
 
 }

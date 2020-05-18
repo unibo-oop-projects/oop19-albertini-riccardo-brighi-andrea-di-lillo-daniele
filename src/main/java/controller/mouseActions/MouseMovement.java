@@ -10,6 +10,8 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+
 import java.util.Optional;
 
 public class MouseMovement {
@@ -31,7 +33,14 @@ public class MouseMovement {
             if (launcheable) {
                 this.a.visible(true);
                 this.end = new Point2DImpl(e.getX(), e.getY());
-                this.a.setEnd(start.subtraction(end));
+                Vector2D v = start.subtraction(end);
+                this.a.setEnd(v);
+                if(this.c.getMinusAngleDegrees() < v.getDegreesAngle() && ( -180 + ( -1* this.c.getMinusAngleDegrees()) > v.getDegreesAngle())){
+                    this.a.setColor(Color.WHITE);
+                }
+                else{
+                    this.a.setColor(Color.RED);
+                }
             }
         });
 
