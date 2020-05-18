@@ -146,7 +146,7 @@ public class BallBuilderImpl implements BallBuilder {
                         }
                         this.position = centerPoint;
                         this.setDirection(newDirection);
-                        //this.moveByDistance(distance.getModulus());
+                        this.moveByDistance(distance.getModulus());
                     }
                 }
             }
