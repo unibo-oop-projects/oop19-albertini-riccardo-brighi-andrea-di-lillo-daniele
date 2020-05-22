@@ -1,10 +1,9 @@
 package view.ball;
 
 import element.Point2D;
-import javafx.scene.Node;
 import utility.BallColor;
 
-public interface BallViewFactory {
+public interface BallViewFactory<T extends BallView> {
 
     /**
      * @param position the position of the ball
@@ -13,7 +12,7 @@ public interface BallViewFactory {
      * @return a Node that represents a Ball
      */
 
-    Node standardBalls(Point2D position, double radius, BallColor color);
+    T standardBalls(Point2D position, double radius, BallColor color);
 
 }
 
