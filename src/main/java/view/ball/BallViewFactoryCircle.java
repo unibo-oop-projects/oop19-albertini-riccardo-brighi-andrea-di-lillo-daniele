@@ -8,7 +8,7 @@ import utility.BallColor;
 
 import java.util.Objects;
 
-public class BallViewFactoryImpl implements BallViewFactory {
+public class BallViewFactoryCircle implements BallViewFactory<BallViewFactoryCircle.BallViewCircle> {
 
     public static class BallViewCircle extends Circle implements BallView {
 
@@ -21,9 +21,8 @@ public class BallViewFactoryImpl implements BallViewFactory {
             return new Point2DImpl(this.getCenterX(), this.getCenterY());
         }
     }
-
     @Override
-    public final BallViewCircle standardBalls(final Point2D position, final double radius, final BallColor color) {
+    public BallViewCircle standardBalls(Point2D position, double radius, BallColor color) {
         if (Objects.isNull(position) || radius <= 0 || Objects.isNull(color)) {
             throw new IllegalArgumentException();
         }
