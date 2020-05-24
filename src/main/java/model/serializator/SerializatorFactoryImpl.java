@@ -14,12 +14,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class SerializatorFactoryImpl implements SerializatorFactory {
 
     @Override
     public Serializator<Player> playerSerializator() {
-        return new Serializator<Player>() {
+        return new Serializator<Player> () {
 
             @Override
             public JSONObject convertIntoJSONObject(Player player) {
@@ -50,19 +51,6 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
             }
 
             @Override
-            public void serialize(String path, Player object) {
-                JSONObject jo = convertIntoJSONObject(object);
-
-                try {
-                    FileWriter file = new FileWriter(path);
-                    file.write(jo.toJSONString());
-                    file.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-
-            @Override
             public Player deserializeJSONObject(JSONObject jsonObject) {
                 String name = (String) jsonObject.get("Name");
                 int score = ((Long) jsonObject.get("BestScore")).intValue();
@@ -71,25 +59,15 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 int currentBallRadius = ((Long) jsonObject.get("CurrentBallRadius")).intValue();
                 int currentBallDamage = ((Long) jsonObject.get("CurrentBallDamage")).intValue();
                 BallColor currentColor = BallColor.getColorByIndex(((Long) jsonObject.get("CurrentColor")).intValue());
-                //TODO fare deserializzatore di array con generici
-                Set<Integer> radiusSet = new HashSet<>();
-                Set<Integer> damageSet = new HashSet<>();
-                Set<BallColor> colorsSet = new HashSet<>();
-                JSONArray radiusSetArray = (JSONArray) jsonObject.get("UnlockedRadius");
-                Iterator<Long> iterator = radiusSetArray.iterator();
-                while (iterator.hasNext()) {
-                    radiusSet.add(((Long)iterator.next()).intValue());
-                }
-                JSONArray damageSetArray = (JSONArray) jsonObject.get("UnlockedDamage");
-                Iterator<Long> iterator1 = damageSetArray.iterator();
-                while (iterator1.hasNext()) {
-                    damageSet.add(((Long)iterator1.next()).intValue());
-                }
-                JSONArray colorsSetArray = (JSONArray) jsonObject.get("UnlockedColors");
-                Iterator<Long> iterator2 = colorsSetArray.iterator();
-                while (iterator2.hasNext()) {
-                    colorsSet.add(BallColor.getColorByIndex(((Long)iterator2.next()).intValue()));
-                }
+
+                Set<Integer> radiusSet;
+                Set<Integer> damageSet;
+                Set<BallColor> colorsSet;
+
+                radiusSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedRadius");
+                damageSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedDamage");
+                colorsSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedColors")
+                            .stream().map(i -> BallColor.getColorByIndex(i)).collect(Collectors.toSet());
 
                 Player player = new PlayerBuilderImpl().setNamePlayer(name)
                                                         .setBestScore(score)
@@ -103,22 +81,6 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                                                         .build();
                 System.out.println(player.toString());
                 return player;
-            }
-
-            @Override
-            public Optional<Player> deserialize(String path) {
-                JSONParser parser = new JSONParser();
-
-                try (Reader reader = new FileReader(path)) {
-
-                    JSONObject jsonObject = (JSONObject) parser.parse(reader);
-
-                    return Optional.of(this.deserializeJSONObject(jsonObject));
-
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return Optional.empty();
-                }
             }
         };
     }
@@ -139,19 +101,6 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
             }
 
             @Override
-            public void serialize(String path, PlayersCollection object) {
-                JSONObject jo = convertIntoJSONObject(object);
-                try {
-                    FileWriter file = new FileWriter(path);
-                    file.write(jo.toJSONString());
-                    file.close();
-                } catch (IOException e) {
-                    //TODO file non trovato
-                    e.printStackTrace();
-                }
-            }
-
-            @Override
             public PlayersCollection deserializeJSONObject(JSONObject object) {
                 PlayersCollection pc = new PlayersCollectionImpl();
                 Serializator<Player> playerSerializator = new SerializatorFactoryImpl().playerSerializator();
@@ -166,24 +115,7 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 pc.setPlayers(playersList);
                 return pc;
             }
-
-            @Override
-            public Optional<PlayersCollection> deserialize(String path) {
-                JSONParser parserDes = new JSONParser();
-                try (Reader reader = new FileReader(path)) {
-                    JSONObject jsonObject = (JSONObject) parserDes.parse(reader);
-                    return Optional.of(this.deserializeJSONObject(jsonObject));
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return Optional.empty();
-                }
-            }
         };
-    }
-
-    @Override
-    public Serializator<Player> securePlayerSerializator() {
-        return null;
     }
 
     @Override

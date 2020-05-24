@@ -12,8 +12,6 @@ public interface SerializatorFactory {
 
     Serializator<PlayersCollection> playersCollectionSerializator();
 
-    Serializator<Player> securePlayerSerializator();
-
     Serializator<PlayersCollection> securePlayersCollectionSerializator();
 
 }
