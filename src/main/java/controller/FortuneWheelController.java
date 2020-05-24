@@ -44,7 +44,7 @@ public class FortuneWheelController implements Initializable {
     private PlayersCollection listPlayers;
 
     @FXML
-    void rotate() throws InterruptedException, IOException {
+    void rotate() {
         int casuale = (int)(Math.random()*12);
         System.out.println(casuale);
         BallColor color = BallColor.getColorByIndex(casuale);
@@ -73,6 +73,7 @@ public class FortuneWheelController implements Initializable {
                 try {
                     listPlayers = PlayersCollectionImpl.getLeaderboard();
                     listPlayers.getCurrentPlayer().get().addNewColor(color);
+                    listPlayers.update();
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
@@ -82,14 +83,8 @@ public class FortuneWheelController implements Initializable {
 
     @FXML
     public void getBack() throws IOException {
-        /*Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/endGamePage.fxml"));
-        Scene wheelViewScene = new Scene(wheelViewParent);
-        Stage window =(Stage)imgWheel.getScene().getWindow();
-        window.setScene(wheelViewScene);
-        window.show();*/
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
         MainPageContent.getChildren().setAll(pane);
-        System.out.println("Page cambiata");
     }
 
 
