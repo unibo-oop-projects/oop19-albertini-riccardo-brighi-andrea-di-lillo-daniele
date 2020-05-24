@@ -30,16 +30,15 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
     }
 
     @Override
-    public void serialize(String path, PlayersCollection object) {
-        //TODO mettere getSecureValue(i)
+    public void serialize(String path, PlayersCollection object, String fileName) {
         Serializator.serializeSimpleArray(object.getPlayers().get().stream().
-                map(i -> new Pair<>(i.getName(), i.getName().length()+i.getBestScore()+i.getCurrentMoney()))
-                .toArray(), path+"secureCodes.json", "Key", "Value");
+                map(i -> new Pair<>(i.getName(), getSecureValue(i)))
+                .toArray(), path+"/secureCodes.json", "Key", "Value");
 
         JSONObject ooo = this.convertIntoJSONObject(object);
 
         try {
-            FileWriter file = new FileWriter(path);
+            FileWriter file = new FileWriter(path + "/" + fileName);
             file.write(ooo.toJSONString());
             file.close();
         } catch (IOException e) {
@@ -54,10 +53,8 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
     }
 
     @Override
-    public Optional<PlayersCollection> deserialize(String path) {
-        //TODO deserializzo ogni singolo player, se il valore di sicurezza corrisponde lo aggiungo, altrimenti
-        //TODO non lo aggiungo alla collezione
-        Optional<PlayersCollection> optOc = serializator.deserialize(path);
+    public Optional<PlayersCollection> deserialize(String path, String fileName) {
+        Optional<PlayersCollection> optOc = serializator.deserialize(path, fileName);
         if(optOc.isEmpty()) {
             return Optional.empty();
         }
@@ -65,7 +62,8 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
         PlayersCollection secureCollection = new PlayersCollectionImpl();
 
         JSONParser parser = new JSONParser();
-        try (Reader reader = new FileReader(path+"secureCodes.json")) {
+
+        try (Reader reader = new FileReader(path+"/secureCodes.json")) {
             //json object dei codici di sicurezza
             JSONObject jsonObject = (JSONObject) parser.parse(reader);
 
