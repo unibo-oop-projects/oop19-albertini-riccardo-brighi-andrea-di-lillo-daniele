@@ -29,10 +29,11 @@ public class PlayersCollectionImpl implements PlayersCollection{
      */
     static public PlayersCollection getLeaderboard() throws IOException {
         //TODO in caso di errori tornare Optional vuoto
+        //TODO salvare nomi in lower case
         String path = getPath();
 
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
-        Optional<PlayersCollection> optCollection = ser.deserialize(path);
+        Optional<PlayersCollection> optCollection = ser.deserialize(path, "testPlayerSer.json");
         if(optCollection.isPresent()) {
             return optCollection.get();
         } else {
@@ -49,7 +50,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
         String path = getPath();
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         PlayersCollection newCollection = new PlayersCollectionImpl();
-        ser.serialize(path, newCollection);
+        ser.serialize(path, newCollection, "testPlayerSer.json");
         return newCollection;
     }
 
@@ -61,9 +62,9 @@ public class PlayersCollectionImpl implements PlayersCollection{
     static private String getPath(){
         String path;
         if(System.getProperty("os.name").contains("Windows")){
-            path = System.getenv("APPDATA") + "/BBTAN/testPlayerSer.json";
+            path = System.getenv("APPDATA") + "/BBTAN";
         } else {
-            path = System.getenv("HOME") + "/BBTAN/testPlayerSer.json";
+            path = System.getenv("HOME") + "/BBTAN";
         }
         return path;
     }
@@ -151,7 +152,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
     public void update() {
         String path = getPath();
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
-        ser.serialize(path, this);
+        ser.serialize(path, this, "testPlayerSer.json");
     }
 
     @Override
