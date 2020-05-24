@@ -36,7 +36,7 @@ public class MainControllerImpl implements MainController {
         READY_TO_LAUNCH
     }
 
-    private static final int TOP = 540;
+    private static final int TOP = 538;
     private static final int BOTTOM = 110;
     private static final int RIGHT = 0;
     private static final int LEFT = 350;
