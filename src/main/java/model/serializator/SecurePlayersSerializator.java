@@ -6,6 +6,7 @@ import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
 
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -53,7 +54,7 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
     }
 
     @Override
-    public Optional<PlayersCollection> deserialize(String path, String fileName) throws Exception {
+    public Optional<PlayersCollection> deserialize(String path, String fileName) throws IOException, ParseException {
         Optional<PlayersCollection> optOc = serializator.deserialize(path, fileName);
         if(optOc.isEmpty()) {
             return Optional.empty();
