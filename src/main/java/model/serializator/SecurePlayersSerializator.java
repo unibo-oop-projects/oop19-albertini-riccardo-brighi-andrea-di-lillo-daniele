@@ -53,7 +53,7 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
     }
 
     @Override
-    public Optional<PlayersCollection> deserialize(String path, String fileName) {
+    public Optional<PlayersCollection> deserialize(String path, String fileName) throws Exception {
         Optional<PlayersCollection> optOc = serializator.deserialize(path, fileName);
         if(optOc.isEmpty()) {
             return Optional.empty();
