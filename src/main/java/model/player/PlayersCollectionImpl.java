@@ -29,7 +29,6 @@ public class PlayersCollectionImpl implements PlayersCollection{
      */
     static public PlayersCollection getLeaderboard() throws IOException {
         //TODO in caso di errori tornare Optional vuoto
-        //TODO salvare nomi in lower case
         String path = getPath();
 
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
@@ -71,16 +70,16 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     @Override
     public void addPlayer(final Player player){
-        if(containsPlayer(player.getName()))
+        if(containsPlayer(player.getName().toUpperCase()))
             throw new IllegalStateException();
         players.add(player);
     }
 
     @Override
     public void addPlayer(String name) {
-        if(containsPlayer(name))
+        if(containsPlayer(name.toUpperCase()))
             throw new IllegalStateException();
-        PlayerBuilder builder = new PlayerBuilderImpl().setNamePlayer(name);
+        PlayerBuilder builder = new PlayerBuilderImpl().setNamePlayer(name.toUpperCase());
         this.players.add(builder.build());
     }
 
