@@ -6,6 +6,7 @@ import javafx.stage.Stage;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
+import org.json.simple.parser.ParseException;
 import utility.ImageEffects;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -53,7 +54,7 @@ public class PlayerInsertionPage implements Initializable {
     }
 
     @FXML
-    public void btnSelect_onClick() throws IOException {
+    public void btnSelect_onClick() throws IOException, ParseException {
         String name = txtTextBox.getText();
         if(name.isEmpty())
             return;
@@ -98,7 +99,7 @@ public class PlayerInsertionPage implements Initializable {
     }
 
     @FXML
-    public void logout() throws IOException {
+    public void logout() throws IOException, ParseException {
         PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         list.logout();
         list.update();
@@ -106,7 +107,7 @@ public class PlayerInsertionPage implements Initializable {
     }
 
 
-    public void imgPlay_onClick() throws IOException {
+    public void imgPlay_onClick() throws IOException, ParseException {
         if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()){
             lblControl.setText("Non sei loggato");
             return;
@@ -134,7 +135,7 @@ public class PlayerInsertionPage implements Initializable {
                 lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
             else
                 lblCurrentPlayer.setText("");
-        } catch (IOException e) {
+        } catch (IOException | ParseException e) {
             e.printStackTrace();
         }
 

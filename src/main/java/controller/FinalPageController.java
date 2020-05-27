@@ -24,6 +24,7 @@ import javafx.util.Duration;
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
+import org.json.simple.parser.ParseException;
 import utility.ImageEffects;
 
 import java.io.IOException;
@@ -164,7 +165,7 @@ public class FinalPageController implements Initializable {
                     this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
                 }
             }
-        } catch (IOException e) {
+        } catch (IOException | ParseException e) {
             e.printStackTrace();
             System.out.println("FFF");
         }

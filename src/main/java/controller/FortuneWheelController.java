@@ -18,6 +18,7 @@ import javafx.util.Duration;
 import javafx.util.Pair;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
+import org.json.simple.parser.ParseException;
 import utility.BallColor;
 
 import java.io.IOException;
@@ -74,7 +75,7 @@ public class FortuneWheelController implements Initializable {
                     listPlayers = PlayersCollectionImpl.getLeaderboard();
                     listPlayers.getCurrentPlayer().get().addNewColor(color);
                     listPlayers.update();
-                } catch (IOException e) {
+                } catch (IOException | ParseException e) {
                     e.printStackTrace();
                 }
             }
@@ -93,7 +94,7 @@ public class FortuneWheelController implements Initializable {
         lblUpState.setText("Gira la ruota della fortuna");
         try {
             listPlayers = PlayersCollectionImpl.getLeaderboard();
-        } catch (IOException e) {
+        } catch (IOException | ParseException e) {
             e.printStackTrace();
         }
     }
