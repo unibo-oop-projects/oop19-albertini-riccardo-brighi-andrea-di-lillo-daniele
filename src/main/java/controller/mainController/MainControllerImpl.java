@@ -6,15 +6,14 @@ import controller.ballscontroller.Time.TimeType;
 import controller.viewgameController.ViewGameController;
 import element.*;
 import javafx.scene.shape.Shape;
-import javafx.util.Pair;
 import model.ball.Ball;
 import model.ball.BallBuilderImpl;
-import model.block.Block;
 import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
 import model.player.Player;
 import model.player.PlayersCollectionImpl;
+import org.json.simple.parser.ParseException;
 import utility.BallColor;
 import utility.GameThreadImpl;
 import utility.Observer;
@@ -22,10 +21,8 @@ import utility.Source;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class MainControllerImpl implements MainController {
@@ -53,7 +50,7 @@ public class MainControllerImpl implements MainController {
     private GameThreadImpl threa;
     private CollisionManager collManager;
 
-    public MainControllerImpl(ViewGameController gameController) throws IOException {
+    public MainControllerImpl(ViewGameController gameController) throws IOException, ParseException {
         this.player = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get();
         this.gameController = gameController;
         this.collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
@@ -186,7 +183,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public int getPlayerBestScore() throws IOException {
+    public int getPlayerBestScore() throws IOException, ParseException {
         return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
     }
 

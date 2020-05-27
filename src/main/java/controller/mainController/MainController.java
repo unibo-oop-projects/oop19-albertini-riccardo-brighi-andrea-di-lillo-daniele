@@ -5,6 +5,7 @@ import element.Vector2D;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.block.*;
+import org.json.simple.parser.ParseException;
 import utility.BallColor;
 
 import java.io.IOException;
@@ -71,7 +72,7 @@ public interface MainController {
 
     void restartGame();
 
-    int getPlayerBestScore() throws IOException;
+    int getPlayerBestScore() throws IOException, ParseException;
 
     boolean isPaused();
 
