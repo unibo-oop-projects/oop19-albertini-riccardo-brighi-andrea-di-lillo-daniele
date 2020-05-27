@@ -19,6 +19,8 @@ import model.player.PlayersCollectionImpl;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import org.json.simple.parser.ParseException;
 import org.tinylog.Logger;
 
 
@@ -93,7 +95,7 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickPlay() throws IOException {
+    public void clickPlay() throws IOException, ParseException {
         if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
             Logger.info("Login in Please!!!");
             clickPlayer();
