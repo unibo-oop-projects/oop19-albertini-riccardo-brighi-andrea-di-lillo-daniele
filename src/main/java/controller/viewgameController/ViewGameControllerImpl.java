@@ -38,7 +38,7 @@ import model.bonusBlock.BonusType;
 import utility.Observer;
 import utility.Source;
 import view.ball.BallView;
-import view.ball.BallViewFactoryImpl;
+import view.ball.BallViewFactoryCircle;
 import view.bonus.BonusView;
 import view.bonus.BonusViewFactoryImpl;
 import view.bonus.BonusViewImpl;
@@ -223,7 +223,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
             this.BlockPane.getChildren().removeIf(i -> i instanceof BallView);
             this.BlockPane.getChildren()
                     .addAll(point2DSet.stream()
-                            .map(i -> new BallViewFactoryImpl().standardBalls(i, this.mainController.getRadius(), this.mainController.getColor()))
+                            .map(i -> new BallViewFactoryCircle().standardBalls(i, this.mainController.getRadius(), this.mainController.getColor()))
                             .collect(Collectors.toSet()));
         });
     }
