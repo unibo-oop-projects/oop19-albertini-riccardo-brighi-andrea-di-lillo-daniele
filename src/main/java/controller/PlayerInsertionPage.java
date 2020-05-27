@@ -77,7 +77,7 @@ public class PlayerInsertionPage implements Initializable {
         else{
             System.out.println("Assente");
             leaderboard.addPlayer(name);
-            leaderboard.setCurrentPlayer(name);
+            leaderboard.setCurrentPlayer(name.toUpperCase());
             lblControl.setText("Hai creato il tuo profilo");
         }
         lblCurrentPlayer.setText(name);
