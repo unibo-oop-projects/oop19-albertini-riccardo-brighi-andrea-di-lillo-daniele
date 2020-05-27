@@ -1,5 +1,6 @@
 package model.player;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -62,7 +63,7 @@ public interface PlayersCollection {
     /**
      * Update method to save all modify performed.
      */
-    void update();
+    void update() throws IOException;
 
     /**
      *

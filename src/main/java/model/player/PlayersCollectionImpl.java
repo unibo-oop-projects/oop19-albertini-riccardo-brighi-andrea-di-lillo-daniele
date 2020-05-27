@@ -1,6 +1,7 @@
 package model.player;
 import model.serializator.Serializator;
 import model.serializator.SerializatorFactoryImpl;
+import org.json.simple.parser.ParseException;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -27,7 +28,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
      * @return return the PlayersCollection object serialized in File System
      * @throws IOException if any error occurred
      */
-    static public PlayersCollection getLeaderboard() throws IOException {
+    static public PlayersCollection getLeaderboard() throws IOException, ParseException {
         //TODO in caso di errori tornare Optional vuoto
         String path = getPath();
 
@@ -148,7 +149,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
     }
 
     @Override
-    public void update() {
+    public void update() throws IOException {
         String path = getPath();
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         ser.serialize(path, this, "testPlayerSer.json");

@@ -4,7 +4,6 @@ import javafx.util.Pair;
 import utility.BallColor;
 
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 
 public class PlayerBuilderImpl implements PlayerBuilder{
@@ -18,7 +17,7 @@ public class PlayerBuilderImpl implements PlayerBuilder{
      */
     private static final int INITIAL_RADIUS = 8;
     private int bestScore = 0;
-    private Optional<String> playerName = Optional.empty();
+    private String playerName = "";
     private int initialMoney = 0;
     private int lastScore = 0;
     private Set<BallColor> colors = new HashSet<>();
@@ -29,7 +28,7 @@ public class PlayerBuilderImpl implements PlayerBuilder{
 
     @Override
     public PlayerBuilder setNamePlayer(final String name) {
-        this.playerName = Optional.of(name);
+        this.playerName = name.toUpperCase();
         return this;
     }
 
@@ -95,6 +94,8 @@ public class PlayerBuilderImpl implements PlayerBuilder{
 
     @Override
     public Player build() {
+        if(playerName.isEmpty())
+            throw new IllegalStateException();
         if(!this.unlockedDamage.contains(currentBall.getKey())) {
             this.unlockedDamage.add(currentBall.getKey());
         }
@@ -187,12 +188,12 @@ public class PlayerBuilderImpl implements PlayerBuilder{
                 if(playerName.isEmpty()) {
                     throw new IllegalStateException();
                 }
-                return playerName.get();
+                return playerName;
             }
 
             @Override
             public void setName(final String name) {
-                playerName = Optional.of(name);
+                playerName = name.toUpperCase();
             }
 
             @Override
