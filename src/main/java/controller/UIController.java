@@ -129,10 +129,14 @@ public final class UIController implements Initializable  {
         Logger.info("start initialize main page");
         startAnimationBBTAN();
         startAnimationBall();
-        printPlayerNameScore();
+        try {
+            printPlayerNameScore();
+        } catch (ParseException e) {
+            Logger.error(e);
+        }
     }
 
-    private void printPlayerNameScore() {
+    private void printPlayerNameScore() throws ParseException {
         lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
         lblBestScore.setPadding(new Insets(0, 10, 0, 0));
         try {
