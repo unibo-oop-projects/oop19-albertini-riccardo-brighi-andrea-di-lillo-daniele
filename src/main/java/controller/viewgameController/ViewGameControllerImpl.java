@@ -35,6 +35,7 @@ import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
 import model.bonusBlock.BonusFactoryImpl;
 import model.bonusBlock.BonusType;
+import org.json.simple.parser.ParseException;
 import utility.Observer;
 import utility.Source;
 import view.ball.BallView;
@@ -100,7 +101,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private List<Shape> myBlock = new ArrayList<>();
 
-    public void initialize() throws IOException {
+    public void initialize() throws IOException, ParseException {
 
         this.BlockPane.setPrefWidth(this.BlockPaneWidth);
         double blockPaneHeight = 600;
