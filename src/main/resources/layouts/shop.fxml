@@ -3,31 +3,84 @@
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <Pane prefHeight="600.0" prefWidth="343.0" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ShopController">
 
     <Label alignment="TOP_CENTER" layoutX="114.0" layoutY="14.0" prefHeight="34.0" prefWidth="115.0" styleClass="buttonWheel_style" stylesheets="@../css/style.css" text="NEGOZIO" />
    <TabPane layoutX="9.0" layoutY="135.0" prefHeight="415.0" prefWidth="325.0" tabClosingPolicy="UNAVAILABLE">
      <tabs>
-       <Tab text="Untitled Tab 1">
+       <Tab closable="false" text="Ball">
          <content>
            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                   <children>
-                     <ColorPicker layoutX="14.0" layoutY="48.0" prefHeight="34.0" prefWidth="115.0">
+                     <Slider blockIncrement="1.0" layoutX="118.0" layoutY="192.0" majorTickUnit="1.0" max="10.0" min="6.0" minorTickCount="1" prefHeight="14.0" prefWidth="152.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="8.0" />
+                     <ColorPicker layoutX="15.0" layoutY="109.0" prefHeight="34.0" prefWidth="115.0">
                         <cursor>
                            <Cursor fx:constant="HAND" />
-                        </cursor></ColorPicker>
+                        </cursor>
+                     </ColorPicker>
+                     <Label layoutX="14.0" layoutY="14.0" prefHeight="35.0" prefWidth="153.0" text="Pallina extra ">
+                        <font>
+                           <Font size="24.0" />
+                        </font>
+                     </Label>
+                     <Button layoutX="194.0" layoutY="17.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="28.0" text="+" />
+                     <Separator layoutY="56.0" prefHeight="5.0" prefWidth="325.0" />
+                     <Label layoutX="14.0" layoutY="74.0" text="Color">
+                        <font>
+                           <Font size="24.0" />
+                        </font>
+                     </Label>
+                     <Separator layoutX="5.0" layoutY="157.0" prefHeight="4.0" prefWidth="325.0" />
+                     <Label layoutX="15.0" layoutY="182.0" text="Size">
+                        <font>
+                           <Font size="24.0" />
+                        </font>
+                     </Label>
+                     <ScrollBar layoutX="41.0" layoutY="292.0" prefWidth="128.0" />
+                     <ChoiceBox layoutX="16.0" layoutY="339.0" prefWidth="150.0" />
+                     <ScrollPane fx:id="scrollino" hbarPolicy="ALWAYS" layoutX="10.0" layoutY="49.0" prefHeight="200.0" prefWidth="306.0">
+                        <content>
+                           <HBox fx:id="box" prefHeight="147.0" prefWidth="263.0" />
+                        </content>
+                     </ScrollPane>
                   </children>
                </AnchorPane>
          </content>
        </Tab>
-       <Tab text="Untitled Tab 2">
+       <Tab closable="false" text="Arrow">
          <content>
-           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                     <ColorPicker layoutX="15.0" layoutY="109.0" prefHeight="34.0" prefWidth="115.0">
+                         <cursor>
+                             <Cursor fx:constant="HAND" />
+                         </cursor>
+                     </ColorPicker>
+                     <Separator layoutY="56.0" prefHeight="5.0" prefWidth="325.0" />
+                     <Label layoutX="14.0" layoutY="74.0" text="Color">
+                         <font>
+                             <Font size="24.0" />
+                         </font>
+                     </Label>
+                     <Separator layoutX="5.0" layoutY="157.0" prefHeight="4.0" prefWidth="325.0" />
+                 </children>
+             </AnchorPane>
          </content>
        </Tab>
      </tabs>
    </TabPane>
+   <Label layoutX="99.0" layoutY="74.0" text="Label">
+      <font>
+         <Font size="25.0" />
+      </font></Label>
+   <Label layoutX="14.0" layoutY="74.0" text="SOLDI">
+      <font>
+         <Font size="25.0" />
+      </font>
+   </Label>
+
 
 
 
