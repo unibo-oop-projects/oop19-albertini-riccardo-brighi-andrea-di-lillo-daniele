@@ -57,8 +57,8 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public AnchorPane Anchor;
-    //TODO only for testing
-    private int score = 10;
+
+    private int score = 0;
 
     private PlayersCollection listPlayers;
 
@@ -98,7 +98,7 @@ public class FinalPageController implements Initializable {
         System.out.println("Page cambiata");
     }
 
-    public void setPlayerScore(int score) throws IOException {
+    public void setPlayerScore(int score, int money) throws IOException {
         this.score = score;
 
         if(listPlayers.getCurrentPlayer().isPresent()){
@@ -114,12 +114,6 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public void newColor() throws IOException {
-        /*
-        Parent wheelViewParent = FXMLLoader.load(getClass().getResource("./../layouts/fortuneWheelPage.fxml"));
-        Scene wheelViewScene = new Scene(wheelViewParent);
-        Stage window =(Stage)imgLogin.getScene().getWindow();
-        window.setScene(wheelViewScene);
-        window.show();*/
         if(listPlayers.getCurrentPlayer().isEmpty() || listPlayers.getCurrentPlayer().get().getCurrentMoney() < 10){
             //return;
         }
@@ -130,8 +124,6 @@ public class FinalPageController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        //TODO togliere logout e update
-
         RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1), this.btnAddBall);
         rotateTransition.setFromAngle(-5);
         rotateTransition.setToAngle(5);
@@ -152,7 +144,6 @@ public class FinalPageController implements Initializable {
         btnHome.setOnMouseEntered(ImageEffects.imgMouseOver);
         btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
         try {
-            //TODO problema logout
             listPlayers = PlayersCollectionImpl.getLeaderboard();
             if(listPlayers.getCurrentPlayer().isEmpty()){
                 this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
@@ -167,7 +158,6 @@ public class FinalPageController implements Initializable {
             }
         } catch (IOException | ParseException e) {
             e.printStackTrace();
-            System.out.println("FFF");
         }
     }
 }
