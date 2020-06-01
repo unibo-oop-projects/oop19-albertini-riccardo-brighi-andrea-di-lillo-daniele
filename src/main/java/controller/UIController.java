@@ -22,7 +22,7 @@ import java.util.ResourceBundle;
 
 import org.json.simple.parser.ParseException;
 import org.tinylog.Logger;
-
+import utility.ImageEffects;
 
 
 /**
@@ -39,6 +39,18 @@ public final class UIController implements Initializable  {
 
     @FXML
     private Label lblBestScore;
+
+    @FXML
+    private ImageView btnStats;
+
+    @FXML
+    private ImageView btnLogin;
+
+    @FXML
+    private ImageView btnHelp;
+
+    @FXML
+    private ImageView btnShop;
 
     @FXML
     private ImageView bbTANBot;
@@ -127,6 +139,7 @@ public final class UIController implements Initializable  {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         Logger.info("start initialize main page");
+        addAnimationOnButtons();
         startAnimationBBTAN();
         startAnimationBall();
         try {
@@ -134,6 +147,24 @@ public final class UIController implements Initializable  {
         } catch (ParseException e) {
             Logger.error(e);
         }
+    }
+
+    private void addAnimationOnButtons() {
+        //btnStats
+        addAnimationOnButton(btnStats);
+        //btnLogin
+        addAnimationOnButton(btnLogin);
+        //btnHelp
+        addAnimationOnButton(btnHelp);
+        //btnShop
+        addAnimationOnButton(btnShop);
+        //play
+        addAnimationOnButton(play);
+    }
+
+    private void addAnimationOnButton(final ImageView btn) {
+        btn.setOnMouseEntered(ImageEffects.imgMouseOver);
+        btn.setOnMouseExited(ImageEffects.imgMouseExit);
     }
 
     private void printPlayerNameScore() throws ParseException {

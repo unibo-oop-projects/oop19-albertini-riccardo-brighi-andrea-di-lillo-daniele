@@ -29,7 +29,7 @@
 				<BorderPane>
 					<left>
 						<VBox>
-							<ImageView onMouseClicked="#clickStats" fitWidth="30.0"
+							<ImageView fx:id="btnStats" onMouseClicked="#clickStats" fitWidth="30.0"
 									   pickOnBounds="true" preserveRatio="true">
 								<VBox.margin>
 									<Insets top="10.0" left="10" bottom="10" right="25"/>
@@ -40,7 +40,7 @@
 					</left>
 					<center>
 						<VBox alignment="CENTER">
-							<ImageView onMouseClicked="#clickPlayer" fitWidth="60.0"
+							<ImageView fx:id="btnLogin" onMouseClicked="#clickPlayer" fitWidth="60.0"
 									   pickOnBounds="true" preserveRatio="true">
 								<VBox.margin>
 									<Insets top="13.0" bottom="10"/>
@@ -51,7 +51,7 @@
 					</center>
 					<right>
 						<VBox alignment="TOP_RIGHT">
-							<ImageView onMouseClicked="#clickHelp" fitWidth="60.0" pickOnBounds="true"
+							<ImageView fx:id="btnHelp" onMouseClicked="#clickHelp" fitWidth="60.0" pickOnBounds="true"
 									   preserveRatio="true">
 								<VBox.margin>
 									<Insets top="13.0" right="10" bottom="10"/>
@@ -80,7 +80,7 @@
 						<Image url="@/images/ball.png"/>
 					</ImageView>
 					<HBox alignment="TOP_CENTER" prefWidth="220.0">
-						<ImageView onMouseClicked="#clickShop" fitWidth="100.0" pickOnBounds="true"
+						<ImageView fx:id="btnShop" onMouseClicked="#clickShop" fitWidth="100.0" pickOnBounds="true"
 								   preserveRatio="true">
 							<HBox.margin>
 								<Insets right="5"/>
