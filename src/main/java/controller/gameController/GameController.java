@@ -1,0 +1,77 @@
+package controller.gameController;
+
+import javafx.scene.shape.Shape;
+
+import java.util.List;
+
+public interface GameController {
+
+    /**
+     * this method is a getter of maxBlockOnLine
+     */
+    int getMaxBlockOnLine();
+
+    /**
+     * this method is a getter of differenceBonusNormal
+     */
+    int getDifferenceBonusNormal();
+
+    /**
+     * this method is a getter of headerY
+     */
+    double getHeaderY();
+
+    /**
+     * @return true if yes, false if no
+     * this method tells us if it's time to create a new block or not
+     */
+    boolean setNormalBlock();
+
+    /**
+     * @return true if yes, false if no
+     * this method tells us if it's time to create a new bonus block or not
+     */
+    boolean setBonusBlock();
+
+    /**
+     * @param x position x of the normal block
+     * @param y position y of the normal block
+     * @return new normal block
+     * allows you to create a new normal block
+     */
+    Shape newNormalBlock (double x, double y, int amount);
+
+    /**
+     * @param x position x of the bonus block
+     * @param y position y of the bonus block
+     * @return new bonus block
+     * allows you to create a new bonus block
+     */
+    Shape newBonusBlock(double x, double y);
+
+    /**
+     * @param value block value of line
+     * @return list of block
+     * create new line of block (normal and bonus)
+     */
+    List<Shape> newBlockLine(int value);
+
+    /**
+     * @return true if lose, false otherwise
+     * control if the match is finished
+     */
+    boolean checkLose();
+
+    /**
+     * this method calls the method of maincontroller
+     * and add coin for the player
+     */
+    void addCoin();
+
+    /**
+     * this method calls the method of maincontroller
+     * and add ball for the player
+     */
+    void addBall();
+
+}

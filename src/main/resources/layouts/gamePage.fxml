@@ -41,7 +41,7 @@
                             <Font size="25.0" />
                         </font>
                         <StackPane.margin>
-                            <Insets right="15.0" />
+                            <Insets right="20.0" />
                         </StackPane.margin>
                     </Label>
                 </StackPane>

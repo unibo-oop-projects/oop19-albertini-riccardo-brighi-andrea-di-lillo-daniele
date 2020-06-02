@@ -3,6 +3,8 @@ package controller.viewgameController;
 import controller.FinalPageController;
 import controller.HelpController;
 import controller.PauseController;
+import controller.gameController.GameController;
+import controller.gameController.GameControllerImpl;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import controller.mouseActions.MouseMovement;
@@ -11,7 +13,6 @@ import element.Point2DImpl;
 import javafx.animation.Interpolator;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -31,17 +32,12 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import model.block.BlockView;
-import model.bonusBlock.BonusBlock;
-import model.bonusBlock.BonusFactory;
 import model.bonusBlock.BonusFactoryImpl;
 import model.bonusBlock.BonusType;
 import org.json.simple.parser.ParseException;
-import utility.Observer;
-import utility.Source;
 import view.ball.BallView;
 import view.ball.BallViewFactoryCircle;
 import view.bonus.BonusView;
-import view.bonus.BonusViewFactoryImpl;
 import view.bonus.BonusViewImpl;
 
 /**
@@ -85,19 +81,14 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*Main Controller*/
     private MainController mainController;
 
-    private int playerBestScore = 0;
+    /*Game Controller*/
+    private GameController gameController;
 
-    private final int maxBlockOnLine = 7;
+    private int playerBestScore = 0;
 
     private final double BlockPaneWidth = 350;
 
-    private final int differenceBonusNormal = 25;
-
-    private final double headerY = 120;
-
     private int easterEgg = 0;
-
-    private BonusFactory bonus;
 
     private List<Shape> myBlock = new ArrayList<>();
 
@@ -112,6 +103,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
         /* Send main controller to Pause Controller*/
         this.mainController = new MainControllerImpl(this);
+        this.gameController = new GameControllerImpl(this.mainController, this);
 
         Set<Point2D> firstPosition = new HashSet<>();
         firstPosition.add(this.mainController.getBallsStartPosition().isPresent() ? this.mainController.getBallsStartPosition().get() : null);
@@ -120,45 +112,13 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.playerBestScore = this.mainController.getPlayerBestScore();
         this.lblTopScore.setText(Integer.toString(this.playerBestScore));
 
-        Map<BonusFactoryImpl.bonusType, Observer<BonusBlock>> bonusMap = new HashMap<BonusFactoryImpl.bonusType, Observer<BonusBlock>>(){
-            {
-                put(BonusFactoryImpl.bonusType.ADDBALL, new Observer<BonusBlock>() {
-                    @Override
-                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
-                        addBall();
-                    }
-                });
-
-                put(BonusFactoryImpl.bonusType.COIN, new Observer<BonusBlock>() {
-                    @Override
-                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) { addCoin(); }
-                });
-
-                put(BonusFactoryImpl.bonusType.HORIZONTAL, new Observer<BonusBlock>() {
-                    @Override
-                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
-                        rowHit(argument.getPosition().getY());
-                    }
-                });
-
-                put(BonusFactoryImpl.bonusType.VERTICAL, new Observer<BonusBlock>() {
-                    @Override
-                    public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
-                        columnHit(argument.getPosition().getX());
-                    }
-                });
-            }
-        };
-
-        bonus = new BonusFactoryImpl(bonusMap);
-
-        this.createMap();
+        this.myBlock = this.gameController.newBlockLine(1);
         this.setMap();
 
         new MouseMovement(this.GameBorderPane, this.mainController);
     }
 
-    private Point2D getPosition(Shape shape) {
+    public Point2D getPosition(Shape shape) {
         if (shape instanceof BlockView) {
             return new Point2DImpl(((BlockView) shape).getX(), ((BlockView) shape).getY());
         }
@@ -195,7 +155,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
         /*FinalPage Controller*/
         FinalPageController finalPageController = loaderEndGame.<FinalPageController>getController();
-        finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()));
+        finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()), this.mainController.getEarnedMoney());
 
         //Create new TimeLine animation
         Timeline timeline = new Timeline();
@@ -206,10 +166,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
         timeline.play();
     }
 
-    public int getMaxBlockOnLine() {
-        return maxBlockOnLine;
-    }
-
     public double getBlockPaneWidth() {
         return this.BlockPaneWidth;
     }
@@ -218,7 +174,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
         return this.myBlock;
     }
 
-    /*graph*/
     public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
             this.BlockPane.getChildren().removeIf(i -> i instanceof BallView);
@@ -229,32 +184,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
-    private boolean setNormalBlock() {
-        return new Random().nextInt(100) % 2 == 0;
-    }
-
-    private boolean setBonusBlock() {
-        return new Random().nextInt(100) % 10 == 0;
-    }
-
-    private Shape newNormalBlock (double x, double y, int amount) {
-        return new BlockView(x, y, amount);
-    }
-
-    private Shape newBonusBlock(double x, double y) {
-        return new BonusViewFactoryImpl().bonusBlock(
-                new Point2DImpl(x, y),
-                10,
-                "",
-                bonus.random(new Point2DImpl(x, y))
-        );
-    }
-
-    private void createMap() {
-        this.myBlock = newBlockLine(1);
-    }
-
-    /*graph*/
     private void setMap() {
         this.deleteAllBlocks();
         this.myBlock.forEach(i -> this.BlockPane.getChildren().add(i));
@@ -263,7 +192,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 .forEach(i -> this.BlockPane.getChildren().add(((BlockView) i).getText()));
     }
 
-    /*graph*/
     private void deleteAllBlocks() {
         this.myBlock.forEach(i -> this.BlockPane.getChildren().remove(i));
         this.myBlock.stream()
@@ -271,24 +199,11 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 .forEach(i -> this.BlockPane.getChildren().remove(((BlockView) i).getText()));
     }
 
-    /*graph*/
     private void updateBestScore() {
         this.lblTopScore.setText(this.lblPoint.getText());
         this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
     }
 
-    private List<Shape> newBlockLine(int value) {
-        List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x < this.maxBlockOnLine * 50 || tmpLine.size() == 0; x += 50) {
-            if (setBonusBlock())
-                tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, 50 + this.headerY + this.differenceBonusNormal));
-            else if (this.setNormalBlock())
-                tmpLine.add(this.newNormalBlock(x, 50 + this.headerY, value));
-        }
-        return tmpLine;
-    }
-
-    /*graph*/
     private void addNewBlockLine(List<Shape> list) {
         Platform.runLater(() -> {
 
@@ -313,7 +228,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
             this.incrementPointLabel();
             this.removeBonus();
 
-            if (this.checkLose()) {
+            if (this.gameController.checkLose()) {
                 this.mainController.gameOver();
                 try {
                     this.addLosePage();
@@ -324,30 +239,28 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
-    /*graph*/
     public void newLine() {
-        this.addNewBlockLine(this.newBlockLine(Integer.parseInt(this.lblPoint.getText())+1));
+        this.addNewBlockLine(this.gameController.newBlockLine(Integer.parseInt(this.lblPoint.getText())+1));
     }
 
-    private void columnHit(double index) {
+    public void columnHit(double index) {
         Platform.runLater(() -> {
             this.myBlock.stream()
                     .filter(i -> i instanceof BlockView)
-                    .filter(i -> ((BlockView) i).getX() == index-(this.differenceBonusNormal-i.getStrokeWidth()/2))
+                    .filter(i -> ((BlockView) i).getX() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
                     .forEach(i -> this.normalBlockHit(i, 1));
         });
     }
 
-    private void rowHit(double index) {
+    public void rowHit(double index) {
         Platform.runLater(() -> {
             this.myBlock.stream()
                     .filter(i -> i instanceof BlockView)
-                    .filter(i -> ((BlockView) i).getY() == index-(this.differenceBonusNormal-i.getStrokeWidth()/2))
+                    .filter(i -> ((BlockView) i).getY() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
                     .forEach(i -> this.normalBlockHit(i, 1));
         });
     }
 
-    /*graph*/
     public void blockHit (List<Shape> blockList, int amount) {
         for (Shape block : blockList)
             if(block instanceof BlockView)
@@ -355,7 +268,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
             else this.bonusBlockHit(block);
     }
 
-    /*graph*/
     private void normalBlockHit(Shape block, int amount) {
         Platform.runLater(() -> {
             BlockView blockHitted = (BlockView) block;
@@ -368,7 +280,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
-    /*graph*/
     private void bonusBlockHit(Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
@@ -385,38 +296,18 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 Integer.toString(Integer.parseInt(this.lblPoint.getText()) + 1));
     }
 
-    /*graph*/
     private void removeBonus() {
         List<Shape> tmpBonus = new ArrayList<>();
         final int rowDelete = 5;
         this.myBlock.stream()
                 .filter(i -> i instanceof BonusView)
-                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * 50) + this.headerY + this.differenceBonusNormal || ((BonusView) i).ishitted())
+                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * 50) + this.gameController.getHeaderY() + this.gameController.getDifferenceBonusNormal() || ((BonusView) i).ishitted())
                 .forEach(i -> {
                     this.BlockPane.getChildren().remove(i);
                     tmpBonus.add(i);
                 });
 
         tmpBonus.forEach(i -> this.myBlock.remove(i));
-    }
-
-    private boolean checkLose() {
-        final int lastRow = 7;
-        for (Node elem : this.BlockPane.getChildren()) {
-            if (elem instanceof BlockView)
-                if (this.getPosition((Shape)elem).getY() == ((lastRow * 50) + this.headerY + ((Shape) elem).getStrokeWidth()/2)) {
-                    return true;
-                }
-        }
-        return false;
-    }
-
-    private void addCoin() {
-        this.mainController.incrementMoney();
-    }
-
-    private void addBall() {
-        this.mainController.addBall();
     }
 
     public void clickPause() {
@@ -428,7 +319,6 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.mainController.pauseGame();
         this.helpController.openHelp();
     }
-
 
 
     /*EASTER EGG*/
@@ -473,7 +363,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         img.setX(-17.5);
         img.setY(100);
         this.GameBorderPane.getChildren().add(img);
-        for(int i = 0; i < 100; i++){ this.addBall(); this.incrementPointLabel();}
+        for(int i = 0; i < 100; i++){ this.gameController.addBall(); this.incrementPointLabel();}
     }
 
 }
