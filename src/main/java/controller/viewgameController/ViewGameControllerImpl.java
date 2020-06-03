@@ -130,8 +130,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void addPausePage() throws IOException {
         /* Aggiungiamo pagina Pause */
         FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../../layouts/pause.fxml"));
-        Pane panePause = (Pane) loaderPause.load();
-        this.pauseController = loaderPause.<PauseController>getController();
+        Pane panePause = loaderPause.load();
+        this.pauseController = loaderPause.getController();
         this.pauseController.init(() -> this.mainController.restartGame());
         this.MainPane.getChildren().add(panePause);
     }
@@ -139,8 +139,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void addHelpPage() throws IOException {
         /* Aggiungiamo pagina Help */
         FXMLLoader loaderHelp = new FXMLLoader(getClass().getResource("./../../layouts/helpPage.fxml"));
-        Pane paneHelp = (Pane) loaderHelp.load();
-        this.helpController = loaderHelp.<HelpController>getController();
+        Pane paneHelp = loaderHelp.load();
+        this.helpController = loaderHelp.getController();
         this.helpController.init(false, () -> this.mainController.restartGame());
         this.MainPane.getChildren().add(paneHelp);
     }
@@ -154,7 +154,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.MainPane.getChildren().add(root);
 
         /*FinalPage Controller*/
-        FinalPageController finalPageController = loaderEndGame.<FinalPageController>getController();
+        FinalPageController finalPageController = loaderEndGame.getController();
         finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()), this.mainController.getEarnedMoney());
 
         //Create new TimeLine animation
@@ -243,21 +243,17 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     public void columnHit(double index) {
-        Platform.runLater(() -> {
-            this.myBlock.stream()
-                    .filter(i -> i instanceof BlockView)
-                    .filter(i -> ((BlockView) i).getX() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
-                    .forEach(i -> this.normalBlockHit(i, 1));
-        });
+        Platform.runLater(() -> this.myBlock.stream()
+                .filter(i -> i instanceof BlockView)
+                .filter(i -> ((BlockView) i).getX() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
+                .forEach(i -> this.normalBlockHit(i, 1)));
     }
 
     public void rowHit(double index) {
-        Platform.runLater(() -> {
-            this.myBlock.stream()
-                    .filter(i -> i instanceof BlockView)
-                    .filter(i -> ((BlockView) i).getY() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
-                    .forEach(i -> this.normalBlockHit(i, 1));
-        });
+        Platform.runLater(() -> this.myBlock.stream()
+                .filter(i -> i instanceof BlockView)
+                .filter(i -> ((BlockView) i).getY() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
+                .forEach(i -> this.normalBlockHit(i, 1)));
     }
 
     public void blockHit (List<Shape> blockList, int amount) {
