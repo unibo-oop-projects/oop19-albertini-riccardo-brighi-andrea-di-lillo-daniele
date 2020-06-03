@@ -4,7 +4,6 @@ import controller.mainController.MainController;
 import controller.viewgameController.ViewGameController;
 import controller.viewgameController.ViewGameControllerImpl;
 import element.Point2DImpl;
-import javafx.scene.Node;
 import javafx.scene.shape.Shape;
 import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
@@ -117,9 +116,9 @@ public class GameControllerImpl implements GameController {
 
     public boolean checkLose() {
         final int lastRow = 7;
-        for (Node elem : this.viewGameController.getMyBlock()) {
-            if (elem instanceof BlockView)
-                if (this.viewGameController.getPosition((Shape)elem).getY() == ((lastRow * 50) + this.headerY+ ((Shape) elem).getStrokeWidth()/2)) {
+        for (Shape block : this.viewGameController.getMyBlock()) {
+            if (block instanceof BlockView)
+                if (this.viewGameController.getPosition(block).getY() == ((lastRow * 50) + this.headerY+ (block).getStrokeWidth()/2)) {
                     return true;
                 }
         }

@@ -2,8 +2,6 @@ package controller.viewgameController;
 
 import element.Point2D;
 import javafx.scene.shape.Shape;
-import javafx.util.Pair;
-import model.bonusBlock.BonusFactory;
 
 import java.io.IOException;
 import java.util.List;

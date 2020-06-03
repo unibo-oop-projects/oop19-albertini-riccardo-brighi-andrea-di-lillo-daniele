@@ -6,6 +6,7 @@ import controller.viewgameController.ViewGameControllerImpl;
 public class BlockImpl implements Block{
 
     private double blockSize;
+
     private int valueBlock;
 
     public BlockImpl(int valueBlock, double strokeWidth) {
@@ -14,8 +15,6 @@ public class BlockImpl implements Block{
     }
 
     public double getBlockSize() { return this.blockSize; }
-
-    public void setBlockSize(int blockSize) { this.blockSize = blockSize; }
 
     public int getValueBlock() { return this.valueBlock; }
 

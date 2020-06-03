@@ -2,12 +2,22 @@ package model.block;
 
 public interface Block{
 
-    public double getBlockSize();
+    /**
+     * @return the value of BlockSize
+     * getter of the BlockSize
+     */
+    double getBlockSize();
 
-    public void setBlockSize(int blockSize);
+    /**
+     * @return the value of ValueBlock
+     * getter of the ValueBlock
+     */
+    int getValueBlock();
 
-    public int getValueBlock();
-
-    public void setValueBlock(int valueBlock);
+    /**
+     * @param valueBlock is the 'life' of the block
+     * setter of ValueBlock
+     */
+    void setValueBlock(int valueBlock);
 
 }

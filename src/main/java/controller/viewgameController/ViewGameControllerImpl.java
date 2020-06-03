@@ -61,16 +61,16 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private Label lblTopScore;
 
     @FXML
-    public Button btnEasterEggRight;
+    private Button btnEasterEggRight;
 
     @FXML
-    public Button btnEasterEggTop;
+    private Button btnEasterEggTop;
 
     @FXML
-    public Button btnEasterEggLeft;
+    private Button btnEasterEggLeft;
 
     @FXML
-    public Button btnEasterEggBottom;
+    private Button btnEasterEggBottom;
 
     /*Pause Controller*/
     private PauseController pauseController;
@@ -200,30 +200,29 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void updateBestScore() {
-        this.lblTopScore.setText(this.lblPoint.getText());
-        this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
+        if (Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore) {
+            this.lblTopScore.setText(this.lblPoint.getText());
+            this.playerBestScore = Integer.parseInt(this.lblPoint.getText());
+        }
     }
 
     private void addNewBlockLine(List<Shape> list) {
         Platform.runLater(() -> {
-
             for (Shape block : this.myBlock) {
                 double y = this.getPosition(block).getY();
                 y+= 50;
                 if(block instanceof BlockView){
                     BlockView selectedBlock = (BlockView) block;
-                    selectedBlock.updateBrightenColor(0.10f);
+                    selectedBlock.updateBrightenColor(false);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
                 }else {
                     BonusView selectedBonus = (BonusView) block;
                     selectedBonus.setPosition(new Point2DImpl(selectedBonus.getPosition().getX(), y));
                 }
-                list.add(block);
             }
 
-            this.myBlock = list;
-
+            this.myBlock.addAll(list);
             this.setMap();
             this.incrementPointLabel();
             this.removeBonus();
@@ -235,7 +234,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-            } else if (Integer.parseInt(this.lblPoint.getText()) > this.playerBestScore) this.updateBestScore();
+            } else this.updateBestScore();
         });
     }
 
