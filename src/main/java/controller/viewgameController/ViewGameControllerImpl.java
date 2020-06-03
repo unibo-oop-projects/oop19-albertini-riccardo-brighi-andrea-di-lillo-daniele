@@ -31,12 +31,12 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import model.block.BlockView;
 import model.bonusBlock.BonusFactoryImpl;
 import model.bonusBlock.BonusType;
 import org.json.simple.parser.ParseException;
 import view.ball.BallView;
 import view.ball.BallViewFactoryCircle;
+import view.block.BlockViewImpl;
 import view.bonus.BonusView;
 import view.bonus.BonusViewImpl;
 
@@ -119,8 +119,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     public Point2D getPosition(Shape shape) {
-        if (shape instanceof BlockView) {
-            return new Point2DImpl(((BlockView) shape).getX(), ((BlockView) shape).getY());
+        if (shape instanceof BlockViewImpl) {
+            return new Point2DImpl(((BlockViewImpl) shape).getX(), ((BlockViewImpl) shape).getY());
         }
         else {
             return new Point2DImpl(((BonusView) shape).getPosition().getX(), ((BonusView) shape).getPosition().getY());
@@ -188,15 +188,15 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.deleteAllBlocks();
         this.myBlock.forEach(i -> this.BlockPane.getChildren().add(i));
         this.myBlock.stream()
-                .filter(i -> i instanceof BlockView)
-                .forEach(i -> this.BlockPane.getChildren().add(((BlockView) i).getText()));
+                .filter(i -> i instanceof BlockViewImpl)
+                .forEach(i -> this.BlockPane.getChildren().add(((BlockViewImpl) i).getText()));
     }
 
     private void deleteAllBlocks() {
         this.myBlock.forEach(i -> this.BlockPane.getChildren().remove(i));
         this.myBlock.stream()
-                .filter(i -> i instanceof BlockView)
-                .forEach(i -> this.BlockPane.getChildren().remove(((BlockView) i).getText()));
+                .filter(i -> i instanceof BlockViewImpl)
+                .forEach(i -> this.BlockPane.getChildren().remove(((BlockViewImpl) i).getText()));
     }
 
     private void updateBestScore() {
@@ -211,9 +211,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
             for (Shape block : this.myBlock) {
                 double y = this.getPosition(block).getY();
                 y+= 50;
-                if(block instanceof BlockView){
-                    BlockView selectedBlock = (BlockView) block;
-                    selectedBlock.updateBrightenColor(false);
+                if(block instanceof BlockViewImpl){
+                    BlockViewImpl selectedBlock = (BlockViewImpl) block;
+                    selectedBlock.updateBrightnessColor(false);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + 30);
                 }else {
@@ -244,28 +244,28 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     public void columnHit(double index) {
         Platform.runLater(() -> this.myBlock.stream()
-                .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getX() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
+                .filter(i -> i instanceof BlockViewImpl)
+                .filter(i -> ((BlockViewImpl) i).getX() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
                 .forEach(i -> this.normalBlockHit(i, 1)));
     }
 
     public void rowHit(double index) {
         Platform.runLater(() -> this.myBlock.stream()
-                .filter(i -> i instanceof BlockView)
-                .filter(i -> ((BlockView) i).getY() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
+                .filter(i -> i instanceof BlockViewImpl)
+                .filter(i -> ((BlockViewImpl) i).getY() == index-(this.gameController.getDifferenceBonusNormal()-i.getStrokeWidth()/2))
                 .forEach(i -> this.normalBlockHit(i, 1)));
     }
 
     public void blockHit (List<Shape> blockList, int amount) {
         for (Shape block : blockList)
-            if(block instanceof BlockView)
+            if(block instanceof BlockViewImpl)
                 this.normalBlockHit(block, amount);
             else this.bonusBlockHit(block);
     }
 
     private void normalBlockHit(Shape block, int amount) {
         Platform.runLater(() -> {
-            BlockView blockHitted = (BlockView) block;
+            BlockViewImpl blockHitted = (BlockViewImpl) block;
             blockHitted.getHit(amount);
             if (blockHitted.deletedBlock()) {
                 this.BlockPane.getChildren().remove(blockHitted);

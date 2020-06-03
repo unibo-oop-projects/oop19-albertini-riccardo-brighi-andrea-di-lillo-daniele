@@ -5,12 +5,12 @@ import controller.viewgameController.ViewGameController;
 import controller.viewgameController.ViewGameControllerImpl;
 import element.Point2DImpl;
 import javafx.scene.shape.Shape;
-import model.block.BlockView;
 import model.bonusBlock.BonusBlock;
 import model.bonusBlock.BonusFactory;
 import model.bonusBlock.BonusFactoryImpl;
 import utility.Observer;
 import utility.Source;
+import view.block.BlockViewImpl;
 import view.bonus.BonusViewFactoryImpl;
 
 import java.util.*;
@@ -91,7 +91,7 @@ public class GameControllerImpl implements GameController {
     }
 
     public Shape newNormalBlock (double x, double y, int amount) {
-        return new BlockView(x, y, amount);
+        return new BlockViewImpl(x, y, amount);
     }
 
     public Shape newBonusBlock(double x, double y) {
@@ -117,7 +117,7 @@ public class GameControllerImpl implements GameController {
     public boolean checkLose() {
         final int lastRow = 7;
         for (Shape block : this.viewGameController.getMyBlock()) {
-            if (block instanceof BlockView)
+            if (block instanceof BlockViewImpl)
                 if (this.viewGameController.getPosition(block).getY() == ((lastRow * 50) + this.headerY+ (block).getStrokeWidth()/2)) {
                     return true;
                 }

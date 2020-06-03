@@ -1,17 +1,19 @@
-package model.block;
+package view.block;
 
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import model.block.Block;
+import model.block.BlockImpl;
 
-public class BlockView extends Rectangle {
+public class BlockViewImpl extends Rectangle implements BlockView{
 
     private final Block block;
     private final Text text;
     private final double blockStroke = 3;
     private Color colorValue;
 
-    public BlockView(double x, double y, int number) {
+    public BlockViewImpl(double x, double y, int number) {
         this.setStrokeWidth(this.blockStroke);
 
         this.block = new BlockImpl(number, this.getStrokeWidth());
@@ -40,13 +42,13 @@ public class BlockView extends Rectangle {
         this.text.setY(y + 30);
     }
 
-    public void updateTextCoordination(){
+    private void updateTextCoordination(){
         if(this.getBlock().getValueBlock() < 100 && (this.getX()-this.blockStroke/2) == this.text.getX()-10
-            || this.getBlock().getValueBlock() < 10 && (this.getX()-this.blockStroke/2) == this.text.getX()-15)
+                || this.getBlock().getValueBlock() < 10 && (this.getX()-this.blockStroke/2) == this.text.getX()-15)
             this.text.setX(this.text.getX()+5);
     }
 
-    public void updateBrightenColor(boolean control) {
+    public void updateBrightnessColor(boolean control) {
         if(control)
             this.colorValue = this.colorValue.desaturate().desaturate().brighter().brighter();
         else
@@ -56,7 +58,7 @@ public class BlockView extends Rectangle {
         this.text.setFill(this.colorValue);
     }
 
-    public void setTextFormat() {
+    private void setTextFormat() {
         this.text.setText(Integer.toString(this.block.getValueBlock()));
         this.text.setFill(this.colorValue);
         this.text.setStyle("-fx-font: 18 arial;");
@@ -64,7 +66,7 @@ public class BlockView extends Rectangle {
         this.updateTextCoordination();
     }
 
-    public void setBlockColor() {
+    private void setBlockColor() {
         if (this.block.getValueBlock() <= 10 && this.colorValue != Color.RED)
             this.setColorValue(Color.RED);       //rosso
         else if (this.block.getValueBlock() > 9 && this.block.getValueBlock() <= 20 && this.colorValue != Color.YELLOW)
@@ -97,7 +99,7 @@ public class BlockView extends Rectangle {
     public void getHit(int value) {
         this.block.setValueBlock(this.block.getValueBlock()-value);
         this.setBlockColor();
-        this.updateBrightenColor(true);
+        this.updateBrightnessColor(true);
         this.setTextFormat();
     }
 
