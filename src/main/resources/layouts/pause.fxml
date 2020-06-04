@@ -5,30 +5,38 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="mainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PauseController">
-   <children>
-       <BorderPane fx:id="contenitore" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: rgba(0, 0, 0, 0.6);">
-         <top>
-             <HBox>
-                <ImageView fx:id="pauseIcon" fitWidth="60.0" onMouseClicked="#closePause" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@./../images/pause.png" />
-                    </image>
-                </ImageView>
-               <ImageView fx:id="homeIcon" fitWidth="60.0" onMouseClicked="#backHome" pickOnBounds="true" preserveRatio="true">
-                   <image>
-                       <Image url="@./../images/home.png" />
-                   </image>
-               </ImageView>
+<Pane fx:id="mainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.PauseController">
+    <children>
+        <BorderPane fx:id="contenitore" prefHeight="600.0" prefWidth="350.0"
+                    style="-fx-background-color: rgba(0, 0, 0, 0.6);">
+            <center>
+                <Label alignment="CENTER" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="PAUSA">
+                    <font>
+                        <Font size="25.0"/>
+                    </font>
+                </Label>
+            </center>
+            <left>
 
-             </HBox>
-         </top>
-         <center>
-            <Label alignment="CENTER" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="PAUSA">
-               <font>
-                  <Font size="25.0" />
-               </font></Label>
-         </center>
-       </BorderPane>
-   </children>
+            </left>
+            <top>
+                <StackPane>
+                    <ImageView fx:id="pauseIcon" fitWidth="60.0" onMouseClicked="#closePause" pickOnBounds="true"
+                               preserveRatio="true" StackPane.alignment="TOP_LEFT" >
+                        <image>
+                            <Image url="@./../images/pause.png"/>
+                        </image>
+                    </ImageView>
+
+                    <ImageView fx:id="homeIcon" fitWidth="60.0" onMouseClicked="#backHome" pickOnBounds="true"
+                               preserveRatio="true" StackPane.alignment="TOP_RIGHT">
+                        <image>
+                            <Image url="@./../images/home.png"/>
+                        </image>
+                    </ImageView>
+                </StackPane>
+            </top>
+        </BorderPane>
+    </children>
 </Pane>

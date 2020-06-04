@@ -1,26 +1,15 @@
 package controller;
 
-import controller.mainController.MainController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-
-import java.net.URL;
-import java.util.ResourceBundle;
 
 public class PauseController {
 
     private Runnable r;
+
     @FXML
     private Pane mainPane;
-
-    @FXML
-    private ImageView pauseIcon;
-
-    @FXML
-    private ImageView homeIcon;
 
 
     public void apriPause() {
