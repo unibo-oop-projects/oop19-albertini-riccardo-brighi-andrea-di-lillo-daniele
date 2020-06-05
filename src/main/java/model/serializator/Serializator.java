@@ -5,10 +5,7 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Reader;
+import java.io.*;
 import java.lang.reflect.Array;
 import java.lang.reflect.Method;
 import java.util.HashSet;
@@ -40,7 +37,6 @@ public interface Serializator<X> {
      */
     static void serializeSimpleArray(final Object object, String path, String... getters) {
         if(object.getClass().isArray()) {
-            System.out.println("IM AN ARRAY. LENGHT: "+Array.getLength(object));
             try {
                 JSONObject obj = new JSONObject();
                 for (int i = 0; i < Array.getLength(object); i++) {
@@ -90,11 +86,14 @@ public interface Serializator<X> {
      */
     default Optional<X> deserialize(String path, String fileName) throws IOException, ParseException {
         JSONParser parserDes = new JSONParser();
-        try (Reader reader = new FileReader(path + "/" + fileName)) {
+        try {
+            Reader reader = new FileReader(path + System.getProperty("file.separator") + fileName);
             JSONObject jsonObject = (JSONObject) parserDes.parse(reader);
             return Optional.of(this.deserializeJSONObject(jsonObject));
-        } catch (IOException | ParseException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            if(e instanceof FileNotFoundException) {
+                return Optional.empty();
+            }
             throw e;
         }
     }
@@ -109,11 +108,10 @@ public interface Serializator<X> {
     default void serialize(String path, X object, String fileName) throws IOException{
         JSONObject jo = convertIntoJSONObject(object);
         try {
-            FileWriter file = new FileWriter(path + "/" + fileName);
+            FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
             file.write(jo.toJSONString());
             file.close();
         } catch (IOException e) {
-            e.printStackTrace();
             throw e;
         }
     }

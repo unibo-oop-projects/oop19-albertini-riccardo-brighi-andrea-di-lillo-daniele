@@ -6,13 +6,8 @@ import model.jsonBuilder.JSONObjectBuilderImpl;
 import model.player.*;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
 import utility.BallColor;
 
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Reader;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -25,13 +20,9 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
             @Override
             public JSONObject convertIntoJSONObject(Player player) {
                 JSONArray jsonUnlockedRadius = new JSONArray();
-                JSONArray jsonUnlockedDamage = new JSONArray();
                 JSONArray jsonUnlockedColors = new JSONArray();
                 player.getUnlockedRadius().forEach(i -> {
                     jsonUnlockedRadius.add(i);
-                });
-                player.getUnlockedDamage().forEach(i -> {
-                    jsonUnlockedDamage.add(i);
                 });
                 player.getColors().forEach(i -> {
                     jsonUnlockedColors.add(i.getIndex());
@@ -45,7 +36,6 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                         .put("CurrentBallDamage", (Integer)player.getCurrentBallDamage())
                         .put("CurrentColor", (Integer)player.getCurrentColor().getIndex())
                         .put("UnlockedRadius", jsonUnlockedRadius)
-                        .put("UnlockedDamage", jsonUnlockedDamage)
                         .put("UnlockedColors", jsonUnlockedColors);
                 return jsonBuilder.build();
             }
@@ -61,11 +51,9 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 BallColor currentColor = BallColor.getColorByIndex(((Long) jsonObject.get("CurrentColor")).intValue());
 
                 Set<Integer> radiusSet;
-                Set<Integer> damageSet;
                 Set<BallColor> colorsSet;
 
                 radiusSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedRadius");
-                damageSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedDamage");
                 colorsSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedColors")
                             .stream().map(i -> BallColor.getColorByIndex(i)).collect(Collectors.toSet());
 
@@ -75,7 +63,6 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                                                         .setInitialMoney(money)
                                                         .setLastScore(lastScore)
                                                         .setUnlockedColors(colorsSet)
-                                                        .setUnlockedDamage(damageSet)
                                                         .setUnlockedRadius(radiusSet)
                                                         .setCurrentColor(currentColor)
                                                         .build();

@@ -8,14 +8,14 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Reader;
+import java.io.*;
 import java.util.Optional;
 
 /**
- *
+ * This class uses Decorator Pattern: it imlements Serializator<PlayersCollection> interface and encapsulate a
+ * Serializator<PlayersCollection> object. In this way is created a decorator of Serializator<PlayersCollection>
+ * that uses some of its functions and overrides two important functionality: the serialization and deserialization,
+ * in order to implements a player-corrupted control, discarding those players which data are manually modified.
  */
 public class SecurePlayersSerializator implements Serializator<PlayersCollection> {
 
@@ -31,20 +31,19 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
     }
 
     @Override
-    public void serialize(String path, PlayersCollection object, String fileName) {
+    public void serialize(String path, PlayersCollection object, String fileName) throws IOException{
         Serializator.serializeSimpleArray(object.getPlayers().get().stream().
                 map(i -> new Pair<>(i.getName(), getSecureValue(i)))
                 .toArray(), path+"/secureCodes.json", "Key", "Value");
 
-        JSONObject ooo = this.convertIntoJSONObject(object);
+        JSONObject obj = this.convertIntoJSONObject(object);
 
         try {
             FileWriter file = new FileWriter(path + "/" + fileName);
-            file.write(ooo.toJSONString());
+            file.write(obj.toJSONString());
             file.close();
         } catch (IOException e) {
-            //TODO file non trovato
-            e.printStackTrace();
+            throw e;
         }
     }
 
@@ -64,8 +63,7 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
 
         JSONParser parser = new JSONParser();
 
-        try (Reader reader = new FileReader(path+"/secureCodes.json")) {
-            //json object dei codici di sicurezza
+        try (Reader reader = new FileReader(path + System.getProperty("file.separator") + "secureCodes.json")) {
             JSONObject jsonObject = (JSONObject) parser.parse(reader);
 
             for(Player player : pc.getPlayers().get()) {
@@ -81,14 +79,15 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
                 secureCollection.setCurrentPlayer(pc.getCurrentPlayerName());
             }
             return Optional.of(secureCollection);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return Optional.empty();
+        } catch (IOException | ParseException e) {
+            if(e instanceof FileNotFoundException) {
+                return Optional.empty();
+            }
+            throw e;
         }
     }
 
     private int getSecureValue(final Player player) {
-        System.out.println(player.getCurrentMoney());
         return player.getBestScore() + player.getName().length() + player.getCurrentMoney();
     }
 }
