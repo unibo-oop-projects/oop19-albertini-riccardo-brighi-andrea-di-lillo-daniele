@@ -268,7 +268,7 @@
 
                         </children>
                     </StackPane>
-                    <ImageView fx:id="restartButton" fitHeight="53.0" fitWidth="164.0" onMouseClicked="#onClick" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="restartButton" fitHeight="53.0" fitWidth="164.0" onMouseClicked="#getBack" pickOnBounds="true" preserveRatio="true">
                         <image>
                             <Image url="@../images/play-again_mouseOver.png" />
                         </image>

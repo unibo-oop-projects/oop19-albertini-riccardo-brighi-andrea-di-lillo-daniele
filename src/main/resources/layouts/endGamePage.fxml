@@ -122,7 +122,7 @@
                                  <Image url="@/images/play-again.png" />
                               </image>
                            </ImageView>
-                           <ImageView fx:id="stats" fitHeight="48.0" fitWidth="48.0" onMouseClicked="#clickHandler" pickOnBounds="true" preserveRatio="true">
+                           <ImageView fx:id="stats" fitHeight="48.0" fitWidth="48.0" onMouseClicked="#openLeaderboard" pickOnBounds="true" preserveRatio="true">
                               <image>
                                  <Image url="@/images/top-scores.png" />
                               </image>
