@@ -154,6 +154,11 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             }
 
             @Override
+            public void incrementDamage() {
+                this.modifyCurrentBallDamage(this.getCurrentBallDamage() + 1);
+            }
+
+            @Override
             public int getCurrentMoney() {
                 return initialMoney;
             }

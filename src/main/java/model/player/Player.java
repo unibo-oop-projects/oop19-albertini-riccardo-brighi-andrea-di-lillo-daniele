@@ -97,4 +97,6 @@ public interface Player extends Serializable{
 
     void addUnlockedRadius(final int radius);
 
+    void incrementDamage();
+
 }
