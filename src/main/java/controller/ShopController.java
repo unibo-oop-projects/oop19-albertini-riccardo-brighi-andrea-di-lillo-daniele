@@ -99,7 +99,7 @@ public class ShopController implements Initializable {
                     () -> {
 
                         pane.getChildren().clear();
-                        Label b = createLabel("PER ACCEDERE ALLO SHOP BISOGNA PRIMA EFFETTUARE IL LOGIN");
+                        Label b = createLabel("PER ACCEDERE ALLO SHOP \n BISOGNA PRIMA EFFETTUARE IL LOGIN");
 
                         ImageView img = new ImageView();
                         img.setLayoutX(82);
