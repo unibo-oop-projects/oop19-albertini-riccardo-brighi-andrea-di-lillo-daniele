@@ -5,7 +5,7 @@ public abstract class GameThreadImpl extends Thread{
     private volatile boolean isPaused = false;
     private volatile boolean isOver = true;
     private volatile boolean gameOver = false;
-    private int isStarted = 0;
+    private boolean isStarted = false;
     int s = 0;
 
     public synchronized void increment() {
@@ -17,7 +17,7 @@ public abstract class GameThreadImpl extends Thread{
     }
 
     public synchronized void start() {
-        this.isStarted = 1;
+        this.isStarted = true;
         this.isOver = false;
         if (!this.isAlive()) {
             super.start();
@@ -26,7 +26,7 @@ public abstract class GameThreadImpl extends Thread{
         }
     }
 
-    public int isStarted(){
+    public boolean isStarted(){
         return this.isStarted;
     }
 

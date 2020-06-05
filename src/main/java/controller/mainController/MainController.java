@@ -84,4 +84,8 @@ public interface MainController {
 
     double getMinusAngleDegrees();
 
+    void Launch();
+
+    void newGameCycle();
+
 }

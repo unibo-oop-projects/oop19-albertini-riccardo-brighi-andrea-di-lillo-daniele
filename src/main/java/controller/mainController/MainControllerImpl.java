@@ -47,7 +47,7 @@ public class MainControllerImpl implements MainController {
     private GameState oldGameState;
     private ViewGameController gameController;
     private int moneyEarned = 0;
-    private GameThreadImpl threa;
+    private GameThreadImpl gameThread;
     private CollisionManager collManager;
 
     public MainControllerImpl(ViewGameController gameController) throws IOException, ParseException {
@@ -66,7 +66,6 @@ public class MainControllerImpl implements MainController {
                 if(cdO.isPresent()){
                     CollisionDetectedImpl cd = cdO.get();
                     if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
-                        //TODO politiche di gestione bonus
                         if(arg.isInsideAnotherObject()) {
                             return;
                         }
@@ -119,20 +118,16 @@ public class MainControllerImpl implements MainController {
                                                         .addStartPosition(new Point2DImpl(START_X,TOP-getRadius()))
                                                         .addTimeInterval(20)
                                                         .build();
-        this.threa = new GameThreadImpl() {
+        this.gameThread = new GameThreadImpl() {
             @Override
             public void run() {
                 while(true){
-                    //TODO provare con wait e notifyAll
                     if(this.isEndGame())
                         break;
                     if(!this.isPause()){
                         try {
                             sleep(20);
-                            List<Shape> l = getBlocks();
-                            //System.out.println("Attivo");
                             newGameCycle();
-
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
@@ -187,14 +182,13 @@ public class MainControllerImpl implements MainController {
         return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
     }
 
+    @Override
     public void Launch(){
         if(this.isLaunchPossible()){
-            System.out.println("LANCIATO");
-            if(this.threa.isStarted() == 1){
-                System.out.println("RESTARTTT");
-                this.threa.resumeGame();
+            if(this.gameThread.isStarted()){
+                this.gameThread.resumeGame();
             } else {
-                this.threa.start();
+                this.gameThread.start();
             }
             this.gameState = GameState.WAIT_END_LAUNCH;
         }
@@ -210,9 +204,7 @@ public class MainControllerImpl implements MainController {
     @Override
     public void notifyHittedBlocks(List<Shape> blocks) {
         int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
-        for (Shape p : blocks) {
-            this.gameController.blockHit(blocks, damage);
-        }
+        this.gameController.blockHit(blocks, damage);
     }
 
     @Override
@@ -220,7 +212,8 @@ public class MainControllerImpl implements MainController {
         this.moneyEarned ++;
     }
 
-    private void newGameCycle(){
+    @Override
+    public void newGameCycle(){
         this.ballsController.getBalls().forEach((i -> {
             System.out.println("Oggetto: "+i+"Posizione: "+i.getPosition()+" - Vettore: "+i.getDirection());
         }));
@@ -256,28 +249,28 @@ public class MainControllerImpl implements MainController {
     @Override
     public void allBallsBackToHome() throws IOException {
         this.newGameCycle();
-        this.threa.pauseGame();
+        this.gameThread.pauseGame();
         this.gameState = GameState.READY_TO_LAUNCH;
         gameController.newLine();
     }
 
     @Override
     public void gameOver(){
-        this.threa.endThread();
+        this.gameThread.endThread();
     }
 
     @Override
     public void pauseGame() {
         this.oldGameState = this.gameState;
         this.gameState = GameState.PAUSED;
-        this.threa.pauseGame();
+        this.gameThread.pauseGame();
         this.ballsController.pause();
     }
 
     @Override
     public void restartGame() {
         this.gameState = this.oldGameState;
-        this.threa.resumeGame();
+        this.gameThread.resumeGame();
         this.ballsController.restart();
     }
 
