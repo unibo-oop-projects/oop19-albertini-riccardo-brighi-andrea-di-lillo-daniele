@@ -23,7 +23,6 @@ public class PlayerBuilderImpl implements PlayerBuilder{
     private Set<BallColor> colors = new HashSet<>();
     private BallColor currentColor = BallColor.WHITE;
     private Set<Integer> unlockedRadius = new HashSet<>();
-    private Set<Integer> unlockedDamage = new HashSet<>();
     private Pair<Integer, Integer> currentBall = new Pair<>(INITIAL_RADIUS, INITIAL_DAMAGE);
 
     @Override
@@ -63,12 +62,6 @@ public class PlayerBuilderImpl implements PlayerBuilder{
     }
 
     @Override
-    public PlayerBuilder setUnlockedDamage(final Set<Integer> unlockedDamage) {
-        this.unlockedDamage = unlockedDamage;
-        return this;
-    }
-
-    @Override
     public PlayerBuilder setCurrentBall(final Pair<Integer, Integer> currentBall) {
         this.currentBall = currentBall;
         return this;
@@ -96,9 +89,6 @@ public class PlayerBuilderImpl implements PlayerBuilder{
     public Player build() {
         if(playerName.isEmpty())
             throw new IllegalStateException();
-        if(!this.unlockedDamage.contains(currentBall.getKey())) {
-            this.unlockedDamage.add(currentBall.getKey());
-        }
         if(!this.unlockedRadius.contains((this.currentBall.getValue()))) {
             this.unlockedRadius.add(currentBall.getValue());
         }
@@ -154,11 +144,6 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             }
 
             @Override
-            public Set<Integer> getUnlockedDamage() {
-                return unlockedDamage;
-            }
-
-            @Override
             public Set<Integer> getUnlockedRadius() {
                 return unlockedRadius;
             }
@@ -166,11 +151,6 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             @Override
             public void addUnlockedRadius(final int radius) {
                 unlockedRadius.add(radius);
-            }
-
-            @Override
-            public void addUnlockedDamage(final int damage) {
-                unlockedRadius.add(damage);
             }
 
             @Override
@@ -213,11 +193,7 @@ public class PlayerBuilderImpl implements PlayerBuilder{
 
             @Override
             public void modifyCurrentBallDamage(final int damage) {
-                if (unlockedDamage.contains(damage)) {
-                    currentBall = new Pair<>(currentBall.getKey(), damage);
-                } else {
-                    throw new IllegalArgumentException();
-                }
+                currentBall = new Pair<>(currentBall.getKey(), damage);
             }
 
             @Override

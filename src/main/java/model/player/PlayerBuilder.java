@@ -50,13 +50,6 @@ public interface PlayerBuilder {
 
     /**
      *
-     * @param unlockedDamage The unlocked ball damage set unlocked by the user
-     * @return Return the PlayerBuilder with unlocked damage set
-     */
-    PlayerBuilder setUnlockedDamage(final Set<Integer> unlockedDamage);
-
-    /**
-     *
      * @param currentBall The current ball of the user
      * @return Return the PlayerBuilder with current ball set
      */

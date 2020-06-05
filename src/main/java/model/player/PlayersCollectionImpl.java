@@ -10,14 +10,15 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * Implementation of PlayersCollection interface
+ * Implementation of PlayersCollection interface that manage a players collection
+ * and serializing/deserializing it from disk. It implements all function basically used in
+ * a list of player, like adding new player, setting up the current player or getting some info about the collection
  */
 public class PlayersCollectionImpl implements PlayersCollection{
 
     private List<Player> players;
     private String currentPlayer;
 
-    //fare un costruttore e un metodo che accettino una lista di player
     public PlayersCollectionImpl(){
         players = new ArrayList<>();
         currentPlayer = "";
@@ -29,7 +30,6 @@ public class PlayersCollectionImpl implements PlayersCollection{
      * @throws IOException if any error occurred
      */
     static public PlayersCollection getLeaderboard() throws IOException, ParseException {
-        //TODO in caso di errori tornare Optional vuoto
         String path = getPath();
 
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
@@ -43,7 +43,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     /**
      *Static method that create and serialize new PlayerCollection if any are serialized
-     * @return return the PlayersCollection created and serialized in File System
+     * @return Return the PlayersCollection created and serialized in File System
      * @throws IOException if any error occurred
      */
     static private PlayersCollection createNewSerialization() throws IOException {
@@ -56,7 +56,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     /**
      *
-     * @return return the correct leaderboard file path if using Windows or Mac/Linux
+     * @return Return the correct leaderboard file path if using Windows or Mac/Linux
      * where saving the Players data
      */
     static private String getPath(){
@@ -114,7 +114,7 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     @Override
     public void setCurrentPlayer(String name) {
-        this.currentPlayer = name;
+        this.currentPlayer = name.toUpperCase();
     }
 
     @Override

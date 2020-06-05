@@ -93,11 +93,8 @@ public interface Player extends Serializable{
 
     Integer getCurrentBallDamage();
 
-    Set<Integer> getUnlockedDamage();
-
     Set<Integer> getUnlockedRadius();
 
     void addUnlockedRadius(final int radius);
 
-    void addUnlockedDamage(final int damage);
 }
