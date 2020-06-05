@@ -1,6 +1,5 @@
 package controller;
 
-
 import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
@@ -12,6 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import org.tinylog.Logger;
 import utility.ImageEffects;
 
 import java.io.*;
@@ -19,8 +19,6 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class LBController implements Initializable{
-
-    private String path = "./";
 
     @FXML
     public ImageView restartButton;
@@ -31,16 +29,10 @@ public class LBController implements Initializable{
     @FXML
     public Pane MainPageContent;
 
-    int paginaChiamante = 0;
-
-    public LBController(){}
-    public LBController(int data){
-        this.paginaChiamante = data;
-    }
+    private int paginaChiamante = 0;
 
     @FXML
-    public void onClick() throws IOException {
-        System.out.println("CIAOOOOO");
+    public void getBack() throws IOException {
         if(paginaChiamante == 1) {
             Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
             MainPageContent.getChildren().setAll(pane);
@@ -48,25 +40,23 @@ public class LBController implements Initializable{
             Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
             MainPageContent.getChildren().setAll(pane);
         }
-
-
+        Logger.info("PAGE CHANGING: Changed to previous page from game over page");
     }
 
     public void init(int data){
         this.paginaChiamante = data;
-        System.out.println("Data="+this.paginaChiamante);
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        System.out.println("Data="+paginaChiamante);
         restartButton.setOnMouseEntered(ImageEffects.imgMouseOver);
         restartButton.setOnMouseExited(ImageEffects.imgMouseExit);
-
+        Logger.info("LOADING LEADERBOARD DATA...");
         try {
             caricaDati("");
+            Logger.info("LOADED LEADERBOARD DATA SUCCESFULLY");
         } catch (Exception e) {
-            e.printStackTrace();
+            Logger.error("ERROR WHILE LOADING LEADERBOARD DATA IN LEADERBOARD PAGE");
         }
     }
 
@@ -77,7 +67,6 @@ public class LBController implements Initializable{
         VBox boxRight = new VBox();
         PlayersCollection list = PlayersCollectionImpl.getLeaderboard();
         System.out.println(list.toString());
-        //TODO controllare che la lista non sia vuota
         if(list.getPlayersInOrder().isEmpty())
             return;
         for(Player p : list.getPlayersInOrder().get()){
