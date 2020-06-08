@@ -8,6 +8,16 @@ public interface Counter<T extends Number> {
     T getValue();
 
     /**
+     * @return the step value of the counter
+     */
+    T getStep();
+
+    /**
+     * @return the start value of the counter
+     */
+    T getStart();
+
+    /**
      * increment of one unit the counter.
      */
 
