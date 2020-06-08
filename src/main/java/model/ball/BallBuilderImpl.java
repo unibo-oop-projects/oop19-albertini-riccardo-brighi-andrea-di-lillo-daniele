@@ -26,12 +26,12 @@ public class BallBuilderImpl implements BallBuilder {
         if (Objects.isNull(this.startPosition) || (speedLimit < this.startSpeed)) {
             throw new IllegalStateException();
         }
-        SpecialCounterFactory special = new SpecialCounterFactoryImpl();
+        LimitCounterFactory limit = new LimitCounterFactoryImpl();
         final double speedIncrement = startSpeed * incrementSpeed / 100;
         return new Ball() {
 
-            private final Counter<Double> speed = special.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
-            private final Counter<Integer> step = special.limitCounterResetAndNotify(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
+            private final Counter<Double> speed = limit.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
+            private final Counter<Integer> step = limit.limitCounterResetAndNotify(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();

@@ -1,36 +1,50 @@
 package utility;
 
-public class SpecialCounterFactoryImpl implements SpecialCounterFactory {
+public class LimitCounterFactoryImpl implements LimitCounterFactory {
 
     public <T extends Number & Comparable<T>> Counter<T> limitCounter(Counter<T> counter, T limit) {
-        return this.specialCounter(counter, limit, (source, arg) -> {
+        return this.limitCounterGeneric(counter, limit, (source, arg) -> {
         }, false);
     }
 
     public <T extends Number & Comparable<T>> Counter<T> limitCounterNotify(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver) {
-        return this.specialCounter(counter, limit, limitObserver, false);
+        return this.limitCounterGeneric(counter, limit, limitObserver, false);
     }
 
     public <T extends Number & Comparable<T>> Counter<T> limitCounterResetAndNotify(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver) {
-        return this.specialCounter(counter, limit, limitObserver, true);
+        return this.limitCounterGeneric(counter, limit, limitObserver, true);
     }
 
-    private <T extends Number & Comparable<T>> Counter<T> specialCounter(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver, boolean reset) {
+    private <T extends Number & Comparable<T>> Counter<T> limitCounterGeneric(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver, boolean reset) {
         Source<Counter<T>> notify = new SourceImpl<>();
         notify.addObserver(limitObserver);
+        final int initial = limit.compareTo(counter.getStart());
+        if (initial == -limit.compareTo(counter.getValue())
+                || initial != Math.signum(counter.getStep().doubleValue())) {
+            throw new IllegalArgumentException();
+        }
 
         return new Counter<>() {
-
             @Override
             public T getValue() {
                 return counter.getValue().compareTo(limit) < 0 ? counter.getValue() : limit;
             }
 
             @Override
+            public T getStep() {
+                return counter.getStep();
+            }
+
+            @Override
+            public T getStart() {
+                return counter.getStart();
+            }
+
+            @Override
             public void increment() {
-                if (counter.getValue().compareTo(limit) < 0) {
+                if (limit.compareTo(counter.getValue()) == initial) {
                     counter.increment();
-                    if (counter.getValue().compareTo(limit) >= 0) {
+                    if (limit.compareTo(counter.getValue()) == -initial) {
                         notify.notifyObservers(this);
                         if (reset) {
                             this.reset();

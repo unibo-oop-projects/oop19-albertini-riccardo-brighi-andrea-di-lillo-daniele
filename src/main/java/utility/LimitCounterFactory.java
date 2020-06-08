@@ -1,6 +1,6 @@
 package utility;
 
-public interface SpecialCounterFactory {
+public interface LimitCounterFactory {
 
     /**
      *
