@@ -3,103 +3,103 @@ package controller.mouseActions;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
-import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
-import javafx.scene.transform.Scale;
 
 public class ArrowImpl implements Arrow {
 
-    final double lengthF = 50;
-    final double lengthD = 600;
-    private Line fixed;
-    private Line dotted;
-    private Polygon end;
+    final double lengthD = 450;
+    final double lengthF = 100;
+    private final Line fixLine;
+    private final Line dotLine;
+    private final Polygon triangle;
 
     public ArrowImpl() {
-        this.fixed = new Line();
-        this.dotted = new Line();
-        this.end = new Polygon();
+        this.fixLine = new Line();
+        this.dotLine = new Line();
+        this.triangle = new Polygon();
 
         this.visible(false);
-        this.fixed.setStrokeWidth(5);
+        this.fixLine.setStrokeWidth(5);
 
         setColor(Color.WHITE);
 
-        this.dotted.setStrokeLineCap(StrokeLineCap.ROUND);
+        this.dotLine.setStrokeLineCap(StrokeLineCap.ROUND);
     }
 
     @Override
     public void setEnd(Vector2D v) {
         double distance = Math.sqrt(v.getXComponent() * v.getXComponent() + v.getYComponent() * v.getYComponent());
-        setEndDotted(v, distance);
-        setEndFixed(v, distance);
-        setEnd(v.getDegreesAngle());
+        if (distance != 0) {
+            setEndDotLine(v, distance);
+            setEndFixLine(v, distance);
+            setEndTriangle(v.getDegreesAngle());
+        }
     }
 
     @Override
-    public void setStart(Point2D p) {
-        setStartDotted(p);
-        setStartFixed(p);
+    public void setStart(Point2D start) {
+        setStartDotLine(start);
+        setStartFixLine(start);
     }
 
     @Override
     public void visible(boolean b) {
-        this.fixed.setVisible(b);
-        this.dotted.setVisible(b);
-        this.end.setVisible(b);
+        this.fixLine.setVisible(b);
+        this.dotLine.setVisible(b);
+        this.triangle.setVisible(b);
     }
 
     @Override
     public void Add(Pane p) {
-        p.getChildren().addAll(this.end, this.dotted, this.fixed);
+        p.getChildren().addAll(this.triangle, this.dotLine, this.fixLine);
     }
 
-    public void setColor(Color c){
-        if(!this.end.getFill().equals(c))
-            this.fixed.setStroke(c);
-            this.dotted.setStroke(c);
-            this.end.setStroke(c);
-            this.end.setFill(c);
+    @Override
+    public void setColor(Color c) {
+        if (!this.triangle.getFill().equals(c))
+            this.fixLine.setStroke(c);
+        this.dotLine.setStroke(c);
+        this.triangle.setStroke(c);
+        this.triangle.setFill(c);
     }
 
-    private void setEndDotted(Vector2D v, double distance) {
-        Point2D fine = calcEndPoint(lengthD, v, distance);
-        this.dotted.setEndX(fine.getX());
-        this.dotted.setEndY(fine.getY());
+    private void setStartDotLine(Point2D p) {
+        this.dotLine.setStartX(p.getX());
+        this.dotLine.setStartY(p.getY());
     }
 
-    private void setStartDotted(Point2D p) {
-        this.dotted.setStartX(p.getX());
-        this.dotted.setStartY(p.getY());
+    private void setStartFixLine(Point2D p) {
+        this.fixLine.setStartX(p.getX());
+        this.fixLine.setStartY(p.getY());
     }
 
-    private void setStartFixed(Point2D p) {
-        this.fixed.setStartX(p.getX());
-        this.fixed.setStartY(p.getY());
-    }
-
-    private void setEndFixed(Vector2D v, double distance) {
+    private void setEndFixLine(Vector2D v, double distance) {
         Point2D fine = calcEndPoint(lengthF, v, distance);
-        this.dotted.getStrokeDashArray().setAll(2d, distance / 3);
-        this.fixed.setEndX(fine.getX());
-        this.fixed.setEndY(fine.getY());
+        this.fixLine.setEndX(fine.getX());
+        this.fixLine.setEndY(fine.getY());
     }
 
-    private void setEnd(double angle) {
-        this.end.getPoints().setAll(this.fixed.getEndX() + 4, this.fixed.getEndY(), this.fixed.getEndX() - 4, this.fixed.getEndY(), this.fixed.getEndX(), this.fixed.getEndY() - 8);
-        this.end.getTransforms().setAll(new Rotate(angle + 90, this.fixed.getEndX(), this.fixed.getEndY()));
+    private void setEndDotLine(Vector2D v, double distance) {
+        Point2D fine = calcEndPoint(lengthD, v, distance);
+        this.dotLine.getStrokeDashArray().setAll(2d, distance / 3);
+        this.dotLine.setEndX(fine.getX());
+        this.dotLine.setEndY(fine.getY());
+    }
+
+    private void setEndTriangle(double angle) {
+        this.triangle.getPoints().setAll(this.fixLine.getEndX() + 8, this.fixLine.getEndY(), this.fixLine.getEndX() - 8, this.fixLine.getEndY(), this.fixLine.getEndX(), this.fixLine.getEndY() - 16);
+        this.triangle.getTransforms().setAll(new Rotate(angle + 90, this.fixLine.getEndX(), this.fixLine.getEndY()));
     }
 
     private Point2D calcEndPoint(double length, Vector2D v, double distance) {
         double ratio = length / distance;
-        return new Point2DImpl(this.dotted.getStartX() + ratio * v.getXComponent(), this.dotted.getStartY() + ratio * v.getYComponent());
+        return new Point2DImpl(this.dotLine.getStartX() + ratio * v.getXComponent(), this.dotLine.getStartY() + ratio * v.getYComponent());
     }
-
 
 }
 

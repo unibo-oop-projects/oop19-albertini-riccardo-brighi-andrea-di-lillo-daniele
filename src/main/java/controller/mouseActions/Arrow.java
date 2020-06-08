@@ -7,14 +7,14 @@ import javafx.scene.paint.Color;
 
 public interface Arrow  {
 
-    public void setEnd(Vector2D v);
+    void setEnd(Vector2D v);
 
-    public void setStart(Point2D p);
+    void setStart(Point2D p);
 
-    public void visible(boolean b);
+    void visible(boolean b);
 
-    public void Add(Pane p);
+    void Add(Pane p);
 
-    public void setColor(Color c);
+    void setColor(Color c);
 
 }
