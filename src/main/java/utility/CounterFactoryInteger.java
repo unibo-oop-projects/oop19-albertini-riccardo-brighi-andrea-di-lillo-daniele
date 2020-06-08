@@ -22,6 +22,6 @@ public class CounterFactoryInteger extends CounterFactoryAbstract<Integer> imple
 
     @Override
     public final Counter<Integer> counterFromValueWithStep(final Integer startValue, final Integer step) {
-        return this.counterFromValueWithStep(startValue, step, (value) -> value + step);
+        return this.counterFromValueWithStep(startValue, step, Integer::sum);
     }
 }

@@ -34,6 +34,16 @@ public class CounterImpl implements Counter<Integer> {
     }
 
     @Override
+    public Integer getStep() {
+        return 1;
+    }
+
+    @Override
+    public Integer getStart() {
+        return start;
+    }
+
+    @Override
     public final void increment() {
         this.value++;
     }

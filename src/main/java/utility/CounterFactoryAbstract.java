@@ -1,10 +1,10 @@
 package utility;
 
-import java.util.function.UnaryOperator;
+import java.util.function.BinaryOperator;
 
 public abstract class CounterFactoryAbstract<T extends Number & Comparable<T>> implements CounterFactory<T> {
 
-    public Counter<T> counterFromValueWithStep(final T startValue, final T step, final UnaryOperator<T> sum) {
+    public Counter<T> counterFromValueWithStep(final T startValue, final T step, final BinaryOperator<T> sum) {
         return new Counter<>() {
 
             private T value = startValue;
@@ -15,8 +15,18 @@ public abstract class CounterFactoryAbstract<T extends Number & Comparable<T>> i
             }
 
             @Override
+            public T getStep() {
+                return step;
+            }
+
+            @Override
+            public T getStart() {
+                return startValue;
+            }
+
+            @Override
             public void increment() {
-                this.value = sum.apply(this.value);
+                this.value = sum.apply(value, step);
             }
 
             @Override

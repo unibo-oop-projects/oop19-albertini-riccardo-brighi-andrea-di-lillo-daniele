@@ -21,6 +21,6 @@ public class CounterFactoryDouble extends CounterFactoryAbstract<Double> impleme
 
     @Override
     public final Counter<Double> counterFromValueWithStep(final Double startValue, final Double step) {
-        return this.counterFromValueWithStep(startValue, step, (value) -> value + step);
+        return this.counterFromValueWithStep(startValue, step, Double::sum);
     }
 }
