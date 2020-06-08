@@ -9,8 +9,8 @@ import utility.RangeFactory;
 import utility.RangeFactoryImpl;
 import utility.Source;
 import utility.SourceImpl;
-import utility.SpecialCounterFactory;
-import utility.SpecialCounterFactoryImpl;
+import utility.LimitCounterFactory;
+import utility.LimitCounterFactoryImpl;
 
 import java.util.Iterator;
 import java.util.Set;
@@ -79,8 +79,8 @@ public class TestUtility {
         final int start = 3;
         final int iteration = 3;
         final int max = 5;
-        SpecialCounterFactory specialCounterFactory = new SpecialCounterFactoryImpl();
-        final Counter<Integer> counter = specialCounterFactory.limitCounter(integerCounterFactory.standardCounterFromValue(start), max);
+        final LimitCounterFactory limitCounterFactory = new LimitCounterFactoryImpl();
+        final Counter<Integer> counter = limitCounterFactory.limitCounter(integerCounterFactory.standardCounterFromValue(start), max);
         assertEquals(start, counter.getValue());
         for (final int ignored : rangeFactory.standardRange(iteration)) {
             counter.increment();
@@ -95,15 +95,30 @@ public class TestUtility {
         final int start = 3;
         final int iteration = 3;
         final int max = 5;
-        SpecialCounterFactory specialCounterFactory = new SpecialCounterFactoryImpl();
-        final Counter<Integer> counter = specialCounterFactory.limitCounterResetAndNotify(integerCounterFactory.standardCounterFromValue(start), max, ((source, argument) ->
-                assertEquals(max, argument.getValue())));
+        final LimitCounterFactory limitCounterFactory = new LimitCounterFactoryImpl();
+        final Counter<Integer> counter = limitCounterFactory.limitCounterResetAndNotify(integerCounterFactory.standardCounterFromValue(start), max,
+                (source, argument) -> assertEquals(max, argument.getValue()));
         assertEquals(start, counter.getValue());
         for (final int ignored : rangeFactory.standardRange(iteration)) {
             counter.increment();
         }
-        final int actual = 2 * start + iteration - max;
-        assertEquals(actual, counter.getValue());
+        assertEquals(max, counter.getValue());
+    }
+
+    @Test
+    void testCountLimitException() {
+        final int start = 3;
+        final int iteration = 3;
+        final int max = 5;
+        final int step = -1;
+        final LimitCounterFactory limitCounterFactory = new LimitCounterFactoryImpl();
+        assertThrows(IllegalArgumentException.class, () -> limitCounterFactory.limitCounter(integerCounterFactory.counterFromValueWithStep(start, step), max));
+
+        final Counter<Integer> counter = integerCounterFactory.counterFromValueWithStep(start+iteration, step);
+        for (final int ignored : rangeFactory.standardRange(iteration)) {
+            counter.increment();
+        }
+        assertThrows(IllegalArgumentException.class, () -> limitCounterFactory.limitCounter(counter, max));
     }
 
     @Test
