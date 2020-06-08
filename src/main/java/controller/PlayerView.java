@@ -66,12 +66,12 @@ public class PlayerView implements Initializable {
         boxColor.getSelectionModel().select(player.getCurrentColor());
         boxRadius.getItems().addAll(player.getUnlockedRadius());
         boxRadius.getSelectionModel().select(player.getCurrentBallRadius());
-
+        this.onChange();
     }
 
     @FXML
     private void onChange() {
-        int radius = boxRadius.getValue();
+        int radius = boxRadius.getValue() * 4;
         Color color = boxColor.getValue().getColor();
         circleColor.setFill(color);
         circleColor.setRadius(radius);
