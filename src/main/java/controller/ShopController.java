@@ -1,7 +1,5 @@
 package controller;
 
-import element.Point2DImpl;
-import element.Vector2D;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -12,12 +10,10 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import model.player.Player;
 import model.player.PlayersCollectionImpl;
@@ -34,19 +30,16 @@ import java.util.stream.Stream;
 
 public class ShopController implements Initializable {
 
-    static final int costRadius = 5;
-    static final int costColor = 2;
-    static final int costBall = 5;
-    static final int costDmg = 5;
+    private static final int COSTRADIUS = 5;
+    private static final int COSTCOLOR = 2;
+    private static final int COSTDMG = 5;
 
     @FXML
-    public Label lblSoldi;
-
-    public Pane mainPane;
+    private Label lblMoney;
+    @FXML
+    private Pane rootPane;
     @FXML
     private Pane pane;
-    @FXML
-    private Label lblBall;
     @FXML
     private Label lblDmg;
     @FXML
@@ -58,18 +51,18 @@ public class ShopController implements Initializable {
 
     Player p;
 
-    private void update(Set<Integer> set) {
+    private void updateRadius(Set<Integer> set) {
         IntStream.range(6, 13).
                 filter(v -> !set.contains(v)).
                 forEach(v -> {
-                    BorderPane pane = createBrdPane();
+                    BorderPane brdPane = createBrdPane();
                     Label lbl = createLabel(Integer.toString(v));
-                    pane.setTop(lbl);
-                    pane.setBottom(createBtn(v));
-                    pane.setCenter(createCircle(v));
+                    brdPane.setTop(lbl);
+                    brdPane.setBottom(createBtn(v));
+                    brdPane.setCenter(createCircle(v));
                     BorderPane.setAlignment(lbl, Pos.CENTER);
 
-                    boxRadius.getChildren().add(pane);
+                    boxRadius.getChildren().add(brdPane);
                 });
     }
 
@@ -87,12 +80,13 @@ public class ShopController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         try {
             PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().ifPresentOrElse(
-                    (player) -> {
+                    player -> {
 
                         p = player;
-                        lblSoldi.setText(Integer.toString(player.getCurrentMoney()));
+                        lblMoney.setText(Integer.toString(player.getCurrentMoney()));
+                        lblDmg.setText(p.getCurrentBallDamage().toString());
 
-                        update(player.getUnlockedRadius());
+                        updateRadius(player.getUnlockedRadius());
                         updateColor();
 
                     },
@@ -108,17 +102,18 @@ public class ShopController implements Initializable {
                         img.setOnMouseClicked(e -> {
                             try {
                                 pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
-                                mainPane.getChildren().setAll(pane);
+                                rootPane.getChildren().setAll(pane);
                             } catch (IOException ioException) {
                                 ioException.printStackTrace();
                             }
                         });
-                        pane.getChildren().addAll(img , b);
+                        pane.getChildren().addAll(img, b);
                     }
             );
         } catch (IOException |
                 ParseException e) {
             e.printStackTrace();
+
         }
     }
 
@@ -126,7 +121,7 @@ public class ShopController implements Initializable {
         Button btn = new Button(a.toString());
         btn.setMaxWidth(300);
         btn.setOnAction(b -> {
-            if (buying(costRadius)) {
+            if (buying(COSTRADIUS)) {
                 p.addUnlockedRadius(a);
                 boxRadius.getChildren().remove(btn.getParent());
             }
@@ -136,9 +131,9 @@ public class ShopController implements Initializable {
 
     private BorderPane createBrdPane() {
         BorderPane borderPane = new BorderPane();
-        String cssLayout = "-fx-border-color: #ff0000;\n" +
-                "-fx-border-insets: 5;\n" +
-                "-fx-border-width: 3;\n";
+        String cssLayout = "-fx-border-color: #ff0000;\n"
+                + "-fx-border-insets: 5;\n"
+                + "-fx-border-width: 3;\n";
         borderPane.setStyle(cssLayout);
         borderPane.setPadding(new Insets(5, 5, 3, 5));
         return borderPane;
@@ -159,10 +154,10 @@ public class ShopController implements Initializable {
     private boolean buying(Integer cost) {
         if (p.hasEnoughMoney(cost)) {
             p.useMoney(cost);
-            lblSoldi.setText(Integer.toString(p.getCurrentMoney()));
+            lblMoney.setText(Integer.toString(p.getCurrentMoney()));
             return true;
         }
-        return true;
+        return false;
     }
 
     @FXML
@@ -178,7 +173,7 @@ public class ShopController implements Initializable {
 
     @FXML
     public void btnBuyColor() {
-        if (buying(costColor)) {
+        if (buying(COSTCOLOR)) {
             p.addNewColor(boxColor.getValue());
             boxColor.getItems().remove(boxColor.getValue());
             if (!boxColor.getItems().isEmpty()) {
@@ -189,18 +184,15 @@ public class ShopController implements Initializable {
 
     @FXML
     public void btnBuyDmg() {
-        if (buying(costDmg)) {
-            /*
-            p.addUnlockedDamage();
-            lblDmg.setText(p.getUnlockedDamage().toString());
-             */
+        if (buying(COSTDMG)) {
+            p.incrementDamage();
+            lblDmg.setText(p.getCurrentBallDamage().toString());
         }
     }
 
     public void backHome() throws IOException {
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        mainPane.getChildren().setAll(pane);
+        Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        rootPane.getChildren().setAll(mainPane);
     }
-
-
+    
 }

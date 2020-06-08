@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="mainPane" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: BLACK" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ShopController">
+<Pane fx:id="rootPane" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: BLACK" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ShopController">
 
     <Label alignment="TOP_CENTER" layoutX="92.0" layoutY="14.0" prefHeight="39.0" prefWidth="174.0" text="NEGOZIO">
         <styleClass>
@@ -21,7 +21,7 @@
     </ImageView>
 
     <Pane fx:id="pane" cache="true" layoutY="67.0" prefHeight="534.0" prefWidth="350.0" scaleShape="false" snapToPixel="false">
-        <Label fx:id="lblSoldi" layoutX="116.0" layoutY="31.0" text="Label">
+        <Label fx:id="lblMoney" layoutX="116.0" layoutY="31.0" text="Label">
             <font>
                 <Font size="25.0" />
             </font>
@@ -60,18 +60,6 @@
                 <String fx:value="scrollpane-text" />
             </styleClass>
         </Label>
-
-        <Label fx:id="lblBall" layoutX="14.0" layoutY="476.0" prefHeight="39.0" prefWidth="64.0" text="Label">
-            <font>
-                <Font size="20.0" />
-            </font>
-            <styleClass>
-                <String fx:value="textfield_style" />
-                <String fx:value="silver_text" />
-                <String fx:value="scrollpane-text" />
-            </styleClass>
-        </Label>
-        <Button layoutX="179.0" layoutY="476.0" mnemonicParsing="false" styleClass="buttonWheel_style" text="BALL" />
     </Pane>
     
 </Pane>
