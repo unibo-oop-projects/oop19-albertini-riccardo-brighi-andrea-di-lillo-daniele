@@ -4,14 +4,14 @@ import element.Point2D;
 
 public interface BonusBlock  {
 
-    public void setPosition(Point2D p);
+    void setPosition(Point2D p);
 
-    public Point2D getPosition();
+    Point2D getPosition();
 
-    public double getRadius();
+    double getRadius();
 
-    public BonusType getType();
+    BonusType getType();
 
-    public void hitted();
+    void hitted();
 
 }

@@ -4,8 +4,8 @@ import model.bonusBlock.BonusFactoryImpl;
 
 public interface BonusType {
 
-    public double getRadius();
+    double getRadius();
 
-    public String getImg();
+    String getImg();
 
 }

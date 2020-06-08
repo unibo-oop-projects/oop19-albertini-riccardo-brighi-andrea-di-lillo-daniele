@@ -4,14 +4,14 @@ import element.Point2D;
 
 public interface BonusFactory {
 
-    public BonusBlock random(Point2D pos);
+    BonusBlock random(Point2D pos);
 
-    public BonusBlock coin(Point2D pos);
+    BonusBlock coin(Point2D pos);
 
-    public BonusBlock addBall(Point2D pos);
+    BonusBlock addBall(Point2D pos);
 
-    public BonusBlock horizontal(Point2D pos);
+    BonusBlock horizontal(Point2D pos);
 
-    public BonusBlock vertical(Point2D pos);
+    BonusBlock vertical(Point2D pos);
 
 }

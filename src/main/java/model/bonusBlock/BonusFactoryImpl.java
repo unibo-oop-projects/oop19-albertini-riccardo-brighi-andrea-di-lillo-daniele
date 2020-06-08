@@ -21,7 +21,7 @@ public class BonusFactoryImpl implements BonusFactory {
         private double radius;
         private String img;
 
-        private bonusType(double radius, String img) {
+        bonusType(double radius, String img) {
             this.radius = radius;
             this.img = img;
         }
@@ -115,7 +115,7 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public BonusType getType () {
+            public BonusType getType() {
                 return this.type;
             }
 
