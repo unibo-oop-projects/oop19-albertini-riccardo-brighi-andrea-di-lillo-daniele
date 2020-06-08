@@ -4,11 +4,11 @@ import element.Point2D;
 
 public interface BonusView {
 
-    public double getRadius();
+    double getRadius();
 
-    public Point2D getPosition();
+    Point2D getPosition();
 
-    public boolean ishitted();
+    boolean ishitted();
 
-    public void setPosition(Point2D newPos);
+    void setPosition(Point2D newPos);
 }
