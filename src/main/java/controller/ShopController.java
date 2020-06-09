@@ -81,21 +81,14 @@ public class ShopController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
-
-            PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().ifPresentOrElse(
+            pC = PlayersCollectionImpl.getLeaderboard();
+        } catch (IOException | ParseException e) {
+            e.printStackTrace();
+        }
+        pC.getCurrentPlayer().ifPresentOrElse(
                     player -> {
+                        p = player;
 
-
-                        try {
-                            pC = PlayersCollectionImpl.getLeaderboard();
-                        } catch (IOException | ParseException e) {
-                            e.printStackTrace();
-                        }
-                        p = pC.getCurrentPlayer().get();
-
-
-
-                        //p = player;
                         lblMoney.setText(Integer.toString(player.getCurrentMoney()));
                         lblDmg.setText(p.getCurrentBallDamage().toString());
 
@@ -123,11 +116,6 @@ public class ShopController implements Initializable {
                         pane.getChildren().addAll(img, b);
                     }
             );
-        } catch (IOException |
-                ParseException e) {
-            e.printStackTrace();
-
-        }
     }
 
     private Button createBtn(Integer a) {
@@ -202,10 +190,6 @@ public class ShopController implements Initializable {
         pC.update();
         Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
-    }
-
-    private void updatePlayer() throws IOException, ParseException {
-        PlayersCollectionImpl.getLeaderboard().update();
     }
 
 }
