@@ -5,7 +5,7 @@ import controller.viewgameController.ViewGameControllerImpl;
 
 public class BlockImpl implements Block{
 
-    private double blockSize;
+    private final double blockSize;
 
     private int valueBlock;
 
