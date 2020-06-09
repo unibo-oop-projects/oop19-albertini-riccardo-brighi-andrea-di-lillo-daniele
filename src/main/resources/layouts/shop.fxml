@@ -16,8 +16,8 @@
             <String fx:value="textfield_style" />
         </styleClass>
     </Label>
-    <ImageView fx:id="back" fitHeight="36.0" fitWidth="60.0" layoutX="14.0" layoutY="19.0" onMouseClicked="#backHome" pickOnBounds="true" preserveRatio="true">
-        <Image url="@/images/play-again_mouseOver.png" />
+    <ImageView fitHeight="36.0" fitWidth="60.0" layoutX="14.0" layoutY="19.0" onMouseClicked="#backHome" pickOnBounds="true" preserveRatio="true">
+        <Image url="@../images/play-again_mouseOver.png" />
     </ImageView>
 
     <Pane fx:id="pane" cache="true" layoutY="67.0" prefHeight="534.0" prefWidth="350.0" scaleShape="false" snapToPixel="false">

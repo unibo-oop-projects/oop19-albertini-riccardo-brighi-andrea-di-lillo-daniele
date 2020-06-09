@@ -194,5 +194,5 @@ public class ShopController implements Initializable {
         Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
     }
-    
+
 }
