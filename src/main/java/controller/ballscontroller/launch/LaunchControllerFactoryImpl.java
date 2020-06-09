@@ -1,7 +1,7 @@
 package controller.ballscontroller.launch;
 
 import controller.ballscontroller.PauseThread;
-import controller.ballscontroller.Time.TimeConverter;
+import controller.ballscontroller.time.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import element.Vector2D;
 import model.ball.Ball;

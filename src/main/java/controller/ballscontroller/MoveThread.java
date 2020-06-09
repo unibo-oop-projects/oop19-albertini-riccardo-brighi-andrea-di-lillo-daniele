@@ -1,9 +1,9 @@
 package controller.ballscontroller;
 
-import controller.ballscontroller.Time.Time;
-import controller.ballscontroller.Time.TimeConverter;
-import controller.ballscontroller.Time.Timer;
-import controller.ballscontroller.Time.TimerImpl;
+import controller.ballscontroller.time.Time;
+import controller.ballscontroller.time.TimeConverter;
+import controller.ballscontroller.time.Timer;
+import controller.ballscontroller.time.TimerImpl;
 
 public abstract class MoveThread extends PauseThread {
 

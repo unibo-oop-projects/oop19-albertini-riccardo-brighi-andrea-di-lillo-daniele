@@ -1,8 +1,8 @@
 package testball;
 
 import controller.ballscontroller.*;
-import controller.ballscontroller.Time.TimeConverterUnit;
-import controller.ballscontroller.Time.TimeType;
+import controller.ballscontroller.time.TimeConverterUnit;
+import controller.ballscontroller.time.TimeType;
 import element.Elements;
 import model.ball.BallBuilderImpl;
 import org.junit.jupiter.api.Test;
