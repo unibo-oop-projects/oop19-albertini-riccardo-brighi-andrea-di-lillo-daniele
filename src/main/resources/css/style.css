@@ -22,6 +22,15 @@
     -fx-border-width: 3;
 }
 
+.button_style_big{
+    -fx-font-family: SquareFont;
+    -fx-font-size:25px;
+    -fx-background-color: rgba(80, 5, 70, 1);
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #d9157b;
+    -fx-border-width: 3;
+}
+
 .buttonWheel_style{
     -fx-font-family: "SquareFont";
     -fx-font-size:18px;
@@ -31,9 +40,10 @@
     -fx-border-width: 3;
 }
 
-.button_style:hover, .buttonWheel_style:hover {
+.button_style:hover, .buttonWheel_style:hover, .button_style_big:hover {
     -fx-background-color: rgba(80, 5, 70, 0.7);
 }
+
 
 .textfield_style{
     -fx-border-color: #d9157b;
