@@ -1,4 +1,4 @@
-package model.bonusBlock;
+package model.bonusblock;
 
 import element.Point2D;
 
@@ -10,7 +10,7 @@ public interface BonusBlock  {
 
     double getRadius();
 
-    BonusType getType();
+    BonusEnum getType();
 
     void hitted();
 

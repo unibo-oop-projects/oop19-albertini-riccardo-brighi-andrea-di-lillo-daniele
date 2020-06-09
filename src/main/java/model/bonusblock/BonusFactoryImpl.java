@@ -1,4 +1,4 @@
-package model.bonusBlock;
+package model.bonusblock;
 
 import element.Point2D;
 import utility.Observer;
@@ -10,9 +10,9 @@ import java.util.Random;
 
 public class BonusFactoryImpl implements BonusFactory {
 
-    private final Map<bonusType, Observer<BonusBlock>> map;
+    private final Map<BonusType, Observer<BonusBlock>> map;
 
-    public enum bonusType implements BonusType {
+    public enum BonusType implements BonusEnum {
         COIN(15, "coin"),
         ADDBALL(10, "add_ball"),
         HORIZONTAL(10, "horizontal_row (1)"),
@@ -21,12 +21,12 @@ public class BonusFactoryImpl implements BonusFactory {
         private double radius;
         private String img;
 
-        bonusType(double radius, String img) {
+        BonusType(final double radius, final String img) {
             this.radius = radius;
             this.img = img;
         }
 
-        public static bonusType getBonusByIndex(final int index) {
+        public static BonusType getBonusByIndex(final int index) {
             switch (index) {
                 case 0: {
                     return COIN;
@@ -40,8 +40,10 @@ public class BonusFactoryImpl implements BonusFactory {
                 case 3: {
                     return VERTICAL;
                 }
+                default: {
+                    throw new IndexOutOfBoundsException();
+                }
             }
-            throw new IndexOutOfBoundsException();
         }
 
         public double getRadius() {
@@ -51,56 +53,50 @@ public class BonusFactoryImpl implements BonusFactory {
         public String getImg() {
             return this.img;
         }
-
     }
 
-    ;
-
-    public BonusFactoryImpl(Map<bonusType, Observer<BonusBlock>> map) {
-        this.map = map;
+    public BonusFactoryImpl(Map<BonusType, Observer<BonusBlock>> mapPassed) {
+        this.map = mapPassed;
     }
 
     @Override
-    public BonusBlock random(Point2D pos) {
-        return createBonus(bonusType.getBonusByIndex(new Random().nextInt(bonusType.values().length)), pos);
+    public BonusBlock random(final Point2D pos) {
+        return createBonus(BonusType.getBonusByIndex(new Random().nextInt(BonusType.values().length)), pos);
     }
 
     @Override
-    public BonusBlock coin(Point2D pos) {
-        return createBonus(bonusType.COIN, pos);
+    public BonusBlock coin(final Point2D pos) {
+        return createBonus(BonusType.COIN, pos);
     }
 
     @Override
-    public BonusBlock addBall(Point2D pos) {
-        return createBonus(bonusType.ADDBALL, pos);
+    public BonusBlock addBall(final Point2D pos) {
+        return createBonus(BonusType.ADDBALL, pos);
     }
 
     @Override
-    public BonusBlock horizontal(Point2D pos) {
-        return createBonus(bonusType.HORIZONTAL, pos);
+    public BonusBlock horizontal(final Point2D pos) {
+        return createBonus(BonusType.HORIZONTAL, pos);
     }
 
     @Override
-    public BonusBlock vertical(Point2D pos) {
-        return createBonus(bonusType.VERTICAL, pos);
+    public BonusBlock vertical(final Point2D pos) {
+        return createBonus(BonusType.VERTICAL, pos);
     }
 
-    private BonusBlock createBonus(bonusType b, Point2D pos) {
+    private BonusBlock createBonus(final BonusType b, final Point2D pos) {
+
+        final Source<BonusBlock> sourcec = new SourceImpl<>();
+        sourcec.addObserver(map.get(b));
 
         return new BonusBlock() {
 
-            private Point2D position;
-            private bonusType type;
-            private Source<BonusBlock> source = new SourceImpl<>();
-
-            {
-                this.position = pos;
-                this.type = b;
-                this.source.addObserver(map.get(b));
-            }
+            private Point2D position = pos;
+            private final BonusType type = b;
+            private final Source<BonusBlock> source = sourcec;
 
             @Override
-            public void setPosition(Point2D p) {
+            public void setPosition(final Point2D p) {
                 this.position = p;
             }
 
@@ -115,7 +111,7 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public BonusType getType() {
+            public BonusEnum getType() {
                 return this.type;
             }
 

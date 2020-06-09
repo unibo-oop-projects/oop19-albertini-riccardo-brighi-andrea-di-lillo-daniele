@@ -1,4 +1,4 @@
-package model.bonusBlock;
+package model.bonusblock;
 
 import element.Point2D;
 

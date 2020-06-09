@@ -1,4 +1,4 @@
-package controller.mouseActions;
+package controller.mouseactions;
 
 import element.Point2D;
 import element.Point2DImpl;
@@ -12,13 +12,14 @@ import javafx.scene.transform.Rotate;
 
 public class ArrowImpl implements Arrow {
 
-    final double lengthD = 450;
-    final double lengthF = 100;
+    static final double LENGTHD = 450;
+    static final double LENGTHF = 100;
     private final Line fixLine;
     private final Line dotLine;
     private final Polygon triangle;
 
     public ArrowImpl() {
+        super();
         this.fixLine = new Line();
         this.dotLine = new Line();
         this.triangle = new Polygon();
@@ -55,7 +56,7 @@ public class ArrowImpl implements Arrow {
     }
 
     @Override
-    public void Add(Pane p) {
+    public void add(Pane p) {
         p.getChildren().addAll(this.triangle, this.dotLine, this.fixLine);
     }
 
@@ -79,13 +80,13 @@ public class ArrowImpl implements Arrow {
     }
 
     private void setEndFixLine(Vector2D v, double distance) {
-        Point2D fine = calcEndPoint(lengthF, v, distance);
+        Point2D fine = calcEndPoint(LENGTHF, v, distance);
         this.fixLine.setEndX(fine.getX());
         this.fixLine.setEndY(fine.getY());
     }
 
     private void setEndDotLine(Vector2D v, double distance) {
-        Point2D fine = calcEndPoint(lengthD, v, distance);
+        Point2D fine = calcEndPoint(LENGTHD, v, distance);
         this.dotLine.getStrokeDashArray().setAll(2d, distance / 3);
         this.dotLine.setEndX(fine.getX());
         this.dotLine.setEndY(fine.getY());
