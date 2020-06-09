@@ -16,6 +16,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import model.player.Player;
+import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import org.json.simple.parser.ParseException;
 import utility.BallColor;
@@ -50,6 +51,7 @@ public class ShopController implements Initializable {
     private ChoiceBox<BallColor> boxColor;
 
     Player p;
+    PlayersCollection pC;
 
     private void updateRadius(Set<Integer> set) {
         IntStream.range(6, 13).
@@ -79,10 +81,21 @@ public class ShopController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
+
             PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().ifPresentOrElse(
                     player -> {
 
-                        p = player;
+
+                        try {
+                            pC = PlayersCollectionImpl.getLeaderboard();
+                        } catch (IOException | ParseException e) {
+                            e.printStackTrace();
+                        }
+                        p = pC.getCurrentPlayer().get();
+
+
+
+                        //p = player;
                         lblMoney.setText(Integer.toString(player.getCurrentMoney()));
                         lblDmg.setText(p.getCurrentBallDamage().toString());
 
@@ -131,10 +144,7 @@ public class ShopController implements Initializable {
 
     private BorderPane createBrdPane() {
         BorderPane borderPane = new BorderPane();
-        String cssLayout = "-fx-border-color: #d9157b;\n"
-                + "-fx-border-insets: 5;\n"
-                + "-fx-border-width: 3;\n";
-        borderPane.setStyle(cssLayout);
+        borderPane.getStyleClass().add("borderPane_style");
         borderPane.setPadding(new Insets(5, 5, 3, 5));
         return borderPane;
     }
@@ -157,7 +167,7 @@ public class ShopController implements Initializable {
             lblMoney.setText(Integer.toString(p.getCurrentMoney()));
             return true;
         }
-        return true;
+        return false;
     }
 
     @FXML
@@ -173,12 +183,10 @@ public class ShopController implements Initializable {
 
     @FXML
     public void btnBuyColor() {
-        if (buying(COSTCOLOR)) {
+        if (buying(COSTCOLOR) && !boxColor.getItems().isEmpty()) {
             p.addNewColor(boxColor.getValue());
             boxColor.getItems().remove(boxColor.getValue());
-            if (!boxColor.getItems().isEmpty()) {
-                boxColor.getSelectionModel().selectFirst();
-            }
+            boxColor.getSelectionModel().selectFirst();
         }
     }
 
@@ -190,9 +198,14 @@ public class ShopController implements Initializable {
         }
     }
 
-    public void backHome() throws IOException {
+    public void backHome() throws IOException, ParseException {
+        pC.update();
         Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
+    }
+
+    private void updatePlayer() throws IOException, ParseException {
+        PlayersCollectionImpl.getLeaderboard().update();
     }
 
 }
