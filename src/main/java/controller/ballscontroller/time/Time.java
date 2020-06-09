@@ -3,5 +3,10 @@ package controller.ballscontroller.time;
 @FunctionalInterface
 public interface Time {
 
-    double getElapsedTime(long interval,long elapsedTime);
+    /**
+     * @param interval    the abstract interval
+     * @param elapsedTime the real interval
+     * @return the selected type of interval
+     */
+    double getElapsedTime(long interval, long elapsedTime);
 }

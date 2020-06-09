@@ -2,20 +2,40 @@ package utility;
 
 public class LimitCounterFactoryImpl implements LimitCounterFactory {
 
-    public <T extends Number & Comparable<T>> Counter<T> limitCounter(Counter<T> counter, T limit) {
+    /**
+     * @param counter the counter to use
+     * @param limit   the limit of the counter
+     * @param <T>     the type of the counter
+     * @return a counter that is limited to @param limit
+     */
+    public <T extends Number & Comparable<T>> Counter<T> limitCounter(final Counter<T> counter, final T limit) {
         return this.limitCounterGeneric(counter, limit, (source, arg) -> {
         }, false);
     }
 
-    public <T extends Number & Comparable<T>> Counter<T> limitCounterNotify(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver) {
+    /**
+     * @param counter       the counter to use
+     * @param limit         the limit of the counter
+     * @param limitObserver the listener of the reach limit
+     * @param <T>           the type of the counter
+     * @return a counter that is limited to @param limit and notify when the @param limit is reach
+     */
+    public <T extends Number & Comparable<T>> Counter<T> limitCounterNotify(final Counter<T> counter, final T limit, final Observer<Counter<T>> limitObserver) {
         return this.limitCounterGeneric(counter, limit, limitObserver, false);
     }
 
-    public <T extends Number & Comparable<T>> Counter<T> limitCounterResetAndNotify(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver) {
+    /**
+     * @param counter       the counter to use
+     * @param limit         the limit of the counter
+     * @param limitObserver the listener of the reach limit
+     * @param <T>           type of the counter
+     * @return a counter that is limited to @param limit, notify when the @param limit is reach and reset
+     */
+    public <T extends Number & Comparable<T>> Counter<T> limitCounterResetAndNotify(final Counter<T> counter, final T limit, final Observer<Counter<T>> limitObserver) {
         return this.limitCounterGeneric(counter, limit, limitObserver, true);
     }
 
-    private <T extends Number & Comparable<T>> Counter<T> limitCounterGeneric(Counter<T> counter, T limit, Observer<Counter<T>> limitObserver, boolean reset) {
+    private <T extends Number & Comparable<T>> Counter<T> limitCounterGeneric(final Counter<T> counter, final T limit, final Observer<Counter<T>> limitObserver, final boolean reset) {
         Source<Counter<T>> notify = new SourceImpl<>();
         notify.addObserver(limitObserver);
         final int initial = limit.compareTo(counter.getStart());

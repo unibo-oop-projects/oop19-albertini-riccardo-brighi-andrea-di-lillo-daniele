@@ -14,5 +14,4 @@ public interface BallView {
      */
 
     Point2D getPosition();
-
 }

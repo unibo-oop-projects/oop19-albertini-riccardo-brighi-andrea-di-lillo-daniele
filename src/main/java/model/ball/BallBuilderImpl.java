@@ -3,26 +3,41 @@ package model.ball;
 import element.Elements;
 import element.Point2D;
 import element.Vector2D;
-import utility.*;
+import utility.Counter;
+import utility.CounterFactoryDouble;
+import utility.CounterFactoryInteger;
+import utility.LimitCounterFactory;
+import utility.LimitCounterFactoryImpl;
+import utility.Observer;
+import utility.Source;
+import utility.SourceImpl;
 
 import java.util.Objects;
 import java.util.Optional;
 
 public class BallBuilderImpl implements BallBuilder {
 
+    private static final double STANDARD_SPEED_INCREMENT = 5;
+    private static final double STANDARD_SPEED_LIMIT = 200;
+    private static final int STANDARD_INCREMENT_SPEED_STEP = 20;
+
     private double radius = 1;
     private int damage = 1;
     private double startSpeed = 1;
-    private double incrementSpeed = 5;
-    private double speedLimit = 200;
-    private int incrementSpeedStep = 20;
+    private double incrementSpeed = STANDARD_SPEED_INCREMENT;
+    private double speedLimit = STANDARD_SPEED_LIMIT;
+    private int incrementSpeedStep = STANDARD_INCREMENT_SPEED_STEP;
     private final Source<Ball> movementUpdate = new SourceImpl<>();
     private final Source<Ball> stopUpdate = new SourceImpl<>();
     private Point2D startPosition;
     private boolean ballAbleToCollide = true;
 
+    /**
+     *
+     * @return a ball with the selected params
+     */
     @Override
-    public final Ball build() {
+    public Ball build() {
         if (Objects.isNull(this.startPosition) || (speedLimit < this.startSpeed)) {
             throw new IllegalStateException();
         }
@@ -54,7 +69,7 @@ public class BallBuilderImpl implements BallBuilder {
             }
 
             @Override
-            synchronized public void resetSpeed() {
+            public synchronized void resetSpeed() {
                 this.speed.reset();
             }
 
@@ -197,8 +212,13 @@ public class BallBuilderImpl implements BallBuilder {
         };
     }
 
+    /**
+     *
+     * @param radius the radius of the ball
+     * @return the BallBuilder
+     */
     @Override
-    public final BallBuilder setRadius(final double radius) {
+    public BallBuilder setRadius(final double radius) {
         if (radius <= 0) {
             throw new IllegalArgumentException();
         }
@@ -206,8 +226,13 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param damage the damage of the ball
+     * @return the BallBuilder
+     */
     @Override
-    public final BallBuilder addDamage(final int damage) {
+    public BallBuilder addDamage(final int damage) {
         if (damage <= 0) {
             throw new IllegalArgumentException();
         }
@@ -215,8 +240,13 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param startSpeed the start speed of the ball
+     * @return the BallBuilder
+     */
     @Override
-    public final BallBuilder addStartSpeed(final double startSpeed) {
+    public BallBuilder addStartSpeed(final double startSpeed) {
         if (startSpeed <= 0) {
             throw new IllegalArgumentException();
         }
@@ -224,6 +254,11 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param incrementSpeedPercent the percent of the initial speed to increment
+     * @return the BallBuilder
+     */
     @Override
     public BallBuilder addIncrementSpeed(final double incrementSpeedPercent) {
         if (startSpeed <= 0 && incrementSpeedPercent < 0) {
@@ -233,6 +268,11 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param incrementSpeedStep the number of the step after that the speed is increment
+     * @return the BallBuilder
+     */
     @Override
     public BallBuilder addIncrementSpeedStep(final int incrementSpeedStep) {
         if (incrementSpeedStep <= 10) {
@@ -242,8 +282,13 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param speedLimit the limit of the ball speed
+     * @return the BallBuilder
+     */
     @Override
-    public BallBuilder addSpeedLimit(double speedLimit) {
+    public BallBuilder addSpeedLimit(final double speedLimit) {
         if (speedLimit < this.startSpeed) {
             throw new IllegalArgumentException();
         }
@@ -251,8 +296,13 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param startPosition the start position of the ball
+     * @return the BallBuilder
+     */
     @Override
-    public final BallBuilder addStartPosition(final Point2D startPosition) {
+    public BallBuilder addStartPosition(final Point2D startPosition) {
         if (Objects.isNull(startPosition)) {
             throw new IllegalArgumentException();
         }
@@ -260,8 +310,13 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param observer the observer to add
+     * @return the BallBuilder
+     */
     @Override
-    public final BallBuilder addMovementObserver(final Observer<Ball> observer) {
+    public BallBuilder addMovementObserver(final Observer<Ball> observer) {
         if (Objects.isNull(observer)) {
             throw new IllegalArgumentException();
         }
@@ -269,8 +324,13 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     *
+     * @param observer the observer to add
+     * @return the BallBuilder
+     */
     @Override
-    public final BallBuilder addStopObserver(final Observer<Ball> observer) {
+    public BallBuilder addStopObserver(final Observer<Ball> observer) {
         if (Objects.isNull(observer)) {
             throw new IllegalArgumentException();
         }
@@ -278,12 +338,20 @@ public class BallBuilderImpl implements BallBuilder {
         return this;
     }
 
+    /**
+     * the ball can collide.
+     * @return the BallBuilder
+     */
     @Override
     public BallBuilder addBallCanCollide() {
         this.ballAbleToCollide = true;
         return this;
     }
 
+    /**
+     * the ball can't collide.
+     * @return the BallBuilder
+     */
     @Override
     public BallBuilder addBallCanNotCollide() {
         this.ballAbleToCollide = false;
