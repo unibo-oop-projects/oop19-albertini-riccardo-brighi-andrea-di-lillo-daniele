@@ -227,6 +227,7 @@ public class MainControllerImpl implements MainController {
     public void setPositionLaunch(Vector2D vector) {
         if(ballsController.isValidLaunch(vector) && this.isLaunchPossible()){
             this.launch();
+            this.ballsController.launchBalls(vector);
         } else {
             Logger.info("INFO_MAINCONTROLLER! Incorrect vector launch or impossible to launch");
         }
