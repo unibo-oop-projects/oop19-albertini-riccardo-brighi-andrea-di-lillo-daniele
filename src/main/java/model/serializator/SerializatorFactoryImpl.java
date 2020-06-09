@@ -59,12 +59,11 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
 
                 Player player = new PlayerBuilderImpl().setNamePlayer(name)
                                                         .setBestScore(score)
-                                                        .setCurrentBall(new Pair<>(currentBallRadius, currentBallDamage))
                                                         .setInitialMoney(money)
                                                         .setLastScore(lastScore)
-                                                        .setUnlockedColors(colorsSet)
-                                                        .setUnlockedRadius(radiusSet)
-                                                        .setCurrentColor(currentColor)
+                                                        .setUnlockedColors(currentColor, colorsSet)
+                                                        .setUnlockedRadius(currentBallRadius, radiusSet)
+                                                        .setDamage(currentBallDamage)
                                                         .build();
                 System.out.println(player.toString());
                 return player;

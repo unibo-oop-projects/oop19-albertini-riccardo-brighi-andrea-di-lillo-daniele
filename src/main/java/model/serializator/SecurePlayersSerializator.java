@@ -17,17 +17,10 @@ import java.util.Optional;
  * that uses some of its functions and overrides two important functionality: the serialization and deserialization,
  * in order to implements a player-corrupted control, discarding those players which data are manually modified.
  */
-public class SecurePlayersSerializator implements Serializator<PlayersCollection> {
-
-    private Serializator<PlayersCollection> serializator;
+public class SecurePlayersSerializator extends SerializatorDecorator {
 
     public SecurePlayersSerializator(final Serializator<PlayersCollection> serializator) {
-        this.serializator = serializator;
-    }
-
-    @Override
-    public JSONObject convertIntoJSONObject(PlayersCollection object) {
-        return this.serializator.convertIntoJSONObject(object);
+        super(serializator);
     }
 
     @Override
@@ -45,11 +38,6 @@ public class SecurePlayersSerializator implements Serializator<PlayersCollection
         } catch (IOException e) {
             throw e;
         }
-    }
-
-    @Override
-    public PlayersCollection deserializeJSONObject(JSONObject object) {
-        return serializator.deserializeJSONObject(object);
     }
 
     @Override
