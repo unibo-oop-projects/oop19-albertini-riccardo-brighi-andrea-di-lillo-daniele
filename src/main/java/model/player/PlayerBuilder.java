@@ -39,42 +39,21 @@ public interface PlayerBuilder {
      * @param unlockedColors The unlocked ball colors set winned by the user
      * @return Return the PlayerBuilder with unlocked colors set
      */
-    PlayerBuilder setUnlockedColors(final Set<BallColor> unlockedColors);
+    PlayerBuilder setUnlockedColors(final BallColor color, final Set<BallColor> unlockedColors);
 
     /**
      *
      * @param unlockedRadius The unlocked ball radius set unlocked by the user
      * @return Return the PlayerBuilder with unlocked radius set
      */
-    PlayerBuilder setUnlockedRadius(final Set<Integer> unlockedRadius);
+    PlayerBuilder setUnlockedRadius(Integer radius, final Set<Integer> unlockedRadius);
 
     /**
      *
-     * @param currentBall The current ball of the user
-     * @return Return the PlayerBuilder with current ball set
+     * @param damage The damage value unlocked by the user
+     * @return Return the PlayerBuilder with unlocked damage set
      */
-    PlayerBuilder setCurrentBall(final Pair<Integer, Integer> currentBall);
-
-    /**
-     *
-     * @param damage The damage to be set as current ball damage
-     * @return Return the PlayerBuilder with current ball damage set
-     */
-    PlayerBuilder setCurrentBallDamage(final int damage);
-
-    /**
-     *
-     * @param radius The radius to be set as current ball radius
-     * @return Return the PlayerBuilder with current ball radius set
-     */
-    PlayerBuilder setCurrentBallRadius(final int radius);
-
-    /**
-     *
-     * @param color The color to be set as current ball color
-     * @return Return the PlayerBuilder with current ball color set
-     */
-    PlayerBuilder setCurrentColor(BallColor color);
+    PlayerBuilder setDamage(int damage);
 
     /**
      *

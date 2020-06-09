@@ -1,29 +1,32 @@
 package model.player;
 
-import javafx.util.Pair;
+import model.items.UnlockedItems;
+import model.items.UnlockedItemsImpl;
 import utility.BallColor;
+import utility.Counter;
+import utility.CounterFactoryInteger;
 
-import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 public class PlayerBuilderImpl implements PlayerBuilder{
 
     /**
-     * Initial damage of the standard ball.
-     */
-    private static final int INITIAL_DAMAGE = 1;
-    /**
      * Initial radius of the standard ball.
      */
     private static final int INITIAL_RADIUS = 8;
+    /**
+     * Initial color of the standard ball.
+     */
+    private static final BallColor INITIAL_COLOR = BallColor.WHITE;
+
     private int bestScore = 0;
     private String playerName = "";
     private int initialMoney = 0;
     private int lastScore = 0;
-    private Set<BallColor> colors = new HashSet<>();
-    private BallColor currentColor = BallColor.WHITE;
-    private Set<Integer> unlockedRadius = new HashSet<>();
-    private Pair<Integer, Integer> currentBall = new Pair<>(INITIAL_RADIUS, INITIAL_DAMAGE);
+    private Optional<Counter<Integer>> damage = Optional.empty();
+    private Optional<UnlockedItems<BallColor>> unlockedColors = Optional.empty();
+    private Optional<UnlockedItems<Integer>> unlockedRadius = Optional.empty();
 
     @Override
     public PlayerBuilder setNamePlayer(final String name) {
@@ -50,112 +53,88 @@ public class PlayerBuilderImpl implements PlayerBuilder{
     }
 
     @Override
-    public PlayerBuilder setUnlockedColors(final Set<BallColor> unlockedColors) {
-        this.colors = unlockedColors;
+    public PlayerBuilder setUnlockedColors(final BallColor color, final Set<BallColor> unlockedColors) {
+        this.unlockedColors = Optional.of(new UnlockedItemsImpl<>(color, unlockedColors));
         return this;
     }
 
     @Override
-    public PlayerBuilder setUnlockedRadius(final Set<Integer> unlockedRadius) {
-        this.unlockedRadius = unlockedRadius;
+    public PlayerBuilder setUnlockedRadius(final Integer radius, final Set<Integer> unlockedRadius) {
+        this.unlockedRadius = Optional.of(new UnlockedItemsImpl<>(radius, unlockedRadius));
         return this;
     }
 
     @Override
-    public PlayerBuilder setCurrentBall(final Pair<Integer, Integer> currentBall) {
-        this.currentBall = currentBall;
-        return this;
-    }
-
-    @Override
-    public PlayerBuilder setCurrentBallDamage(int damage) {
-        this.currentBall = new Pair<>(this.currentBall.getKey(), damage);
-        return this;
-    }
-
-    @Override
-    public PlayerBuilder setCurrentBallRadius(int radius) {
-        this.currentBall = new Pair<>(this.currentBall.getKey(), radius);
-        return this;
-    }
-
-    @Override
-    public PlayerBuilder setCurrentColor(BallColor color) {
-        this.currentColor = color;
+    public PlayerBuilder setDamage(int damage) {
+        this.damage = Optional.of(new CounterFactoryInteger().standardCounterFromValue(damage));
         return this;
     }
 
     @Override
     public Player build() {
-        if(playerName.isEmpty())
+        if(this.playerName.isEmpty())
             throw new IllegalStateException();
-        if(!this.unlockedRadius.contains((this.currentBall.getValue()))) {
-            this.unlockedRadius.add(currentBall.getValue());
+
+        if(this.unlockedColors.isEmpty()) {
+            this.unlockedColors = Optional.of(new UnlockedItemsImpl<>(BallColor.WHITE));
         }
+        if(this.unlockedRadius.isEmpty()) {
+            this.unlockedRadius = Optional.of(new UnlockedItemsImpl<>(INITIAL_RADIUS));
+        }
+        if(damage.isEmpty()) {
+            this.damage = Optional.of(new CounterFactoryInteger().standardCounter());
+        }
+
         return new Player() {
 
             @Override
-            public Pair<Integer, Integer> getCurrentBall() {
-                return currentBall;
-            }
-
-            @Override
             public Set<BallColor> getColors() {
-                return colors;
-            }
-
-            @Override
-            public void setCurrentBall(final int radius, final int damage) {
-                if (unlockedRadius.contains(radius) && unlockedRadius.contains(damage)) {
-                    currentBall = new Pair<>(radius, damage);
-                } else {
-                    throw new IllegalStateException();
-                }
+                return unlockedColors.get().getItems();
             }
 
             @Override
             public void addNewColor(final BallColor newColor) {
-                currentColor = newColor;
-                colors.add(newColor);
+                unlockedColors.get().addItem(newColor);
             }
 
             @Override
             public BallColor getCurrentColor() {
-                return currentColor;
+                return unlockedColors.get().getCurrentItem();
             }
 
             @Override
             public void setCurrentColor(BallColor color) {
-                if(this.getColors().contains(color)) {
-                    currentColor = color;
-                } else {
-                    throw new IllegalStateException();
-                }
+                unlockedColors.get().setCurrentItem(color);
             }
 
             @Override
             public Integer getCurrentBallRadius() {
-                return currentBall.getKey();
+                return unlockedRadius.get().getCurrentItem();
             }
 
             @Override
             public Integer getCurrentBallDamage() {
-                return currentBall.getValue();
+                return damage.get().getValue();
             }
 
             @Override
             public Set<Integer> getUnlockedRadius() {
-                return unlockedRadius;
+                return unlockedRadius.get().getItems();
             }
 
             @Override
             public void addUnlockedRadius(final int radius) {
-                unlockedRadius.add(radius);
+                unlockedRadius.get().addItem(radius);
             }
 
             @Override
             public void incrementDamage() {
-                this.modifyCurrentBallDamage(this.getCurrentBallDamage() + 1);
+                damage.get().increment();
+            }
+
+            @Override
+            public boolean hasEnoughMoney(int price) {
+                return initialMoney >= price;
             }
 
             @Override
@@ -177,11 +156,6 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             }
 
             @Override
-            public void setName(final String name) {
-                playerName = name.toUpperCase();
-            }
-
-            @Override
             public void addMoney(final int money) {
                 initialMoney += money;
             }
@@ -192,22 +166,8 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             }
 
             @Override
-            public boolean hasEnoughMoney(final int value) {
-                return initialMoney >= value;
-            }
-
-            @Override
-            public void modifyCurrentBallDamage(final int damage) {
-                currentBall = new Pair<>(currentBall.getKey(), damage);
-            }
-
-            @Override
             public void modifyCurrentBallRadius(final int radius) {
-                if (unlockedRadius.contains(radius)) {
-                    currentBall = new Pair<>(currentBall.getKey(), radius);
-                } else {
-                    throw new IllegalArgumentException();
-                }
+                unlockedRadius.get().setCurrentItem(radius);
             }
 
             @Override

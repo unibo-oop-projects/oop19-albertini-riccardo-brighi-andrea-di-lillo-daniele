@@ -12,22 +12,9 @@ public interface Player extends Serializable{
 
     /**
      *
-     * @return the current ball selected by the user
-     */
-    Pair<Integer, Integer> getCurrentBall();
-
-    /**
-     *
      * @return return the list of the unlocked colors
      */
     Set<BallColor> getColors();
-
-    /**
-     *
-     * @param radius the radius ball to be set as current radius
-     * @param damage the damage ball to be set as current damage
-     */
-    void setCurrentBall(final int radius, final int damage);
 
     /**
      *
@@ -46,12 +33,6 @@ public interface Player extends Serializable{
      * @return the name of the user
      */
     String getName();
-
-    /**
-     *
-     * @param name the name of the user
-     */
-    void setName(String name);
 
     /**
      *
@@ -77,10 +58,6 @@ public interface Player extends Serializable{
      */
     int getLastScore();
 
-    boolean hasEnoughMoney(int value);
-
-    void modifyCurrentBallDamage(int damage);
-
     void modifyCurrentBallRadius(int radius);
 
     void addNewColor(BallColor newColor);
@@ -98,5 +75,7 @@ public interface Player extends Serializable{
     void addUnlockedRadius(final int radius);
 
     void incrementDamage();
+
+    boolean hasEnoughMoney(int price);
 
 }
