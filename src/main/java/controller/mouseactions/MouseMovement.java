@@ -1,4 +1,4 @@
-package controller.mouseActions;
+package controller.mouseactions;
 
 import controller.mainController.MainController;
 import element.Point2D;
@@ -11,14 +11,14 @@ import javafx.scene.paint.Color;
 
 public class MouseMovement {
 
-    private Arrow a;
+    private final Arrow a;
     private Point2D start;
     private Point2D end;
     private boolean launcheable;
 
     public MouseMovement(final Pane pane, final MainController c) {
-        this.a = new ArrowImpl();
-        this.a.Add(pane);
+        this.a = new ArrowImplVector();
+        this.a.add(pane);
 
         pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
             if (launcheable) {

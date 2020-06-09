@@ -10,7 +10,7 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
 
-public class ArrowImpl implements Arrow {
+public class ArrowImplVector implements Arrow {
 
     static final double LENGTHD = 450;
     static final double LENGTHF = 100;
@@ -18,7 +18,7 @@ public class ArrowImpl implements Arrow {
     private final Line dotLine;
     private final Polygon triangle;
 
-    public ArrowImpl() {
+    public ArrowImplVector() {
         super();
         this.fixLine = new Line();
         this.dotLine = new Line();
