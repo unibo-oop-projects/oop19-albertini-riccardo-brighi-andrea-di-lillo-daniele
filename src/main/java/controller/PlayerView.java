@@ -5,7 +5,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -14,14 +13,13 @@ import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import org.json.simple.parser.ParseException;
 import utility.BallColor;
-import utility.ImageEffects;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
-public class PlayerView implements Initializable {
+public final class PlayerView implements Initializable {
 
 
     @FXML
@@ -46,17 +44,16 @@ public class PlayerView implements Initializable {
     private PlayersCollection collection;
     private Player player;
 
-    private void updateLabel(Label label, String value) {
+    private void updateLabel(final Label label, final String value) {
         label.setText(label.getText() + value);
     }
 
 
     @Override
-    public void initialize(URL location, ResourceBundle resources) {
+    public void initialize(final URL location, final ResourceBundle resources) {
         try {
             collection = PlayersCollectionImpl.getLeaderboard();
-        } catch (IOException |
-                ParseException e) {
+        } catch (IOException | ParseException e) {
             e.printStackTrace();
         }
         if (collection.getCurrentPlayer().isEmpty()) {
@@ -94,12 +91,13 @@ public class PlayerView implements Initializable {
         }
     }
 
-    public void backHome() throws IOException {
+    @FXML
+    private void backHome() throws IOException {
         Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
     }
-
-    public void onConfirmClick() {
+    @FXML
+    private void onConfirmClick() {
         int radius = boxRadius.getValue();
         BallColor ballColor = boxColor.getValue();
         player.setCurrentColor(ballColor);
