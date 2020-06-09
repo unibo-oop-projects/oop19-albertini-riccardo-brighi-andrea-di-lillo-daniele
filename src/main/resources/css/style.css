@@ -59,3 +59,9 @@
 .bronze_text{
     -fx-text-fill: #8e5c2c;
 }
+
+.borderPane_style{
+    -fx-border-color: #d9157b;
+    -fx-border-insets: 5;
+    -fx-border-width: 3;
+}
