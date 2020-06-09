@@ -1,7 +1,7 @@
 package controller.ballscontroller;
 
-import controller.ballscontroller.Time.Time;
-import controller.ballscontroller.Time.TimeConverter;
+import controller.ballscontroller.time.Time;
+import controller.ballscontroller.time.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import controller.ballscontroller.ballsagent.BallsAgentFactory;
 import controller.ballscontroller.ballsagent.BallsAgentFactoryMultiThread;

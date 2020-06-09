@@ -1,4 +1,4 @@
-package controller.ballscontroller.Time;
+package controller.ballscontroller.time;
 
 public interface TimeConverter {
 

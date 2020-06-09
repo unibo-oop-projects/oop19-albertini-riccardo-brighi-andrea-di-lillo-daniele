@@ -1,8 +1,8 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.*;
-import controller.ballscontroller.Time.Time;
-import controller.ballscontroller.Time.TimeConverter;
+import controller.ballscontroller.time.Time;
+import controller.ballscontroller.time.TimeConverter;
 import model.ball.Ball;
 
 import java.util.HashSet;
