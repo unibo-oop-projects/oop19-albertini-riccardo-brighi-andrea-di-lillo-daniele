@@ -64,9 +64,18 @@ public class PlayerInsertionPage implements Initializable {
     }
 
     @FXML
-    public void  btnGetBack_onClick() throws IOException {
+    public void btnGetBack_onClick() throws IOException {
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         MainPageContent.getChildren().setAll(pane);
+    }
+
+    @FXML
+    public void bel() throws IOException {
+        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerView.fxml"));
+        Scene gameScene = new Scene(startGameParent);
+        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+        window.setScene(gameScene);
+        window.show();
     }
 
 
