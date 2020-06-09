@@ -131,7 +131,7 @@ public class ShopController implements Initializable {
 
     private BorderPane createBrdPane() {
         BorderPane borderPane = new BorderPane();
-        String cssLayout = "-fx-border-color: #ff0000;\n"
+        String cssLayout = "-fx-border-color: #d9157b;\n"
                 + "-fx-border-insets: 5;\n"
                 + "-fx-border-width: 3;\n";
         borderPane.setStyle(cssLayout);
@@ -157,7 +157,7 @@ public class ShopController implements Initializable {
             lblMoney.setText(Integer.toString(p.getCurrentMoney()));
             return true;
         }
-        return false;
+        return true;
     }
 
     @FXML
