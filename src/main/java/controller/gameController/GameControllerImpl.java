@@ -5,9 +5,9 @@ import controller.viewgameController.ViewGameController;
 import controller.viewgameController.ViewGameControllerImpl;
 import element.Point2DImpl;
 import javafx.scene.shape.Shape;
-import model.bonusBlock.BonusBlock;
-import model.bonusBlock.BonusFactory;
-import model.bonusBlock.BonusFactoryImpl;
+import model.bonusblock.BonusBlock;
+import model.bonusblock.BonusFactory;
+import model.bonusblock.BonusFactoryImpl;
 import utility.Observer;
 import utility.Source;
 import view.block.BlockViewImpl;
@@ -47,30 +47,30 @@ public class GameControllerImpl implements GameController {
         this.mainController = mainController;
         this.viewGameController = viewGameController;
 
-        Map<BonusFactoryImpl.bonusType, Observer<BonusBlock>> bonusMap = new HashMap<BonusFactoryImpl.bonusType, Observer<BonusBlock>>(){
+        Map<BonusFactoryImpl.BonusType, Observer<BonusBlock>> bonusMap = new HashMap<BonusFactoryImpl.BonusType, Observer<BonusBlock>>(){
             {
-                put(BonusFactoryImpl.bonusType.ADDBALL, new Observer<BonusBlock>() {
+                put(BonusFactoryImpl.BonusType.ADDBALL, new Observer<BonusBlock>() {
                     @Override
                     public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
                         addBall();
                     }
                 });
 
-                put(BonusFactoryImpl.bonusType.COIN, new Observer<BonusBlock>() {
+                put(BonusFactoryImpl.BonusType.COIN, new Observer<BonusBlock>() {
                     @Override
                     public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
                         addCoin();
                     }
                 });
 
-                put(BonusFactoryImpl.bonusType.HORIZONTAL, new Observer<BonusBlock>() {
+                put(BonusFactoryImpl.BonusType.HORIZONTAL, new Observer<BonusBlock>() {
                     @Override
                     public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
                         viewGameController.rowHit(argument.getPosition().getY());
                     }
                 });
 
-                put(BonusFactoryImpl.bonusType.VERTICAL, new Observer<BonusBlock>() {
+                put(BonusFactoryImpl.BonusType.VERTICAL, new Observer<BonusBlock>() {
                     @Override
                     public void update(Source<? extends BonusBlock> source, BonusBlock argument) {
                         viewGameController.columnHit(argument.getPosition().getX());
@@ -95,12 +95,7 @@ public class GameControllerImpl implements GameController {
     }
 
     public Shape newBonusBlock(double x, double y) {
-        return new BonusViewFactoryImpl().bonusBlock(
-                new Point2DImpl(x, y),
-                10,
-                "",
-                bonus.random(new Point2DImpl(x, y))
-        );
+        return new BonusViewFactoryImpl().bonusBlock(bonus.random(new Point2DImpl(x, y)));
     }
 
     public List<Shape> newBlockLine(int value) {

@@ -7,7 +7,7 @@ import controller.gameController.GameController;
 import controller.gameController.GameControllerImpl;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
-import controller.mouseActions.MouseMovement;
+import controller.mouseactions.MouseMovement;
 import element.Point2D;
 import element.Point2DImpl;
 import javafx.animation.Interpolator;
@@ -31,8 +31,8 @@ import javafx.util.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import model.bonusBlock.BonusFactoryImpl;
-import model.bonusBlock.BonusType;
+import model.bonusblock.BonusFactoryImpl;
+import model.bonusblock.BonusEnum;
 import org.json.simple.parser.ParseException;
 import view.ball.BallView;
 import view.ball.BallViewFactoryCircle;
@@ -106,7 +106,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.gameController = new GameControllerImpl(this.mainController, this);
 
         Set<Point2D> firstPosition = new HashSet<>();
-        firstPosition.add(this.mainController.getBallsStartPosition().isPresent() ? this.mainController.getBallsStartPosition().get() : null);
+        firstPosition.add(this.mainController.getBallsStartPosition());
         this.drawBalls(firstPosition);
 
         this.playerBestScore = this.mainController.getPlayerBestScore();
@@ -278,8 +278,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void bonusBlockHit(Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
-            BonusType bt = bonusHitted.hit();
-            if(bt == BonusFactoryImpl.bonusType.ADDBALL || bt == BonusFactoryImpl.bonusType.COIN){
+            BonusEnum bt = bonusHitted.hit();
+            if(bt == BonusFactoryImpl.BonusType.ADDBALL || bt == BonusFactoryImpl.BonusType.COIN){
                 this.BlockPane.getChildren().remove(bonusBlock);
                 this.myBlock.remove(bonusBlock);
             }
