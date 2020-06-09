@@ -5,16 +5,20 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import model.player.Player;
+import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import org.json.simple.parser.ParseException;
 import utility.BallColor;
+import utility.ImageEffects;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class PlayerView implements Initializable {
@@ -39,6 +43,7 @@ public class PlayerView implements Initializable {
     @FXML
     private Label lblDmg;
 
+    private PlayersCollection collection;
     private Player player;
 
     private void updateLabel(Label label, String value) {
@@ -49,32 +54,44 @@ public class PlayerView implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
-            if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
-                pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
-            } else {
-                player = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get();
-            }
-        } catch (IOException | ParseException e) {
+            collection = PlayersCollectionImpl.getLeaderboard();
+        } catch (IOException |
+                ParseException e) {
             e.printStackTrace();
         }
+        if (collection.getCurrentPlayer().isEmpty()) {
+            try {
+                pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        player = collection.getCurrentPlayer().get();
+
 
         this.updateLabel(lblName, player.getName());
         this.updateLabel(lblTopScore, String.valueOf(player.getBestScore()));
         this.updateLabel(lblCoin, String.valueOf(player.getCurrentMoney()));
         this.updateLabel(lblDmg, String.valueOf(player.getCurrentBallDamage()));
+
         boxColor.getItems().addAll(player.getColors());
         boxColor.getSelectionModel().select(player.getCurrentColor());
         boxRadius.getItems().addAll(player.getUnlockedRadius());
         boxRadius.getSelectionModel().select(player.getCurrentBallRadius());
         this.onChange();
+
     }
 
     @FXML
     private void onChange() {
-        int radius = boxRadius.getValue() * 4;
-        Color color = boxColor.getValue().getColor();
-        circleColor.setFill(color);
-        circleColor.setRadius(radius);
+        if (Objects.nonNull(boxRadius.getValue())) {
+            int radius = boxRadius.getValue() * 4;
+            circleColor.setRadius(radius);
+        }
+        if (Objects.nonNull(boxColor.getValue())) {
+            Color color = boxColor.getValue().getColor();
+            circleColor.setFill(color);
+        }
     }
 
     public void backHome() throws IOException {
@@ -87,6 +104,12 @@ public class PlayerView implements Initializable {
         BallColor ballColor = boxColor.getValue();
         player.setCurrentColor(ballColor);
         player.modifyCurrentBallRadius(radius);
-
+        try {
+            collection.update();
+            this.backHome();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 }
