@@ -3,12 +3,14 @@ import model.player.*;
 import model.serializator.Serializator;
 import model.serializator.SerializatorFactory;
 import model.serializator.SerializatorFactoryImpl;
+import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import utility.BallColor;
 
+import java.io.IOException;
 import java.util.Optional;
-
+//TODO da sistemare
 public class testSerialization {
 
     String path = System.getenv("APPDATA")+"/BBTAN";
@@ -24,13 +26,12 @@ public class testSerialization {
     }
 
     @Test
-    void testPlayerSerialization() {
+    void testPlayerSerialization() throws IOException, ParseException {
         Serializator<Player> spc = sf.playerSerializator();
         Player player = new PlayerBuilderImpl().setNamePlayer("Daniele").build();
         player.setNewScore(20);
         player.addMoney(20);
         player.addNewColor(BallColor.AQUA_MARINE);
-        player.addUnlockedDamage(2);
         player.addUnlockedRadius(10);
 
         spc.serialize(path, player, "testPlayerSer.json");
@@ -41,7 +42,7 @@ public class testSerialization {
     }
 
     @Test
-    void testPlayersCollection() {
+    void testPlayersCollection() throws IOException, ParseException {
         Serializator<PlayersCollection> serializator = this.sf.playersCollectionSerializator();
         init();
         serializator.serialize(path, collection, "testPlayerSer.json");
@@ -50,19 +51,19 @@ public class testSerialization {
     }
 
     @Test
-    void testSecureSerialization() {
+    void testSecureSerialization() throws IOException {
         Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
         init();
         serializator.serialize(path, collection, "testPlayerSer.json");
     }
-
+/*
     //da modificare con una modifica manuale del file dei player
     @Test
-    void testSecureDeserialization() {
+    void testSecureDeserialization() throws IOException, ParseException {
         //modificare a mano il valore
         Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
         Optional<PlayersCollection> collDeserialized = serializator.deserialize(path, "testPlayerSer.json");
         assertFalse(collDeserialized.get().containsPlayer("Alex"));
     }
-
+*/
 }
