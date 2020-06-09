@@ -86,7 +86,7 @@ public class PlayerView implements Initializable {
         int radius = boxRadius.getValue();
         BallColor ballColor = boxColor.getValue();
         player.setCurrentColor(ballColor);
-        player.setCurrentBall(radius, player.getCurrentBallDamage());
+        player.modifyCurrentBallRadius(radius);
 
     }
 }
