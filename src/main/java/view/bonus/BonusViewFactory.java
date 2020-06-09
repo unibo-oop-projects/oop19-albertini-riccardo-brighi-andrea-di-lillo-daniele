@@ -6,5 +6,5 @@ import model.bonusblock.BonusBlock;
 
 public interface BonusViewFactory {
 
-    Circle bonusBlock(Point2D position, double radius, String img, BonusBlock block);
+    Circle bonusBlock(BonusBlock block);
 }

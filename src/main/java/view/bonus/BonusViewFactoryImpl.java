@@ -5,7 +5,7 @@ import model.bonusblock.BonusBlock;
 
 public class BonusViewFactoryImpl implements  BonusViewFactory {
     @Override
-    public BonusViewImpl bonusBlock(Point2D position, double radius, String img, BonusBlock block) {
-        return new BonusViewImpl(position, radius, block);
+    public BonusViewImpl bonusBlock(BonusBlock block) {
+        return new BonusViewImpl(block);
     }
 }

@@ -10,16 +10,14 @@ import model.bonusblock.BonusEnum;
 
 public class BonusViewImpl extends Circle implements BonusView {
 
-    double radius;
-    BonusBlock block;
-    boolean hitted;
+    private final BonusBlock logicBonus;
+    private boolean hitted;
 
-    public BonusViewImpl(final Point2D position, final double radius, final BonusBlock b) {
-        super(position.getX(), position.getY(), radius);
-        this.radius = radius;
-        this.block = b;
+    public BonusViewImpl(final BonusBlock b) {
+        super(b.getPosition().getX(), b.getPosition().getY(), b.getRadius());
+        this.logicBonus = b;
         this.hitted = false;
-        this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/" + this.block.getType().getImg() + ".png")))));
+        this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/" + this.logicBonus.getType().getImg() + ".png")))));
     }
 
     @Override
@@ -36,12 +34,12 @@ public class BonusViewImpl extends Circle implements BonusView {
     public void setPosition(final Point2D newPosition) {
         this.setCenterX(newPosition.getX());
         this.setCenterY(newPosition.getY());
-        this.block.setPosition(newPosition);
+        this.logicBonus.setPosition(newPosition);
     }
 
     public BonusEnum hit() {
         this.hitted = true;
-        this.block.hitted();
-        return this.block.getType();
+        this.logicBonus.hitted();
+        return this.logicBonus.getType();
     }
 }
