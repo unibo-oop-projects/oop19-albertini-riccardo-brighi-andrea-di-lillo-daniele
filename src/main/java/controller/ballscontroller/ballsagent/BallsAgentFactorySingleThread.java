@@ -1,6 +1,6 @@
 package controller.ballscontroller.ballsagent;
 
-import controller.ballscontroller.*;
+import controller.ballscontroller.MoveThread;
 import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
 import model.ball.Ball;
@@ -54,8 +54,15 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
     }
 
+    /**
+     *
+     * @param timeConverter the unit to converter
+     * @param timeInterval  the interval between the ball
+     * @param calculateTime the function to calculate the time
+     * @return a BallsAgentMovement with single new thread
+     */
     @Override
-    protected final BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+    protected BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgentThread(timeConverter, timeInterval, calculateTime);
     }
 }

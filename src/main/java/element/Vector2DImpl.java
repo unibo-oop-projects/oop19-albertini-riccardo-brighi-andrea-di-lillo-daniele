@@ -1,6 +1,6 @@
 package element;
 
-public class Vector2DImpl implements Vector2D {
+public final class Vector2DImpl implements Vector2D {
 
     private final double xComponent;
     private final double yComponent;
@@ -19,17 +19,17 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public final double getXComponent() {
+    public double getXComponent() {
         return this.xComponent;
     }
 
     @Override
-    public final double getYComponent() {
+    public double getYComponent() {
         return this.yComponent;
     }
 
     @Override
-    public final double getRadiansAngle() throws IllegalStateException {
+    public double getRadiansAngle() throws IllegalStateException {
         this.nullVectorCheck();
         return Math.atan2(this.getYComponent(), this.getXComponent());
     }
@@ -40,34 +40,35 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public final boolean isNullVector() {
+    public boolean isNullVector() {
         return this.getXComponent() == 0 && this.getYComponent() == 0;
     }
 
     @Override
-    public final double getModulus() {
+    public double getModulus() {
         return Math.sqrt(Math.pow(this.getXComponent(), 2) + Math.pow(this.getYComponent(), 2));
     }
 
     @Override
-    public final Vector2D getNormalizedVector() throws ArithmeticException {
+    public Vector2D getNormalizedVector() throws ArithmeticException {
         this.nullVectorCheck();
         double modulus = this.getModulus();
         return new Vector2DImpl(this.getXComponent() / modulus, this.getYComponent() / modulus);
     }
 
     @Override
-    public final Vector2D scalarMultiplication(final double scalar) {
+    public Vector2D scalarMultiplication(final double scalar) {
         return new Vector2DImpl(this.getXComponent() * scalar, this.getYComponent() * scalar);
     }
 
     @Override
-    public final boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
-        return this.hasSameNormalizedVector(vector2D, -2);
+    public boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
+        final int precision = -2;
+        return this.hasSameNormalizedVector(vector2D, precision);
     }
 
     @Override
-    public final boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException {
+    public boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException {
         double delta = Math.pow(10, precision);
         if (this.isNullVector() || vector2D.isNullVector()) {
             throw new IllegalStateException();
@@ -79,12 +80,18 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public final String toString() {
+    public Vector2D vectorMultiplication(final Vector2D vector2D) {
+        return new Vector2DImpl(this.getXComponent() * vector2D.getXComponent(),
+                this.getYComponent() * vector2D.getYComponent());
+    }
+
+    @Override
+    public String toString() {
         return "Vector2D ( x: " + this.xComponent + ", y :" + this.yComponent + " )";
     }
 
     @Override
-    public final boolean equals(final Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -101,19 +108,16 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public final int hashCode() {
+    public int hashCode() {
+        final int hash = 31;
         int result;
         long temp;
         temp = Double.doubleToLongBits(this.getXComponent());
         result = (int) (temp ^ (temp >>> 32));
         temp = Double.doubleToLongBits(this.getYComponent());
-        result = 31 * result + (int) (temp ^ (temp >>> 32));
+        result = hash * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
 
-    @Override
-    public final Vector2D vectorMultiplication(final Vector2D vector2D) {
-        return new Vector2DImpl(this.getXComponent() * vector2D.getXComponent(),
-                this.getYComponent() * vector2D.getYComponent());
-    }
+
 }

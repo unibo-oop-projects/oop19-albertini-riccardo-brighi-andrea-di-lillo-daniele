@@ -16,6 +16,9 @@ public abstract class MoveThread extends PauseThread {
     }
 
 
+    /**
+     * method executed in loop, until thread is over o endGame.
+     */
     @Override
     protected void loop() {
         this.move(this.timer.getInterval());
@@ -27,18 +30,22 @@ public abstract class MoveThread extends PauseThread {
     }
 
     /**
-     * method to change for the ball movement
-     *
      * @param interval the interval between the actual call and the previous
      */
-    protected abstract void move(final double interval);
+    protected abstract void move(double interval);
 
+    /**
+     * start the thread and the timer.
+     */
     @Override
     public synchronized void start() {
         super.start();
         this.timer.reset();
     }
 
+    /**
+     * restart the thread and the timer.
+     */
     @Override
     public synchronized void restart() {
         super.restart();

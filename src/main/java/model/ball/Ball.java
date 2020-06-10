@@ -26,7 +26,7 @@ public interface Ball {
     void incrementSpeed();
 
     /**
-     * reset the speed of the ball
+     * reset the speed of the ball.
      */
     void resetSpeed();
 
@@ -107,7 +107,7 @@ public interface Ball {
     void notAbleToCollide();
 
     /**
-     * the ball isn't able to collide with other objects
+     * the ball isn't able to collide with other objects.
      */
     void ableToCollide();
 

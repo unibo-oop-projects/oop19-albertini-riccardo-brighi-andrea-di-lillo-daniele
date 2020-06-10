@@ -16,8 +16,6 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
     protected interface BallsAgentMovement extends Pause {
 
         /**
-         * method to move
-         *
          * @param ball the ball to move
          */
         void move(Ball ball);
@@ -51,7 +49,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             @Override
 
-            public void move(Ball ball) {
+            public void move(final Ball ball) {
                 this.ballsAgentMovement.move(ball);
             }
 

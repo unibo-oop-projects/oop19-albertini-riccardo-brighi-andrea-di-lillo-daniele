@@ -6,6 +6,9 @@ public abstract class PauseThread extends Thread implements Pause {
     private volatile boolean isOver = true;
     private volatile boolean isEndGame = false;
 
+    /**
+     * thread method.
+     */
     @Override
     public void run() {
         while (!this.isEndGame) {
@@ -34,6 +37,9 @@ public abstract class PauseThread extends Thread implements Pause {
         }
     }
 
+    /**
+     * restart the thread.
+     */
     @Override
     public synchronized void restart() {
         if (!this.isOver) {
@@ -43,7 +49,7 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     /**
-     * pause the current thread if the variable pause is true (use inside the run or loop method)
+     * pause the current thread if the variable pause is true (use inside the run or loop method).
      */
     protected synchronized void pauseThread() {
         if (this.isPause) {
@@ -55,6 +61,9 @@ public abstract class PauseThread extends Thread implements Pause {
         }
     }
 
+    /**
+     * pause the thread.
+     */
     @Override
     public synchronized void pause() {
         if (!this.isOver) {
@@ -63,16 +72,25 @@ public abstract class PauseThread extends Thread implements Pause {
         }
     }
 
+    /**
+     * @return true if the thread is pause
+     */
     @Override
     public synchronized boolean isPause() {
         return this.isPause;
     }
 
+    /**
+     * @return true if the thread is over, but can be run again
+     */
     @Override
     public synchronized boolean isOver() {
         return this.isOver;
     }
 
+    /**
+     * @return true if the thread is end
+     */
     public synchronized boolean isEndGame() {
         return this.isEndGame;
     }

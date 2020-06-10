@@ -25,6 +25,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
+    private static final double ANGLE = 20;
+
     private Type type;
     private Pause pause;
     private Time time;
@@ -33,7 +35,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     private int stepBetweenBalls = 2;
     private BallBuilder ballsBuilder;
     private Point2D startPoint;
-    private double angle = 20;
+    private double angle = ANGLE;
     private TimeConverter timeConverter;
     private final Source<Set<? extends Ball>> ballsStop = new SourceImpl<>();
     private final LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
@@ -82,7 +84,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public BallsControllerBuilder addTimeMeasures(final TimeConverter timeConverter) {
+    public final BallsControllerBuilder addTimeMeasures(final TimeConverter timeConverter) {
         if (Objects.isNull(time)) {
             throw new IllegalArgumentException();
         }
@@ -246,7 +248,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
             @Override
             public boolean areBallsStationary() {
-                    return ballsAgent.isOver() || (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped());
+                return ballsAgent.isOver() || (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped());
             }
 
             @Override

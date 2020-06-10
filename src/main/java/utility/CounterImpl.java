@@ -4,7 +4,7 @@ package utility;
  * use CounterFactoryInteger instead.
  */
 @Deprecated
-public class CounterImpl implements Counter<Integer> {
+public final class CounterImpl implements Counter<Integer> {
 
     private final int start;
     private int value;
@@ -29,7 +29,7 @@ public class CounterImpl implements Counter<Integer> {
     }
 
     @Override
-    public final Integer getValue() {
+    public Integer getValue() {
         return this.value;
     }
 
@@ -44,12 +44,12 @@ public class CounterImpl implements Counter<Integer> {
     }
 
     @Override
-    public final void increment() {
+    public void increment() {
         this.value++;
     }
 
     @Override
-    public final void reset() {
+    public void reset() {
         this.value = this.start;
     }
 
