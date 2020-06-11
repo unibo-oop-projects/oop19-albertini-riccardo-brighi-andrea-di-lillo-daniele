@@ -108,7 +108,7 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickPlay() throws IOException, ParseException {
-        if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
+        if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
             Logger.info("Login in Please!!!");
             clickPlayer();
         } else {
