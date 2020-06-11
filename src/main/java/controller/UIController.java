@@ -44,7 +44,7 @@ public final class UIController implements Initializable  {
     private ImageView btnStats;
 
     @FXML
-    private ImageView btnLogin;
+    private ImageView btnUser;
 
     @FXML
     private ImageView btnHelp;
@@ -96,7 +96,7 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickPlayer() throws  IOException, ParseException {
+    public void clickUser() throws  IOException, ParseException {
         if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
             Logger.info("click Login in page");
             changeScene("layouts/playerInsertionPage.fxml");
@@ -115,7 +115,7 @@ public final class UIController implements Initializable  {
     public void clickPlay() throws IOException, ParseException {
         if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
             Logger.info("Login in Please!!!");
-            clickPlayer();
+            clickUser();
         } else {
             Logger.info("PLAY!!!");
             changeScene("layouts/gamePage.fxml");
@@ -158,7 +158,7 @@ public final class UIController implements Initializable  {
         //btnStats
         addAnimationOnButton(btnStats);
         //btnLogin
-        addAnimationOnButton(btnLogin);
+        addAnimationOnButton(btnUser);
         //btnHelp
         addAnimationOnButton(btnHelp);
         //btnShop
