@@ -96,9 +96,14 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickPlayer() throws  IOException {
-        Logger.info("click Login in page");
-        changeScene("layouts/playerInsertionPage.fxml");
+    public void clickPlayer() throws  IOException, ParseException {
+        if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
+            Logger.info("click Login in page");
+            changeScene("layouts/playerInsertionPage.fxml");
+        } else {
+            Logger.info("Manage profile");
+            changeScene("layouts/playerView.fxml");
+        }
     }
 
     /**
