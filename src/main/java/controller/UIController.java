@@ -171,7 +171,7 @@ public final class UIController implements Initializable  {
         lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
         lblBestScore.setPadding(new Insets(0, 10, 0, 0));
         try {
-            final PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
+            final PlayersCollection manageLeader = PlayersCollectionImpl.getCollectionFromDisk();
             if (manageLeader.getCurrentPlayer().isPresent()) {
                 lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
                 lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
