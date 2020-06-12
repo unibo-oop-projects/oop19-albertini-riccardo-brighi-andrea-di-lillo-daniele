@@ -1,4 +1,4 @@
-package controller.viewController;
+package controller.viewcontroller;
 
 import javafx.animation.PathTransition;
 import javafx.fxml.FXML;
