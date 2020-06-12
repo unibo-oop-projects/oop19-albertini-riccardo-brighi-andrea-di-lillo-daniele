@@ -4,11 +4,36 @@ import element.Point2D;
 
 public interface BonusView {
 
+    /**
+     *
+     * @return the radius of the bonus.
+     */
     double getRadius();
 
+    /**
+     *
+     * @return the position of the ball.
+     */
     Point2D getPosition();
 
-    boolean ishitted();
-
+    /**
+     * Set the position of the bonus.
+     *
+     * @param newPos the new position.
+     */
     void setPosition(Point2D newPos);
+
+    /**
+     *
+     * @return whether or not the bonus has beet hitted.
+     */
+    boolean isHitted();
+
+    /**
+     * When the bonus is hit
+     *
+     * @return if the bonus is deleted after being hit or not
+     */
+    boolean hit();
+
 }
