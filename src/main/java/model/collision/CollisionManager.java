@@ -13,7 +13,7 @@ public interface CollisionManager {
      * Method to check if there is any collision.
      *
      * @param ball the ball that i need to check
-     * @return CollisionDetectedImpl with different cases:
+     * @return CollisionDetected with different cases:
      * <ul>
      *     <li>Empty if there isn't any collision</li>
      *     <li>If the collision is present there are 4 types of return CollisionDetectedImpl
