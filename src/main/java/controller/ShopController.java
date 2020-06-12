@@ -81,26 +81,21 @@ public class ShopController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
-            pC = PlayersCollectionImpl.getLeaderboard();
+            pC = PlayersCollectionImpl.getCollectionFromDisk();
         } catch (IOException | ParseException e) {
             e.printStackTrace();
         }
         pC.getCurrentPlayer().ifPresentOrElse(
                     player -> {
                         p = player;
-
                         lblMoney.setText(Integer.toString(player.getCurrentMoney()));
                         lblDmg.setText(p.getCurrentBallDamage().toString());
-
                         updateRadius(player.getUnlockedRadius());
                         updateColor();
-
                     },
                     () -> {
-
                         pane.getChildren().clear();
                         Label b = createLabel("PER ACCEDERE ALLO SHOP \n BISOGNA PRIMA EFFETTUARE IL LOGIN");
-
                         ImageView img = new ImageView();
                         img.setLayoutX(82);
                         img.setLayoutY(105);
@@ -140,6 +135,7 @@ public class ShopController implements Initializable {
     private Label createLabel(String text) {
         Label lbl = new Label(text);
         lbl.setTextFill(Color.WHITE);
+        lbl.getStyleClass().add("scrollpane-text");;
         return lbl;
     }
 
@@ -186,7 +182,7 @@ public class ShopController implements Initializable {
         }
     }
 
-    public void backHome() throws IOException, ParseException {
+    public void backHome() throws IOException {
         pC.update();
         Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
