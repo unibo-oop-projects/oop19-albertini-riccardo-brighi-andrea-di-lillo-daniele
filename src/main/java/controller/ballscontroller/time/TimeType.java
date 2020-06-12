@@ -3,7 +3,13 @@ package controller.ballscontroller.time;
 import java.util.function.BiFunction;
 
 public enum TimeType implements Time {
+    /**
+     * use the elapsed time.
+     */
     EFFECTIVE_TIME((final Long interval, final Long elapsedTime) -> Double.valueOf(elapsedTime)),
+    /**
+     * use the interval.
+     */
     ABSTRACT_TIME((final Long interval, final Long elapsedTime) -> Double.valueOf(interval));
 
     private final BiFunction<Long, Long, Double> elapsedTime;

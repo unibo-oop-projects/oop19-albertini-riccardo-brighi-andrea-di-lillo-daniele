@@ -44,7 +44,7 @@ public class PlayerInsertionPage implements Initializable {
         if(name.isEmpty())
             return;
         int present = 0;
-        PlayersCollection leaderboard = PlayersCollectionImpl.getLeaderboard();
+        PlayersCollection leaderboard = PlayersCollectionImpl.getCollectionFromDisk();
         for(Player p:leaderboard.getPlayers().get()){
             if(p.getName().equals(name)){
                 present = 1;
@@ -80,7 +80,7 @@ public class PlayerInsertionPage implements Initializable {
 
 
     public void imgPlay_onClick() throws IOException, ParseException {
-        if(PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()){
+        if(PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()){
             lblControl.setText("Non sei loggato");
             return;
         }
@@ -95,7 +95,7 @@ public class PlayerInsertionPage implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         PlayersCollection leaderboard = null;
         try {
-            leaderboard = PlayersCollectionImpl.getLeaderboard();
+            leaderboard = PlayersCollectionImpl.getCollectionFromDisk();
             if(leaderboard.getCurrentPlayer().isPresent())
                 lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
             else

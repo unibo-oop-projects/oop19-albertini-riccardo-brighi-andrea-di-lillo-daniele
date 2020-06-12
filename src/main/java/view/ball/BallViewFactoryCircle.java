@@ -21,8 +21,16 @@ public class BallViewFactoryCircle implements BallViewFactory<BallViewFactoryCir
             return new Point2DImpl(this.getCenterX(), this.getCenterY());
         }
     }
+
+    /**
+     *
+     * @param position the position of the ball
+     * @param radius   the radius of the ball
+     * @param color    the color of the ball
+     * @return a BallView that is a Circle ( JavaFX) and BallView
+     */
     @Override
-    public BallViewCircle standardBalls(Point2D position, double radius, BallColor color) {
+    public BallViewCircle standardBalls(final Point2D position, final double radius, final BallColor color) {
         if (Objects.isNull(position) || radius <= 0 || Objects.isNull(color)) {
             throw new IllegalArgumentException();
         }

@@ -13,11 +13,18 @@ public class TimerImpl implements Timer {
         this.timeConverter = timeConverter;
     }
 
+    /**
+     * reset the timer, set last update to current time.
+     */
     @Override
     public void reset() {
         this.lastUpdate = System.currentTimeMillis();
     }
 
+    /**
+     *
+     * @return the time between the current time and the last update
+     */
     @Override
     public double getInterval() {
         final long time = System.currentTimeMillis();

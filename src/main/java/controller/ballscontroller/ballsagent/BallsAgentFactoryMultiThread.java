@@ -1,16 +1,27 @@
 package controller.ballscontroller.ballsagent;
 
-import controller.ballscontroller.*;
+import controller.ballscontroller.MoveThread;
+import controller.ballscontroller.Pause;
+import controller.ballscontroller.PauseThread;
 import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
 import model.ball.Ball;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 
 public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
 
+    /**
+     *
+     * @param timeConverter the unit to converter
+     * @param timeInterval  the interval between the ball
+     * @param calculateTime the function to calculate the time
+     * @return a BallsAgentMovement with multi-thread
+     */
     @Override
-    protected final BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+    protected BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgentMovement() {
 
             private final Map<Ball, MoveThread> mapping = new HashMap<>();

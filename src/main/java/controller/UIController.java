@@ -44,7 +44,7 @@ public final class UIController implements Initializable  {
     private ImageView btnStats;
 
     @FXML
-    private ImageView btnLogin;
+    private ImageView btnUser;
 
     @FXML
     private ImageView btnHelp;
@@ -96,9 +96,14 @@ public final class UIController implements Initializable  {
      * @throws IOException only if FXMLLoader.load() fails to load the page
      */
     @FXML
-    public void clickPlayer() throws  IOException {
-        Logger.info("click Login in page");
-        changeScene("layouts/playerInsertionPage.fxml");
+    public void clickUser() throws  IOException, ParseException {
+        if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
+            Logger.info("click Login in page");
+            changeScene("layouts/playerInsertionPage.fxml");
+        } else {
+            Logger.info("Manage profile");
+            changeScene("layouts/playerView.fxml");
+        }
     }
 
     /**
@@ -108,9 +113,9 @@ public final class UIController implements Initializable  {
      */
     @FXML
     public void clickPlay() throws IOException, ParseException {
-        if (PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().isEmpty()) {
+        if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
             Logger.info("Login in Please!!!");
-            clickPlayer();
+            clickUser();
         } else {
             Logger.info("PLAY!!!");
             changeScene("layouts/gamePage.fxml");
@@ -153,7 +158,7 @@ public final class UIController implements Initializable  {
         //btnStats
         addAnimationOnButton(btnStats);
         //btnLogin
-        addAnimationOnButton(btnLogin);
+        addAnimationOnButton(btnUser);
         //btnHelp
         addAnimationOnButton(btnHelp);
         //btnShop
@@ -171,7 +176,7 @@ public final class UIController implements Initializable  {
         lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
         lblBestScore.setPadding(new Insets(0, 10, 0, 0));
         try {
-            final PlayersCollection manageLeader = PlayersCollectionImpl.getLeaderboard();
+            final PlayersCollection manageLeader = PlayersCollectionImpl.getCollectionFromDisk();
             if (manageLeader.getCurrentPlayer().isPresent()) {
                 lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
                 lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());

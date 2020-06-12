@@ -17,9 +17,9 @@ import java.util.*;
 
 public class GameControllerImpl implements GameController {
 
-    MainController mainController;
+    private MainController mainController;
 
-    ViewGameController viewGameController;
+    private ViewGameController viewGameController;
 
     private BonusFactory bonus;
 

@@ -1,7 +1,5 @@
 package utility;
 
-import java.io.IOException;
-
 @FunctionalInterface
 public interface Observer<T> {
 

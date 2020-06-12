@@ -128,7 +128,7 @@ public class FinalPageController implements Initializable {
         btnHome.setOnMouseEntered(ImageEffects.imgMouseOver);
         btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
         try {
-            listPlayers = PlayersCollectionImpl.getLeaderboard();
+            listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
             if(listPlayers.getCurrentPlayer().isEmpty()){
                 this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
             } else {

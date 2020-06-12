@@ -40,7 +40,6 @@ public class MainControllerImpl implements MainController {
     private static final int START_X = 150;
     private static final int START_Y = 410;
     private static final double MINUS_ANGLE_DEGREE = -170.0;
-    private static final int STANDARD_DAMAGE = 1;
     private static final int START_SPEED = 150;
     private static final int LIMIT_SPEED = 180;
     private static final int INCREMENT_STEP = 50;
@@ -58,7 +57,8 @@ public class MainControllerImpl implements MainController {
     private int moneyEarned = 0;
 
     public MainControllerImpl(ViewGameController viewController) throws IOException, ParseException {
-        this.player = PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get();
+        this.player = PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().get();
+        int damage = player.getCurrentBallDamage();
         this.viewController = viewController;
         this.collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
 
@@ -103,7 +103,7 @@ public class MainControllerImpl implements MainController {
 
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                                                         .addBallsBuilder(new BallBuilderImpl()
-                                                                .addDamage(STANDARD_DAMAGE)
+                                                                .addDamage(damage)
                                                                 .setRadius(getRadius())
                                                                 .addMovementObserver(checkCollision)
                                                                 .addStartSpeed(START_SPEED)
@@ -179,8 +179,8 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public int getPlayerBestScore() throws IOException, ParseException {
-        return PlayersCollectionImpl.getLeaderboard().getCurrentPlayer().get().getBestScore();
+    public int getPlayerBestScore() {
+        return player.getBestScore();
     }
 
     @Override

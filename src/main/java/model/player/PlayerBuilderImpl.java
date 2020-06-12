@@ -9,16 +9,12 @@ import utility.CounterFactoryInteger;
 import java.util.Optional;
 import java.util.Set;
 
-public class PlayerBuilderImpl implements PlayerBuilder{
+public class PlayerBuilderImpl implements PlayerBuilder {
 
     /**
      * Initial radius of the standard ball.
      */
     private static final int INITIAL_RADIUS = 8;
-    /**
-     * Initial color of the standard ball.
-     */
-    private static final BallColor INITIAL_COLOR = BallColor.WHITE;
 
     private int bestScore = 0;
     private String playerName = "";
@@ -65,24 +61,24 @@ public class PlayerBuilderImpl implements PlayerBuilder{
     }
 
     @Override
-    public PlayerBuilder setDamage(int damage) {
+    public PlayerBuilder setDamage(final int damage) {
         this.damage = Optional.of(new CounterFactoryInteger().standardCounterFromValue(damage));
         return this;
     }
 
     @Override
     public Player build() {
-        if(this.playerName.isEmpty())
+        if (this.playerName.isEmpty())
             throw new IllegalStateException();
 
-        if(this.unlockedColors.isEmpty()) {
+        if (this.unlockedColors.isEmpty()) {
             this.unlockedColors = Optional.of(new UnlockedItemsImpl<>(BallColor.WHITE));
         }
-        if(this.unlockedRadius.isEmpty()) {
+        if (this.unlockedRadius.isEmpty()) {
             this.unlockedRadius = Optional.of(new UnlockedItemsImpl<>(INITIAL_RADIUS));
         }
-        if(damage.isEmpty()) {
-            this.damage = Optional.of(new CounterFactoryInteger().standardCounter());
+        if (damage.isEmpty()) {
+            this.damage = Optional.of(new CounterFactoryInteger().standardCounterFromValue(1));
         }
 
         return new Player() {
@@ -103,7 +99,7 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             }
 
             @Override
-            public void setCurrentColor(BallColor color) {
+            public void setCurrentColor(final BallColor color) {
                 unlockedColors.get().setCurrentItem(color);
             }
 
@@ -133,7 +129,7 @@ public class PlayerBuilderImpl implements PlayerBuilder{
             }
 
             @Override
-            public boolean hasEnoughMoney(int price) {
+            public boolean hasEnoughMoney(final int price) {
                 return initialMoney >= price;
             }
 
@@ -149,7 +145,7 @@ public class PlayerBuilderImpl implements PlayerBuilder{
 
             @Override
             public String getName() {
-                if(playerName.isEmpty()) {
+                if (playerName.isEmpty()) {
                     throw new IllegalStateException();
                 }
                 return playerName;

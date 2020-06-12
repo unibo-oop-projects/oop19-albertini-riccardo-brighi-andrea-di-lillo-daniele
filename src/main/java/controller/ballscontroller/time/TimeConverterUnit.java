@@ -1,12 +1,18 @@
 package controller.ballscontroller.time;
 
 public enum TimeConverterUnit implements TimeConverter {
+    /**
+     * convert millisecond in millisecond.
+     */
     MILLISECOND(1.0),
+    /**
+     * convert millisecond in second.
+     */
     SECOND(1000.0);
 
     private final double scale;
 
-    TimeConverterUnit(double scale) {
+    TimeConverterUnit(final double scale) {
         this.scale = scale;
     }
 

@@ -40,12 +40,12 @@
 					</left>
 					<center>
 						<VBox alignment="CENTER">
-							<ImageView fx:id="btnLogin" onMouseClicked="#clickPlayer" fitWidth="60.0"
+							<ImageView fx:id="btnUser" onMouseClicked="#clickUser" fitWidth="60.0"
 									   pickOnBounds="true" preserveRatio="true">
 								<VBox.margin>
 									<Insets top="13.0" bottom="10"/>
 								</VBox.margin>
-								<Image url="@/images/Login-button.png"/>
+								<Image url="@/images/User-button.png"/>
 							</ImageView>
 						</VBox>
 					</center>

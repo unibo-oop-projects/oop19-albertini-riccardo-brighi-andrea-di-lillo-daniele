@@ -72,7 +72,7 @@ public class FortuneWheelController implements Initializable {
             public void handle(ActionEvent actionEvent) {
                 lblColor.setText("Colore: "+ name);
                 try {
-                    listPlayers = PlayersCollectionImpl.getLeaderboard();
+                    listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
                     listPlayers.getCurrentPlayer().get().addNewColor(color);
                     listPlayers.update();
                 } catch (IOException | ParseException e) {
@@ -93,7 +93,7 @@ public class FortuneWheelController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         lblUpState.setText("Gira la ruota della fortuna");
         try {
-            listPlayers = PlayersCollectionImpl.getLeaderboard();
+            listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
         } catch (IOException | ParseException e) {
             e.printStackTrace();
         }

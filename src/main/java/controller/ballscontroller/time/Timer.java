@@ -3,7 +3,7 @@ package controller.ballscontroller.time;
 public interface Timer {
 
     /**
-     * reset the timer to the current time
+     * reset the timer to the current time.
      */
     void reset();
 

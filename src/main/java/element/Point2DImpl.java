@@ -60,12 +60,13 @@ public class Point2DImpl implements Point2D {
 
     @Override
     public final int hashCode() {
+        final int hash = 31;
         int result;
         long temp;
         temp = Double.doubleToLongBits(this.getX());
         result = (int) (temp ^ (temp >>> 32));
         temp = Double.doubleToLongBits(this.getY());
-        result = 31 * result + (int) (temp ^ (temp >>> 32));
+        result = hash * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
 }
