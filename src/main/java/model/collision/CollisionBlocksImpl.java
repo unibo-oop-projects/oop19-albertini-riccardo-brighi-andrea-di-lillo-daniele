@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Class to implement all collision with blocks.
@@ -53,11 +54,11 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
      *
      * @return an optional of pair of the block hit and the intersection with the ball, and all list of hit blocks.
      */
-    private Optional<Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkShapeIntersection() {
+    private Optional<Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkShapeIntersection(final List<Shape> nearBlocks) {
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
-        final var collisions = checkBallIntersectWithShape();
+        final var collisions = checkBallIntersectWithShape(nearBlocks);
         //is the flag of is First collision true => no collisions
         if (collisions.getValue().isEmpty()) {
             return Optional.empty();
@@ -72,11 +73,11 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
      * @return a Pair of the block hit and the intersection with the ball (only if is a collision WIth Rectangle)
      *                and all list of hit blocks.
      */
-    private Pair<Optional<Pair<Shape, Shape>>, List<Shape>> checkBallIntersectWithShape() {
+    private Pair<Optional<Pair<Shape, Shape>>, List<Shape>> checkBallIntersectWithShape(final List<Shape> nearBlocks) {
         Pair<Optional<Pair<Shape, Shape>>, List<Shape>> allCollisionWithExplicitFirst = new Pair<>(Optional.empty(),
                 new ArrayList<>());
         boolean isFirst = true;
-        for (final Shape staticBloc : nodes) {
+        for (final Shape staticBloc : nearBlocks) {
             if (staticBloc != null) {
                 final Shape intersect = Shape.intersect(currBall, staticBloc);
                 if (intersect.getBoundsInLocal().getWidth() != -1) {
@@ -95,8 +96,9 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
     @Override
     public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
-        if (checkPresentNearShapes()) {
-            final var blockWithCollision = checkShapeIntersection();
+        Optional<List<Shape>> listNearShape = checkPresentNearShapes();
+        if (listNearShape.isPresent()) {
+            final var blockWithCollision = checkShapeIntersection(listNearShape.get());
             if (blockWithCollision.isPresent()) {
                 if (blockWithCollision.get().getKey().isPresent()) {
                     System.out.println("Collision with at least one Block!!!!!");
@@ -118,8 +120,16 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
     }
 
     //method to boost performance
-    private boolean checkPresentNearShapes() {
-        return true;
+    private Optional<List<Shape>> checkPresentNearShapes() {
+        var listNearBlocks = nodes.stream()
+                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterX() - currBall.getCenterX()) < (currBall.getRadius() + p.getBoundsInLocal().getWidth()))
+                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterY() - currBall.getCenterY()) < (currBall.getRadius() + p.getBoundsInLocal().getHeight()))
+                .collect(Collectors.toList());
+        if (listNearBlocks.isEmpty()) {
+            return Optional.empty();
+        } else {
+            return Optional.of(listNearBlocks);
+        }
     }
 
     private Vector2D getPenetration(final Shape intersection) {
