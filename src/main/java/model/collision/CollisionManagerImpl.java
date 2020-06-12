@@ -67,7 +67,7 @@ public final class CollisionManagerImpl implements CollisionManager {
             outBound = true;
         }
         //check also if there is any collision with all current blocks
-        var collision = blocksCollision.checkCollision(ball, ballCorrectPosition);
+        final var collision = blocksCollision.checkCollision(ball, ballCorrectPosition);
         if (collision.isEmpty()) {
             //check if the ball was out of bounds
             if (outBound) {
