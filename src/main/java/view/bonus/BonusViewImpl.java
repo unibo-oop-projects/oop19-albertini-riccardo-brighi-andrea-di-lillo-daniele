@@ -18,7 +18,7 @@ public final class BonusViewImpl extends Circle implements BonusView {
         super(b.getPosition().getX(), b.getPosition().getY(), b.getRadius());
         this.logicBonus = b;
         this.hitted = false;
-        this.setFill(new ImagePattern(new Image("images/" + this.logicBonus.getImg() + ".png")));
+        this.setFill(new ImagePattern(new Image("@/../images/" + this.logicBonus.getImg() + ".png")));
     }
 
     public static BonusViewImpl createBonusView(final BonusBlock bonus) {
