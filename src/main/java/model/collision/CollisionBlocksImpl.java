@@ -57,7 +57,7 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
         if (nodes == null || nodes.isEmpty()) {
             return Optional.empty();
         }
-        var collisions = checkBallIntersectWithShape();
+        final var collisions = checkBallIntersectWithShape();
         //is the flag of is First collision true => no collisions
         if (collisions.getValue().isEmpty()) {
             return Optional.empty();
@@ -100,7 +100,7 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
             if (blockWithCollision.isPresent()) {
                 if (blockWithCollision.get().getKey().isPresent()) {
                     System.out.println("Collision with at least one Block!!!!!");
-                    var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
+                    final var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
                     //TODO fix case with collision fo 2 blocks!!
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
                             getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,

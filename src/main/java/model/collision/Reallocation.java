@@ -14,7 +14,7 @@ abstract class Reallocation implements Collision {
     @Override
     public final Point2D getNewPositionOfBall(final Vector2D penetration, final Point2D ballPosition,
                                               final Vector2D ballDirection) {
-        Optional<Vector2D> tmpPenetration = fixPenetration(penetration, ballDirection);
+        final Optional<Vector2D> tmpPenetration = fixPenetration(penetration, ballDirection);
         if (tmpPenetration.isEmpty()) {
             return ballPosition;
         }
@@ -22,10 +22,12 @@ abstract class Reallocation implements Collision {
         return new Point2DImpl(ballPosition.getX() + err.getXComponent(), ballPosition.getY() + err.getYComponent());
     }
 
-    /* If a ball have a collision with a block, not in angle,
-    the penetration result is a 0 and a distance of penetration
-    in x or y axis. With this method i fix the 0 value
-    with the correct value with a simple proportion.*/
+    /**
+     * If a ball have a collision with a block, not in angle,
+     *     the penetration result is a 0 and a distance of penetration
+     *     in x or y axis. With this method i fix the 0 value
+     *     with the correct value with a simple proportion.
+     */
     private Optional<Vector2D> fixPenetration(final Vector2D penetration, final Vector2D dirBall) {
         if (penetration.getXComponent() == 0) {
             if (penetration.getYComponent() == 0) {

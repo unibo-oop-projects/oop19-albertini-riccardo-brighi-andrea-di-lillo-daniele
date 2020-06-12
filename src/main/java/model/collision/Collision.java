@@ -34,7 +34,7 @@ interface Collision {
      *
      * @param ball current ball
      * @param correctPosition correct position of ball
-     * @return empty if there isn't any collision or Optional<CollisionDetectedImpl> if there is one
+     * @return empty if there isn't any collision or Optional<CollisionDetected> if there is one
      */
-    Optional<CollisionDetectedImpl> checkCollision(Ball ball, Point2D correctPosition);
+    Optional<CollisionDetected> checkCollision(Ball ball, Point2D correctPosition);
 }

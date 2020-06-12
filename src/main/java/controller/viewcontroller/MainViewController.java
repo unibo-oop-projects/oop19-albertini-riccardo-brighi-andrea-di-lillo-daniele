@@ -1,4 +1,4 @@
-package controller.viewController;
+package controller.viewcontroller;
 
 import javafx.animation.PathTransition;
 import javafx.fxml.FXML;
@@ -71,9 +71,9 @@ public final class MainViewController implements Initializable  {
     @FXML
     public void clickHelp() throws IOException {
         Logger.info("click Help page");
-        FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
-        Pane pane1 = loader.load();
-        HelpViewController controller = loader.getController();
+        final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        final Pane pane1 = loader.load();
+        final HelpViewController controller = loader.getController();
         container.getChildren().setAll(pane1);
         controller.init(true, null);
     }
@@ -133,9 +133,9 @@ public final class MainViewController implements Initializable  {
     }
 
     private void changeScene(final String location) throws IOException {
-        Parent parent = FXMLLoader.load(ClassLoader.getSystemResource(location));
-        Scene newScene = new Scene(parent);
-        Stage window = (Stage) this.container.getScene().getWindow();
+        final Parent parent = FXMLLoader.load(ClassLoader.getSystemResource(location));
+        final Scene newScene = new Scene(parent);
+        final Stage window = (Stage) this.container.getScene().getWindow();
         window.setScene(newScene);
         window.show();
     }

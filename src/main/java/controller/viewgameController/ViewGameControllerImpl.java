@@ -1,7 +1,7 @@
 package controller.viewgameController;
 
 import controller.FinalPageController;
-import controller.viewController.HelpViewController;
+import controller.viewcontroller.HelpViewController;
 import controller.PauseController;
 import controller.gameController.GameController;
 import controller.gameController.GameControllerImpl;
