@@ -1,6 +1,6 @@
 package model.block;
 
-public interface Block{
+public interface Block {
 
     /**
      * @return the value of BlockSize
