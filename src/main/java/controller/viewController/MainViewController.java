@@ -1,4 +1,4 @@
-package controller;
+package controller.viewController;
 
 import javafx.animation.PathTransition;
 import javafx.fxml.FXML;
@@ -19,7 +19,6 @@ import model.player.PlayersCollectionImpl;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import org.json.simple.parser.ParseException;
 import org.tinylog.Logger;
 import utility.ImageEffects;
@@ -29,7 +28,7 @@ import utility.ImageEffects;
  * The Controller related to the main.fxml GUI.
  *
  */
-public final class UIController implements Initializable  {
+public final class MainViewController implements Initializable  {
 
     @FXML
     private BorderPane container;
@@ -74,7 +73,7 @@ public final class UIController implements Initializable  {
         Logger.info("click Help page");
         FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
         Pane pane1 = loader.load();
-        HelpController controller = loader.getController();
+        HelpViewController controller = loader.getController();
         container.getChildren().setAll(pane1);
         controller.init(true, null);
     }
