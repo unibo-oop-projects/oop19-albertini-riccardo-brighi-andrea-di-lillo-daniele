@@ -1,4 +1,4 @@
-package controller;
+package controller.viewcontroller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,7 +9,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import utility.ImageEffects;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -17,7 +16,7 @@ import java.util.ResourceBundle;
 /**
  * This is the controller for the help page.
  */
-public final class HelpController implements Initializable {
+public final class HelpViewController implements Initializable {
 
     @FXML
     private BorderPane rootPane;

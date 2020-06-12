@@ -1,5 +1,6 @@
 package controller;
 
+import controller.viewcontroller.HelpViewController;
 import javafx.animation.PathTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -74,7 +75,7 @@ public final class UIController implements Initializable  {
         Logger.info("click Help page");
         FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
         Pane pane1 = loader.load();
-        HelpController controller = loader.getController();
+        HelpViewController controller = loader.getController();
         container.getChildren().setAll(pane1);
         controller.init(true, null);
     }
