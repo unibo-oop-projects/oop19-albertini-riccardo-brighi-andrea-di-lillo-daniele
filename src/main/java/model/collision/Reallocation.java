@@ -14,7 +14,7 @@ abstract class Reallocation implements Collision {
     @Override
     public final Point2D getNewPositionOfBall(final Vector2D penetration, final Point2D ballPosition,
                                               final Vector2D ballDirection) {
-        Optional<Vector2D> tmpPenetration = fixPenetration(penetration, ballDirection);
+        final Optional<Vector2D> tmpPenetration = fixPenetration(penetration, ballDirection);
         if (tmpPenetration.isEmpty()) {
             return ballPosition;
         }
