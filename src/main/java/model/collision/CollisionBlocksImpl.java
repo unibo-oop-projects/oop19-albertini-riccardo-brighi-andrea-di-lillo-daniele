@@ -93,7 +93,7 @@ final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks 
     }
 
     @Override
-    public synchronized Optional<CollisionDetectedImpl> checkCollision(final Ball ball, final Point2D correctPosition) {
+    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
         if (checkPresentNearShapes()) {
             final var blockWithCollision = checkShapeIntersection();
