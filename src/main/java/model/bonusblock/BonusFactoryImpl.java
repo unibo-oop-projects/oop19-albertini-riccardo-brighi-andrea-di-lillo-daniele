@@ -4,7 +4,6 @@ import element.Point2D;
 import utility.Observer;
 import utility.Source;
 import utility.SourceImpl;
-
 import java.util.Map;
 import java.util.Random;
 
@@ -12,50 +11,72 @@ public class BonusFactoryImpl implements BonusFactory {
 
     private final Map<BonusType, Observer<BonusBlock>> map;
 
+    /**
+     * Bonus that can be created.
+     */
     public enum BonusType implements BonusEnum {
-        COIN(15, "coin"),
-        ADDBALL(10, "add_ball"),
-        HORIZONTAL(10, "horizontal_row (1)"),
-        VERTICAL(10, "vertical-row");
+        /**
+         * Coin bonus.
+         */
+        COIN(15, "coin", true),
 
-        private double radius;
-        private String img;
+        /**
+         * Add an additional ball, bonus.
+         */
+        ADDBALL(10, "add_ball", true),
 
-        BonusType(final double radius, final String img) {
+        /**
+         * hit the row of the block.
+         */
+        HORIZONTAL(10, "horizontal_row (1)", false),
+
+        /**
+         * hiw the column of the block.
+         */
+        VERTICAL(10, "vertical-row", false);
+
+        private final double radius;
+        private final String img;
+        private final boolean instatDelete;
+
+        BonusType(final double radius, final String img, final boolean instatDelete) {
             this.radius = radius;
             this.img = img;
+            this.instatDelete = instatDelete;
         }
 
         public static BonusType getBonusByIndex(final int index) {
             switch (index) {
-                case 0: {
+                case 0:
                     return COIN;
-                }
-                case 1: {
+                case 1:
                     return ADDBALL;
-                }
-                case 2: {
+                case 2:
                     return HORIZONTAL;
-                }
-                case 3: {
+                case 3:
                     return VERTICAL;
-                }
-                default: {
+                default:
                     throw new IndexOutOfBoundsException();
-                }
             }
         }
 
+        @Override
         public double getRadius() {
             return this.radius;
         }
 
+        @Override
         public String getImg() {
             return this.img;
         }
+
+        @Override
+        public boolean isInstatDelete() {
+            return this.instatDelete;
+        }
     }
 
-    public BonusFactoryImpl(Map<BonusType, Observer<BonusBlock>> mapPassed) {
+    public BonusFactoryImpl(final Map<BonusType, Observer<BonusBlock>> mapPassed) {
         this.map = mapPassed;
     }
 
@@ -111,8 +132,13 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public BonusEnum getType() {
-                return this.type;
+            public boolean isInstatDelete() {
+                return this.type.isInstatDelete();
+            }
+
+            @Override
+            public String getImg() {
+                return this.type.getImg();
             }
 
             @Override
@@ -121,5 +147,4 @@ public class BonusFactoryImpl implements BonusFactory {
             }
         };
     }
-
 }
