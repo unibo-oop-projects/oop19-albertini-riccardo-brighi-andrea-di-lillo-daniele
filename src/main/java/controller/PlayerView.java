@@ -52,7 +52,7 @@ public final class PlayerView implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         try {
-            collection = PlayersCollectionImpl.getLeaderboard();
+            collection = PlayersCollectionImpl.getCollectionFromDisk();
         } catch (IOException | ParseException e) {
             e.printStackTrace();
         }
@@ -96,6 +96,7 @@ public final class PlayerView implements Initializable {
         Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
     }
+
     @FXML
     private void onConfirmClick() {
         int radius = boxRadius.getValue();
