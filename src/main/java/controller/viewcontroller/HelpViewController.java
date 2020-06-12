@@ -37,9 +37,9 @@ public final class HelpViewController implements Initializable {
     @FXML
     public void backHome() throws IOException {
         System.out.println("Home!!!");
-        Parent parent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        Scene newScene = new Scene(parent);
-        Stage window = (Stage) this.rootPane.getScene().getWindow();
+        final Parent parent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        final Scene newScene = new Scene(parent);
+        final Stage window = (Stage) this.rootPane.getScene().getWindow();
         window.setScene(newScene);
         window.show();
     }
