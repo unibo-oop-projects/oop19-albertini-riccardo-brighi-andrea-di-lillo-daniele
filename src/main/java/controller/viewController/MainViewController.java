@@ -1,6 +1,5 @@
-package controller;
+package controller.viewController;
 
-import controller.viewController.HelpViewController;
 import javafx.animation.PathTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,7 +19,6 @@ import model.player.PlayersCollectionImpl;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import org.json.simple.parser.ParseException;
 import org.tinylog.Logger;
 import utility.ImageEffects;
@@ -30,7 +28,7 @@ import utility.ImageEffects;
  * The Controller related to the main.fxml GUI.
  *
  */
-public final class UIController implements Initializable  {
+public final class MainViewController implements Initializable  {
 
     @FXML
     private BorderPane container;
