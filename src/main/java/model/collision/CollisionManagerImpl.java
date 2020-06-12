@@ -54,7 +54,7 @@ public final class CollisionManagerImpl implements CollisionManager {
     }
 
     @Override
-    public Optional<CollisionDetectedImpl> checkCollision(final Ball ball) {
+    public Optional<CollisionDetected> checkCollision(final Ball ball) {
         //check only if the ball is block
         if (ball.getSpeed() == 0) {
             return Optional.empty();
