@@ -29,7 +29,7 @@ public interface CollisionManager {
      *     </li>
      * </ul>
      */
-    Optional<CollisionDetectedImpl> checkCollision(Ball ball);
+    Optional<CollisionDetected> checkCollision(Ball ball);
 
     /**
      * Method to Update all internal Blocks.
