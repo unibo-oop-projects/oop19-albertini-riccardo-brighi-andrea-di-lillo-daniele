@@ -42,10 +42,10 @@ public class UnlockedItemsImpl<X> implements UnlockedItems<X> {
 
     @Override
     public void setCurrentItem(X item) {
-        if(checkItem(item)) {
+        if (checkItem(item)) {
             this.currentElement = item;
         } else {
-            throw new IllegalStateException();
+            throw new IllegalArgumentException();
         }
     }
 }
