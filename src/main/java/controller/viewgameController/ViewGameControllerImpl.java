@@ -1,4 +1,4 @@
-package controller.viewgamecontroller;
+package controller.viewgameController;
 
 import controller.FinalPageController;
 import controller.viewcontroller.HelpViewController;
