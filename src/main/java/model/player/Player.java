@@ -1,81 +1,117 @@
 package model.player;
-import javafx.util.Pair;
-import model.ball.Ball;
-import utility.BallColor;
-import view.ball.BallViewFactory;
 
-import java.io.Serializable;
-import java.util.List;
+import utility.BallColor;
+
 import java.util.Set;
 
-public interface Player extends Serializable{
+public interface Player {
 
     /**
      *
-     * @return return the list of the unlocked colors
+     * @return Return the list of the unlocked colors.
      */
     Set<BallColor> getColors();
 
     /**
      *
-     * @return the current amount of money hold by the user
+     * @return Return the current amount of money hold by the player.
      */
     int getCurrentMoney();
 
     /**
      *
-     * @return the best score of the user
+     * @return Return the best score of the player.
      */
     int getBestScore();
 
     /**
      *
-     * @return the name of the user
+     * @return Return the name of the player.
      */
     String getName();
 
     /**
      *
-     * @param money money to be added to the users wallet
+     * @param money Money to be added to the player wallet.
      */
-    void addMoney(int money);
+    void addMoney(final int money);
 
     /**
      *
-     * @param money money to be taken to the users wallet for some shop
+     * @param money Money to be taken from the users wallet for some shop action.
      */
-    void useMoney(int money);
+    void useMoney(final int money);
 
     /**
      *
-     * @param newScore the new score to be saved/overwritten if > of current best score
+     * @param newScore The new score to be saved/overwritten if greater than the current best score.
      */
-    void setNewScore(int newScore);
+    void setNewScore(final int newScore);
 
     /**
      *
-     * @return return the last score performed by the user
+     * @return Return the last score performed by the player.
      */
     int getLastScore();
 
-    void modifyCurrentBallRadius(int radius);
+    /**
+     *
+     * @param radius This is the radius to be set as current radius used.
+     */
+    void modifyCurrentBallRadius(final int radius);
 
-    void addNewColor(BallColor newColor);
+    /**
+     *
+     * @param newColor This is the new color to be added in the unlocked colors collection.
+     */
+    void addNewColor(final BallColor newColor);
 
+    /**
+     *
+     * @return Return the current color used by the player.
+     */
     BallColor getCurrentColor();
 
-    void setCurrentColor(BallColor color);
+    /**
+     *
+     * @param color Set the current color.
+     */
+    void setCurrentColor(final BallColor color);
 
+    /**
+     *
+     * @return Return the current ball radius used by the player.
+     */
     Integer getCurrentBallRadius();
 
+    /**
+     *
+     * @return Return the ball damage unlocked by the player.
+     */
     Integer getCurrentBallDamage();
 
+    /**
+     *
+     * @return Return the unlocked radius set.
+     */
     Set<Integer> getUnlockedRadius();
 
+    /**
+     *
+     * @param radius Add new radius to the unlocked radius set.
+     */
     void addUnlockedRadius(final int radius);
 
+    /**
+     * This method increment damage amount unlocked by the player.
+     */
     void incrementDamage();
 
-    boolean hasEnoughMoney(int price);
+    /**
+     *
+     * @param price Is the price of some product to buy.
+     * @return Return true if player has money greater or equal than price, false otherwise.
+     */
+    boolean hasEnoughMoney(final int price);
 
 }
