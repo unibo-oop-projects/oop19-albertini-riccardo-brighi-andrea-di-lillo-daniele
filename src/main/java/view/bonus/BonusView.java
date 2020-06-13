@@ -1,8 +1,18 @@
 package view.bonus;
 
 import element.Point2D;
+import model.bonusblock.BonusBlock;
+
+import java.util.Objects;
 
 public interface BonusView {
+
+    static BonusViewImpl createBonusView(final BonusBlock bonus) {
+        if (Objects.isNull(bonus)) {
+            throw new IllegalStateException();
+        }
+        return new BonusViewImpl(bonus);
+    }
 
     /**
      *
