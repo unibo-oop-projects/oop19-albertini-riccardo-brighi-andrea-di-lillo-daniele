@@ -11,7 +11,7 @@ import model.bonusblock.BonusFactoryImpl;
 import utility.Observer;
 import utility.Source;
 import view.block.BlockViewImpl;
-import view.bonus.BonusViewFactoryImpl;
+import view.bonus.BonusView;
 
 import java.util.HashMap;
 import java.util.List;
@@ -131,7 +131,7 @@ public class GameControllerImpl implements GameController {
      * allows you to create a new bonus block.
      */
     public Shape newBonusBlock(final double x, final double y) {
-        return new BonusViewFactoryImpl().bonusBlock(bonus.random(new Point2DImpl(x, y)));
+        return BonusView.createBonusView(bonus.random(new Point2DImpl(x, y)));
     }
 
     /**

@@ -292,8 +292,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void bonusBlockHit(final Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
-            BonusEnum bt = bonusHitted.hit();
-            if (bt == BonusFactoryImpl.BonusType.ADDBALL || bt == BonusFactoryImpl.BonusType.COIN) {
+            boolean bt = bonusHitted.hit();
+            if (bt) {
                 this.blockPane.getChildren().remove(bonusBlock);
                 this.myBlock.remove(bonusBlock);
             }
@@ -310,7 +310,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         final int rowDelete = 5;
         this.myBlock.stream()
                 .filter(i -> i instanceof BonusView)
-                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * DEFAULT_X_STEP) + this.gameController.getHeaderY() + this.gameController.getDifferenceBonusNormal() || ((BonusView) i).ishitted())
+                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * DEFAULT_X_STEP) + this.gameController.getHeaderY() + this.gameController.getDifferenceBonusNormal() || ((BonusView) i).isHitted())
                 .forEach(i -> {
                     this.blockPane.getChildren().remove(i);
                     tmpBonus.add(i);
