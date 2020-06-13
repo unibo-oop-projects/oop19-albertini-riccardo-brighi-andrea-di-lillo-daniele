@@ -6,8 +6,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="MainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewgameController.ViewGameControllerImpl">
-    <BorderPane fx:id="BlockPane" maxHeight="600.0" maxWidth="350.0" minHeight="600.0" minWidth="350.0" style="-fx-background-color: black;">
+<Pane fx:id="mainPane" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.viewgameController.ViewGameControllerImpl">
+    <BorderPane fx:id="blockPane" maxHeight="600.0" maxWidth="350.0" minHeight="600.0" minWidth="350.0"
+                style="-fx-background-color: black;">
         <top>
             <VBox>
                 <StackPane prefHeight="50.0" prefWidth="350.0">
@@ -51,7 +53,7 @@
             </VBox>
         </top>
         <center>
-            <BorderPane fx:id="GameBorderPane">
+            <BorderPane fx:id="gameBorderPane">
             <right>
                <Button fx:id="btnEasterEggRight" mnemonicParsing="false" onMouseClicked="#clickRight" opacity="0" BorderPane.alignment="CENTER" />
             </right>
