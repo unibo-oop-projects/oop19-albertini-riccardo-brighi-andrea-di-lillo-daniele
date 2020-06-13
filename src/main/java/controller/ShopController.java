@@ -19,6 +19,7 @@ import model.player.Player;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import org.json.simple.parser.ParseException;
+import org.tinylog.Logger;
 import utility.BallColor;
 
 import java.io.IOException;
@@ -50,15 +51,54 @@ public class ShopController implements Initializable {
     @FXML
     private ChoiceBox<BallColor> boxColor;
 
-    Player p;
-    PlayersCollection pC;
+    private Player p;
+    private PlayersCollection pC;
 
-    private void updateRadius(Set<Integer> set) {
+    /**
+     * @param location the location
+     * @param resources contains all the fxml things
+     */
+    @Override
+    public void initialize(final URL location, final ResourceBundle resources) {
+        try {
+            pC = PlayersCollectionImpl.getCollectionFromDisk();
+        } catch (IOException | ParseException e) {
+            Logger.error(e);
+        }
+        pC.getCurrentPlayer().ifPresentOrElse(
+                player -> {
+                    p = player;
+                    lblMoney.setText(Integer.toString(player.getCurrentMoney()));
+                    lblDmg.setText(p.getCurrentBallDamage().toString());
+                    updateRadius(player.getUnlockedRadius());
+                    updateColor();
+                },
+                () -> {
+                    pane.getChildren().clear();
+                    final Label b = createLabel("PER ACCEDERE ALLO SHOP \n BISOGNA PRIMA EFFETTUARE IL LOGIN");
+                    final ImageView img = new ImageView();
+                    img.setLayoutX(82);
+                    img.setLayoutY(105);
+                    img.setImage(new Image("@/../images/Login-button.png"));
+                    img.setOnMouseClicked(e -> {
+                        try {
+                            pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+                            rootPane.getChildren().setAll(pane);
+                        } catch (IOException ioException) {
+                            ioException.printStackTrace();
+                        }
+                    });
+                    pane.getChildren().addAll(img, b);
+                }
+        );
+    }
+
+    private void updateRadius(final Set<Integer> set) {
         IntStream.range(6, 13).
                 filter(v -> !set.contains(v)).
                 forEach(v -> {
-                    BorderPane brdPane = createBrdPane();
-                    Label lbl = createLabel(Integer.toString(v));
+                    final BorderPane brdPane = createBrdPane();
+                    final Label lbl = createLabel(Integer.toString(v));
                     brdPane.setTop(lbl);
                     brdPane.setBottom(createBtn(v));
                     brdPane.setCenter(createCircle(v));
@@ -69,7 +109,6 @@ public class ShopController implements Initializable {
     }
 
     private void updateColor() {
-
         boxColor.getItems().addAll(Stream.of(BallColor.values()).
                 filter(c -> !p.getColors().contains(c)).
                 collect(Collectors.toSet()));
@@ -78,43 +117,17 @@ public class ShopController implements Initializable {
     }
 
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        try {
-            pC = PlayersCollectionImpl.getCollectionFromDisk();
-        } catch (IOException | ParseException e) {
-            e.printStackTrace();
+    private boolean buying(final int cost) {
+        if (p.hasEnoughMoney(cost)) {
+            p.useMoney(cost);
+            lblMoney.setText(Integer.toString(p.getCurrentMoney()));
+            return true;
         }
-        pC.getCurrentPlayer().ifPresentOrElse(
-                    player -> {
-                        p = player;
-                        lblMoney.setText(Integer.toString(player.getCurrentMoney()));
-                        lblDmg.setText(p.getCurrentBallDamage().toString());
-                        updateRadius(player.getUnlockedRadius());
-                        updateColor();
-                    },
-                    () -> {
-                        pane.getChildren().clear();
-                        Label b = createLabel("PER ACCEDERE ALLO SHOP \n BISOGNA PRIMA EFFETTUARE IL LOGIN");
-                        ImageView img = new ImageView();
-                        img.setLayoutX(82);
-                        img.setLayoutY(105);
-                        img.setImage(new Image("@/../images/Login-button.png"));
-                        img.setOnMouseClicked(e -> {
-                            try {
-                                pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
-                                rootPane.getChildren().setAll(pane);
-                            } catch (IOException ioException) {
-                                ioException.printStackTrace();
-                            }
-                        });
-                        pane.getChildren().addAll(img, b);
-                    }
-            );
+        return false;
     }
 
-    private Button createBtn(Integer a) {
-        Button btn = new Button(a.toString());
+    private Button createBtn(final int a) {
+        final Button btn = new Button(Integer.toString(COSTRADIUS));
         btn.setMaxWidth(300);
         btn.setOnAction(b -> {
             if (buying(COSTRADIUS)) {
@@ -126,45 +139,41 @@ public class ShopController implements Initializable {
     }
 
     private BorderPane createBrdPane() {
-        BorderPane borderPane = new BorderPane();
+        final BorderPane borderPane = new BorderPane();
         borderPane.getStyleClass().add("borderPane_style");
         borderPane.setPadding(new Insets(5, 5, 3, 5));
         return borderPane;
     }
 
-    private Label createLabel(String text) {
-        Label lbl = new Label(text);
+    private Label createLabel(final String text) {
+        final Label lbl = new Label(text);
         lbl.setTextFill(Color.WHITE);
-        lbl.getStyleClass().add("scrollpane-text");;
+        lbl.getStyleClass().add("scrollpane-text");
         return lbl;
     }
 
-    private Circle createCircle(int radius) {
-        Circle c = new Circle(radius * 2.5);
+    private Circle createCircle(final int radius) {
+        final Circle c = new Circle(radius * 2.5);
         c.setFill(Color.WHITE);
         return c;
     }
 
-    private boolean buying(Integer cost) {
-        if (p.hasEnoughMoney(cost)) {
-            p.useMoney(cost);
-            lblMoney.setText(Integer.toString(p.getCurrentMoney()));
-            return true;
-        }
-        return false;
-    }
-
+    /**
+     * When the ChoiceBox value changes, change the color of the circle.
+     */
     @FXML
-    private void onChangeColor() {
+    public void onChangeColor() {
         if (!boxColor.getItems().isEmpty()) {
-            Color c = boxColor.getValue().getColor();
-            circleColor.setFill(c);
+            circleColor.setFill(boxColor.getValue().getColor());
 
         } else {
             circleColor.setFill(BallColor.WHITE.getColor());
         }
     }
 
+    /**
+     * When the btn is pressed, buy the color, if you have money.
+     */
     @FXML
     public void btnBuyColor() {
         if (buying(COSTCOLOR) && !boxColor.getItems().isEmpty()) {
@@ -182,9 +191,10 @@ public class ShopController implements Initializable {
         }
     }
 
-    public void backHome() throws IOException {
+    @FXML
+    public void btnHome() throws IOException {
         pC.update();
-        Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        final Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
     }
 
