@@ -93,6 +93,7 @@ public class ShopController implements Initializable {
         );
     }
 
+    //TODO GENERICI
     private void updateRadius(final Set<Integer> set) {
         IntStream.range(6, 13).
                 filter(v -> !set.contains(v)).
