@@ -1,10 +1,12 @@
 package model.bonusblock;
 
 import element.Point2D;
+import org.tinylog.Logger;
 import utility.Observer;
 import utility.Source;
 import utility.SourceImpl;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 
 public class BonusFactoryImpl implements BonusFactory {
@@ -82,6 +84,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     @Override
     public BonusBlock random(final Point2D pos) {
+        legalPosition(pos);
         return createBonus(BonusType.getBonusByIndex(new Random().nextInt(BonusType.values().length)), pos);
     }
 
@@ -146,5 +149,12 @@ public class BonusFactoryImpl implements BonusFactory {
                 this.source.notifyObservers(this);
             }
         };
+    }
+
+    private void legalPosition(Point2D pos){
+        if (Objects.isNull(pos)) {
+            Logger.error("Posizione del blocco bonus non valida.");
+            throw new IllegalStateException();
+        }
     }
 }
