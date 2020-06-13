@@ -8,6 +8,7 @@ import element.*;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilderImpl;
+import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
@@ -67,9 +68,9 @@ public class MainControllerImpl implements MainController {
                 return;
             }
             collManager.updateBlocks(getBlocks());
-            Optional<CollisionDetectedImpl> cdO = collManager.checkCollision(arg);
+            Optional<CollisionDetected> cdO = collManager.checkCollision(arg);
             if(cdO.isPresent()){
-                CollisionDetectedImpl cd = cdO.get();
+                CollisionDetectedImpl cd = (CollisionDetectedImpl) cdO.get();
                 if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
                     if(arg.isInsideAnotherObject()) {
                         return;
