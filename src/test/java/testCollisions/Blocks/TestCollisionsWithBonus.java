@@ -9,6 +9,7 @@ import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
+import model.collision.CollisionDetected;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManager;
 import model.collision.CollisionManagerImpl;
@@ -42,7 +43,7 @@ public class TestCollisionsWithBonus {
         //default
         setOneBonus(blockPosition.getLeft(), blockPosition.getRight());
         setBall(ballPosition.getLeft(), ballPosition.getRight(), ballRadius, ballDirection);
-        Optional<CollisionDetectedImpl> tmp;
+        Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
             tmp = collisionManagerCheck.checkCollision(ball);

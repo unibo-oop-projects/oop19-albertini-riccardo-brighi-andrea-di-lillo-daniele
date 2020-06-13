@@ -7,13 +7,12 @@ import element.Vector2DImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
+import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
 import org.junit.jupiter.api.Test;
-
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -52,7 +51,7 @@ public class TestCollisionWithCorners {
 
         ball.moveByDistance(1);
         //-0.5
-        Optional<CollisionDetectedImpl> collision = collisionManagerCheck.checkCollision(ball);
+        Optional<CollisionDetected> collision = collisionManagerCheck.checkCollision(ball);
         if (collision.isPresent()) {
             assertEquals(collision, bottomCollision(new Point2DImpl(1,499)));
             if (collision.get().getNewCenterPosition().isPresent()) {
@@ -88,7 +87,7 @@ public class TestCollisionWithCorners {
 
         ball.moveByDistance(1);
         //-0.5
-        Optional<CollisionDetectedImpl> collision = collisionManagerCheck.checkCollision(ball);
+        Optional<CollisionDetected> collision = collisionManagerCheck.checkCollision(ball);
         if (collision.isPresent()) {
             assertEquals(collision, bottomCollision(new Point2DImpl(349,499)));
             if (collision.get().getNewCenterPosition().isPresent()) {
@@ -128,7 +127,7 @@ public class TestCollisionWithCorners {
 
         ball.moveByDistance(1);
         //-0.5
-        Optional<CollisionDetectedImpl> collision = collisionManagerCheck.checkCollision(ball);
+        Optional<CollisionDetected> collision = collisionManagerCheck.checkCollision(ball);
         if (collision.isPresent()) {
             assertEquals(collision, generalBorderCollision(new Point2DImpl(1,1), new Vector2DImpl(1, 1)));
             if (collision.get().getNewCenterPosition().isPresent() && collision.get().getNewDirection().isPresent()) {
@@ -164,7 +163,7 @@ public class TestCollisionWithCorners {
 
         ball.moveByDistance(1);
         //-0.5
-        Optional<CollisionDetectedImpl> collision = collisionManagerCheck.checkCollision(ball);
+        Optional<CollisionDetected> collision = collisionManagerCheck.checkCollision(ball);
         if (collision.isPresent()) {
             assertEquals(collision, generalBorderCollision(new Point2DImpl(349,1), new Vector2DImpl(-1, 1)));
             if (collision.get().getNewCenterPosition().isPresent() && collision.get().getNewDirection().isPresent()) {

@@ -5,6 +5,7 @@ import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
+import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
@@ -39,7 +40,7 @@ public class TestCollisionsWithBlocks {
         //default
         setOneBlock(blockPosition.getLeft(), blockPosition.getRight());
         setBall(ballPosition.getLeft(), ballPosition.getRight(), ballRadius, ballDirection);
-        Optional<CollisionDetectedImpl> tmp;
+        Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
             tmp = collisionManagerCheck.checkCollision(ball);

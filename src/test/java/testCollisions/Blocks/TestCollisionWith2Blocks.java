@@ -8,6 +8,7 @@ import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
+import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
 import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
@@ -38,7 +39,7 @@ public class TestCollisionWith2Blocks {
         //from bottom
         setTwoBlocks(0, 50, 50, 50);
         setBall(50, 115, 8, new Vector2DImpl(0, -1));
-        Optional<CollisionDetectedImpl> tmp;
+        Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
             tmp = collisionManagerCheck.checkCollision(ball);
@@ -56,7 +57,7 @@ public class TestCollisionWith2Blocks {
         //from top
         setTwoBlocks(0, 50, 50, 50);
         setBall(50, 30, 8, new Vector2DImpl(0, 1));
-        Optional<CollisionDetectedImpl> tmp;
+        Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
             tmp = collisionManagerCheck.checkCollision(ball);
@@ -74,7 +75,7 @@ public class TestCollisionWith2Blocks {
         //from left
         setTwoBlocks(50, 50, 50, 100);
         setBall(30, 100, 8, new Vector2DImpl(1, 0));
-        Optional<CollisionDetectedImpl> tmp;
+        Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
             tmp = collisionManagerCheck.checkCollision(ball);
@@ -92,7 +93,7 @@ public class TestCollisionWith2Blocks {
         //from right
         setTwoBlocks(50, 50, 50, 100);
         setBall(130, 100, 8, new Vector2DImpl(-1, 0));
-        Optional<CollisionDetectedImpl> tmp;
+        Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
             tmp = collisionManagerCheck.checkCollision(ball);
