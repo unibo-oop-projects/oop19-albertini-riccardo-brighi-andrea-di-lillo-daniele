@@ -12,6 +12,7 @@ import utility.ImageEffects;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import org.tinylog.Logger;
 
 /**
  * This is the controller for the help page.
@@ -36,7 +37,7 @@ public final class HelpViewController implements Initializable {
      */
     @FXML
     public void backHome() throws IOException {
-        System.out.println("Home!!!");
+        Logger.info("back to Home");
         final Parent parent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         final Scene newScene = new Scene(parent);
         final Stage window = (Stage) this.rootPane.getScene().getWindow();
@@ -49,6 +50,7 @@ public final class HelpViewController implements Initializable {
      */
     @FXML
     public void backToGame() {
+        Logger.info("back to Game");
         this.rootPane.getParent().setVisible(false);
         backHome.run();
     }
@@ -57,6 +59,7 @@ public final class HelpViewController implements Initializable {
      * set visible of rootPane true.
      */
     public void openHelp() {
+        Logger.info("Help open");
         this.rootPane.getParent().setVisible(true);
     }
 

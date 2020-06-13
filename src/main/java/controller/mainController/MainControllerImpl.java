@@ -213,9 +213,6 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void newGameCycle(){
-        this.ballsController.getBalls().forEach((i -> {
-            Logger.info("INFO_MAINCONTROLLER! Ball: "+i+"Position: "+i.getPosition()+" - Vector: "+i.getDirection());
-        }));
         this.viewController.drawBalls(this.ballsController.getBalls().stream().map(i -> i.getPosition()).collect(Collectors.toSet()));
     }
 
