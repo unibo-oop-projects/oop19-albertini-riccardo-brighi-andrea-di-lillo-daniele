@@ -7,13 +7,13 @@ import model.player.PlayersCollectionImpl;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.tinylog.Logger;
 
 import java.io.*;
 import java.util.Optional;
 
 /**
- * This class uses Decorator Pattern: it imlements Serializator<PlayersCollection> interface and encapsulate a
- * Serializator<PlayersCollection> object. In this way is created a decorator of Serializator<PlayersCollection>
+ * This class uses Decorator Pattern: it extends SerializatorDecorator class. In this way is created a decorator of Serializator<PlayersCollection>
  * that uses some of its functions and overrides two important functionality: the serialization and deserialization,
  * in order to implements a player-corrupted control, discarding those players which data are manually modified.
  */
@@ -25,17 +25,18 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
 
     @Override
     public void serialize(String path, PlayersCollection object, String fileName) throws IOException{
-        Serializator.serializeSimpleArray(object.getPlayers().get().stream().
+        SerializationMethods.serializeSimpleArray(object.getPlayers().get().stream().
                 map(i -> new Pair<>(i.getName(), getSecureValue(i)))
-                .toArray(), path+"/secureCodes.json", "Key", "Value");
+                .toArray(), path + System.getProperty("file.separator") + "secureCodes.json", "Key", "Value");
 
         JSONObject obj = this.convertIntoJSONObject(object);
 
         try {
-            FileWriter file = new FileWriter(path + "/" + fileName);
+            FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
             file.write(obj.toJSONString());
             file.close();
         } catch (IOException e) {
+            Logger.error("ERROR! Cannot open serialization file");
             throw e;
         }
     }
@@ -59,7 +60,7 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
                 if (secureValue == getSecureValue(player)) {
                     secureCollection.addPlayer(player);
                 } else {
-                    System.out.println("Errore, utente corrotto");
+                    Logger.warn("WARNING! Found corrupted player: " + player.getName());
                 }
             }
 
@@ -71,6 +72,7 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
             if(e instanceof FileNotFoundException) {
                 return Optional.empty();
             }
+            Logger.error("ERROR! Cannot open or parse secure codes file");
             throw e;
         }
     }

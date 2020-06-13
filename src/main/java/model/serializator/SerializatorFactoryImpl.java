@@ -1,6 +1,5 @@
 package model.serializator;
 
-import javafx.util.Pair;
 import model.jsonBuilder.JSONObjectBuilder;
 import model.jsonBuilder.JSONObjectBuilderImpl;
 import model.player.*;
@@ -53,8 +52,8 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 Set<Integer> radiusSet;
                 Set<BallColor> colorsSet;
 
-                radiusSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedRadius");
-                colorsSet = Serializator.deserializeSimpleJsonArray(jsonObject, "UnlockedColors")
+                radiusSet = SerializationMethods.deserializeSimpleJsonArray(jsonObject, "UnlockedRadius");
+                colorsSet = SerializationMethods.deserializeSimpleJsonArray(jsonObject, "UnlockedColors")
                             .stream().map(i -> BallColor.getColorByIndex(i)).collect(Collectors.toSet());
 
                 Player player = new PlayerBuilderImpl().setNamePlayer(name)
@@ -91,7 +90,7 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 PlayersCollection pc = new PlayersCollectionImpl();
                 Serializator<Player> playerSerializator = new SerializatorFactoryImpl().playerSerializator();
                 String name = (String) object.get("CurrentPlayer");
-                List<Player> playersList = new ArrayList<>();;
+                List<Player> playersList = new ArrayList<>();
                 JSONArray playersListArray = (JSONArray) object.get("Players");
                 Iterator<JSONObject> iterator = playersListArray.iterator();
                 while (iterator.hasNext()) {
