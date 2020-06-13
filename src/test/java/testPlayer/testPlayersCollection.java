@@ -2,6 +2,7 @@ package testPlayer;
 
 import javafx.util.Pair;
 import model.player.*;
+import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.Test;
 import utility.BallColor;
 
@@ -12,9 +13,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class testPlayersCollection {
 
-    PlayersCollection playersList = PlayersCollectionImpl.getLeaderboard();
+    PlayersCollection playersList = PlayersCollectionImpl.getCollectionFromDisk();
 
-    public testPlayersCollection() throws IOException {
+    public testPlayersCollection() throws IOException, ParseException {
     }
 
     @Test
@@ -64,7 +65,7 @@ public class testPlayersCollection {
     }
 
     @Test
-    void testUpdatePlayersData() throws IOException {
+    void testUpdatePlayersData() throws IOException, ParseException {
         this.playersList.reset();
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").setBestScore(50).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").setBestScore(40).build());
@@ -72,7 +73,7 @@ public class testPlayersCollection {
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Gianluca").setBestScore(20).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Alex").setBestScore(10).build());
         this.playersList.update();
-        this.playersList = PlayersCollectionImpl.getLeaderboard();
+        this.playersList = PlayersCollectionImpl.getCollectionFromDisk();
         assertEquals(this.playersList.getPlayer("Alex").get().getBestScore(), 10);
     }
 
@@ -91,17 +92,7 @@ public class testPlayersCollection {
 
     @Test
     void testPlayerBuilder() {
-        PlayerBuilder builder = new PlayerBuilderImpl();
-        Player p = builder.setNamePlayer("Daniele").build();
-        p.setName("Alex");
-        p.addNewColor(BallColor.AQUA_MARINE);
-        p.addMoney(59);
-        p.addUnlockedRadius(5);
-        p.addUnlockedDamage(2);
-        p.setCurrentBall(5, 2);
-        assertTrue(p.getName().equals("Alex"));
-        assertEquals(p.getCurrentBall(), new Pair<>(5, 2));
-        assertEquals(p.getCurrentMoney(), 59);
+
     }
 
 }
