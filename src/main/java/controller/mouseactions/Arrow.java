@@ -3,6 +3,9 @@ package controller.mouseactions;
 import element.Point2D;
 import element.Vector2D;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Shape;
+
+import java.util.List;
 
 /**
  * Create an arrow like the on in the game.
@@ -30,4 +33,16 @@ public interface Arrow {
      */
     void setColor(Color color);
 
+    /**
+     * Set if the arrow is visible
+     *
+     * @param bool visible or not
+     */
+    void setVisible(Boolean bool);
+
+    /**
+     *
+     * @return all the components of the arrow
+     */
+    List<Shape> getChildren();
 }

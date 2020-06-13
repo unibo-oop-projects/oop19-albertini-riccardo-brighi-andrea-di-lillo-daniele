@@ -8,49 +8,63 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
-//TODO CLASSE STATICA?
-
 public class MouseMovement {
 
     private static final double ANGLEADJUSTMENT = -180;
+
+    private final MainController mainController;
+    private final Pane pane;
     private final ArrowImplVector arrow;
     private Point2D start;
     private Point2D end;
     private boolean launcheable;
 
     public MouseMovement(final Pane pane, final MainController c) {
-
+        this.mainController = c;
         this.arrow = new ArrowImplVector();
-        pane.getChildren().add(this.arrow);
+        this.pane = pane;
+        this.pane.getChildren().addAll(this.arrow.getChildren());
+    }
 
-        pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
+    public void addAllEvent() {
+        addMouseEventPress();
+        addMouseEventDragged();
+        addMouseEventRelease();
+    }
+
+    private void addMouseEventPress() {
+        this.pane.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
+            launcheable = this.mainController.getStartPosition().isPresent();
+            if (launcheable) {
+                this.arrow.setStart(this.mainController.getStartPosition().get());
+                this.start = new Point2DImpl(e.getX(), e.getY());
+            }
+        });
+    }
+
+
+    private void addMouseEventRelease() {
+        this.pane.addEventHandler(MouseEvent.MOUSE_RELEASED, mouseEvent -> {
+            if (launcheable) {
+                this.arrow.setVisible(false);
+                this.end = new Point2DImpl(mouseEvent.getX(), mouseEvent.getY());
+                mainController.setPositionLaunch(start.subtraction(end));
+            }
+        });
+    }
+
+    private void addMouseEventDragged(){
+        this.pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
             if (launcheable) {
                 this.arrow.setVisible(true);
                 this.end = new Point2DImpl(e.getX(), e.getY());
-                Vector2D v = start.subtraction(end);
+                final Vector2D v = start.subtraction(end);
                 this.arrow.setEnd(v);
-                if (c.getMinusAngleDegrees() < v.getDegreesAngle()
-                        && (ANGLEADJUSTMENT + (-c.getMinusAngleDegrees()) > v.getDegreesAngle())) {
+                if (mainController.getMinusAngleDegrees() < v.getDegreesAngle() && ANGLEADJUSTMENT + (-(mainController.getMinusAngleDegrees())) > v.getDegreesAngle()) {
                     this.arrow.setColor(Color.WHITE);
                 } else {
                     this.arrow.setColor(Color.RED);
                 }
-            }
-        });
-
-        pane.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-            launcheable = c.getStartPosition().isPresent();
-            if (launcheable) {
-                this.arrow.setStart(c.getStartPosition().get());
-                this.start = new Point2DImpl(e.getX(), e.getY());
-            }
-        });
-
-        pane.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
-            if (launcheable) {
-                this.arrow.setVisible(false);
-                this.end = new Point2DImpl(e.getX(), e.getY());
-                c.setPositionLaunch(start.subtraction(end));
             }
         });
     }

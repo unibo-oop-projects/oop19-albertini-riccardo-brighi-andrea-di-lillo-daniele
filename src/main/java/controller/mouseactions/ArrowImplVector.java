@@ -3,14 +3,17 @@ package controller.mouseactions;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
-import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
+import javafx.scene.shape.Shape;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
 
-public class ArrowImplVector extends Group implements Arrow {
+import java.util.Arrays;
+import java.util.List;
+
+public class ArrowImplVector implements Arrow {
 
     private static final double LENGTHD = 450;
     private static final double LENGTHF = 100;
@@ -21,17 +24,12 @@ public class ArrowImplVector extends Group implements Arrow {
     private final Polygon triangle;
 
     public ArrowImplVector() {
-        super();
         this.fixLine = new Line();
         this.dotLine = new Line();
         this.triangle = new Polygon();
-        this.getChildren().addAll(this.fixLine, this.dotLine, this.triangle);
 
-
-        //TODO CONSTRUCTOR IS BAD
         this.setVisible(false);
         this.fixLine.setStrokeWidth(5);
-        this.setColor(Color.WHITE);
         this.dotLine.setStrokeLineCap(StrokeLineCap.ROUND);
     }
 
@@ -57,12 +55,8 @@ public class ArrowImplVector extends Group implements Arrow {
      */
     @Override
     public void setStart(final Point2D start) {
-        //setStartLine(this.dotLine, start);
-        this.fixLine.setStartX(start.getX());
-        this.fixLine.setStartY(start.getY());
-        this.dotLine.setStartX(start.getX());
-        this.dotLine.setStartY(start.getY());
-        //setStartLine(this.fixLine, start);
+        setStartLine(this.dotLine, start);
+        setStartLine(this.fixLine, start);
     }
 
     /**
@@ -72,13 +66,24 @@ public class ArrowImplVector extends Group implements Arrow {
      */
     @Override
     public void setColor(final Color color) {
-        //TODO STREAM + REFLACTION
-        if (!this.triangle.getFill().equals(color)) {
+        if (getChildren().get(0).getStroke().equals(color)) {
             this.fixLine.setStroke(color);
             this.dotLine.setStroke(color);
             this.triangle.setStroke(color);
             this.triangle.setFill(color);
         }
+    }
+
+    @Override
+    public void setVisible(final Boolean bool) {
+        if (getChildren().get(0).isVisible() != bool) {
+            getChildren().forEach(shape -> shape.setVisible(bool));
+        }
+    }
+
+    @Override
+    public List<Shape> getChildren() {
+        return Arrays.asList(this.dotLine, this.fixLine, this.triangle);
     }
 
     private void setStartLine(final Line line, final Point2D startP) {
