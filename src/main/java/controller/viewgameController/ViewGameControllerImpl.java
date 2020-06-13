@@ -1,4 +1,4 @@
-package controller.viewgameController;
+package controller.viewgamecontroller;
 
 import controller.FinalPageController;
 import controller.viewcontroller.HelpViewController;
@@ -36,8 +36,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import javafx.util.Duration;
-import model.bonusblock.BonusFactoryImpl;
-import model.bonusblock.BonusEnum;
 import org.json.simple.parser.ParseException;
 import view.ball.BallView;
 import view.ball.BallViewFactoryCircle;
@@ -125,7 +123,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.myBlock = this.gameController.newBlockLine(1);
         this.setMap();
 
-        new MouseMovement(this.gameBorderPane, this.mainController);
+        new MouseMovement(this.gameBorderPane, this.mainController).addAllEvent();
     }
 
     public Point2D getPosition(final Shape shape) {
