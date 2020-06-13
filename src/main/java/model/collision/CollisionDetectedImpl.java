@@ -87,4 +87,15 @@ public final class CollisionDetectedImpl implements CollisionDetected {
     public Optional<Point2D> getNewCenterPosition() {
         return collisionElements.getRight();
     }
+
+    /**
+     * Returns a string representation of the object.
+     *
+     * @return a string representation of the collision detected.
+     */
+    @Override
+    public String toString() {
+        return "Collision with:" + "\nblocks: " + getBlocks() + "\nnew ball direction: " + getNewDirection() + "\nnew"
+                + " ball position: " + getNewCenterPosition();
+    }
 }
