@@ -66,7 +66,7 @@ public class ArrowImplVector implements Arrow {
      */
     @Override
     public void setColor(final Color color) {
-        if (getChildren().get(0).getStroke().equals(color)) {
+        if (!getChildren().get(0).getStroke().equals(color)) {
             this.fixLine.setStroke(color);
             this.dotLine.setStroke(color);
             this.triangle.setStroke(color);

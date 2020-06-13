@@ -42,18 +42,7 @@ public class MouseMovement {
         });
     }
 
-
-    private void addMouseEventRelease() {
-        this.pane.addEventHandler(MouseEvent.MOUSE_RELEASED, mouseEvent -> {
-            if (launcheable) {
-                this.arrow.setVisible(false);
-                this.end = new Point2DImpl(mouseEvent.getX(), mouseEvent.getY());
-                mainController.setPositionLaunch(start.subtraction(end));
-            }
-        });
-    }
-
-    private void addMouseEventDragged(){
+    private void addMouseEventDragged() {
         this.pane.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
             if (launcheable) {
                 this.arrow.setVisible(true);
@@ -65,6 +54,16 @@ public class MouseMovement {
                 } else {
                     this.arrow.setColor(Color.RED);
                 }
+            }
+        });
+    }
+
+    private void addMouseEventRelease() {
+        this.pane.addEventHandler(MouseEvent.MOUSE_RELEASED, mouseEvent -> {
+            if (launcheable) {
+                this.arrow.setVisible(false);
+                this.end = new Point2DImpl(mouseEvent.getX(), mouseEvent.getY());
+                mainController.setPositionLaunch(start.subtraction(end));
             }
         });
     }
