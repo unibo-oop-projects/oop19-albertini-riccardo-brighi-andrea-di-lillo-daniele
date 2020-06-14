@@ -13,9 +13,9 @@ public interface BonusEnum {
     String getImg();
 
     /**
-     *
-     * @return return whether or not the bonus is destroyed after getting hit once
+     * @return return whether or not the bonus is destroyed after getting hit once.
      */
     boolean isInstatDelete();
 
 }
+
