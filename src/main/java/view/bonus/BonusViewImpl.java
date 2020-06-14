@@ -7,6 +7,8 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import model.bonusblock.BonusBlock;
 
+import java.util.Objects;
+
 public final class BonusViewImpl extends Circle implements BonusView {
 
     private final BonusBlock logicBonus;
@@ -17,6 +19,13 @@ public final class BonusViewImpl extends Circle implements BonusView {
         this.logicBonus = b;
         this.hitted = false;
         this.setFill(new ImagePattern(new Image("@/../images/" + this.logicBonus.getImg() + ".png")));
+    }
+
+    public static BonusViewImpl createBonusView(final BonusBlock bonus) {
+        if (Objects.isNull(bonus)) {
+            throw new IllegalStateException();
+        }
+        return new BonusViewImpl(bonus);
     }
 
     @Override
