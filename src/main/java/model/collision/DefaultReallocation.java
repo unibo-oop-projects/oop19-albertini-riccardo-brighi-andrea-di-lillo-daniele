@@ -7,9 +7,11 @@ import element.Vector2DImpl;
 import java.util.Optional;
 
 /**
- * Abstract class with the implementation of Collision interface.
+ * Default class with the implementation of 2 important methods.
+ * - getNewPositionOfBall
+ * - getNewDirectionOfBall
  */
-abstract class Reallocation implements Collision {
+class DefaultReallocation implements Reallocation {
 
     @Override
     public final Point2D getNewPositionOfBall(final Vector2D penetration, final Point2D ballPosition,
