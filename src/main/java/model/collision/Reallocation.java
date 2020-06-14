@@ -6,7 +6,7 @@ import element.Vector2D;
 /**
  * Interface that represents the reallocation of the ball (position and direction).
  */
-public interface Reallocation {
+interface Reallocation {
     /**
      * Method to calculate the new position of ball, after a collision, with specific penetration.
      *
