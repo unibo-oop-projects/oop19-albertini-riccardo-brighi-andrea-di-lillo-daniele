@@ -1,1 +1,112 @@
-package model.bonusblock;import element.Point2D;import org.tinylog.Logger;import utility.Observer;import utility.Source;import utility.SourceImpl;import java.util.Map;import java.util.Objects;import java.util.Random;public class BonusFactoryImpl implements BonusFactory {    private final Map<BonusType, Observer<BonusBlock>> map;    public BonusFactoryImpl(final Map<BonusType, Observer<BonusBlock>> mapPassed) {        this.map = mapPassed;    }    /**     * @param pos the position of the bonus.     * @return a BonusBlock random     */    @Override    public BonusBlock random(final Point2D pos) {        legalPosition(pos);        return createBonus(BonusType.getBonusByIndex(new Random().nextInt(BonusType.values().length)), pos);    }    /**     * @param pos the position of the bonus.     * @return a BonusBlock {@link BonusFactory.BonusType#COIN}     */    @Override    public BonusBlock coin(final Point2D pos) {        return createBonus(BonusType.COIN, pos);    }    /**     * @param pos the position of the bonus.     * @return a BonusBlock {@link BonusFactory.BonusType#ADDBALL}     */    @Override    public BonusBlock addBall(final Point2D pos) {        return createBonus(BonusType.ADDBALL, pos);    }    /**     * @param pos the position of the bonus.     * @return a a BonusBlock {@link BonusFactory.BonusType#HORIZONTAL}     */    @Override    public BonusBlock horizontal(final Point2D pos) {        return createBonus(BonusType.HORIZONTAL, pos);    }    /**     * @param pos the position of the bonus.     * @return a BonusBlock {@link BonusFactory.BonusType#VERTICAL}     */    @Override    public BonusBlock vertical(final Point2D pos) {        return createBonus(BonusType.VERTICAL, pos);    }    private BonusBlock createBonus(final BonusType b, final Point2D pos) {        final Source<BonusBlock> sourcec = new SourceImpl<>();        sourcec.addObserver(map.get(b));        return new BonusBlock() {            private Point2D position = pos;            private final BonusType type = b;            private final Source<BonusBlock> source = sourcec;            @Override            public void setPosition(final Point2D p) {                this.position = p;            }            @Override            public Point2D getPosition() {                return this.position;            }            @Override            public double getRadius() {                return this.type.getRadius();            }            @Override            public boolean isInstatDelete() {                return this.type.isInstatDelete();            }            @Override            public String getImg() {                return this.type.getImg();            }            @Override            public void hitted() {                this.source.notifyObservers(this);            }        };    }    private void legalPosition(final Point2D pos) {        if (Objects.isNull(pos)) {            Logger.error("Posizione del blocco bonus non valida.");            throw new IllegalStateException();        }    }}
+package model.bonusblock;
+
+import element.Point2D;
+import org.tinylog.Logger;
+import utility.Observer;
+import utility.Source;
+import utility.SourceImpl;
+
+import java.util.*;
+
+public class BonusFactoryImpl implements BonusFactory {
+
+    private final Map<BonusType, Strategy> map;
+
+    public BonusFactoryImpl(final Map<BonusType, Strategy> mapPassed) {
+        this.map = mapPassed;
+    }
+
+    /**
+     * @param pos the position of the bonus.
+     * @return a BonusBlock random
+     */
+    @Override
+    public BonusBlock random(final Point2D pos) {
+        legalPosition(pos);
+        return createBonus(BonusType.getBonusByIndex(new Random().nextInt(BonusType.values().length)), pos);
+    }
+
+    /**
+     * @param pos the position of the bonus.
+     * @return a BonusBlock {@link BonusFactory.BonusType#COIN}
+     */
+    @Override
+    public BonusBlock coin(final Point2D pos) {
+        return createBonus(BonusType.COIN, pos);
+    }
+
+    /**
+     * @param pos the position of the bonus.
+     * @return a BonusBlock {@link BonusFactory.BonusType#ADDBALL}
+     */
+    @Override
+    public BonusBlock addBall(final Point2D pos) {
+        return createBonus(BonusType.ADDBALL, pos);
+    }
+
+    /**
+     * @param pos the position of the bonus.
+     * @return a a BonusBlock {@link BonusFactory.BonusType#HORIZONTAL}
+     */
+    @Override
+    public BonusBlock horizontal(final Point2D pos) {
+        return createBonus(BonusType.HORIZONTAL, pos);
+    }
+
+    /**
+     * @param pos the position of the bonus.
+     * @return a BonusBlock {@link BonusFactory.BonusType#VERTICAL}
+     */
+    @Override
+    public BonusBlock vertical(final Point2D pos) {
+        return createBonus(BonusType.VERTICAL, pos);
+    }
+
+    private BonusBlock createBonus(final BonusType b, final Point2D pos) {
+
+        return new BonusBlock() {
+
+            private Point2D position = pos;
+            private final BonusType type = b;
+            private final Strategy source = map.get(b);
+            
+
+            @Override
+            public void setPosition(final Point2D p) {
+                this.position = p;
+            }
+
+            @Override
+            public Point2D getPosition() {
+                return this.position;
+            }
+
+            @Override
+            public double getRadius() {
+                return this.type.getRadius();
+            }
+
+            @Override
+            public boolean isInstatDelete() {
+                return this.type.isInstatDelete();
+            }
+
+            @Override
+            public String getImg() {
+                return this.type.getImg();
+            }
+
+            @Override
+            public void hitted() {
+                this.source.hitted(this);
+            }
+        };
+    }
+
+    private void legalPosition(final Point2D pos) {
+        if (Objects.isNull(pos)) {
+            Logger.error("Posizione del blocco bonus non valida.");
+            throw new IllegalStateException();
+        }
+    }
+}
