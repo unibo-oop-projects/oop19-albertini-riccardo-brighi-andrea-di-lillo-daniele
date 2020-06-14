@@ -7,13 +7,6 @@ import java.util.Objects;
 
 public interface BonusView {
 
-    static BonusViewImpl createBonusView(final BonusBlock bonus) {
-        if (Objects.isNull(bonus)) {
-            throw new IllegalStateException();
-        }
-        return new BonusViewImpl(bonus);
-    }
-
     /**
      *
      * @return the radius of the bonus.
@@ -40,9 +33,9 @@ public interface BonusView {
     boolean isHitted();
 
     /**
-     * When the bonus is hit
+     * When the bonus is hit.
      *
-     * @return if the bonus is deleted after being hit or not
+     * @return if the bonus is deleted after being hit or not.
      */
     boolean hit();
 
