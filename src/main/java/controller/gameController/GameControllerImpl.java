@@ -89,7 +89,7 @@ public class GameControllerImpl implements GameController {
      * this method tells us if it's time to create a new bonus block or not.
      */
     public boolean setBonusBlock() {
-        return new Random().nextInt(100) % 10 == 0;
+        return new Random().nextInt(100) % 8 == 0;
     }
 
     /**
