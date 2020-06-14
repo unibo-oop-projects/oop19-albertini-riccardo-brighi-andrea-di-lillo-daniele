@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
  * Class to implement all collision with blocks.
  */
 final class CollisionBlocksImpl extends DefaultReallocation implements CollisionBlocks {
-    private static final double THRESHOLD = .0001;
+    private static final double PRECISION = .0001;
     private List<Shape> nodes;
     private Circle currBall;
 
@@ -134,11 +134,11 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
 
     private Vector2D getPenetration(final Shape intersection) {
         final var penetration = intersection.getBoundsInLocal();
-        if (Math.abs(penetration.getCenterX() - currBall.getCenterX()) < THRESHOLD) {
+        if (Math.abs(penetration.getCenterX() - currBall.getCenterX()) < PRECISION) {
             System.out.println("CollisionManager Y Axis");
             System.out.println("i'm inside of  " + penetration.getHeight() + " in Y");
             return new Vector2DImpl(0, penetration.getHeight());
-        } else if (Math.abs(penetration.getCenterY() - currBall.getCenterY()) < THRESHOLD) {
+        } else if (Math.abs(penetration.getCenterY() - currBall.getCenterY()) < PRECISION) {
             System.out.println("CollisionManager X Axis");
             System.out.println("i'm inside of " + penetration.getWidth() + " in X");
             return new Vector2DImpl(penetration.getWidth(), 0);
