@@ -60,19 +60,15 @@ public class GameControllerImpl implements GameController {
             {
                 put(BonusFactory.BonusType.ADDBALL, (argument) -> {
                     addBall();
-                    System.out.println("BALL");
                 });
                 put(BonusFactory.BonusType.COIN, (argument) -> {
                     addCoin();
-                    System.out.println("COIN");
                 });
                 put(BonusFactory.BonusType.HORIZONTAL, (argument) -> {
                     viewGameController.rowHit(argument.getPosition().getY());
-                    System.out.println("HOR");
                 });
                 put(BonusFactory.BonusType.VERTICAL, (argument) -> {
-                    System.out.println("ver");
-                    viewGameController.rowHit(argument.getPosition().getY());
+                    viewGameController.columnHit(argument.getPosition().getX());
                 });
             }
         };
