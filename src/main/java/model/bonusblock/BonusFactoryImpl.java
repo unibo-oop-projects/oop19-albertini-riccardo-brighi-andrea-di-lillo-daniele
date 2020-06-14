@@ -69,7 +69,6 @@ public class BonusFactoryImpl implements BonusFactory {
             private Point2D position = pos;
             private final BonusType type = b;
             private final Strategy source = map.get(b);
-            
 
             @Override
             public void setPosition(final Point2D p) {
