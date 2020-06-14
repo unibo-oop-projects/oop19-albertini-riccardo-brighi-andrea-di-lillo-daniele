@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * Class to implement all collision with borders.
  */
-final class CollisionBordersImpl extends Reallocation implements CollisionBorders {
+final class CollisionBordersImpl extends DefaultReallocation implements CollisionBorders {
     private final double top;
     private final double left;
     private final double bottom;

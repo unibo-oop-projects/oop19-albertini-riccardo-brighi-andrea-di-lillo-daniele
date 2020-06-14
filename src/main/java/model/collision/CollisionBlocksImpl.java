@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 /**
  * Class to implement all collision with blocks.
  */
-final class CollisionBlocksImpl extends Reallocation implements CollisionBlocks {
+final class CollisionBlocksImpl extends DefaultReallocation implements CollisionBlocks {
     private static final double THRESHOLD = .0001;
     private List<Shape> nodes;
     private Circle currBall;
