@@ -102,7 +102,6 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
                 if (blockWithCollision.get().getKey().isPresent()) {
                     System.out.println("Collision with at least one Block!!!!!");
                     final var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
-                    //TODO fix case with collision fo 2 blocks!!
                     return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
                             getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,
                             correctPosition, ball.getDirection())));
