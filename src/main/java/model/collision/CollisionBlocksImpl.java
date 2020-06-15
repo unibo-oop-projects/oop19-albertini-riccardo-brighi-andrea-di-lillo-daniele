@@ -45,8 +45,41 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
         }
     }
 
+    @Override
+    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
+        this.setCurrBall(ball, correctPosition);
+        final List<Shape> listNearShape = checkPresentNearShapes();
+        if (!listNearShape.isEmpty()) {
+            final var blockWithCollision = checkShapeIntersection(listNearShape);
+            if (blockWithCollision.isPresent()) {
+                if (blockWithCollision.get().getKey().isPresent()) {
+                    System.out.println("Collision with at least one Block!!!!!");
+                    final var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
+                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
+                            getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,
+                            correctPosition, ball.getDirection())));
+                } else {
+                    System.out.println("Collision with Bonus!!!");
+                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
+                }
+            } else {
+                return Optional.empty();
+            }
+        } else {
+            return Optional.empty();
+        }
+    }
+
     private void setCurrBall(final Ball ball, final Point2D correctPosition) {
         currBall = new Circle(correctPosition.getX(), correctPosition.getY(), ball.getRadius());
+    }
+
+    //method to boost performance
+    private List<Shape> checkPresentNearShapes() {
+        return nodes.stream()
+                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterX() - currBall.getCenterX()) < (currBall.getRadius() + p.getBoundsInLocal().getWidth()))
+                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterY() - currBall.getCenterY()) < (currBall.getRadius() + p.getBoundsInLocal().getHeight()))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -90,39 +123,6 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
             }
         }
         return allCollisionWithExplicitFirst;
-    }
-
-    @Override
-    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
-        this.setCurrBall(ball, correctPosition);
-        final List<Shape> listNearShape = checkPresentNearShapes();
-        if (!listNearShape.isEmpty()) {
-            final var blockWithCollision = checkShapeIntersection(listNearShape);
-            if (blockWithCollision.isPresent()) {
-                if (blockWithCollision.get().getKey().isPresent()) {
-                    System.out.println("Collision with at least one Block!!!!!");
-                    final var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
-                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
-                            getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,
-                            correctPosition, ball.getDirection())));
-                } else {
-                    System.out.println("Collision with Bonus!!!");
-                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
-                }
-            } else {
-                return Optional.empty();
-            }
-        } else {
-            return Optional.empty();
-        }
-    }
-
-    //method to boost performance
-    private List<Shape> checkPresentNearShapes() {
-        return nodes.stream()
-                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterX() - currBall.getCenterX()) < (currBall.getRadius() + p.getBoundsInLocal().getWidth()))
-                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterY() - currBall.getCenterY()) < (currBall.getRadius() + p.getBoundsInLocal().getHeight()))
-                .collect(Collectors.toList());
     }
 
     private Vector2D getPenetration(final Shape intersection) {
