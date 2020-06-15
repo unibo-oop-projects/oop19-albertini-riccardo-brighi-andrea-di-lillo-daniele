@@ -171,28 +171,6 @@ public final class MainViewController implements Initializable  {
         btn.setOnMouseExited(ImageEffects.imgMouseExit);
     }
 
-    private void printPlayerNameScore() throws ParseException {
-        lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
-        lblBestScore.setPadding(new Insets(0, 10, 0, 0));
-        try {
-            final PlayersCollection manageLeader = PlayersCollectionImpl.getCollectionFromDisk();
-            if (manageLeader.getCurrentPlayer().isPresent()) {
-                lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
-                lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
-            } else {
-                lblCurrentPlayer.setText("Sign Up");
-                if (manageLeader.getBestPlayer().isPresent()) {
-                    lblBestScore.setText("Best Game Score: " + manageLeader.getBestPlayer().get().getBestScore());
-                } else {
-                    lblBestScore.setText("Best Game Score: 0");
-                }
-            }
-        } catch (IOException e) {
-            System.out.println(e.toString());
-            System.exit(1);
-        }
-    }
-
     //Method to animate bbTANBot
     private void startAnimationBBTAN() {
         final int timeAnimationBot = 4000;
@@ -218,5 +196,27 @@ public final class MainViewController implements Initializable  {
         transition.setAutoReverse(true);
         transition.setCycleCount(PathTransition.INDEFINITE);
         transition.play();
+    }
+
+    private void printPlayerNameScore() throws ParseException {
+        lblCurrentPlayer.setPadding(new Insets(0, 0, 0, 10));
+        lblBestScore.setPadding(new Insets(0, 10, 0, 0));
+        try {
+            final PlayersCollection manageLeader = PlayersCollectionImpl.getCollectionFromDisk();
+            if (manageLeader.getCurrentPlayer().isPresent()) {
+                lblCurrentPlayer.setText(manageLeader.getCurrentPlayer().get().getName());
+                lblBestScore.setText("Best Score: " + manageLeader.getCurrentPlayer().get().getBestScore());
+            } else {
+                lblCurrentPlayer.setText("Sign Up");
+                if (manageLeader.getBestPlayer().isPresent()) {
+                    lblBestScore.setText("Best Game Score: " + manageLeader.getBestPlayer().get().getBestScore());
+                } else {
+                    lblBestScore.setText("Best Game Score: 0");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println(e.toString());
+            System.exit(1);
+        }
     }
 }
