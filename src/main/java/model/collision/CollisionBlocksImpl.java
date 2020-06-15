@@ -128,11 +128,11 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
     private Vector2D getPenetration(final Shape intersection) {
         final var penetration = intersection.getBoundsInLocal();
         if (Math.abs(penetration.getCenterX() - currBall.getCenterX()) < PRECISION) {
-            System.out.println("CollisionManager Y Axis");
+            System.out.println("Collision in Y Axis");
             System.out.println("i'm inside of  " + penetration.getHeight() + " in Y");
             return new Vector2DImpl(0, penetration.getHeight());
         } else if (Math.abs(penetration.getCenterY() - currBall.getCenterY()) < PRECISION) {
-            System.out.println("CollisionManager X Axis");
+            System.out.println("Collision in X Axis");
             System.out.println("i'm inside of " + penetration.getWidth() + " in X");
             return new Vector2DImpl(penetration.getWidth(), 0);
         }
