@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Class that implement the CollisionManager and manage all type of collision.
+ * Class that implement the CollisionManager and manage all type of collisions.
  */
 public final class CollisionManagerImpl implements CollisionManager {
     private final CollisionBlocks blocksCollision;
