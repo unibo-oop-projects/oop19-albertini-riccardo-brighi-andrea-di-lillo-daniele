@@ -128,7 +128,7 @@ public final class MainViewController implements Initializable  {
      */
     @FXML
     public void clickShop() throws IOException {
-        Logger.info("click Login in page");
+        Logger.info("click Shop form main page");
         changeScene("layouts/shop.fxml");
     }
 
