@@ -67,6 +67,7 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
             if (secureCollection.containsPlayer(pc.getCurrentPlayerName())) {
                 secureCollection.setCurrentPlayer(pc.getCurrentPlayerName());
             }
+            secureCollection.update();
             return Optional.of(secureCollection);
         } catch (IOException | ParseException e) {
             if(e instanceof FileNotFoundException) {
