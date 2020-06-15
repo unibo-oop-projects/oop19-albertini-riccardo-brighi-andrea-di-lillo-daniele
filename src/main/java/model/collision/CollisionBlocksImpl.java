@@ -59,7 +59,6 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
             return Optional.empty();
         }
         final var collisions = checkBallIntersectWithShape(nearBlocks);
-        //is the flag of is First collision true => no collisions
         if (collisions.getValue().isEmpty()) {
             return Optional.empty();
         } else {
