@@ -15,9 +15,9 @@ import java.util.List;
 
 public class ArrowImplVector implements Arrow {
 
-    private static final double LENGTHD = 450;
-    private static final double LENGTHF = 100;
-    private static final double TRIANGLESIZE = 8;
+    private static final int LENGTHD = 450;
+    private static final int LENGTHF = 100;
+    private static final int TRIANGLESIZE = 8;
 
     private final Line fixLine;
     private final Line dotLine;
@@ -29,7 +29,7 @@ public class ArrowImplVector implements Arrow {
         this.triangle = new Polygon();
 
         this.setVisible(false);
-        this.fixLine.setStrokeWidth(5);
+        this.fixLine.setStrokeWidth(4);
         this.dotLine.setStrokeLineCap(StrokeLineCap.ROUND);
     }
 
@@ -74,6 +74,10 @@ public class ArrowImplVector implements Arrow {
         }
     }
 
+    /**
+     *
+     * @param bool visible or not
+     */
     @Override
     public void setVisible(final Boolean bool) {
         if (getChildren().get(0).isVisible() != bool) {
@@ -81,6 +85,10 @@ public class ArrowImplVector implements Arrow {
         }
     }
 
+    /**
+     *
+     * @return A List<Shape> containing all the elements of arrow
+     */
     @Override
     public List<Shape> getChildren() {
         return Arrays.asList(this.dotLine, this.fixLine, this.triangle);

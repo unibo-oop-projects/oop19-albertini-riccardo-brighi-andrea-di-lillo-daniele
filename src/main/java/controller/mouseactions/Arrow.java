@@ -34,15 +34,14 @@ public interface Arrow {
     void setColor(Color color);
 
     /**
-     * Set if the arrow is visible
+     * Set if the arrow is visible.
      *
-     * @param bool visible or not
+     * @param bool visible or not.
      */
     void setVisible(Boolean bool);
 
     /**
-     *
-     * @return all the components of the arrow
+     * @return all the components of the arrow.
      */
     List<Shape> getChildren();
 }

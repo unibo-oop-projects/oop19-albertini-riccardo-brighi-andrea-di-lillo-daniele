@@ -26,6 +26,9 @@ public class MouseMovement {
         this.pane.getChildren().addAll(this.arrow.getChildren());
     }
 
+    /**
+     * Add all the EventHandler to the panel passed in Input.
+     */
     public void addAllEvent() {
         addMouseEventPress();
         addMouseEventDragged();
