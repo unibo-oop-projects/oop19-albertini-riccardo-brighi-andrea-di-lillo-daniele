@@ -5,6 +5,7 @@ import controller.viewgameController.ViewGameController;
 import controller.viewgameController.ViewGameControllerImpl;
 import element.Point2DImpl;
 import javafx.scene.shape.Shape;
+import model.bonusblock.BonusBlock;
 import model.bonusblock.BonusFactory;
 import model.bonusblock.BonusFactoryImpl;
 import model.bonusblock.Strategy;
@@ -56,7 +57,7 @@ public class GameControllerImpl implements GameController {
         this.mainController = mainController;
         this.viewGameController = viewGameController;
 
-        Map<BonusFactory.BonusType, Strategy> bonusMap = new HashMap<>() {
+        Map<BonusFactory.BonusType, Strategy<BonusBlock>> bonusMap = new HashMap<>() {
             {
                 put(BonusFactory.BonusType.ADDBALL, (argument) -> {
                     addBall();
