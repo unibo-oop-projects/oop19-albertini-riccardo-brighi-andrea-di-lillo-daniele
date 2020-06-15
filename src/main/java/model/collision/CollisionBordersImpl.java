@@ -29,23 +29,22 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
     }
 
     private Optional<CollisionDetected> collisionWithBottomBorder(final Point2D newPosition) {
-        System.out.print("Collision Bottom Border");
+        System.out.println("Collision Bottom Border");
         return Optional.of(new CollisionDetectedImpl(newPosition));
     }
 
     @Override
-    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball,
-                                                                       final Point2D relocatedPosition) {
-        Vector2D newDirection = ball.getDirection();
+    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D relocatedPosition) {
         if (relocatedPosition.getY() + ball.getRadius() == top) {
             return this.collisionWithBottomBorder(relocatedPosition);
         }
+        Vector2D newDirection = ball.getDirection();
         if (relocatedPosition.getY() - ball.getRadius() == bottom) {
-            System.out.print("Collision Top Border");
+            System.out.println("Collision Top Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent(), newDirection.getYComponent() * -1);
         }
         if (relocatedPosition.getX() + ball.getRadius() == left || relocatedPosition.getX() - ball.getRadius() == right) {
-            System.out.print("Collision Lateral Border");
+            System.out.println("Collision Lateral Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1, newDirection.getYComponent());
         }
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
