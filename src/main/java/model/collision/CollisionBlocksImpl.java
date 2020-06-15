@@ -55,7 +55,7 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
      * @return an optional of pair of the block hit and the intersection with the ball, and all list of hit blocks.
      */
     private Optional<Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkShapeIntersection(final List<Shape> nearBlocks) {
-        if (nodes == null || nodes.isEmpty()) {
+        if (nearBlocks == null || nearBlocks.isEmpty()) {
             return Optional.empty();
         }
         final var collisions = checkBallIntersectWithShape(nearBlocks);
