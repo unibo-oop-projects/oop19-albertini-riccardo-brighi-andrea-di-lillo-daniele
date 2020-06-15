@@ -50,8 +50,16 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
 
-    private double getDistancePlusRadius(final double from, final double to, final double radius) {
-        return Math.abs(from - to - radius);
+    /**
+     * Relocate the ball if is out of bounds.
+     *
+     * @param ball current ball
+     * @return the new position (where was the collision) or the his position
+     */
+    @Override
+    public Point2D relocateBall(final Ball ball) {
+        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball.getPosition(),
+                ball.getDirection());
     }
 
     @Override
@@ -82,16 +90,8 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
         return posBall.getX() - radius <= right || posBall.getX() + radius >= left;
     }
 
-    /**
-     * Relocate the ball if is out of bounds.
-     *
-     * @param ball current ball
-     * @return the new position (where was the collision) or the his position
-     */
-    @Override
-    public Point2D relocateBall(final Ball ball) {
-        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball.getPosition(),
-                ball.getDirection());
+    private double getDistancePlusRadius(final double from, final double to, final double radius) {
+        return Math.abs(from - to - radius);
     }
 
     private Vector2D getPenetration(final Point2D pos, final double radius) {
