@@ -15,23 +15,6 @@ import java.util.Optional;
 public final class CollisionDetectedImpl implements CollisionDetected {
     private final Triple<Optional<List<Shape>>, Optional<Vector2D>, Optional<Point2D>> collisionElements;
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        final CollisionDetectedImpl that = (CollisionDetectedImpl) o;
-        return Objects.equals(collisionElements, that.collisionElements);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(collisionElements);
-    }
-
     /**
      * Constructor of CollisionDetectedImpl.
      *
@@ -86,6 +69,23 @@ public final class CollisionDetectedImpl implements CollisionDetected {
     @Override
     public Optional<Point2D> getNewCenterPosition() {
         return collisionElements.getRight();
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final CollisionDetectedImpl that = (CollisionDetectedImpl) o;
+        return Objects.equals(collisionElements, that.collisionElements);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(collisionElements);
     }
 
     /**
