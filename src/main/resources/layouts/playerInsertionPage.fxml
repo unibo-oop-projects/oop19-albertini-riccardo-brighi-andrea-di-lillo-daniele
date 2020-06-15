@@ -43,7 +43,6 @@
                            <Insets left="20.0" />
                         </HBox.margin>
                      </Button>
-                     <Button mnemonicParsing="false" onMouseClicked="#bel" text="Button" />
                   </children>
                   <VBox.margin>
                      <Insets top="40.0" />
