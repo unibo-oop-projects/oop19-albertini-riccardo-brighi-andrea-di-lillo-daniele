@@ -1,9 +1,6 @@
 package view.bonus;
 
 import element.Point2D;
-import model.bonusblock.BonusBlock;
-
-import java.util.Objects;
 
 public interface BonusView {
 

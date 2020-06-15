@@ -52,3 +52,4 @@ public final class BonusViewImpl extends Circle implements BonusView {
         return this.logicBonus.isInstatDelete();
     }
 }
+
