@@ -1,6 +1,8 @@
 package model.bonusblock;
 
-public interface Strategy {
+public interface Strategy<B extends BonusBlock> {
 
-    void hitted(BonusBlock bonusBlock);
+    void hitted(B bonusBlock);
+
 }
+

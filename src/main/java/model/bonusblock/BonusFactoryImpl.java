@@ -2,17 +2,16 @@ package model.bonusblock;
 
 import element.Point2D;
 import org.tinylog.Logger;
-import utility.Observer;
-import utility.Source;
-import utility.SourceImpl;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
 
 public class BonusFactoryImpl implements BonusFactory {
 
-    private final Map<BonusType, Strategy> map;
+    private final Map<BonusType, Strategy<BonusBlock>> map;
 
-    public BonusFactoryImpl(final Map<BonusType, Strategy> mapPassed) {
+    public BonusFactoryImpl(final Map<BonusType, Strategy<BonusBlock>> mapPassed) {
         this.map = mapPassed;
     }
 
@@ -68,7 +67,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
             private Point2D position = pos;
             private final BonusType type = b;
-            private final Strategy source = map.get(b);
+            private final Strategy<BonusBlock> strategy = map.get(b);
 
             @Override
             public void setPosition(final Point2D p) {
@@ -97,7 +96,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
             @Override
             public void hitted() {
-                this.source.hitted(this);
+                this.strategy.hitted(this);
             }
         };
     }
