@@ -95,9 +95,9 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
     @Override
     public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
         this.setCurrBall(ball, correctPosition);
-        Optional<List<Shape>> listNearShape = checkPresentNearShapes();
-        if (listNearShape.isPresent()) {
-            final var blockWithCollision = checkShapeIntersection(listNearShape.get());
+        final List<Shape> listNearShape = checkPresentNearShapes();
+        if (!listNearShape.isEmpty()) {
+            final var blockWithCollision = checkShapeIntersection(listNearShape);
             if (blockWithCollision.isPresent()) {
                 if (blockWithCollision.get().getKey().isPresent()) {
                     System.out.println("Collision with at least one Block!!!!!");
@@ -118,16 +118,11 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
     }
 
     //method to boost performance
-    private Optional<List<Shape>> checkPresentNearShapes() {
-        var listNearBlocks = nodes.stream()
+    private List<Shape> checkPresentNearShapes() {
+        return nodes.stream()
                 .filter(p -> Math.abs(p.getBoundsInLocal().getCenterX() - currBall.getCenterX()) < (currBall.getRadius() + p.getBoundsInLocal().getWidth()))
                 .filter(p -> Math.abs(p.getBoundsInLocal().getCenterY() - currBall.getCenterY()) < (currBall.getRadius() + p.getBoundsInLocal().getHeight()))
                 .collect(Collectors.toList());
-        if (listNearBlocks.isEmpty()) {
-            return Optional.empty();
-        } else {
-            return Optional.of(listNearBlocks);
-        }
     }
 
     private Vector2D getPenetration(final Shape intersection) {
