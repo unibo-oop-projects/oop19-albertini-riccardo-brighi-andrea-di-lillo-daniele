@@ -41,6 +41,7 @@ public class PlayerInsertionPage implements Initializable {
     @FXML
     public void btnSelect_onClick() throws IOException, ParseException {
         String name = txtTextBox.getText();
+        name = name.toUpperCase();
         if(name.isEmpty())
             return;
         int present = 0;
@@ -68,16 +69,6 @@ public class PlayerInsertionPage implements Initializable {
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         MainPageContent.getChildren().setAll(pane);
     }
-
-    @FXML
-    public void bel() throws IOException {
-        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerView.fxml"));
-        Scene gameScene = new Scene(startGameParent);
-        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
-        window.setScene(gameScene);
-        window.show();
-    }
-
 
     public void imgPlay_onClick() throws IOException, ParseException {
         if(PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()){

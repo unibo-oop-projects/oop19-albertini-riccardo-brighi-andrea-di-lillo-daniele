@@ -98,8 +98,8 @@ public class FinalPageController implements Initializable {
 
     @FXML
     public void newColor() throws IOException {
-        if(listPlayers.getCurrentPlayer().isEmpty() || listPlayers.getCurrentPlayer().get().getCurrentMoney() < 10){
-            //return;
+        if(listPlayers.getCurrentPlayer().isEmpty() || listPlayers.getCurrentPlayer().get().getCurrentMoney() < 3){
+            return;
         }
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
         MainPageContent.getChildren().setAll(pane);
@@ -136,8 +136,6 @@ public class FinalPageController implements Initializable {
                 lblBestScore.setText(""+listPlayers.getCurrentPlayer().get().getBestScore());
                 if(listPlayers.getCurrentPlayer().get().getCurrentMoney() >= 10){
                     //se ho abbastanza monetine fo qualcosa
-                } else {
-                    this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
                 }
             }
         } catch (IOException | ParseException e) {
