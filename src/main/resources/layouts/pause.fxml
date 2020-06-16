@@ -22,18 +22,14 @@
             </left>
             <top>
                 <StackPane>
-                    <ImageView fx:id="pauseIcon" fitWidth="60.0" onMouseClicked="#closePause" pickOnBounds="true"
-                               preserveRatio="true" StackPane.alignment="TOP_LEFT" >
-                        <image>
-                            <Image url="@./../images/pause.png"/>
-                        </image>
+                    <ImageView fitWidth="60.0" onMouseClicked="#closePause" pickOnBounds="true"
+                               preserveRatio="true" StackPane.alignment="TOP_LEFT">
+                        <Image url="@../images/pause.png"/>
                     </ImageView>
 
-                    <ImageView fx:id="homeIcon" fitWidth="60.0" onMouseClicked="#backHome" pickOnBounds="true"
+                    <ImageView fitWidth="60.0" onMouseClicked="#backHome" pickOnBounds="true"
                                preserveRatio="true" StackPane.alignment="TOP_RIGHT">
-                        <image>
-                            <Image url="@./../images/home.png"/>
-                        </image>
+                        <Image url="@../images/home.png"/>
                     </ImageView>
                 </StackPane>
             </top>
