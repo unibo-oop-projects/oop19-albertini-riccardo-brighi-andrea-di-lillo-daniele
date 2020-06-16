@@ -215,7 +215,7 @@ public final class MainViewController implements Initializable  {
                 }
             }
         } catch (IOException e) {
-            System.out.println(e.toString());
+            Logger.error(e);
             System.exit(1);
         }
     }
