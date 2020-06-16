@@ -1,9 +1,10 @@
 package model.player;
+
 import model.serializator.Serializator;
 import model.serializator.SerializatorFactoryImpl;
 import org.json.simple.parser.ParseException;
 
-import java.io.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -15,27 +16,28 @@ import java.util.stream.Collectors;
  * and serializing/deserializing it from disk. It implements all function basically used in
  * a list of player, like adding new player, setting up the current player or getting some info about the collection
  */
-public class PlayersCollectionImpl implements PlayersCollection{
+public final class PlayersCollectionImpl implements PlayersCollection {
 
     private List<Player> players;
     private String currentPlayer;
 
-    public PlayersCollectionImpl(){
+    public PlayersCollectionImpl() {
         players = new ArrayList<>();
         currentPlayer = "";
     }
 
     /**
-     * Static Factory to create the PlayersCollection object
+     * Static Factory to create the PlayersCollection object.
+     *
      * @return return the PlayersCollection object serialized in File System
      * @throws IOException if any error occurred
      */
-    static public PlayersCollection getCollectionFromDisk() throws IOException, ParseException {
+    public static PlayersCollection getCollectionFromDisk() throws IOException, ParseException {
         String path = getPath();
 
         Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         Optional<PlayersCollection> optCollection = ser.deserialize(path, "testPlayerSer.json");
-        if(optCollection.isPresent()) {
+        if (optCollection.isPresent()) {
             return optCollection.get();
         } else {
             PlayersCollection newCollection = new PlayersCollectionImpl();
@@ -45,13 +47,12 @@ public class PlayersCollectionImpl implements PlayersCollection{
     }
 
     /**
-     *
      * @return Return the correct leaderboard file path if using Windows or Mac/Linux
      * where saving the Players data
      */
-    static private String getPath(){
+    private static String getPath() {
         String path;
-        if(System.getProperty("os.name").contains("Windows")){
+        if (System.getProperty("os.name").contains("Windows")) {
             path = System.getenv("APPDATA") + System.getProperty("file.separator") + "BBTAN";
         } else {
             path = System.getenv("HOME") + System.getProperty("file.separator") + "BBTAN";
@@ -60,44 +61,48 @@ public class PlayersCollectionImpl implements PlayersCollection{
     }
 
     @Override
-    public void addPlayer(final Player player){
-        if(containsPlayer(player.getName().toUpperCase()))
+    public void addPlayer(final Player player) {
+        if (containsPlayer(player.getName().toUpperCase())) {
             throw new IllegalStateException();
+        }
         players.add(player);
     }
 
     @Override
     public void addPlayer(final String name) {
-        if(containsPlayer(name.toUpperCase()))
+        if (containsPlayer(name.toUpperCase())) {
             throw new IllegalStateException();
+        }
         PlayerBuilder builder = new PlayerBuilderImpl().setNamePlayer(name.toUpperCase());
         this.players.add(builder.build());
     }
 
     @Override
-    public Optional<List<Player>> getPlayers(){
+    public Optional<List<Player>> getPlayers() {
         return Optional.of(this.players);
     }
 
     @Override
     public Optional<Player> getBestPlayer() {
-        if(this.players.isEmpty())
+        if (this.players.isEmpty()) {
             return Optional.empty();
+        }
         return Optional.of(this.players.stream().max(Comparator.comparingInt(Player::getBestScore)).get());
     }
 
     @Override
     public Optional<Player> getPlayer(final String name) {
-        if(this.containsPlayer(name.toUpperCase()))
+        if (this.containsPlayer(name.toUpperCase())) {
             return Optional.of(this.players.stream().filter(i -> i.getName().equals(name.toUpperCase())).findAny().get());
+        }
         return Optional.empty();
     }
 
     @Override
     public Optional<Player> getCurrentPlayer() {
-        if(this.currentPlayer.isEmpty())
+        if (this.currentPlayer.isEmpty()) {
             return Optional.empty();
-        else {
+        } else {
             return getPlayer(currentPlayer);
         }
     }
@@ -109,12 +114,11 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     @Override
     public boolean containsPlayer(final String name) {
-        if(this.players.isEmpty())
+        if (this.players.isEmpty()) {
             return false;
-        if(players.stream().map(i -> i.getName()).filter(i -> i.equals(name)).count() > 0)
-            return true;
-        else
-            return false;
+        }
+
+        return (players.stream().map(i -> i.getName()).filter(i -> i.equals(name)).count() > 0);
     }
 
     @Override
@@ -125,8 +129,9 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     @Override
     public String getCurrentPlayerName() {
-        if(this.currentPlayer.isEmpty())
+        if (this.currentPlayer.isEmpty()) {
             return "";
+        }
         return currentPlayer;
     }
 
@@ -149,15 +154,16 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     @Override
     public Optional<List<Player>> getPlayersInOrder() {
-        if(this.players.isEmpty())
+        if (this.players.isEmpty()) {
             return Optional.empty();
+        }
         return Optional.of(this.players.stream().sorted((o1, o2) -> o2.getBestScore() - o1.getBestScore()).collect(Collectors.toList()));
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         StringBuilder info = new StringBuilder();
-        for(Player p : players){
+        for (Player p : players) {
             info.append(p.getName() + "-");
         }
         return info.toString();
