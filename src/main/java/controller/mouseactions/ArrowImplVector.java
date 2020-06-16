@@ -13,9 +13,8 @@ import javafx.scene.transform.Rotate;
 import java.util.Arrays;
 import java.util.List;
 
-public class ArrowImplVector implements Arrow {
+public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
 
-    private static final int LENGTHD = 450;
     private static final int LENGTHF = 100;
     private static final int TRIANGLESIZE = 8;
 
@@ -110,7 +109,7 @@ public class ArrowImplVector implements Arrow {
     }
 
     private void setEndDotLine(final Vector2D vector, final double distance) {
-        final Point2D fine = calcEndPoint(LENGTHD, vector, distance);
+        final Point2D fine = calcEndPoint(distance*3+LENGTHF, vector, distance);
         this.dotLine.getStrokeDashArray().setAll(2d, distance / 3);
         setEndLine(this.dotLine, fine);
     }

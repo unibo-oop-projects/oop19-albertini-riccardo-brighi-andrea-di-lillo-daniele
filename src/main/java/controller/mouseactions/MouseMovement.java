@@ -14,7 +14,7 @@ public class MouseMovement {
 
     private final MainController mainController;
     private final Pane pane;
-    private final ArrowImplVector arrow;
+    private final Arrow<Point2D, Vector2D> arrow;
     private Point2D start;
     private Point2D end;
     private boolean launcheable;

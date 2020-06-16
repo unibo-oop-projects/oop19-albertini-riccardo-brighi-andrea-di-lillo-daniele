@@ -1,30 +1,30 @@
 package controller.mouseactions;
 
-import element.Point2D;
-import element.Vector2D;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Shape;
 
 import java.util.List;
 
 /**
- * Create an arrow like the on in the game.
+ *
+ * @param <P> The type to pass in setStart
+ * @param <V> The type to pass in setEnd
  */
-public interface Arrow {
+public interface Arrow<P, V> {
 
     /**
      * Sets the end of the arrow.
      *
      * @param vector the direction of the arrow.
      */
-    void setEnd(Vector2D vector);
+    void setEnd(V vector);
 
     /**
      * Set the starting point of the arrow.
      *
      * @param point the starting point.
      */
-    void setStart(Point2D point);
+    void setStart(P point);
 
     /**
      * Set the color of the arrow.
