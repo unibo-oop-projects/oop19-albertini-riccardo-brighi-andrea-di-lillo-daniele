@@ -11,9 +11,10 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class testPlayersCollection {
+public final class testPlayersCollection {
 
-    PlayersCollection playersList;
+    private PlayersCollection playersList;
+    private String path;
 
     public testPlayersCollection() {
     }
@@ -92,9 +93,9 @@ public class testPlayersCollection {
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Riccardo").setBestScore(30).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Gianluca").setBestScore(20).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Alex").setBestScore(10).build());
-        assertTrue(this.playersList.containsPlayer("Daniele"));
+        assertTrue(this.playersList.containsPlayer("DANIELE"));
         assertFalse(this.playersList.containsPlayer("Gianfrancioschio"));
-        assertTrue(this.playersList.containsPlayer("Riccardo"));
+        assertTrue(this.playersList.containsPlayer("RICCARDO"));
     }
 
     @Test
