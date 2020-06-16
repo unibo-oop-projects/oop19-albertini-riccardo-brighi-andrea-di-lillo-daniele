@@ -88,8 +88,8 @@ public class PlayersCollectionImpl implements PlayersCollection{
 
     @Override
     public Optional<Player> getPlayer(final String name) {
-        if(this.containsPlayer(name))
-            return Optional.of(this.players.stream().filter(i -> i.getName().equals(name)).findAny().get());
+        if(this.containsPlayer(name.toUpperCase()))
+            return Optional.of(this.players.stream().filter(i -> i.getName().equals(name.toUpperCase())).findAny().get());
         return Optional.empty();
     }
 
@@ -118,8 +118,9 @@ public class PlayersCollectionImpl implements PlayersCollection{
     }
 
     @Override
-    public void logout(){
+    public void logout() throws IOException {
         this.currentPlayer = "";
+        this.update();
     }
 
     @Override

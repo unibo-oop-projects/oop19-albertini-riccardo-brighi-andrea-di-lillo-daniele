@@ -74,7 +74,7 @@ public interface PlayersCollection {
     /**
      * Logout method, set empty the current player.
      */
-    void logout();
+    void logout() throws IOException;
 
     /**
      *
