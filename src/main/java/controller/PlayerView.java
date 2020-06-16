@@ -111,4 +111,12 @@ public final class PlayerView implements Initializable {
         }
     }
 
+    public void onClickLoLogout() {
+        collection.logout();
+        try {
+            pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
