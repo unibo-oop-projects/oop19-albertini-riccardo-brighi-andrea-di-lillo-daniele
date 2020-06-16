@@ -40,11 +40,10 @@ public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
     @Override
     public void setEnd(final Vector2D vector) {
         final double distance = Math.sqrt(vector.getXComponent() * vector.getXComponent() + vector.getYComponent() * vector.getYComponent());
-        if (distance != 0) {
-            setEndDotLine(vector, distance);
-            setEndFixLine(vector, distance);
-            setEndTriangle(vector.getDegreesAngle());
-        }
+        setEndDotLine(vector, distance);
+        setEndFixLine(vector, distance);
+        setEndTriangle(vector.getDegreesAngle());
+
     }
 
     /**
@@ -74,7 +73,6 @@ public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
     }
 
     /**
-     *
      * @param bool visible or not
      */
     @Override
@@ -85,7 +83,6 @@ public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
     }
 
     /**
-     *
      * @return A List<Shape> containing all the elements of arrow
      */
     @Override
@@ -109,7 +106,7 @@ public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
     }
 
     private void setEndDotLine(final Vector2D vector, final double distance) {
-        final Point2D fine = calcEndPoint(distance*3+LENGTHF, vector, distance);
+        final Point2D fine = calcEndPoint(distance * 3 + LENGTHF, vector, distance);
         this.dotLine.getStrokeDashArray().setAll(2d, distance / 3);
         setEndLine(this.dotLine, fine);
     }
