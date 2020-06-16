@@ -1,26 +1,31 @@
 package testPlayer;
 
-import javafx.util.Pair;
 import model.player.*;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.Test;
-import utility.BallColor;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class testPlayersCollection {
 
-    PlayersCollection playersList = PlayersCollectionImpl.getCollectionFromDisk();
+    PlayersCollection playersList;
 
-    public testPlayersCollection() throws IOException, ParseException {
+    public testPlayersCollection() {
+    }
+
+    void init() throws IOException {
+        playersList = new PlayersCollectionImpl();
+        playersList.update();
     }
 
     @Test
-    void testInsertionsBestScore(){
-        this.playersList.reset();
+    void testInsertionsBestScore() throws IOException {
+        init();
         this.playersList.addPlayer("Daniele");
         this.playersList.addPlayer("Andrea");
         this.playersList.addPlayer("Riccardo");
@@ -43,7 +48,8 @@ public class testPlayersCollection {
     }
 
     @Test
-    void testMultiplePlayerWithSameName(){
+    void testMultiplePlayerWithSameName() throws IOException {
+        init();
         assertThrows(IllegalStateException.class, () -> {
             this.playersList.addPlayer("Daniele");
             this.playersList.addPlayer("Daniele");
@@ -51,7 +57,8 @@ public class testPlayersCollection {
     }
 
     @Test
-    void testCurrentPlayer(){
+    void testCurrentPlayer() throws IOException {
+        init();
         this.playersList.reset();
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").build());
@@ -66,7 +73,7 @@ public class testPlayersCollection {
 
     @Test
     void testUpdatePlayersData() throws IOException, ParseException {
-        this.playersList.reset();
+        init();
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").setBestScore(50).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").setBestScore(40).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Riccardo").setBestScore(30).build());
@@ -78,8 +85,8 @@ public class testPlayersCollection {
     }
 
     @Test
-    void testContainsPlayer() {
-        this.playersList.reset();
+    void testContainsPlayer() throws IOException {
+        init();
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Daniele").setBestScore(50).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Andrea").setBestScore(40).build());
         this.playersList.addPlayer(new PlayerBuilderImpl().setNamePlayer("Riccardo").setBestScore(30).build());
@@ -91,8 +98,33 @@ public class testPlayersCollection {
     }
 
     @Test
-    void testPlayerBuilder() {
+    void testLogout() throws IOException, ParseException {
+        init();
+        this.playersList.addPlayer("Daniele");
+        this.playersList.setCurrentPlayer("Daniele");
+        assertEquals(playersList.getCurrentPlayerName(), "DANIELE");
+        this.playersList.logout();
+        this.playersList = PlayersCollectionImpl.getCollectionFromDisk();
+        assertEquals(playersList.getCurrentPlayerName(), "");
+    }
 
+    @Test
+    void testGetPlayersInOrder() throws IOException {
+        init();
+        Player p1 = new PlayerBuilderImpl().setNamePlayer("Daniele").setBestScore(50).build();
+        Player p2 = new PlayerBuilderImpl().setNamePlayer("Marco").setBestScore(40).build();
+        Player p3 = new PlayerBuilderImpl().setNamePlayer("Jack").setBestScore(80).build();
+        this.playersList.addPlayer(p1);
+        this.playersList.addPlayer(p2);
+        this.playersList.addPlayer(p3);
+        Optional<List<Player>> list = this.playersList.getPlayersInOrder();
+        if (list.isEmpty())
+            return;
+        List<Player> orderedList = new ArrayList<Player>();
+        orderedList.add(p3);
+        orderedList.add(p1);
+        orderedList.add(p2);
+        assertEquals(list.get(), orderedList);
     }
 
 }
