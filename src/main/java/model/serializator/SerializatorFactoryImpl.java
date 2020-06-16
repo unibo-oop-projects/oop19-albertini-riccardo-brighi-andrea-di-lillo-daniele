@@ -2,15 +2,20 @@ package model.serializator;
 
 import model.jsonBuilder.JSONObjectBuilder;
 import model.jsonBuilder.JSONObjectBuilderImpl;
-import model.player.*;
+import model.player.Player;
+import model.player.PlayersCollection;
+import model.player.PlayersCollectionImpl;
+import model.player.PlayerBuilderImpl;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import utility.BallColor;
 
-import java.util.*;
+import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
-public class SerializatorFactoryImpl implements SerializatorFactory {
+public final class SerializatorFactoryImpl implements SerializatorFactory {
 
     @Override
     public Serializator<Player> playerSerializator() {
@@ -25,19 +30,19 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 player.getColors().forEach(i -> jsonUnlockedColors.add(i.getIndex()));
                 JSONObjectBuilder jsonBuilder = new JSONObjectBuilderImpl();
                 jsonBuilder.put("Name", player.getName())
-                        .put("BestScore", (Integer)player.getBestScore())
-                        .put("LastScore", (Integer)player.getLastScore())
-                        .put("Money", (Integer)player.getCurrentMoney())
-                        .put("CurrentBallRadius", (Integer)player.getCurrentBallRadius())
-                        .put("CurrentBallDamage", (Integer)player.getCurrentBallDamage())
-                        .put("CurrentColor", (Integer)player.getCurrentColor().getIndex())
+                        .put("BestScore", (Integer) player.getBestScore())
+                        .put("LastScore", (Integer) player.getLastScore())
+                        .put("Money", (Integer) player.getCurrentMoney())
+                        .put("CurrentBallRadius", (Integer) player.getCurrentBallRadius())
+                        .put("CurrentBallDamage", (Integer) player.getCurrentBallDamage())
+                        .put("CurrentColor", (Integer) player.getCurrentColor().getIndex())
                         .put("UnlockedRadius", jsonUnlockedRadius)
                         .put("UnlockedColors", jsonUnlockedColors);
                 return jsonBuilder.build();
             }
 
             @Override
-            public Player deserializeJSONObject(JSONObject jsonObject) {
+            public Player deserializeJSONObject(final JSONObject jsonObject) {
                 String name = (String) jsonObject.get("Name");
                 int score = ((Long) jsonObject.get("BestScore")).intValue();
                 int lastScore = ((Long) jsonObject.get("LastScore")).intValue();
@@ -51,16 +56,16 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
 
                 radiusSet = SerializationMethods.deserializeSimpleJsonArray(jsonObject, "UnlockedRadius");
                 colorsSet = SerializationMethods.deserializeSimpleJsonArray(jsonObject, "UnlockedColors")
-                            .stream().map(BallColor::getColorByIndex).collect(Collectors.toSet());
+                        .stream().map(BallColor::getColorByIndex).collect(Collectors.toSet());
 
                 Player player = new PlayerBuilderImpl().setNamePlayer(name)
-                                                        .setBestScore(score)
-                                                        .setInitialMoney(money)
-                                                        .setLastScore(lastScore)
-                                                        .setUnlockedColors(currentColor, colorsSet)
-                                                        .setUnlockedRadius(currentBallRadius, radiusSet)
-                                                        .setDamage(currentBallDamage)
-                                                        .build();
+                        .setBestScore(score)
+                        .setInitialMoney(money)
+                        .setLastScore(lastScore)
+                        .setUnlockedColors(currentColor, colorsSet)
+                        .setUnlockedRadius(currentBallRadius, radiusSet)
+                        .setDamage(currentBallDamage)
+                        .build();
                 return player;
             }
         };
@@ -71,7 +76,7 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
     public Serializator<PlayersCollection> playersCollectionSerializator() {
         return new Serializator<PlayersCollection>() {
             @Override
-            public JSONObject convertIntoJSONObject(PlayersCollection object) {
+            public JSONObject convertIntoJSONObject(final PlayersCollection object) {
                 JSONObjectBuilder jsonObjectBuilder = new JSONObjectBuilderImpl();
                 jsonObjectBuilder.put("CurrentPlayer", object.getCurrentPlayerName());
                 JSONArray jsonPlayers = new JSONArray();
@@ -83,7 +88,7 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
             }
 
             @Override
-            public PlayersCollection deserializeJSONObject(JSONObject object) {
+            public PlayersCollection deserializeJSONObject(final JSONObject object) {
                 PlayersCollection pc = new PlayersCollectionImpl();
                 Serializator<Player> playerSerializator = new SerializatorFactoryImpl().playerSerializator();
                 String name = (String) object.get("CurrentPlayer");

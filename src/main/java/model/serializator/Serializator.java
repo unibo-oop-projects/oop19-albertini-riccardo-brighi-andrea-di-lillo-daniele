@@ -1,6 +1,5 @@
 package model.serializator;
 
-import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
@@ -10,18 +9,13 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.Reader;
 import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Method;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Optional;
-import java.util.Set;
+import java.util.Optional;;
 
 public interface Serializator<X> {
 
     /**
      * @param object The object of generic type X to be converted into json object.
-     * @return Return the json object that correspond to the object converted.
+     * @return Return the json object that corresponds to the object converted.
      */
     JSONObject convertIntoJSONObject(X object);
 

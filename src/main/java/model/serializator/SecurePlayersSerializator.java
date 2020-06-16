@@ -9,7 +9,11 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 import org.tinylog.Logger;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.Reader;
+import java.io.FileNotFoundException;
 import java.util.Optional;
 
 /**
@@ -17,14 +21,14 @@ import java.util.Optional;
  * that uses some of its functions and overrides two important functionality: the serialization and deserialization,
  * in order to implements a player-corrupted control, discarding those players which data are manually modified.
  */
-public class SecurePlayersSerializator extends SerializatorDecorator {
+public final class SecurePlayersSerializator extends SerializatorDecorator {
 
     public SecurePlayersSerializator(final Serializator<PlayersCollection> serializator) {
         super(serializator);
     }
 
     @Override
-    public void serialize(String path, PlayersCollection object, String fileName) throws IOException{
+    public void serialize(final String path, final PlayersCollection object, final String fileName) throws IOException {
         SerializationMethods.serializeSimpleArray(object.getPlayers().get().stream().
                 map(i -> new Pair<>(i.getName(), getSecureValue(i)))
                 .toArray(), path + System.getProperty("file.separator") + "secureCodes.json", "Key", "Value");
@@ -42,9 +46,9 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
     }
 
     @Override
-    public Optional<PlayersCollection> deserialize(String path, String fileName) throws IOException, ParseException {
-        Optional<PlayersCollection> optOc = serializator.deserialize(path, fileName);
-        if(optOc.isEmpty()) {
+    public Optional<PlayersCollection> deserialize(final String path, final String fileName) throws IOException, ParseException {
+        Optional<PlayersCollection> optOc = this.getSerializator().deserialize(path, fileName);
+        if (optOc.isEmpty()) {
             return Optional.empty();
         }
         PlayersCollection pc = optOc.get();
@@ -55,8 +59,8 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
         try (Reader reader = new FileReader(path + System.getProperty("file.separator") + "secureCodes.json")) {
             JSONObject jsonObject = (JSONObject) parser.parse(reader);
 
-            for(Player player : pc.getPlayers().get()) {
-                int secureValue = ((Long)jsonObject.get(player.getName())).intValue();
+            for (Player player : pc.getPlayers().get()) {
+                int secureValue = ((Long) jsonObject.get(player.getName())).intValue();
                 if (secureValue == getSecureValue(player)) {
                     secureCollection.addPlayer(player);
                 } else {
@@ -70,7 +74,7 @@ public class SecurePlayersSerializator extends SerializatorDecorator {
             secureCollection.update();
             return Optional.of(secureCollection);
         } catch (IOException | ParseException e) {
-            if(e instanceof FileNotFoundException) {
+            if (e instanceof FileNotFoundException) {
                 return Optional.empty();
             }
             Logger.error("ERROR! Cannot open or parse secure codes file");
