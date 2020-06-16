@@ -10,7 +10,7 @@ import utility.BallColor;
 
 import java.io.IOException;
 import java.util.Optional;
-//TODO da sistemare
+
 public class testSerialization {
 
     String path = System.getenv("APPDATA")+"/BBTAN";
@@ -47,23 +47,29 @@ public class testSerialization {
         init();
         serializator.serialize(path, collection, "testPlayerSer.json");
         Optional<PlayersCollection> collDeserialized = serializator.deserialize(path, "testPlayerSer.json");
-        assertEquals(collDeserialized.get().getBestPlayer().get().getName(), "Andrea");
+        assertEquals(collDeserialized.get().getBestPlayer().get().getName(), "ANDREA");
     }
 
     @Test
-    void testSecureSerialization() throws IOException {
+    void testSecureSerialization() throws IOException, ParseException {
         Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
         init();
         serializator.serialize(path, collection, "testPlayerSer.json");
+        Optional<PlayersCollection> optAlteredColl = this.sf.playersCollectionSerializator().deserialize(path, "testPlayerSer.json");
+        if(optAlteredColl.isEmpty()) {
+            return;
+        }
+        PlayersCollection alteredColl = optAlteredColl.get();
+        alteredColl.getPlayer("DANIELE").get().addMoney(500);
+        Serializator<PlayersCollection> insecureSerializator = this.sf.playersCollectionSerializator();
+        insecureSerializator.serialize(path, alteredColl, "testPlayerSer.json");
+
+        Optional<PlayersCollection> optSecureColl = serializator.deserialize(path, "testPlayerSer.json");
+        if(optSecureColl.isEmpty()) {
+            return;
+        }
+        PlayersCollection secureColl = optSecureColl.get();
+        assertFalse(secureColl.containsPlayer("DANIELE"));
+
     }
-/*
-    //da modificare con una modifica manuale del file dei player
-    @Test
-    void testSecureDeserialization() throws IOException, ParseException {
-        //modificare a mano il valore
-        Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
-        Optional<PlayersCollection> collDeserialized = serializator.deserialize(path, "testPlayerSer.json");
-        assertFalse(collDeserialized.get().containsPlayer("Alex"));
-    }
-*/
 }
