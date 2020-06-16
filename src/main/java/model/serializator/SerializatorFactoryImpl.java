@@ -14,18 +14,15 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
 
     @Override
     public Serializator<Player> playerSerializator() {
-        return new Serializator<Player> () {
+        return new Serializator<Player>() {
 
+            @SuppressWarnings("unchecked")
             @Override
-            public JSONObject convertIntoJSONObject(Player player) {
+            public JSONObject convertIntoJSONObject(final Player player) {
                 JSONArray jsonUnlockedRadius = new JSONArray();
                 JSONArray jsonUnlockedColors = new JSONArray();
-                player.getUnlockedRadius().forEach(i -> {
-                    jsonUnlockedRadius.add(i);
-                });
-                player.getColors().forEach(i -> {
-                    jsonUnlockedColors.add(i.getIndex());
-                });
+                jsonUnlockedRadius.addAll(player.getUnlockedRadius());
+                player.getColors().forEach(i -> jsonUnlockedColors.add(i.getIndex()));
                 JSONObjectBuilder jsonBuilder = new JSONObjectBuilderImpl();
                 jsonBuilder.put("Name", player.getName())
                         .put("BestScore", (Integer)player.getBestScore())
@@ -54,7 +51,7 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
 
                 radiusSet = SerializationMethods.deserializeSimpleJsonArray(jsonObject, "UnlockedRadius");
                 colorsSet = SerializationMethods.deserializeSimpleJsonArray(jsonObject, "UnlockedColors")
-                            .stream().map(i -> BallColor.getColorByIndex(i)).collect(Collectors.toSet());
+                            .stream().map(BallColor::getColorByIndex).collect(Collectors.toSet());
 
                 Player player = new PlayerBuilderImpl().setNamePlayer(name)
                                                         .setBestScore(score)
@@ -64,12 +61,12 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                                                         .setUnlockedRadius(currentBallRadius, radiusSet)
                                                         .setDamage(currentBallDamage)
                                                         .build();
-                System.out.println(player.toString());
                 return player;
             }
         };
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public Serializator<PlayersCollection> playersCollectionSerializator() {
         return new Serializator<PlayersCollection>() {
@@ -78,9 +75,9 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 JSONObjectBuilder jsonObjectBuilder = new JSONObjectBuilderImpl();
                 jsonObjectBuilder.put("CurrentPlayer", object.getCurrentPlayerName());
                 JSONArray jsonPlayers = new JSONArray();
-                object.getPlayers().get().forEach(i -> {
-                    jsonPlayers.add(playerSerializator().convertIntoJSONObject(i));
-                });
+                for (var p : object.getPlayers().get()) {
+                    jsonPlayers.add(playerSerializator().convertIntoJSONObject(p));
+                }
                 jsonObjectBuilder.put("Players", jsonPlayers);
                 return jsonObjectBuilder.build();
             }
@@ -91,10 +88,10 @@ public class SerializatorFactoryImpl implements SerializatorFactory {
                 Serializator<Player> playerSerializator = new SerializatorFactoryImpl().playerSerializator();
                 String name = (String) object.get("CurrentPlayer");
                 List<Player> playersList = new ArrayList<>();
+
                 JSONArray playersListArray = (JSONArray) object.get("Players");
-                Iterator<JSONObject> iterator = playersListArray.iterator();
-                while (iterator.hasNext()) {
-                    playersList.add(playerSerializator.deserializeJSONObject(iterator.next()));
+                for (var p : playersListArray) {
+                    playersList.add(playerSerializator.deserializeJSONObject((JSONObject) p));
                 }
                 pc.setCurrentPlayer(name);
                 pc.setPlayers(playersList);
