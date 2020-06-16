@@ -35,6 +35,8 @@ public class ShopController implements Initializable {
     private static final int COSTRADIUS = 5;
     private static final int COSTCOLOR = 2;
     private static final int COSTDMG = 5;
+    private static final int MAXRADIUS = 13;
+    private static final int MINRADIUS = 5;
 
     @FXML
     private Label lblMoney;
@@ -55,8 +57,8 @@ public class ShopController implements Initializable {
     private PlayersCollection pC;
 
     /**
-     * @param location the location
-     * @param resources contains all the fxml things
+     * @param location the location.
+     * @param resources contains all the fxml things.
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
@@ -93,9 +95,9 @@ public class ShopController implements Initializable {
         );
     }
 
-    //TODO GENERICI
-    private void updateRadius(final Set<Integer> set) {
-        IntStream.range(6, 13).
+    //TODO perchè funziona?
+    private <T> void updateRadius(final Set<T> set) {
+        IntStream.range(MINRADIUS, MAXRADIUS).
                 filter(v -> !set.contains(v)).
                 forEach(v -> {
                     final BorderPane brdPane = createBrdPane();
@@ -142,7 +144,7 @@ public class ShopController implements Initializable {
     private BorderPane createBrdPane() {
         final BorderPane borderPane = new BorderPane();
         borderPane.getStyleClass().add("borderPane_style");
-        borderPane.setPadding(new Insets(5, 5, 3, 5));
+        borderPane.setPadding(new Insets(4, 4, 3, 4));
         return borderPane;
     }
 
@@ -184,6 +186,9 @@ public class ShopController implements Initializable {
         }
     }
 
+    /**
+     * Increment the damage of the ball.
+     */
     @FXML
     public void btnBuyDmg() {
         if (buying(COSTDMG)) {
@@ -192,6 +197,11 @@ public class ShopController implements Initializable {
         }
     }
 
+    /**
+     * Return to the mainPane.
+     *
+     * @throws IOException if it's not found.
+     */
     @FXML
     public void btnHome() throws IOException {
         pC.update();
