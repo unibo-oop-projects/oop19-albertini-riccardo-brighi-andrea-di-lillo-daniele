@@ -45,8 +45,41 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
         }
     }
 
+    @Override
+    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
+        this.setCurrBall(ball, correctPosition);
+        final List<Shape> listNearShape = checkPresentNearShapes();
+        if (!listNearShape.isEmpty()) {
+            final var blockWithCollision = checkShapeIntersection(listNearShape);
+            if (blockWithCollision.isPresent()) {
+                if (blockWithCollision.get().getKey().isPresent()) {
+                    System.out.println("Collision with at least one Block!!!!!");
+                    final var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
+                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
+                            getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,
+                            correctPosition, ball.getDirection())));
+                } else {
+                    System.out.println("Collision with Bonus!!!");
+                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
+                }
+            } else {
+                return Optional.empty();
+            }
+        } else {
+            return Optional.empty();
+        }
+    }
+
     private void setCurrBall(final Ball ball, final Point2D correctPosition) {
         currBall = new Circle(correctPosition.getX(), correctPosition.getY(), ball.getRadius());
+    }
+
+    //method to boost performance
+    private List<Shape> checkPresentNearShapes() {
+        return nodes.stream()
+                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterX() - currBall.getCenterX()) < (currBall.getRadius() + p.getBoundsInLocal().getWidth()))
+                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterY() - currBall.getCenterY()) < (currBall.getRadius() + p.getBoundsInLocal().getHeight()))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -55,11 +88,10 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
      * @return an optional of pair of the block hit and the intersection with the ball, and all list of hit blocks.
      */
     private Optional<Pair<Optional<Pair<Shape, Shape>>, List<Shape>>> checkShapeIntersection(final List<Shape> nearBlocks) {
-        if (nodes == null || nodes.isEmpty()) {
+        if (nearBlocks == null || nearBlocks.isEmpty()) {
             return Optional.empty();
         }
         final var collisions = checkBallIntersectWithShape(nearBlocks);
-        //is the flag of is First collision true => no collisions
         if (collisions.getValue().isEmpty()) {
             return Optional.empty();
         } else {
@@ -93,53 +125,14 @@ final class CollisionBlocksImpl extends DefaultReallocation implements Collision
         return allCollisionWithExplicitFirst;
     }
 
-    @Override
-    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D correctPosition) {
-        this.setCurrBall(ball, correctPosition);
-        Optional<List<Shape>> listNearShape = checkPresentNearShapes();
-        if (listNearShape.isPresent()) {
-            final var blockWithCollision = checkShapeIntersection(listNearShape.get());
-            if (blockWithCollision.isPresent()) {
-                if (blockWithCollision.get().getKey().isPresent()) {
-                    System.out.println("Collision with at least one Block!!!!!");
-                    final var penetration = getPenetration(blockWithCollision.get().getKey().get().getValue());
-                    //TODO fix case with collision fo 2 blocks!!
-                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue(),
-                            getNewDirectionOfBall(penetration, ball.getDirection()), getNewPositionOfBall(penetration,
-                            correctPosition, ball.getDirection())));
-                } else {
-                    System.out.println("Collision with Bonus!!!");
-                    return Optional.of(new CollisionDetectedImpl(blockWithCollision.get().getValue()));
-                }
-            } else {
-                return Optional.empty();
-            }
-        } else {
-            return Optional.empty();
-        }
-    }
-
-    //method to boost performance
-    private Optional<List<Shape>> checkPresentNearShapes() {
-        var listNearBlocks = nodes.stream()
-                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterX() - currBall.getCenterX()) < (currBall.getRadius() + p.getBoundsInLocal().getWidth()))
-                .filter(p -> Math.abs(p.getBoundsInLocal().getCenterY() - currBall.getCenterY()) < (currBall.getRadius() + p.getBoundsInLocal().getHeight()))
-                .collect(Collectors.toList());
-        if (listNearBlocks.isEmpty()) {
-            return Optional.empty();
-        } else {
-            return Optional.of(listNearBlocks);
-        }
-    }
-
     private Vector2D getPenetration(final Shape intersection) {
         final var penetration = intersection.getBoundsInLocal();
         if (Math.abs(penetration.getCenterX() - currBall.getCenterX()) < PRECISION) {
-            System.out.println("CollisionManager Y Axis");
+            System.out.println("Collision in Y Axis");
             System.out.println("i'm inside of  " + penetration.getHeight() + " in Y");
             return new Vector2DImpl(0, penetration.getHeight());
         } else if (Math.abs(penetration.getCenterY() - currBall.getCenterY()) < PRECISION) {
-            System.out.println("CollisionManager X Axis");
+            System.out.println("Collision in X Axis");
             System.out.println("i'm inside of " + penetration.getWidth() + " in X");
             return new Vector2DImpl(penetration.getWidth(), 0);
         }

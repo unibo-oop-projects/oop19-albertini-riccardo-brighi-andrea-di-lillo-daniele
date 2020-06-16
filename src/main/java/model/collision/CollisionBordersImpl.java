@@ -28,31 +28,38 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
         this.right = bottomRight.getY();
     }
 
-    private Optional<CollisionDetected> collisionWithBottomBorder(final Point2D newPosition) {
-        System.out.print("Collision Bottom Border");
-        return Optional.of(new CollisionDetectedImpl(newPosition));
-    }
-
     @Override
-    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball,
-                                                                       final Point2D relocatedPosition) {
-        Vector2D newDirection = ball.getDirection();
+    public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D relocatedPosition) {
         if (relocatedPosition.getY() + ball.getRadius() == top) {
             return this.collisionWithBottomBorder(relocatedPosition);
         }
+        Vector2D newDirection = ball.getDirection();
         if (relocatedPosition.getY() - ball.getRadius() == bottom) {
-            System.out.print("Collision Top Border");
+            System.out.println("Collision Top Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent(), newDirection.getYComponent() * -1);
         }
         if (relocatedPosition.getX() + ball.getRadius() == left || relocatedPosition.getX() - ball.getRadius() == right) {
-            System.out.print("Collision Lateral Border");
+            System.out.println("Collision Lateral Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1, newDirection.getYComponent());
         }
         return Optional.of(new CollisionDetectedImpl(newDirection, relocatedPosition));
     }
 
-    private double getDistancePlusRadius(final double from, final double to, final double radius) {
-        return Math.abs(from - to - radius);
+    private Optional<CollisionDetected> collisionWithBottomBorder(final Point2D newPosition) {
+        System.out.println("Collision Bottom Border");
+        return Optional.of(new CollisionDetectedImpl(newPosition));
+    }
+
+    /**
+     * Relocate the ball if is out of bounds.
+     *
+     * @param ball current ball
+     * @return the new position (where was the collision) or the his position
+     */
+    @Override
+    public Point2D relocateBall(final Ball ball) {
+        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball.getPosition(),
+                ball.getDirection());
     }
 
     @Override
@@ -83,18 +90,6 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
         return posBall.getX() - radius <= right || posBall.getX() + radius >= left;
     }
 
-    /**
-     * Relocate the ball if is out of bounds.
-     *
-     * @param ball current ball
-     * @return the new position (where was the collision) or the his position
-     */
-    @Override
-    public Point2D relocateBall(final Ball ball) {
-        return super.getNewPositionOfBall(getPenetration(ball.getPosition(), ball.getRadius()), ball.getPosition(),
-                ball.getDirection());
-    }
-
     private Vector2D getPenetration(final Point2D pos, final double radius) {
         Vector2D penetration = new Vector2DImpl(0, 0);
         if (checkBallOutYComponent(pos, radius)) { //bottom top
@@ -111,5 +106,9 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
             }
         }
         return penetration;
+    }
+
+    private double getDistancePlusRadius(final double from, final double to, final double radius) {
+        return Math.abs(from - to - radius);
     }
 }

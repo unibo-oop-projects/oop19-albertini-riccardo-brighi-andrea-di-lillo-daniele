@@ -31,8 +31,6 @@ public final class PlayerView implements Initializable {
     @FXML
     private Pane rootPane;
     @FXML
-    private Pane pane;
-    @FXML
     private ChoiceBox<BallColor> boxColor;
     @FXML
     private ChoiceBox<Integer> boxRadius;
@@ -58,7 +56,8 @@ public final class PlayerView implements Initializable {
         }
         if (collection.getCurrentPlayer().isEmpty()) {
             try {
-                pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+                Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+                rootPane.getChildren().setAll(mainPane);
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -111,4 +110,13 @@ public final class PlayerView implements Initializable {
         }
     }
 
+    public void onClickLoLogout() {
+        collection.logout();
+        try {
+            Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+            rootPane.getChildren().setAll(mainPane);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

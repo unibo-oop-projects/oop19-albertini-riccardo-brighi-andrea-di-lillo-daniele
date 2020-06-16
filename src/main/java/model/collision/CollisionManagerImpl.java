@@ -31,7 +31,6 @@ public final class CollisionManagerImpl implements CollisionManager {
     public CollisionManagerImpl(final List<Shape> blocks, final Point2D topLeft, final Point2D bottomRight) {
         bordersCollision = new CollisionBordersImpl(topLeft, bottomRight);
         blocksCollision = new CollisionBlocksImpl(blocks);
-
     }
 
     /**
@@ -75,13 +74,6 @@ public final class CollisionManagerImpl implements CollisionManager {
             }
             return Optional.empty();
         }
-        //TODO fix second collision check for security
         return collision;
-        /*var secondCollisionCheck = blocksCollision.checkCollision(ball, collision.get().getNewCenterPosition().get());
-        if (secondCollisionCheck.isEmpty()) {
-            return collision;
-        } else {
-            return secondCollisionCheck;
-        }*/
     }
 }
