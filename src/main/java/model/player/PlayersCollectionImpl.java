@@ -118,7 +118,7 @@ public final class PlayersCollectionImpl implements PlayersCollection {
             return false;
         }
 
-        return (players.stream().map(i -> i.getName()).filter(i -> i.equals(name)).count() > 0);
+        return (players.stream().map(i -> i.getName()).filter(i -> i.equals(name.toUpperCase())).count() > 0);
     }
 
     @Override
