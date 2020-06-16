@@ -16,7 +16,7 @@ public interface GameController {
      * @return value of differenceBonusNormal
      * this method is a getter of differenceBonusNormal.
      */
-    int getDifferenceBonusNormal();
+    double getDifferenceBonusNormal();
 
     /**
      * @return value of headerY

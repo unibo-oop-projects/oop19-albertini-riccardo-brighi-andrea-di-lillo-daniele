@@ -23,7 +23,7 @@ public class GameControllerImpl implements GameController {
     private BonusFactory bonus;
 
     private final int maxBlockOnLine = 7;
-    private final int differenceBonusNormal = 25;
+    private final double differenceBonusNormal = 25;
     private final double headerY = 120;
 
     private static final double DEFAULT_X_STEP = 50;
@@ -40,7 +40,7 @@ public class GameControllerImpl implements GameController {
      * @return value of differenceBonusNormal
      * this method is a getter of differenceBonusNormal.
      */
-    public int getDifferenceBonusNormal() {
+    public double getDifferenceBonusNormal() {
         return differenceBonusNormal;
     }
     /**
@@ -121,7 +121,7 @@ public class GameControllerImpl implements GameController {
      */
     public List<Shape> newBlockLine(final int value) {
         List<Shape> tmpLine = new ArrayList<>();
-        for (int x = 0; x < this.maxBlockOnLine * DEFAULT_X_STEP || tmpLine.size() == 0; x += DEFAULT_X_STEP) {
+        for (double x = 0; x < this.maxBlockOnLine * DEFAULT_X_STEP || tmpLine.size() == 0; x += DEFAULT_X_STEP) {
             if (this.setBonusBlock()) {
                 tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, DEFAULT_X_STEP + this.headerY + this.differenceBonusNormal));
             } else if (this.setNormalBlock()) {
