@@ -81,7 +81,7 @@ public class ShopController implements Initializable {
                     final ImageView img = new ImageView();
                     img.setLayoutX(82);
                     img.setLayoutY(105);
-                    img.setImage(new Image("@/../images/Login-button.png"));
+                    img.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/Login-button.png"))));
                     img.setOnMouseClicked(e -> {
                         try {
                             pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
