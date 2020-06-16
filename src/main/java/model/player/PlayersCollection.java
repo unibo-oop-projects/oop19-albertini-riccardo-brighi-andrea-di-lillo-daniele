@@ -11,50 +11,42 @@ import java.util.Optional;
 public interface PlayersCollection {
 
     /**
-     *
      * @return the player with the best score
      */
     Optional<Player> getBestPlayer();
 
     /**
-     *
      * @param name the name of the player to be returned
      * @return the player with that name
      */
     Optional<Player> getPlayer(String name);
 
     /**
-     *
      * @return return the list of the Player currently registered
      */
     Optional<List<Player>> getPlayers();
 
     /**
-     *
      * @param player the Player to be added in the PlayersCollection
      */
     void addPlayer(Player player);
 
     /**
-     *
      * @param name the name of the player to be added
      */
     void addPlayer(String name);
 
     /**
-     *
      * @return return the current Player. Optional.Empty is returned if there's no current player set
      */
     Optional<Player> getCurrentPlayer();
 
     /**
-     *
      * @param name the name of the Player to be set as current Player
      */
     void setCurrentPlayer(String name);
 
     /**
-     *
      * @param name the name of the Player we want to check that's contained
      * @return true if player with this name is present in list, false otherwise
      */
@@ -66,7 +58,6 @@ public interface PlayersCollection {
     void update() throws IOException;
 
     /**
-     *
      * @return Return the ordered by score list of Player currently saved in leaderboard-
      */
     Optional<List<Player>> getPlayersInOrder();
@@ -77,7 +68,6 @@ public interface PlayersCollection {
     void logout() throws IOException;
 
     /**
-     *
      * @return return the current Player's name
      */
     String getCurrentPlayerName();
@@ -88,7 +78,6 @@ public interface PlayersCollection {
     void reset();
 
     /**
-     *
      * @param list List players to be set as current list of players registered
      */
     void setPlayers(List<Player> list);

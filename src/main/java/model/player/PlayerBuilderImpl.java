@@ -9,7 +9,7 @@ import utility.CounterFactoryInteger;
 import java.util.Optional;
 import java.util.Set;
 
-public class PlayerBuilderImpl implements PlayerBuilder {
+public final class PlayerBuilderImpl implements PlayerBuilder {
 
     /**
      * Initial radius of the standard ball.
@@ -68,8 +68,9 @@ public class PlayerBuilderImpl implements PlayerBuilder {
 
     @Override
     public Player build() {
-        if (this.playerName.isEmpty())
+        if (this.playerName.isEmpty()) {
             throw new IllegalStateException();
+        }
 
         if (this.unlockedColors.isEmpty()) {
             this.unlockedColors = Optional.of(new UnlockedItemsImpl<>(BallColor.WHITE));
