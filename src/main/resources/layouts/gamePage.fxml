@@ -25,7 +25,7 @@
                         </StackPane.margin>
                         <Image url="@/images/help.png" />
                     </ImageView>
-                    <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@../css/style.css" text="1" textFill="WHITE" StackPane.alignment="CENTER">
+                    <Label fx:id="lblPoint" style="-fx-font-family: &quot;SquareFont&quot;;" stylesheets="@/css/style.css" text="1" textFill="WHITE" StackPane.alignment="CENTER">
                         <font>
                             <Font size="35.0" />
                         </font>
@@ -70,7 +70,7 @@
         <bottom>
             <VBox>
                 <ImageView preserveRatio="true">
-                    <Image url="@./../images/bodyBackgroundBot.png" />
+                    <Image url="@/images/bodyBackgroundBot.png" />
                 </ImageView>
             </VBox>
         </bottom>
