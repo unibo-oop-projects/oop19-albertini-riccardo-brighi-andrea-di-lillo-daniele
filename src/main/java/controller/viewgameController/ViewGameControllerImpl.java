@@ -136,7 +136,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void addPausePage() throws IOException {
         /* Aggiungiamo pagina Pause */
-        FXMLLoader loaderPause = new FXMLLoader(getClass().getResource("./../../layouts/pause.fxml"));
+        FXMLLoader loaderPause = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause.fxml"));
         Pane panePause = loaderPause.load();
         this.pauseController = loaderPause.getController();
         this.pauseController.init(() -> this.mainController.restartGame());
@@ -145,7 +145,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void addHelpPage() throws IOException {
         /* Aggiungiamo pagina Help */
-        FXMLLoader loaderHelp = new FXMLLoader(getClass().getResource("./../../layouts/helpPage.fxml"));
+        FXMLLoader loaderHelp = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
         Pane paneHelp = loaderHelp.load();
         this.helpController = loaderHelp.getController();
         this.helpController.init(false, () -> this.mainController.restartGame());
@@ -153,7 +153,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void addLosePage() throws IOException {
-        FXMLLoader loaderEndGame = new FXMLLoader(getClass().getResource("./../../layouts/endGamePage.fxml"));
+        FXMLLoader loaderEndGame = new FXMLLoader(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
         Parent root = loaderEndGame.load();
         //Set Y of second scene to Height of window
         root.translateYProperty().set(this.mainPane.getScene().getHeight());
