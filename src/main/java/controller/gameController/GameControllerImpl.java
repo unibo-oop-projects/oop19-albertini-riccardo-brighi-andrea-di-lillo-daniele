@@ -12,7 +12,12 @@ import model.bonusblock.Strategy;
 import view.block.BlockViewImpl;
 import view.bonus.BonusViewImpl;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.ArrayList;
+
 
 public class GameControllerImpl implements GameController {
 
@@ -90,7 +95,7 @@ public class GameControllerImpl implements GameController {
      * this method tells us if it's time to create a new bonus block or not.
      */
     public boolean setBonusBlock() {
-        return new Random().nextInt(100) % 8 == 0;
+        return new Random().nextInt(100) % 1 == 0;
     }
 
     /**
@@ -121,13 +126,18 @@ public class GameControllerImpl implements GameController {
      */
     public List<Shape> newBlockLine(final int value) {
         List<Shape> tmpLine = new ArrayList<>();
-        for (double x = 0; x < this.maxBlockOnLine * DEFAULT_X_STEP || tmpLine.size() == 0; x += DEFAULT_X_STEP) {
-            if (this.setBonusBlock()) {
+        for (double x = 0; x < (this.maxBlockOnLine) * DEFAULT_X_STEP; x += DEFAULT_X_STEP) {
+            if (this.setBonusBlock() && x != 0 && x != (this.maxBlockOnLine - 1) * DEFAULT_X_STEP) {
                 tmpLine.add(this.newBonusBlock(x + this.differenceBonusNormal, DEFAULT_X_STEP + this.headerY + this.differenceBonusNormal));
             } else if (this.setNormalBlock()) {
                 tmpLine.add(this.newNormalBlock(x, DEFAULT_X_STEP + this.headerY, value));
             }
         }
+
+        if (tmpLine.size() == 0) {
+            tmpLine.add(this.newNormalBlock(0, DEFAULT_X_STEP + this.headerY, value));
+        }
+
         return tmpLine;
     }
 
