@@ -234,6 +234,14 @@ public final class ViewGameControllerImpl implements ViewGameController {
             this.incrementPointLabel();
             this.removeBonus();
 
+            int checkBonus = (int) this.myBlock.stream()
+                    .filter(i -> i instanceof BonusViewImpl).count();
+
+            if (checkBonus < 3) {
+                this.gameController.setBonusProbability(2);
+            }
+
+            this.gameController.setBonusBlock();
             if (this.gameController.checkLose()) {
                 this.mainController.gameOver();
                 try {

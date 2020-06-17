@@ -25,6 +25,12 @@ public interface GameController {
     double getHeaderY();
 
     /**
+     * @param bonusProbability probability of Bonus
+     * this method is a setter of bonusProbability.
+     */
+    void setBonusProbability(int bonusProbability);
+
+    /**
      * @return true if yes, false if no
      * this method tells us if it's time to create a new block or not.
      */

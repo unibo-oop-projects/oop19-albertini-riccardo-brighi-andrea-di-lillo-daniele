@@ -30,8 +30,10 @@ public class GameControllerImpl implements GameController {
     private final int maxBlockOnLine = 7;
     private final double differenceBonusNormal = 25;
     private final double headerY = 120;
+    private int bonusProbability = DEFAULT_BONUS_PROB;
 
     private static final double DEFAULT_X_STEP = 50;
+    private static final int DEFAULT_BONUS_PROB = 5;
 
     /**
      * @return value of maxBlockOnLine
@@ -56,6 +58,13 @@ public class GameControllerImpl implements GameController {
         return headerY;
     }
 
+    /**
+     * @param bonusProbability probability of Bonus
+     * this method is a setter of bonusProbability.
+     */
+    public void setBonusProbability(final int bonusProbability) {
+        this.bonusProbability = bonusProbability;
+    }
     public GameControllerImpl() { }
 
     public GameControllerImpl(final MainController mainController, final ViewGameControllerImpl viewGameController) {
@@ -95,7 +104,7 @@ public class GameControllerImpl implements GameController {
      * this method tells us if it's time to create a new bonus block or not.
      */
     public boolean setBonusBlock() {
-        return new Random().nextInt(100) % 5 == 0;
+        return new Random().nextInt(100) % bonusProbability == 0;
     }
 
     /**
@@ -137,7 +146,7 @@ public class GameControllerImpl implements GameController {
         if (tmpLine.size() == 0) {
             tmpLine.add(this.newNormalBlock(0, DEFAULT_X_STEP + this.headerY, value));
         }
-
+        this.setBonusProbability(DEFAULT_BONUS_PROB);
         return tmpLine;
     }
 
