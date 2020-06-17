@@ -33,7 +33,7 @@
                                        <Image url="@/images/coin.png" />
                                     </image>
                                  </ImageView>
-                                 <Label fx:id="lblMonete" style="-fx-font-family: SquareFont;" text="56" textFill="WHITE">
+                                 <Label fx:id="lblMonete" style="-fx-font-family: SquareFont;" text="0" textFill="WHITE">
                                     <font>
                                        <Font size="30.0" />
                                     </font>
@@ -47,25 +47,28 @@
                               </padding>
                            </HBox>
                         </left>
+                        <right>
+                           <Label fx:id="lblMonetineAggiuntive" style="-fx-font-family: SquareFont;" textFill="WHITE" BorderPane.alignment="CENTER">
+                              <font>
+                                 <Font size="30.0" />
+                              </font>
+                              <opaqueInsets>
+                                 <Insets />
+                              </opaqueInsets>
+                              <padding>
+                                 <Insets right="10.0" />
+                              </padding>
+                           </Label>
+                        </right>
                      </BorderPane>
                   </children></StackPane>
                <StackPane prefHeight="150.0" prefWidth="200.0" style="-fx-background-color: #173d50;" GridPane.rowIndex="4">
                   <children>
                      <BorderPane prefHeight="200.0" prefWidth="200.0">
-                        <right>
-                           <ImageView fx:id="btnAddCoin" fitHeight="43.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
-                              <image>
-                                 <Image url="@/images/ad-coin.png" />
-                              </image>
-                              <BorderPane.margin>
-                                 <Insets right="30.0" />
-                              </BorderPane.margin>
-                           </ImageView>
-                        </right>
                         <left>
-                           <Label style="-fx-font-family: SquareFont;" text="GET COIN" textFill="WHITE" BorderPane.alignment="CENTER">
+                           <Label fx:id="lblStateMessage" style="-fx-font-family: SquareFont;" textFill="WHITE" BorderPane.alignment="CENTER">
                               <font>
-                                 <Font size="30.0" />
+                                 <Font size="20.0" />
                               </font>
                               <BorderPane.margin>
                                  <Insets left="30.0" />
@@ -83,7 +86,7 @@
                                  <Font size="23.0" />
                               </font>
                            </Label>
-                           <Label fx:id="lblPunteggio" style="-fx-font-family: SquareFont;" text="50" textFill="WHITE">
+                           <Label fx:id="lblPunteggio" style="-fx-font-family: SquareFont;" text="0" textFill="WHITE">
                               <font>
                                  <Font size="36.0" />
                               </font>
@@ -93,7 +96,7 @@
                                  <Font size="19.0" />
                               </font>
                            </Label>
-                           <Label fx:id="lblBestScore" alignment="TOP_LEFT" style="-fx-font-family: SquareFont;" text="85" textFill="WHITE">
+                           <Label fx:id="lblBestScore" alignment="TOP_LEFT" style="-fx-font-family: SquareFont;" text="0" textFill="WHITE">
                               <font>
                                  <Font size="35.0" />
                               </font>
