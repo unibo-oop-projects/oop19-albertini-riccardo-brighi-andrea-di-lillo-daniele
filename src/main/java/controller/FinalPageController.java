@@ -24,31 +24,37 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class FinalPageController implements Initializable {
-    @FXML
-    public ImageView restartButtonnn;
-    @FXML
-    public ImageView stats;
-    @FXML
-    public ImageView btnHome;
+public final class FinalPageController implements Initializable {
 
     @FXML
-    public Pane MainPageContent;
+    private ImageView restartButtonnn;
 
     @FXML
-    public Label lblPunteggio;
+    private ImageView stats;
 
     @FXML
-    public ImageView btnAddBall;
+    private ImageView btnHome;
 
     @FXML
-    public ImageView btnAddCoin;
+    private Pane MainPageContent;
 
     @FXML
-    public Label lblBestScore;
+    private Label lblMonete;
 
     @FXML
-    public AnchorPane Anchor;
+    private Label lblMonetineAggiuntive;
+
+    @FXML
+    private Label lblPunteggio;
+
+    @FXML
+    private Label lblStateMessage;
+
+    @FXML
+    private ImageView btnAddBall;
+
+    @FXML
+    private Label lblBestScore;
 
     private PlayersCollection listPlayers;
 
@@ -56,7 +62,7 @@ public class FinalPageController implements Initializable {
     public void openLeaderboard() throws IOException {
         FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
         Pane pane = loader.load();
-        LBController controller = loader.<LBController>getController();
+        LBController controller = loader.getController();
 
         MainPageContent.getChildren().setAll(pane);
         controller.init(1);
@@ -78,7 +84,7 @@ public class FinalPageController implements Initializable {
     public void replay() throws  IOException {
         Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
         Scene gameScene = new Scene(gameParent);
-        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+        Stage window =(Stage) this.MainPageContent.getScene().getWindow();
         window.setScene(gameScene);
         window.show();
         Logger.info("PAGE CHANGING: Changed to new game page from game over page");
@@ -86,19 +92,24 @@ public class FinalPageController implements Initializable {
 
     public void setPlayerScore(int score, int money) throws IOException {
 
-        if(listPlayers.getCurrentPlayer().isPresent()){
+        if (listPlayers.getCurrentPlayer().isPresent()) {
             Player currentPlayer = this.listPlayers.getCurrentPlayer().get();
             currentPlayer.setNewScore(score);
             currentPlayer.addMoney(money);
             listPlayers.update();
-            lblPunteggio.setText(""+currentPlayer.getLastScore());
-            lblBestScore.setText(""+currentPlayer.getBestScore());
+            lblPunteggio.setText("" + currentPlayer.getLastScore());
+            lblBestScore.setText("" + currentPlayer.getBestScore());
+            lblMonete.setText("" + currentPlayer.getCurrentMoney());
+            lblMonetineAggiuntive.setText("+" + money);
+        } else {
+            throw new IllegalStateException();
         }
     }
 
     @FXML
     public void newColor() throws IOException {
-        if(listPlayers.getCurrentPlayer().isEmpty() || listPlayers.getCurrentPlayer().get().getCurrentMoney() < 3){
+        if (listPlayers.getCurrentPlayer().get().getCurrentMoney() < 1) {
+            lblStateMessage.setText("Hai bisogno di almeno 1 monete");
             return;
         }
         Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
@@ -129,14 +140,12 @@ public class FinalPageController implements Initializable {
         btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
         try {
             listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
-            if(listPlayers.getCurrentPlayer().isEmpty()){
-                this.btnAddBall.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/unlockedBall.png"))));
+            if (listPlayers.getCurrentPlayer().isEmpty()) {
+                throw new IllegalStateException();
             } else {
                 lblPunteggio.setText(""+listPlayers.getCurrentPlayer().get().getLastScore());
                 lblBestScore.setText(""+listPlayers.getCurrentPlayer().get().getBestScore());
-                if(listPlayers.getCurrentPlayer().get().getCurrentMoney() >= 10){
-                    //se ho abbastanza monetine fo qualcosa
-                }
+                lblMonete.setText("" + listPlayers.getCurrentPlayer().get().getCurrentMoney());
             }
         } catch (IOException | ParseException e) {
             e.printStackTrace();
