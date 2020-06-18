@@ -1,4 +1,4 @@
-package controller;
+package controller.viewcontroller;
 
 import javafx.animation.Animation;
 import javafx.animation.RotateTransition;
