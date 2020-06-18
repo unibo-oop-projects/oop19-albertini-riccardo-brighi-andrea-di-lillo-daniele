@@ -1,4 +1,4 @@
-package controller;
+package controller.viewcontroller;
 
 import javafx.scene.Parent;
 import javafx.scene.Scene;
