@@ -1,4 +1,4 @@
-package controller;
+package controller.viewcontroller;
 
 import model.player.Player;
 import model.player.PlayersCollection;
