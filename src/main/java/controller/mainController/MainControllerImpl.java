@@ -3,7 +3,7 @@ package controller.mainController;
 import controller.ballscontroller.*;
 import controller.ballscontroller.time.TimeConverterUnit;
 import controller.ballscontroller.time.TimeType;
-import controller.viewgameController.ViewGameController;
+import controller.viewcontroller.ViewGameController;
 import element.*;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;

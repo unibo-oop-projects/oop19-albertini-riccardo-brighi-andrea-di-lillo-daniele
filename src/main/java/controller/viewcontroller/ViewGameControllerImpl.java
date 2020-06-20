@@ -1,6 +1,6 @@
-package controller.viewgameController;
+package controller.viewcontroller;
 
-import controller.FinalPageController;
+import controller.viewcontroller.FinalPageController;
 import controller.viewcontroller.HelpViewController;
 import controller.PauseController;
 import controller.gameController.GameController;
@@ -8,6 +8,7 @@ import controller.gameController.GameControllerImpl;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import controller.mouseactions.MouseMovement;
+import controller.viewcontroller.ViewGameController;
 import element.Point2D;
 import element.Point2DImpl;
 import javafx.animation.Interpolator;

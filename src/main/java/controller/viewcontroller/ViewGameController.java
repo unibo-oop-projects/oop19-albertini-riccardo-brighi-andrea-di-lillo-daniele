@@ -1,4 +1,4 @@
-package controller.viewgameController;
+package controller.viewcontroller;
 
 import element.Point2D;
 import javafx.scene.shape.Shape;

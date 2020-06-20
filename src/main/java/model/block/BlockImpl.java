@@ -1,7 +1,7 @@
 package model.block;
 
 import controller.gameController.GameControllerImpl;
-import controller.viewgameController.ViewGameControllerImpl;
+import controller.viewcontroller.ViewGameControllerImpl;
 
 public class BlockImpl implements Block {
 
