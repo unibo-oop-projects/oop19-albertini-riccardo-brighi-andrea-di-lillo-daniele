@@ -96,8 +96,8 @@ public class TestUtility {
         final int iteration = 3;
         final int max = 5;
         final LimitCounterFactory limitCounterFactory = new LimitCounterFactoryImpl();
-        final Counter<Integer> counter = limitCounterFactory.limitCounterResetAndNotify(integerCounterFactory.standardCounterFromValue(start), max,
-                (source, argument) -> assertEquals(max, argument.getValue()));
+        final Counter<Integer> counter = limitCounterFactory.limitCounterNotifyAndReset(integerCounterFactory.standardCounterFromValue(start), max,
+                (source, value) -> assertEquals(max, value));
         assertEquals(start, counter.getValue());
         for (final int ignored : rangeFactory.standardRange(iteration)) {
             counter.increment();
@@ -114,7 +114,7 @@ public class TestUtility {
         final LimitCounterFactory limitCounterFactory = new LimitCounterFactoryImpl();
         assertThrows(IllegalArgumentException.class, () -> limitCounterFactory.limitCounter(integerCounterFactory.counterFromValueWithStep(start, step), max));
 
-        final Counter<Integer> counter = integerCounterFactory.counterFromValueWithStep(start+iteration, step);
+        final Counter<Integer> counter = integerCounterFactory.counterFromValueWithStep(start + iteration, step);
         for (final int ignored : rangeFactory.standardRange(iteration)) {
             counter.increment();
         }
