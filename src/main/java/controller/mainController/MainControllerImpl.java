@@ -1,10 +1,15 @@
 package controller.mainController;
 
-import controller.ballscontroller.*;
+import controller.ballscontroller.BallsControllerBuilderImpl;
+import controller.ballscontroller.BallsController;
+import controller.ballscontroller.BallsControllerBuilder;
 import controller.ballscontroller.time.TimeConverterUnit;
 import controller.ballscontroller.time.TimeType;
 import controller.viewcontroller.ViewGameController;
-import element.*;
+import element.Vector2D;
+import element.Point2D;
+import element.Point2DImpl;
+import element.Elements;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilderImpl;
@@ -26,9 +31,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class MainControllerImpl implements MainController {
+public final class MainControllerImpl implements MainController {
 
-    enum GameState{
+    enum GameState {
         PAUSED,
         WAIT_END_LAUNCH,
         READY_TO_LAUNCH
@@ -48,44 +53,48 @@ public class MainControllerImpl implements MainController {
     private static final int STEP_BETWEEN_BALLS = 1;
     private static final int TIME_INTERVAL = 20;
 
-    private Player player;
-    private BallsController ballsController;
+    private final Player player;
+    private final BallsController ballsController;
     private GameState gameState;
     private GameState oldGameState;
-    private ViewGameController viewController;
-    private GameThreadImpl gameThread;
-    private CollisionManager collManager;
+    private final ViewGameController viewController;
+    private final GameThreadImpl gameThread;
+    private final CollisionManager collManager;
     private int moneyEarned = 0;
 
-    public MainControllerImpl(ViewGameController viewController) throws IOException, ParseException {
-        this.player = PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().get();
+    public MainControllerImpl(final ViewGameController viewController) throws IOException, ParseException {
+        Optional<Player> optionalPlayer = PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer();
+        if (optionalPlayer.isEmpty()) {
+            throw new IllegalStateException();
+        }
+        this.player = optionalPlayer.get();
         int damage = player.getCurrentBallDamage();
         this.viewController = viewController;
         this.collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
 
         Observer<Ball> checkCollision = (source, arg) -> {
-            if(!arg.isAbleToCollide()) {
+            if (!arg.isAbleToCollide()) {
                 return;
             }
             collManager.updateBlocks(getBlocks());
             Optional<CollisionDetected> cdO = collManager.checkCollision(arg);
-            if(cdO.isPresent()){
+            if (cdO.isPresent()) {
                 CollisionDetectedImpl cd = (CollisionDetectedImpl) cdO.get();
-                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()){
-                    if(arg.isInsideAnotherObject()) {
+                if (cd.getBlocks().isPresent() && cd.getNewCenterPosition().isEmpty() && cd.getNewDirection().isEmpty()) {
+                    if (arg.isInsideAnotherObject()) {
                         return;
                     }
                     viewController.blockHit(cd.getBlocks().get(), 0);
                     arg.insideAnotherObject();
                 }
-                if(cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                if (cd.getBlocks().isPresent() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()) {
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                     notifyHittedBlocks(cd.getBlocks().get());
                 }
-                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()){
+                if (cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isPresent()) {
                     arg.collision(cd.getNewCenterPosition().get(), cd.getNewDirection().get());
                 }
-                if(cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()){
+                if (cd.getBlocks().isEmpty() && cd.getNewCenterPosition().isPresent() && cd.getNewDirection().isEmpty()) {
                     arg.collision(cd.getNewCenterPosition().get(), Elements.VECTOR_NULL);
                 }
             } else {
@@ -94,9 +103,9 @@ public class MainControllerImpl implements MainController {
         };
 
         Observer<Set<? extends Ball>> endLaunchControl = (source, argument) -> {
-            try{
+            try {
                 allBallsBackToHome();
-            } catch(IOException e){
+            } catch (IOException e) {
                 Logger.error("ERROR_MAINCONTROLLER! Error occurred while balls turning back");
                 e.printStackTrace();
             }
@@ -118,16 +127,14 @@ public class MainControllerImpl implements MainController {
                 .addNumberOfStepBetweenBalls(STEP_BETWEEN_BALLS)
                 .addTime(TimeType.EFFECTIVE_TIME)
                 .addTimeMeasures(TimeConverterUnit.SECOND)
-                .addStartPosition(new Point2DImpl(START_X,TOP-getRadius()))
+                .addStartPosition(new Point2DImpl(START_X, TOP - getRadius()))
                 .addTimeInterval(TIME_INTERVAL)
                 .build();
         this.gameThread = new GameThreadImpl() {
             @Override
             public void run() {
-                while(true){
-                    if(this.isEndGame())
-                        break;
-                    if(!this.isPause()){
+                while (!this.isEndGame()) {
+                    if (!this.isPause()) {
                         try {
                             sleep(TIME_INTERVAL);
                             newGameCycle();
@@ -151,7 +158,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public BallColor getColor(){
+    public BallColor getColor() {
         return this.player.getCurrentColor();
     }
 
@@ -162,13 +169,16 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public Point2D getBallsStartPosition() {
-        return new Point2DImpl(START_X,TOP-getRadius());
+        return new Point2DImpl(START_X, TOP - getRadius());
     }
 
     @Override
-    public Optional<Point2D> getStartPosition(){
+    public Optional<Point2D> getStartPosition() {
+        if (this.ballsController.getBalls().stream().findAny().isEmpty()) {
+            throw new IllegalStateException();
+        }
         if (this.isLaunchPossible()) {
-            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(),START_Y+getRadius()));
+            return Optional.of(new Point2DImpl(this.ballsController.getBalls().stream().findAny().get().getPosition().getX(), START_Y + getRadius()));
         } else {
             return Optional.empty();
         }
@@ -185,8 +195,8 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void launch(){
-        if(this.gameThread.isStarted()){
+    public void launch() {
+        if (this.gameThread.isStarted()) {
             this.gameThread.resumeGame();
         } else {
             this.gameThread.start();
@@ -195,25 +205,26 @@ public class MainControllerImpl implements MainController {
     }
 
     private boolean isLaunchPossible() {
-        if(this.gameState != GameState.READY_TO_LAUNCH)
-            return false;
-        return true;
+        return this.gameState == GameState.READY_TO_LAUNCH;
     }
 
     @Override
-    public void notifyHittedBlocks(List<Shape> blocks) {
+    public void notifyHittedBlocks(final List<Shape> blocks) {
+        if (this.ballsController.getBalls().stream().findAny().isEmpty()) {
+            throw new IllegalStateException();
+        }
         int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
         this.viewController.blockHit(blocks, damage);
     }
 
     @Override
     public void incrementMoney() {
-        this.moneyEarned ++;
+        this.moneyEarned++;
     }
 
     @Override
-    public void newGameCycle(){
-        this.viewController.drawBalls(this.ballsController.getBalls().stream().map(i -> i.getPosition()).collect(Collectors.toSet()));
+    public void newGameCycle() {
+        this.viewController.drawBalls(this.ballsController.getBalls().stream().map(Ball::getPosition).collect(Collectors.toSet()));
     }
 
     @Override
@@ -222,8 +233,8 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void setPositionLaunch(Vector2D vector) {
-        if(ballsController.isValidLaunch(vector) && this.isLaunchPossible()){
+    public void setPositionLaunch(final Vector2D vector) {
+        if (ballsController.isValidLaunch(vector) && this.isLaunchPossible()) {
             this.launch();
             this.ballsController.launchBalls(vector);
         } else {
@@ -238,12 +249,12 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public List<Shape> getBlocks() {
-        var blocks = this.viewController.getMyBlock();
-        return blocks;
+        return this.viewController.getMyBlock();
     }
 
     /**
-     * This method is called when all balls are came back to the start point
+     * This method is called when all balls are came back to the start point.
+     *
      * @throws IOException Throws IOException if any error occurred
      */
     private void allBallsBackToHome() throws IOException {
@@ -254,7 +265,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void gameOver(){
+    public void gameOver() {
         this.gameThread.endThread();
     }
 
@@ -272,5 +283,4 @@ public class MainControllerImpl implements MainController {
         this.gameThread.resumeGame();
         this.ballsController.restart();
     }
-
 }
