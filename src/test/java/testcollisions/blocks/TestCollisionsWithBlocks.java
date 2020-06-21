@@ -1,4 +1,4 @@
-package testCollisions.Blocks;
+package testcollisions.blocks;
 
 import element.Point2DImpl;
 import element.Vector2D;
@@ -7,7 +7,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
-import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
 import model.ball.Ball;
 import model.ball.BallBuilder;

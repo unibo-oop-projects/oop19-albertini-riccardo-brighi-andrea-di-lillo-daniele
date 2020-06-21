@@ -1,8 +1,8 @@
 package controller.gameController;
 
 import controller.mainController.MainController;
-import controller.viewgameController.ViewGameController;
-import controller.viewgameController.ViewGameControllerImpl;
+import controller.viewcontroller.ViewGameController;
+import controller.viewcontroller.ViewGameControllerImpl;
 import element.Point2DImpl;
 import javafx.scene.shape.Shape;
 import model.bonusblock.BonusBlock;

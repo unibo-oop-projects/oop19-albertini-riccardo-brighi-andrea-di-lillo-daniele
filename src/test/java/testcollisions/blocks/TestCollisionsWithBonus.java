@@ -1,16 +1,14 @@
-package testCollisions.Blocks;
+package testcollisions.blocks;
 
 import element.Point2DImpl;
 import element.Vector2D;
 import element.Vector2DImpl;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import model.collision.CollisionDetected;
-import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManager;
 import model.collision.CollisionManagerImpl;
 import org.apache.commons.lang3.tuple.ImmutablePair;

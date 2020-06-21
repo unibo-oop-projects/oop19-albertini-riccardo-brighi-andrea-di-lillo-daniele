@@ -1,4 +1,4 @@
-package testCollisions.Blocks;
+package testcollisions.blocks;
 
 import element.Point2DImpl;
 import element.Vector2D;
@@ -10,7 +10,6 @@ import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
-import model.collision.CollisionDetectedImpl;
 import model.collision.CollisionManagerImpl;
 import org.junit.jupiter.api.Test;
 import java.util.List;
