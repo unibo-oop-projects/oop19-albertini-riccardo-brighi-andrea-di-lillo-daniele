@@ -33,11 +33,10 @@ public class TestCollisionWith2Blocks {
         ball.setDirection(dir);
     }
 
-    @Test
-    void testCollisionWith2BlocksFromBottom() {
-        //from bottom
-        setTwoBlocks(0, 50, 50, 50);
-        setBall(50, 115, 8, new Vector2DImpl(0, -1));
+    private void defaultTest2Blocks(final int x1, final int y1, final int x2, final int y2, final int x, final int y,
+                               final int radius, final double dirX, final double dirY ){
+        setTwoBlocks(x1, y1, x2, y2);
+        setBall(x, y, radius, new Vector2DImpl(dirX, dirY));
         Optional<CollisionDetected> tmp;
         do {
             ball.moveByDistance(1);
@@ -45,63 +44,35 @@ public class TestCollisionWith2Blocks {
         } while (tmp.isEmpty());
         ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
         assertEquals(tmp.get().getBlocks().get().size(), 2);
-        //TODO replace in y wrong!!!
         tmp = collisionManagerCheck.checkCollision(ball);
         assertTrue(tmp.isEmpty());
+    }
+
+    @Test
+    void testCollisionWith2BlocksFromBottom() {
+        //from bottom
+        defaultTest2Blocks(0, 50, 50, 50, 50, 115, 8, 0, -1);
         System.out.print("Vertical CollisionManager From Bottom");
     }
 
     @Test
     void testCollisionWith2BlocksFromTop() {
         //from top
-        setTwoBlocks(0, 50, 50, 50);
-        setBall(50, 30, 8, new Vector2DImpl(0, 1));
-        Optional<CollisionDetected> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionManagerCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        assertEquals(tmp.get().getBlocks().get().size(), 2);
-        //TODO replace in y wrong!!!
-        tmp = collisionManagerCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest2Blocks(0, 50, 50, 50, 50, 30, 8, 0, 1);
         System.out.print("Vertical CollisionManager From Top");
     }
 
     @Test
     void testCollisionWith2BlocksFromLeft() {
         //from left
-        setTwoBlocks(50, 50, 50, 100);
-        setBall(30, 100, 8, new Vector2DImpl(1, 0));
-        Optional<CollisionDetected> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionManagerCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        assertEquals(tmp.get().getBlocks().get().size(), 2);
-        //TODO replace in x wrong!!!
-        tmp = collisionManagerCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest2Blocks(50, 50, 50, 100, 30, 100, 8, 1, 0);
         System.out.print("Horizontal CollisionManager From Left");
     }
 
     @Test
     void testCollisionWith2BlocksFromRight() {
         //from right
-        setTwoBlocks(50, 50, 50, 100);
-        setBall(130, 100, 8, new Vector2DImpl(-1, 0));
-        Optional<CollisionDetected> tmp;
-        do {
-            ball.moveByDistance(1);
-            tmp = collisionManagerCheck.checkCollision(ball);
-        } while (tmp.isEmpty());
-        ball.collision(tmp.get().getNewCenterPosition().get(), tmp.get().getNewDirection().get());
-        assertEquals(tmp.get().getBlocks().get().size(), 2);
-        //TODO replace in x wrong!!!
-        tmp = collisionManagerCheck.checkCollision(ball);
-        assertTrue(tmp.isEmpty());
+        defaultTest2Blocks(50, 50, 50, 100, 130, 100, 8, -1, 0);
         System.out.print("Horizontal CollisionManager From Right");
     }
 }
