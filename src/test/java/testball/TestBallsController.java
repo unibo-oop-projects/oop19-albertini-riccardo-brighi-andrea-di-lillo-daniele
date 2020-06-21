@@ -24,9 +24,9 @@ public class TestBallsController {
     private final Point2D destination = new Point2DImpl(0, max);
 
     private BallsController buildController(BallsControllerBuilder ballsControllerBuilder) {
-        final BallBuilder ballBuilder = new BallBuilderImpl().addMovementObserver((source, arg) -> System.out.println("movement"));
+        final BallBuilder ballBuilder = new BallBuilderImpl().addMovement(ball -> System.out.println("movement"));
         return ballsControllerBuilder.addBallsBuilder(ballBuilder)
-                .addEndLaunchObserver((source, arg) -> System.out.println("fine lancio"))
+                .addEndLaunch(() -> System.out.println("fine lancio"))
                 .addStartPosition(start)
                 .addTime(TimeType.ABSTRACT_TIME)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)

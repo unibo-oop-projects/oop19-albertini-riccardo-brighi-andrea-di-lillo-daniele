@@ -15,7 +15,7 @@ public class TestBallsControllerBuilder {
     void testError() {
         BallsControllerBuilder builder = new BallsControllerBuilderImpl();
         assertThrows(IllegalArgumentException.class, () -> builder.addPause(null));
-        assertThrows(IllegalArgumentException.class, () -> builder.addEndLaunchObserver(null));
+        assertThrows(IllegalArgumentException.class, () -> builder.addEndLaunch(null));
         assertThrows(IllegalStateException.class, builder::build);
         assertThrows(IllegalArgumentException.class, () -> builder.addBallsBuilder(null));
         assertThrows(IllegalArgumentException.class, () -> builder.addInitialBalls(-1));
@@ -38,7 +38,7 @@ public class TestBallsControllerBuilder {
 
     @Test
     void testBuilder() {
-        BallsController ballsController = new BallsControllerBuilderImpl()
+        new BallsControllerBuilderImpl()
                 .addBallsBuilder(new BallBuilderImpl()
                         .addDamage(1)
                         .addStartSpeed(0.1)

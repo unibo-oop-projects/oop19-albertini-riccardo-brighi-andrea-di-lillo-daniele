@@ -29,9 +29,9 @@ public class TestBall {
 
         assertThrows(IllegalArgumentException.class, () -> builder.addDamage(invalidNUmber));
 
-        assertThrows(IllegalArgumentException.class, () -> builder.addMovementObserver(null));
+        assertThrows(IllegalArgumentException.class, () -> builder.addMovement(null));
 
-        assertThrows(IllegalArgumentException.class, () -> builder.addStopObserver(null));
+        assertThrows(IllegalArgumentException.class, () -> builder.addStop(null));
 
         assertThrows(IllegalArgumentException.class, () -> builder.addStartPosition(null));
     }
@@ -63,8 +63,8 @@ public class TestBall {
         Point2D position = Elements.ORIGIN;
 
         final Ball ball = builder.addStartPosition(position)
-                .addMovementObserver((source, arg) -> System.out.println("test"))
-                .addStopObserver((source, arg) -> System.out.println("stop"))
+                .addMovement(i -> System.out.println("movement"))
+                .addStop(i -> System.out.println("stop"))
                 .build();
         ball.setDirection(direction);
 
