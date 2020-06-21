@@ -13,10 +13,9 @@ import element.Point2D;
 import element.Vector2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
-import utility.Observer;
+import utility.Counter;
+import utility.CounterFactoryInteger;
 import utility.RangeFactoryImpl;
-import utility.Source;
-import utility.SourceImpl;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -37,7 +36,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     private Point2D startPoint;
     private double angle = ANGLE;
     private TimeConverter timeConverter;
-    private final Source<Set<? extends Ball>> ballsStop = new SourceImpl<>();
+    private Runnable ballsStop;
     private final LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
 
     @Override
@@ -138,11 +137,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     }
 
     @Override
-    public final BallsControllerBuilder addEndLaunchObserver(final Observer<Set<? extends Ball>> endLaunch) {
+    public final BallsControllerBuilder addEndLaunch(final Runnable endLaunch) {
         if (Objects.isNull(endLaunch)) {
             throw new IllegalArgumentException();
         }
-        this.ballsStop.addObserver(endLaunch);
+        this.ballsStop = endLaunch;
         return this;
     }
 
@@ -178,29 +177,32 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             default:
                 throw new IllegalStateException("Unexpected value: " + this.pause);
         }
-        return this.thread(balls, ballsAgent, launchController);
-
-    }
-
-    private BallsController thread(final Set<Ball> balls, final BallsAgent ballsAgent, final LaunchController launchController) {
         final AtomicBoolean notify = new AtomicBoolean(false);
-        this.ballsBuilder = this.ballsBuilder.addStopObserver((source, arg) -> {
-            ballsAgent.setEndPoint(arg.getPosition());
-            ballsAgent.groupBall(arg);
+        final Counter<Integer> ballsToAdd = new CounterFactoryInteger().standardCounter();
+        this.ballsBuilder = this.ballsBuilder.addStop(ball -> {
+            ballsAgent.setEndPoint(ball.getPosition());
+            ballsAgent.groupBall(ball);
             synchronized (notify) {
                 if (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped() && !notify.get()) {
-                    ballsStop.notifyObservers(balls);
+                    for (int ignored : new RangeFactoryImpl().standardRange(ballsToAdd.getValue())) {
+                        synchronized (balls) {
+                            balls.add(ballsBuilder
+                                    .addStartPosition(ballsAgent.getStartPoint())
+                                    .build());
+                        }
+                        ballsStop.run();
+                    }
                     notify.set(true);
                 }
             }
         });
+
         for (final int ignored : new RangeFactoryImpl().standardRange(this.initialBalls)) {
             balls.add(this.ballsBuilder
                     .addStartPosition(ballsAgent.getStartPoint())
                     .build());
         }
         return new BallsController() {
-
             @Override
             public boolean isValidLaunch(final Vector2D direction) {
                 return launchController.isValidVector(direction) && this.areBallsStationary();
@@ -216,27 +218,9 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                 notify.set(false);
             }
 
-            private void addBallImpl() {
-                synchronized (balls) {
-                    balls.add(ballsBuilder
-                            .addStartPosition(ballsAgent.getStartPoint())
-                            .build());
-                }
-            }
-
             @Override
             public void addBall() {
-                if (this.areBallsStationary()) {
-                    this.addBallImpl();
-                } else {
-                    ballsStop.addObserver(new Observer<>() {
-                        @Override
-                        public void update(final Source<? extends Set<? extends Ball>> source, final Set<? extends Ball> argument) {
-                            addBallImpl();
-                            source.removeObserver(this);
-                        }
-                    });
-                }
+                ballsToAdd.increment();
             }
 
             @Override

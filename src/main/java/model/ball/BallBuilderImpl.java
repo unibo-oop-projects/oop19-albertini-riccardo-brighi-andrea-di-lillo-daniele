@@ -8,9 +8,6 @@ import utility.CounterFactoryDouble;
 import utility.CounterFactoryInteger;
 import utility.LimitCounterFactory;
 import utility.LimitCounterFactoryImpl;
-import utility.Observer;
-import utility.Source;
-import utility.SourceImpl;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -27,13 +24,12 @@ public class BallBuilderImpl implements BallBuilder {
     private double incrementSpeed = STANDARD_SPEED_INCREMENT;
     private double speedLimit = STANDARD_SPEED_LIMIT;
     private int incrementSpeedStep = STANDARD_INCREMENT_SPEED_STEP;
-    private final Source<Ball> movementUpdate = new SourceImpl<>();
-    private final Source<Ball> stopUpdate = new SourceImpl<>();
+    private Movement movement;
+    private Stop stop;
     private Point2D startPosition;
     private boolean ballAbleToCollide = true;
 
     /**
-     *
      * @return a ball with the selected params
      */
     @Override
@@ -43,10 +39,18 @@ public class BallBuilderImpl implements BallBuilder {
         }
         LimitCounterFactory limit = new LimitCounterFactoryImpl();
         final double speedIncrement = startSpeed * incrementSpeed / 100;
+        if (Objects.isNull(this.stop)) {
+            this.stop = (ball -> {
+            });
+        }
+        if (Objects.isNull(this.movement)) {
+            this.movement = (ball -> {
+            });
+        }
         return new Ball() {
 
             private final Counter<Double> speed = limit.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
-            private final Counter<Integer> step = limit.limitCounterResetAndNotify(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
+            private final Counter<Integer> step = limit.limitCounterNotifyAndReset(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
@@ -98,7 +102,7 @@ public class BallBuilderImpl implements BallBuilder {
                     if (this.direction.isNullVector()) {
                         this.resetSpeed();
                         this.step.reset();
-                        stopUpdate.notifyObservers(this);
+                        stop.ballStop(this);
                     } else {
                         this.direction = this.direction.getNormalizedVector();
                     }
@@ -144,7 +148,7 @@ public class BallBuilderImpl implements BallBuilder {
             private void move(final Vector2D distance) {
                 if (!distance.isNullVector()) {
                     this.position = this.position.sum(distance);
-                    movementUpdate.notifyObservers(this);
+                    movement.ballMovement(this);
                 }
             }
 
@@ -213,7 +217,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param radius the radius of the ball
      * @return the BallBuilder
      */
@@ -227,7 +230,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param damage the damage of the ball
      * @return the BallBuilder
      */
@@ -241,7 +243,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param startSpeed the start speed of the ball
      * @return the BallBuilder
      */
@@ -255,7 +256,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param incrementSpeedPercent the percent of the initial speed to increment
      * @return the BallBuilder
      */
@@ -269,7 +269,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param incrementSpeedStep the number of the step after that the speed is increment
      * @return the BallBuilder
      */
@@ -283,7 +282,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param speedLimit the limit of the ball speed
      * @return the BallBuilder
      */
@@ -297,7 +295,6 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
      * @param startPosition the start position of the ball
      * @return the BallBuilder
      */
@@ -311,35 +308,34 @@ public class BallBuilderImpl implements BallBuilder {
     }
 
     /**
-     *
-     * @param observer the observer to add
+     * @param movement the method for movement
      * @return the BallBuilder
      */
     @Override
-    public BallBuilder addMovementObserver(final Observer<Ball> observer) {
-        if (Objects.isNull(observer)) {
+    public BallBuilder addMovement(final Movement movement) {
+        if (Objects.isNull(movement)) {
             throw new IllegalArgumentException();
         }
-        this.movementUpdate.addObserver(observer);
+        this.movement = movement;
         return this;
     }
 
     /**
-     *
-     * @param observer the observer to add
+     * @param stop the method for stop
      * @return the BallBuilder
      */
     @Override
-    public BallBuilder addStopObserver(final Observer<Ball> observer) {
-        if (Objects.isNull(observer)) {
+    public BallBuilder addStop(final Stop stop) {
+        if (Objects.isNull(stop)) {
             throw new IllegalArgumentException();
         }
-        this.stopUpdate.addObserver(observer);
+        this.stop = stop;
         return this;
     }
 
     /**
      * the ball can collide.
+     *
      * @return the BallBuilder
      */
     @Override
@@ -350,6 +346,7 @@ public class BallBuilderImpl implements BallBuilder {
 
     /**
      * the ball can't collide.
+     *
      * @return the BallBuilder
      */
     @Override

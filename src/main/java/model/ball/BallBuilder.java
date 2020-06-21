@@ -1,9 +1,25 @@
 package model.ball;
 
-import utility.Observer;
 import element.Point2D;
 
 public interface BallBuilder {
+
+    interface Movement {
+        /**
+         *
+         * @param ball the ball moved
+         */
+        void ballMovement(Ball ball);
+    }
+
+    interface Stop {
+        /**
+         *
+         * @param ball the ball stopped
+         */
+        void ballStop(Ball ball);
+    }
+
 
     /**
      * @return the ball build with the params add
@@ -58,18 +74,18 @@ public interface BallBuilder {
     BallBuilder addStartPosition(Point2D startPosition);
 
     /**
-     * @param observer the observer to add
+     * @param movement the method for movement
      * @return a BallBuilder
      */
 
-    BallBuilder addMovementObserver(Observer<Ball> observer);
+    BallBuilder addMovement(Movement movement);
 
     /**
-     * @param observer the observer to add
+     * @param stop the method for stop
      * @return a BallBuilder
      */
 
-    BallBuilder addStopObserver(Observer<Ball> observer);
+    BallBuilder addStop(Stop stop);
 
     /**
      * the ball can collide with other Object.

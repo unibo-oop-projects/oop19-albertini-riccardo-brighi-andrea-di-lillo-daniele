@@ -3,11 +3,7 @@ package controller.ballscontroller;
 import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
 import element.Point2D;
-import model.ball.Ball;
 import model.ball.BallBuilder;
-import utility.Observer;
-
-import java.util.Set;
 
 public interface BallsControllerBuilder {
 
@@ -118,7 +114,7 @@ public interface BallsControllerBuilder {
      * @throws IllegalArgumentException if the @param endLaunch is null
      */
 
-    BallsControllerBuilder addEndLaunchObserver(Observer<Set<? extends Ball>> endLaunch);
+    BallsControllerBuilder addEndLaunch(Runnable endLaunch);
 
 
 }
