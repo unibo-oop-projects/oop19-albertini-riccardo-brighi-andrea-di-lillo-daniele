@@ -135,7 +135,6 @@ public class TestBallsController {
         assertTrue(controller.areBallsStationary());
         assertEquals(1, controller.getBalls().size());
         controller.addBall();
-        assertEquals(2, controller.getBalls().size());
 
         controller.getBalls().forEach(i -> i.setDestination(new Point2DImpl(0, -max)));
         controller.launchBalls(vectorDown);
@@ -144,7 +143,9 @@ public class TestBallsController {
         Thread.sleep(3 * interval + delta);
         assertEquals(1, controller.getBalls().stream().filter(Ball::isStationary).count());
         assertFalse(controller.areBallsStationary());
+        controller.addBall();
         Thread.sleep(2 * interval + delta);
         assertTrue(controller.areBallsStationary());
+        assertEquals(3, controller.getBalls().size());
     }
 }
