@@ -12,6 +12,7 @@ import element.Point2DImpl;
 import element.Elements;
 import javafx.scene.shape.Shape;
 import model.ball.Ball;
+import model.ball.BallBuilder;
 import model.ball.BallBuilderImpl;
 import model.collision.CollisionDetected;
 import model.collision.CollisionManager;
@@ -23,7 +24,6 @@ import org.json.simple.parser.ParseException;
 import org.tinylog.Logger;
 import utility.BallColor;
 import utility.GameThreadImpl;
-import utility.Observer;
 
 import java.io.IOException;
 import java.util.List;
@@ -72,7 +72,7 @@ public final class MainControllerImpl implements MainController {
         this.viewController = viewController;
         this.collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
 
-        Observer<Ball> checkCollision = (source, arg) -> {
+        BallBuilder.Movement checkCollision = (arg) -> {
             if (!arg.isAbleToCollide()) {
                 return;
             }
@@ -102,7 +102,7 @@ public final class MainControllerImpl implements MainController {
             }
         };
 
-        Observer<Set<? extends Ball>> endLaunchControl = (source, argument) -> {
+        Runnable endLaunchControl = () -> {
             try {
                 allBallsBackToHome();
             } catch (IOException e) {
@@ -115,12 +115,12 @@ public final class MainControllerImpl implements MainController {
                 .addBallsBuilder(new BallBuilderImpl()
                         .addDamage(damage)
                         .setRadius(getRadius())
-                        .addMovementObserver(checkCollision)
+                        .addMovement(checkCollision)
                         .addStartSpeed(START_SPEED)
                         .addSpeedLimit(LIMIT_SPEED)
                         .addIncrementSpeedStep(INCREMENT_STEP)
                 )
-                .addEndLaunchObserver(endLaunchControl)
+                .addEndLaunch(endLaunchControl)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
                 .addInitialBalls(INITIAL_BALLS)
                 .addMinusAngleDegrees(MINUS_ANGLE_DEGREE)
