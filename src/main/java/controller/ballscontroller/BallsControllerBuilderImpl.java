@@ -190,8 +190,9 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                                     .addStartPosition(ballsAgent.getStartPoint())
                                     .build());
                         }
-                        ballsStop.run();
                     }
+                    ballsToAdd.reset();
+                    ballsStop.run();
                     notify.set(true);
                 }
             }
