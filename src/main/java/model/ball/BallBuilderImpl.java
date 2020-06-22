@@ -10,6 +10,7 @@ import utility.LimitCounterFactory;
 import utility.LimitCounterFactoryImpl;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public class BallBuilderImpl implements BallBuilder {
 
@@ -47,11 +48,12 @@ public class BallBuilderImpl implements BallBuilder {
             });
         }
         return new Ball() {
+
             private final Counter<Double> speed = limit.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
             private final Counter<Integer> step = limit.limitCounterNotifyAndReset(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
-            private Point2D destination = null;
+            private Optional<Point2D> destination = Optional.empty();
             private boolean isAbleToCollide = ballAbleToCollide;
             private boolean insideAnotherObject = false;
 
@@ -122,19 +124,19 @@ public class BallBuilderImpl implements BallBuilder {
 
             @Override
             public synchronized void moveByDistance(final double distance) {
-                if (Objects.nonNull(this.destination)) {
+                if (this.destination.isPresent()) {
                     this.reachDestination(distance);
                 }
                 this.move(this.direction.scalarMultiplication(distance));
             }
 
             private void reachDestination(final double distance) {
-                if (Objects.nonNull(this.destination)) {
-                    final Vector2D difference = this.destination.subtraction(this.position);
+                if (this.destination.isPresent()) {
+                    final Vector2D difference = this.destination.get().subtraction(this.position);
                     if (this.isDestinationReachable(difference, distance)) {
                         this.move(difference);
                         this.setDirection(Elements.VECTOR_NULL);
-                        this.destination = null;
+                        this.destination = Optional.empty();
                     }
                 }
             }
@@ -178,7 +180,7 @@ public class BallBuilderImpl implements BallBuilder {
                 if (this.position.equals(destination)) {
                     this.setDirection(Elements.VECTOR_NULL);
                 } else {
-                    this.destination = destination;
+                    this.destination = Optional.of(destination);
                 }
             }
 

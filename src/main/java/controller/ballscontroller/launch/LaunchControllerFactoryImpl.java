@@ -13,7 +13,7 @@ import java.util.Set;
 public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
     private static final class LaunchControllerThread extends PauseThread implements LaunchController {
-        private Vector2D direction;
+        private Optional<Vector2D> direction = Optional.empty();
         private final double minAngle;
         private final BallsAgent ballsAgent;
         private final Set<Ball> balls;
@@ -40,7 +40,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             if (Objects.isNull(direction) || direction.isNullVector() || !this.isValidVector(direction)) {
                 throw new IllegalArgumentException();
             }
-            this.direction = null;
+            this.direction = Optional.of(direction);
         }
 
         @Override
@@ -68,7 +68,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
          * @return the actual vector of the launch if presents or else an optional empty
          */
         protected Optional<Vector2D> getDirection() {
-            return Optional.ofNullable(direction);
+            return direction;
         }
 
         @Override
@@ -81,7 +81,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
          */
         @Override
         public void start() {
-            if (Objects.isNull(this.direction)) {
+            if (this.direction.isEmpty()) {
                 throw new IllegalStateException();
             }
             super.start();
@@ -89,7 +89,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
         @Override
         protected void over() {
-            this.direction = null;
+            this.direction = Optional.empty();
             super.over();
         }
     }
