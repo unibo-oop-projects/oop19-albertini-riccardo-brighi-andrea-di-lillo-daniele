@@ -48,7 +48,6 @@ public class BallBuilderImpl implements BallBuilder {
             });
         }
         return new Ball() {
-
             private final Counter<Double> speed = limit.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
             private final Counter<Integer> step = limit.limitCounterNotifyAndReset(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, ((source, argument) -> this.incrementSpeed()));
             private Point2D position = startPosition;

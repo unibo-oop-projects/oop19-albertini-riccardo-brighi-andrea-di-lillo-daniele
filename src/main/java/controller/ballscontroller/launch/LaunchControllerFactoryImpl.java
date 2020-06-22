@@ -64,7 +64,6 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
             return true;
         }
 
-
         /**
          * @return the actual vector of the launch if presents or else an optional empty
          */
