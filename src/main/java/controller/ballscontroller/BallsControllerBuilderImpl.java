@@ -221,7 +221,15 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
             @Override
             public void addBall() {
-                ballsToAdd.increment();
+                if (this.areBallsStationary()) {
+                    synchronized (balls) {
+                        balls.add(ballsBuilder
+                                .addStartPosition(ballsAgent.getStartPoint())
+                                .build());
+                    }
+                } else {
+                    ballsToAdd.increment();
+                }
             }
 
             @Override
