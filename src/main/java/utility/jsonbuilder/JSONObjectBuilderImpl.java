@@ -2,12 +2,12 @@ package model.jsonBuilder;
 
 import org.json.simple.JSONObject;
 
-public class JSONObjectBuilderImpl implements JSONObjectBuilder {
+public final class JSONObjectBuilderImpl implements JSONObjectBuilder {
 
-    JSONObject jsonObject = new JSONObject();
+    private JSONObject jsonObject = new JSONObject();
 
     @Override
-    public JSONObjectBuilder put(String name, Object o) {
+    public JSONObjectBuilder put(final String name, final Object o) {
         jsonObject.put(name, o);
         return this;
     }
