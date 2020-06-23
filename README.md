@@ -1,29 +1,30 @@
-# README #
+## BBtanReplica
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Il videogioco consiste in un clone del classico gioco per smartphone BBTAN realizzato per il corso di **Programmazione ad oggetti** dell'Università  di Bologna, sede di Cesena.
 
-### What is this repository for? ###
+---
+## Informazioni:
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+**Avvio**
 
-### How do I get set up? ###
+1. Scaricare **oop19-bbtanreplica-all.jar** nella sezione downloads.
+2. Per lanciare l'applicazione eseguire il comando 'java -jar oop19-bbtanreplica-all.jar' da terminale.
+3. Iniziare a giocare!
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+**Relazione**
 
-### Contribution guidelines ###
+Per visionare la relazione è sufficiente scaricarla nella sezione downloads.
 
-* Writing tests
-* Code review
-* Other guidelines
+**JAVADOC**
 
-### Who do I talk to? ###
+Per visionare la JAVADOC è sufficiente scaricarla nella sezione downloads.
 
-* Repo owner or admin
-* Other community or team contact
+---
+
+## Credits:
+
+* Albertini RIccardo
+* Brighi Andrea
+* Di Lillo Daniele
+* Giorgetto Alex
+* Pasolini Gianluca
