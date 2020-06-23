@@ -101,8 +101,8 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public boolean hitted() {
-                this.strategy.hitted(this);
+            public boolean hit() {
+                this.strategy.doHit(this);
                 this.hitted = true;
                 return this.isInstatDelete();
             }

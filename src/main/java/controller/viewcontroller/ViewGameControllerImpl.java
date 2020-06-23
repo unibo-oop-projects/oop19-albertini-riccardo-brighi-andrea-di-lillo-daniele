@@ -295,7 +295,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void bonusBlockHit(final Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
-            boolean bt = bonusHitted.getLogicBonus().hitted();
+            boolean bt = bonusHitted.getLogicBonus().hit();
             if (bt) {
                 this.blockPane.getChildren().remove(bonusBlock);
                 this.myBlock.remove(bonusBlock);

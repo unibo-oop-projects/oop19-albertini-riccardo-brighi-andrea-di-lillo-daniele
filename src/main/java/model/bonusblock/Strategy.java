@@ -1,8 +1,9 @@
 package model.bonusblock;
 
+@FunctionalInterface
 public interface Strategy<B extends BonusBlock> {
 
-    void hitted(B bonusBlock);
+    void doHit(B bonusBlock);
 
 }
 
