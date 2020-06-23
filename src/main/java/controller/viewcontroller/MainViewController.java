@@ -167,8 +167,8 @@ public final class MainViewController implements Initializable  {
     }
 
     private void addAnimationOnButton(final ImageView btn) {
-        btn.setOnMouseEntered(ImageEffects.imgMouseOver);
-        btn.setOnMouseExited(ImageEffects.imgMouseExit);
+        btn.setOnMouseEntered(ImageEffects.imgMouseOver());
+        btn.setOnMouseExited(ImageEffects.imgMouseExit());
     }
 
     //Method to animate bbTANBot
