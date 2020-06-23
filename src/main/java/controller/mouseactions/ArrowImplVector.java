@@ -3,30 +3,25 @@ package controller.mouseactions;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;
+import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
-import javafx.scene.shape.Shape;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
 
-import java.util.Arrays;
-import java.util.List;
-
-public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
+public class ArrowImplVector extends Group implements Arrow<Point2D, Vector2D> {
 
     private static final int LENGTHF = 100;
     private static final int TRIANGLESIZE = 8;
 
-    private final Line fixLine;
-    private final Line dotLine;
-    private final Polygon triangle;
+    private final Line fixLine = new Line();
+    private final Line dotLine = new Line();
+    private final Polygon triangle = new Polygon();
 
     public ArrowImplVector() {
-        this.fixLine = new Line();
-        this.dotLine = new Line();
-        this.triangle = new Polygon();
-
+        super();
+        this.getChildren().addAll(this.dotLine, this.fixLine, this.triangle);
         this.setVisible(false);
         this.fixLine.setStrokeWidth(4);
         this.dotLine.setStrokeLineCap(StrokeLineCap.ROUND);
@@ -64,30 +59,12 @@ public class ArrowImplVector implements Arrow<Point2D, Vector2D> {
      */
     @Override
     public void setColor(final Color color) {
-        if (!getChildren().get(0).getStroke().equals(color)) {
+        if (!this.fixLine.getStroke().equals(color)) {
             this.fixLine.setStroke(color);
             this.dotLine.setStroke(color);
             this.triangle.setStroke(color);
             this.triangle.setFill(color);
         }
-    }
-
-    /**
-     * @param bool visible or not
-     */
-    @Override
-    public void setVisible(final Boolean bool) {
-        if (getChildren().get(0).isVisible() != bool) {
-            getChildren().forEach(shape -> shape.setVisible(bool));
-        }
-    }
-
-    /**
-     * @return A List<Shape> containing all the elements of arrow
-     */
-    @Override
-    public List<Shape> getChildren() {
-        return Arrays.asList(this.dotLine, this.fixLine, this.triangle);
     }
 
     private void setStartLine(final Line line, final Point2D startP) {
