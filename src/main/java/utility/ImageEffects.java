@@ -39,4 +39,8 @@ public final class ImageEffects {
         return MOUSEEXIT;
     }
 
+    public static void addAnimationOnImage(final ImageView image) {
+        image.setOnMouseEntered(ImageEffects.imgMouseOver());
+        image.setOnMouseExited(ImageEffects.imgMouseExit());
+    }
 }
