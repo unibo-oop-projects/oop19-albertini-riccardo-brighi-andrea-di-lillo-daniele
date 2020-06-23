@@ -60,19 +60,20 @@ public final class MainControllerImpl implements MainController {
     private final ViewGameController viewController;
     private final GameThreadImpl gameThread;
     private final CollisionManager collManager;
-    private int moneyEarned = 0;
+    private int moneyEarned;
 
     public MainControllerImpl(final ViewGameController viewController) throws IOException, ParseException {
-        Optional<Player> optionalPlayer = PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer();
+        final Optional<Player> optionalPlayer = PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer();
         if (optionalPlayer.isEmpty()) {
             throw new IllegalStateException();
         }
         this.player = optionalPlayer.get();
-        int damage = player.getCurrentBallDamage();
+        final int damage = player.getCurrentBallDamage();
+        this.moneyEarned = 0;
         this.viewController = viewController;
         this.collManager = new CollisionManagerImpl(getBlocks(), TOP, LEFT, BOTTOM, RIGHT);
 
-        BallBuilder.Movement checkCollision = (arg) -> {
+        final BallBuilder.Movement checkCollision = (arg) -> {
             if (!arg.isAbleToCollide()) {
                 return;
             }
@@ -102,7 +103,7 @@ public final class MainControllerImpl implements MainController {
             }
         };
 
-        Runnable endLaunchControl = () -> {
+        final Runnable endLaunchControl = () -> {
             try {
                 allBallsBackToHome();
             } catch (IOException e) {
@@ -210,7 +211,7 @@ public final class MainControllerImpl implements MainController {
 
     @Override
     public void notifyHittedBlocks(final List<Shape> blocks) {
-        int damage = player.getCurrentBallDamage();
+        final int damage = player.getCurrentBallDamage();
         this.viewController.blockHit(blocks, damage);
     }
 
