@@ -1,6 +1,7 @@
 package view.bonus;
 
 import element.Point2D;
+import model.bonusblock.BonusBlock;
 
 public interface BonusView {
 
@@ -25,15 +26,8 @@ public interface BonusView {
 
     /**
      *
-     * @return whether or not the bonus has beet hitted.
+     * @return the logic bonus rapresenting the BonusView
      */
-    boolean isHitted();
-
-    /**
-     * When the bonus is hit.
-     *
-     * @return if the bonus is deleted after being hit or not.
-     */
-    boolean hit();
+    BonusBlock getLogicBonus();
 
 }

@@ -32,9 +32,18 @@ public interface BonusBlock {
     String getImg();
 
     /**
-     * Notify the observer to call the appropriate method.
+     *
+     * @return whether or not the bonus has beet hitted.
      */
-    void hitted();
+    boolean getHitted();
+
+    /**
+     * When the bonus is hit
+     *
+     * @return if the bonus is deleted after being hit or not.
+     */
+    boolean hitted();
 
 }
+
 

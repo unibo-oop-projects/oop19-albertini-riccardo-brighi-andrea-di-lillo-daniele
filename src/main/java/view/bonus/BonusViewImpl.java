@@ -12,20 +12,17 @@ import java.util.Objects;
 public final class BonusViewImpl extends Circle implements BonusView {
 
     private final BonusBlock logicBonus;
-    private boolean hitted;
-
-    BonusViewImpl(final BonusBlock b) {
-        super(b.getPosition().getX(), b.getPosition().getY(), b.getRadius());
-        this.logicBonus = b;
-        this.hitted = false;
-        this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/" + this.logicBonus.getImg() + ".png")))));
-    }
-
     public static BonusViewImpl createBonusView(final BonusBlock bonus) {
         if (Objects.isNull(bonus)) {
             throw new IllegalStateException();
         }
         return new BonusViewImpl(bonus);
+    }
+
+    BonusViewImpl(final BonusBlock b) {
+        super(b.getPosition().getX(), b.getPosition().getY(), b.getRadius());
+        this.logicBonus = b;
+        this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/" + this.logicBonus.getImg() + ".png")))));
     }
 
     @Override
@@ -41,15 +38,9 @@ public final class BonusViewImpl extends Circle implements BonusView {
     }
 
     @Override
-    public boolean isHitted() {
-        return this.hitted;
+    public BonusBlock getLogicBonus() {
+        return this.logicBonus;
     }
 
-    @Override
-    public boolean hit() {
-        this.hitted = true;
-        this.logicBonus.hitted();
-        return this.logicBonus.isInstatDelete();
-    }
 }
 

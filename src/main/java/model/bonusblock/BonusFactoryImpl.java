@@ -67,6 +67,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
             private Point2D position = pos;
             private final BonusType type = b;
+            private boolean hitted = false;
             private final Strategy<BonusBlock> strategy = map.get(b);
 
             @Override
@@ -95,8 +96,15 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public void hitted() {
+            public boolean getHitted() {
+                return hitted;
+            }
+
+            @Override
+            public boolean hitted() {
                 this.strategy.hitted(this);
+                this.hitted = true;
+                return this.isInstatDelete();
             }
         };
     }
