@@ -39,6 +39,10 @@ public class ShopController implements Initializable {
     private static final int MINRADIUS = 5;
 
     @FXML
+    private Button btnDanni;
+    @FXML
+    private Button btnColor;
+    @FXML
     private Label lblMoney;
     @FXML
     private Pane rootPane;
@@ -72,6 +76,8 @@ public class ShopController implements Initializable {
                     p = player;
                     lblMoney.setText(Integer.toString(player.getCurrentMoney()));
                     lblDmg.setText(p.getCurrentBallDamage().toString());
+                    btnDanni.setText(btnColor.getText() + "  " + COSTDMG);
+                    btnColor.setText(btnColor.getText() + "  " + COSTCOLOR);
                     updateRadius(player.getUnlockedRadius());
                     updateColor();
                 },
