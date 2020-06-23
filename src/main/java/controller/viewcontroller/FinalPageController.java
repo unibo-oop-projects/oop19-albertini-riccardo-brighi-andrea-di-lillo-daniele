@@ -1,6 +1,8 @@
 package controller.viewcontroller;
 
-import javafx.animation.*;
+import javafx.animation.Animation;
+import javafx.animation.PathTransition;
+import javafx.animation.RotateTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -24,6 +26,9 @@ import java.util.ResourceBundle;
 
 public final class FinalPageController implements Initializable {
 
+    private static final int ANGLE = 5;
+    private static final int DURATION = 1;
+
     @FXML
     private ImageView restartButtonnn;
 
@@ -34,7 +39,7 @@ public final class FinalPageController implements Initializable {
     private ImageView btnHome;
 
     @FXML
-    private Pane MainPageContent;
+    private Pane mainPageContent;
 
     @FXML
     private Label lblMonete;
@@ -58,46 +63,46 @@ public final class FinalPageController implements Initializable {
 
     @FXML
     public void openLeaderboard() throws IOException {
-        FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
-        Pane pane = loader.load();
-        LBController controller = loader.getController();
+        final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
+        final Pane pane = loader.load();
+        final LBController controller = loader.getController();
 
-        MainPageContent.getChildren().setAll(pane);
+        mainPageContent.getChildren().setAll(pane);
         controller.init(1);
 
         Logger.info("PAGE CHANGING: Changed to leaderboard page from game over page");
     }
 
     @FXML
-    public void btnHome_onClick() throws IOException {
-        Parent wheelViewParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        Scene wheelViewScene = new Scene(wheelViewParent);
-        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+    public void btnHomeOnClick() throws IOException {
+        final Parent wheelViewParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        final Scene wheelViewScene = new Scene(wheelViewParent);
+        final Stage window = (Stage) this.mainPageContent.getScene().getWindow();
         window.setScene(wheelViewScene);
         window.show();
         Logger.info("PAGE CHANGING: Changed to home page from game over page");
     }
 
     @FXML
-    public void replay() throws  IOException {
-        Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
-        Scene gameScene = new Scene(gameParent);
-        Stage window =(Stage) this.MainPageContent.getScene().getWindow();
+    public void replay() throws IOException {
+        final Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
+        final Scene gameScene = new Scene(gameParent);
+        final Stage window = (Stage) this.mainPageContent.getScene().getWindow();
         window.setScene(gameScene);
         window.show();
         Logger.info("PAGE CHANGING: Changed to new game page from game over page");
     }
 
-    public void setPlayerScore(int score, int money) throws IOException {
+    public void setPlayerScore(final int score, final int money) throws IOException {
 
         if (listPlayers.getCurrentPlayer().isPresent()) {
-            Player currentPlayer = this.listPlayers.getCurrentPlayer().get();
+            final Player currentPlayer = this.listPlayers.getCurrentPlayer().get();
             currentPlayer.setNewScore(score);
             currentPlayer.addMoney(money);
             listPlayers.update();
-            lblPunteggio.setText("" + currentPlayer.getLastScore());
-            lblBestScore.setText("" + currentPlayer.getBestScore());
-            lblMonete.setText("" + currentPlayer.getCurrentMoney());
+            lblPunteggio.setText(((Integer) currentPlayer.getLastScore()).toString());
+            lblBestScore.setText(((Integer) currentPlayer.getBestScore()).toString());
+            lblMonete.setText(((Integer) currentPlayer.getCurrentMoney()).toString());
             lblMonetineAggiuntive.setText("+" + money);
         } else {
             throw new IllegalStateException();
@@ -106,44 +111,49 @@ public final class FinalPageController implements Initializable {
 
     @FXML
     public void newColor() throws IOException {
+        if (listPlayers.getCurrentPlayer().isEmpty()) {
+            throw new IllegalStateException();
+        }
         if (listPlayers.getCurrentPlayer().get().getCurrentMoney() < 1) {
             lblStateMessage.setText("Hai bisogno di almeno 1 monete");
             return;
         }
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
-        MainPageContent.getChildren().setAll(pane);
+        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
+        this.mainPageContent.getChildren().setAll(pane);
         Logger.info("PAGE CHANGING: Changed to fortune wheel page from game over page");
     }
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1), this.btnAddBall);
-        rotateTransition.setFromAngle(-5);
-        rotateTransition.setToAngle(5);
+    public void initialize(final URL url, final ResourceBundle resourceBundle) {
+        final RotateTransition rotateTransition = new RotateTransition(Duration.seconds(DURATION), this.btnAddBall);
+        rotateTransition.setFromAngle(-ANGLE);
+        rotateTransition.setToAngle(ANGLE);
         rotateTransition.setAutoReverse(true);
         rotateTransition.setCycleCount(PathTransition.INDEFINITE);
 
-        if(rotateTransition.getStatus() == Animation.Status.RUNNING)
+        if (rotateTransition.getStatus() == Animation.Status.RUNNING) {
             rotateTransition.pause();
-        else
+        } else {
             rotateTransition.play();
+        }
 
-        btnAddBall.setOnMouseEntered(ImageEffects.imgMouseOver);
-        btnAddBall.setOnMouseExited(ImageEffects.imgMouseExit);
-        restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver);
-        restartButtonnn.setOnMouseExited(ImageEffects.imgMouseExit);
-        stats.setOnMouseEntered(ImageEffects.imgMouseOver);
-        stats.setOnMouseExited(ImageEffects.imgMouseExit);
-        btnHome.setOnMouseEntered(ImageEffects.imgMouseOver);
-        btnHome.setOnMouseExited(ImageEffects.imgMouseExit);
+        btnAddBall.setOnMouseEntered(ImageEffects.imgMouseOver());
+        btnAddBall.setOnMouseExited(ImageEffects.imgMouseExit());
+        restartButtonnn.setOnMouseEntered(ImageEffects.imgMouseOver());
+        restartButtonnn.setOnMouseExited(ImageEffects.imgMouseExit());
+        stats.setOnMouseEntered(ImageEffects.imgMouseOver());
+        stats.setOnMouseExited(ImageEffects.imgMouseExit());
+        btnHome.setOnMouseEntered(ImageEffects.imgMouseOver());
+        btnHome.setOnMouseExited(ImageEffects.imgMouseExit());
         try {
             listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
             if (listPlayers.getCurrentPlayer().isEmpty()) {
                 throw new IllegalStateException();
             } else {
-                lblPunteggio.setText(""+listPlayers.getCurrentPlayer().get().getLastScore());
-                lblBestScore.setText(""+listPlayers.getCurrentPlayer().get().getBestScore());
-                lblMonete.setText("" + listPlayers.getCurrentPlayer().get().getCurrentMoney());
+                final Player p = listPlayers.getCurrentPlayer().get();
+                lblPunteggio.setText(((Integer) p.getLastScore()).toString());
+                lblBestScore.setText(((Integer) p.getBestScore()).toString());
+                lblMonete.setText(((Integer) p.getCurrentMoney()).toString());
             }
         } catch (IOException | ParseException e) {
             e.printStackTrace();

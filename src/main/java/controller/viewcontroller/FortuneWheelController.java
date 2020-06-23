@@ -25,9 +25,7 @@ public final class FortuneWheelController implements Initializable {
     private static final int ROTATION_DEGREE = 720;
     private static final int ROTATION_ADJ = 90;
 
-    private RotateTransition rotateTransition;
-
-    private boolean running = false;
+    private boolean running;
 
     @FXML
     private ImageView imgWheel;
@@ -44,7 +42,7 @@ public final class FortuneWheelController implements Initializable {
     private PlayersCollection listPlayers;
 
     @FXML
-    void rotate() {
+    public void rotate() {
         if (running) {
             return;
         }
@@ -54,11 +52,11 @@ public final class FortuneWheelController implements Initializable {
             return;
         }
         running = true;
-        int casuale = (int) (Math.random() * MAX_COLORS);
-        BallColor color = BallColor.getColorByIndex(casuale);
-        String name = color.getName();
-        int degree = color.getDegreeValue();
-        rotateTransition = new RotateTransition(Duration.seconds(3), this.imgWheel);
+        final int casuale = (int) (Math.random() * MAX_COLORS);
+        final BallColor color = BallColor.getColorByIndex(casuale);
+        final String name = color.getName();
+        final int degree = color.getDegreeValue();
+        final RotateTransition rotateTransition = new RotateTransition(Duration.seconds(3), this.imgWheel);
         rotateTransition.setFromAngle(0);
         rotateTransition.setToAngle(ROTATION_DEGREE + degree - ROTATION_ADJ);
         rotateTransition.setAutoReverse(false);
@@ -70,11 +68,14 @@ public final class FortuneWheelController implements Initializable {
             rotateTransition.play();
         }
 
-        var ev = rotateTransition.onFinishedProperty();
+        final var ev = rotateTransition.onFinishedProperty();
 
         ev.setValue(actionEvent -> {
             lblColor.setText("Colore: " + name);
             try {
+                if (listPlayers.getCurrentPlayer().isEmpty()) {
+                    throw new IllegalStateException();
+                }
                 listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
                 listPlayers.getCurrentPlayer().get().addNewColor(color);
                 listPlayers.getCurrentPlayer().get().useMoney(PRICE);
@@ -87,14 +88,14 @@ public final class FortuneWheelController implements Initializable {
     }
 
     @FXML
-    public void getBack() throws IOException {
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
+    public void turnBack() throws IOException {
+        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
         mainPageContent.getChildren().setAll(pane);
     }
 
-
     @Override
     public void initialize(final URL url, final ResourceBundle resourceBundle) {
+        this.running = false;
         lblUpState.setText("Gira la ruota della fortuna");
         try {
             listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
