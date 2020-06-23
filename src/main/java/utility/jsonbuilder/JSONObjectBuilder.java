@@ -1,4 +1,4 @@
-package model.jsonBuilder;
+package utility.jsonbuilder;
 
 import org.json.simple.JSONObject;
 

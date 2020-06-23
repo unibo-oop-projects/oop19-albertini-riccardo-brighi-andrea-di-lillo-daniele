@@ -8,12 +8,12 @@ public class SourceImpl<T> implements Source<T> {
     private final Set<Observer<? super T>> observers = new HashSet<>();
 
     @Override
-    public final void addObserver(final Observer<? super T> observer) throws NullPointerException {
+    public final void addObserver(final Observer<? super T> observer) {
         this.observers.add(observer);
     }
 
     @Override
-    public final void removeObserver(final Observer<? super T> observer) throws NullPointerException {
+    public final void removeObserver(final Observer<? super T> observer) {
         this.observers.remove(observer);
     }
 

@@ -25,6 +25,11 @@ public final class Main extends Application {
         stage.setResizable(false);
         stage.show();
 
+        stage.setOnCloseRequest(event -> {
+            System.out.println("Stage is closing");
+            System.exit(0);
+        });
+
         //Methods to future improve for dynamic change dimension
         //stage.setX(MouseInfo.getPointerInfo().getLocation().getX());
         //stage.setY(MouseInfo.getPointerInfo().getLocation().getY());

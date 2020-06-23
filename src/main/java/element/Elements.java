@@ -24,7 +24,7 @@ public final class Elements {
      * @return the value rounded
      * @throws IllegalArgumentException if the place is minus of 0
      */
-    public static double round(final double value, final int places) throws IllegalArgumentException {
+    public static double round(final double value, final int places) {
         if (places < 0) {
             throw new IllegalArgumentException();
         }

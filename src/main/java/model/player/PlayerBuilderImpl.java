@@ -16,52 +16,62 @@ public final class PlayerBuilderImpl implements PlayerBuilder {
      */
     private static final int INITIAL_RADIUS = 8;
 
-    private int bestScore = 0;
-    private String playerName = "";
-    private int initialMoney = 0;
-    private int lastScore = 0;
-    private Optional<Counter<Integer>> damage = Optional.empty();
-    private Optional<UnlockedItems<BallColor>> unlockedColors = Optional.empty();
-    private Optional<UnlockedItems<Integer>> unlockedRadius = Optional.empty();
+    private int bestScore;
+    private String playerName;
+    private int initialMoney;
+    private int lastScore;
+    private Optional<Counter<Integer>> damage;
+    private Optional<UnlockedItems<BallColor>> unlockedColors;
+    private Optional<UnlockedItems<Integer>> unlockedRadius;
+
+    public PlayerBuilderImpl() {
+        bestScore = 0;
+        playerName = "";
+        initialMoney = 0;
+        lastScore = 0;
+        damage = Optional.empty();
+        unlockedColors = Optional.empty();
+        unlockedRadius = Optional.empty();
+    }
 
     @Override
-    public PlayerBuilder setNamePlayer(final String name) {
+    public PlayerBuilder addNamePlayer(final String name) {
         this.playerName = name.toUpperCase();
         return this;
     }
 
     @Override
-    public PlayerBuilder setBestScore(final int bestScore) {
+    public PlayerBuilder addBestScore(final int bestScore) {
         this.bestScore = bestScore;
         return this;
     }
 
     @Override
-    public PlayerBuilder setInitialMoney(final int money) {
+    public PlayerBuilder addInitialMoney(final int money) {
         this.initialMoney = money;
         return this;
     }
 
     @Override
-    public PlayerBuilder setLastScore(final int lastScore) {
+    public PlayerBuilder addLastScore(final int lastScore) {
         this.lastScore = lastScore;
         return this;
     }
 
     @Override
-    public PlayerBuilder setUnlockedColors(final BallColor color, final Set<BallColor> unlockedColors) {
+    public PlayerBuilder addUnlockedColors(final BallColor color, final Set<BallColor> unlockedColors) {
         this.unlockedColors = Optional.of(new UnlockedItemsImpl<>(color, unlockedColors));
         return this;
     }
 
     @Override
-    public PlayerBuilder setUnlockedRadius(final Integer radius, final Set<Integer> unlockedRadius) {
+    public PlayerBuilder addUnlockedRadius(final Integer radius, final Set<Integer> unlockedRadius) {
         this.unlockedRadius = Optional.of(new UnlockedItemsImpl<>(radius, unlockedRadius));
         return this;
     }
 
     @Override
-    public PlayerBuilder setDamage(final int damage) {
+    public PlayerBuilder addDamage(final int damage) {
         this.damage = Optional.of(new CounterFactoryInteger().standardCounterFromValue(damage));
         return this;
     }

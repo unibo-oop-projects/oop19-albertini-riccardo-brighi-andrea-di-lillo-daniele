@@ -1,10 +1,10 @@
-package model.jsonBuilder;
+package utility.jsonbuilder;
 
 import org.json.simple.JSONObject;
 
 public final class JSONObjectBuilderImpl implements JSONObjectBuilder {
 
-    private JSONObject jsonObject = new JSONObject();
+    private final JSONObject jsonObject = new JSONObject();
 
     @Override
     public JSONObjectBuilder put(final String name, final Object o) {

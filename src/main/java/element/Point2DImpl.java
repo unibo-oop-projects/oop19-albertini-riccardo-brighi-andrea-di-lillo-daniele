@@ -11,38 +11,65 @@ public class Point2DImpl implements Point2D {
         this.y = Elements.round(y, precision);
     }
 
+    /**
+     * @return the x component of the vector
+     */
     @Override
-    public final double getX() {
+    public double getX() {
         return this.x;
     }
 
+    /**
+     * @return the y component of the vector
+     */
     @Override
-    public final double getY() {
+    public double getY() {
         return this.y;
     }
 
+    /**
+     * @param v the v of the direction to sum
+     * @return a new point that is the current point summed to the vector v
+     */
     @Override
-    public final Point2D sum(final Vector2D v) {
+    public Point2D sum(final Vector2D v) {
         return new Point2DImpl(this.getX() + v.getXComponent(), this.getY() + v.getYComponent());
     }
 
+    /**
+     * @param p the other point
+     * @return a new vector which is the subtraction of the two points' coordinates (x, y)
+     */
     @Override
-    public final Vector2D subtraction(final Point2D p) {
+    public Vector2D subtraction(final Point2D p) {
         return new Vector2DImpl(this.getX() - p.getX(), this.getY() - p.getY());
     }
 
+    /**
+     * @param p the other point
+     * @return the distance between the two points
+     */
     @Override
-    public final double distance(final Point2D p) {
+    public double distance(final Point2D p) {
         return this.subtraction(p).getModulus();
     }
 
+    /**
+     *
+     * @return  a string that represent the point
+     */
     @Override
-    public final String toString() {
+    public String toString() {
         return "Point2D ( " + this.x + ", " + this.y + " )";
     }
 
+    /**
+     *
+     * @param o the other object
+     * @return true if the two point have the same coordinate
+     */
     @Override
-    public final boolean equals(final Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -58,8 +85,12 @@ public class Point2DImpl implements Point2D {
         return Double.compare(point2D.getY(), this.getY()) == 0;
     }
 
+    /**
+     *
+     * @return a int that represent the hash of the point
+     */
     @Override
-    public final int hashCode() {
+    public int hashCode() {
         final int hash = 31;
         int result;
         long temp;

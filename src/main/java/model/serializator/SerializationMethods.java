@@ -4,7 +4,9 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
 import java.io.FileWriter;
+import java.io.IOException;
 import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -22,26 +24,26 @@ public final class SerializationMethods {
      * @param path    Is the path you want to save the json file created.
      * @param getters The getters are the name of the getter methods of that values you want to convert into json.
      */
-    static void serializeSimpleArray(final Object object, final String path, final String... getters) {
+    public static void serializeSimpleArray(final Object object, final String path, final String... getters) {
         if (object.getClass().isArray()) {
             try {
-                JSONObject obj = new JSONObject();
+                final JSONObject obj = new JSONObject();
                 for (int i = 0; i < Array.getLength(object); i++) {
                     System.out.println(Array.get(object, i));
                     Object[] attributes = new Object[2];
                     int cont = 0;
-                    for (String getter : getters) {
-                        Object o = Array.get(object, i);
-                        Method m = Array.get(object, i).getClass().getMethod("get" + getter);
+                    for (final String getter : getters) {
+                        final Object o = Array.get(object, i);
+                        final Method m = Array.get(object, i).getClass().getMethod("get" + getter);
                         attributes[cont] = m.invoke(o);
                         cont++;
                     }
                     obj.put(attributes[0], attributes[1]);
                 }
-                FileWriter file = new FileWriter(path);
+                final FileWriter file = new FileWriter(path);
                 file.write(obj.toJSONString());
                 file.close();
-            } catch (Exception e) {
+            } catch (IOException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
                 e.printStackTrace();
             }
         }
@@ -54,12 +56,12 @@ public final class SerializationMethods {
      * @param name    Is the name of the json array saved into the file.
      * @return Return the set of Integer already created.
      */
-    static Set<Integer> deserializeSimpleJsonArray(final JSONObject jsonObj, final String name) {
-        Set<Integer> integerSet = new HashSet<>();
-        JSONArray radiusSetArray = (JSONArray) jsonObj.get(name);
-        Iterator<Long> iterator = radiusSetArray.iterator();
+    public static Set<Integer> deserializeSimpleJsonArray(final JSONObject jsonObj, final String name) {
+        final Set<Integer> integerSet = new HashSet<>();
+        final JSONArray radiusSetArray = (JSONArray) jsonObj.get(name);
+        final Iterator<Long> iterator = radiusSetArray.iterator();
         while (iterator.hasNext()) {
-            integerSet.add((iterator.next()).intValue());
+            integerSet.add(iterator.next().intValue());
         }
         return integerSet;
     }

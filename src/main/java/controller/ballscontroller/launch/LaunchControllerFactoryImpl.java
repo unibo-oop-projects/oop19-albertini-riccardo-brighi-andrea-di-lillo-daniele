@@ -98,7 +98,7 @@ public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
     @Override
     public final LaunchController standardThreadBallLaunch(final Set<Ball> balls, final BallsAgent ballsAgent, final TimeConverter timeConverter, final long timeInterval, final double minAngle) {
         final LaunchController launchController = standardThreadPauseBallLaunch(balls, ballsAgent, timeConverter, timeInterval, minAngle);
-        return new LaunchControllerThreadNoPause(launchController);
+        return new LaunchControllerNoPause(launchController);
     }
 
     @Override

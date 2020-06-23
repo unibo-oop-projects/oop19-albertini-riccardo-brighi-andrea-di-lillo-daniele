@@ -9,7 +9,7 @@ public abstract class SerializatorDecorator implements Serializator<PlayersColle
      * This field represent the object wrapped into the class of the same basic type in order
      * to apply the Decorator pattern: the goal is to add additional responsibility.
      */
-    private Serializator<PlayersCollection> serializator;
+    private final Serializator<PlayersCollection> serializator;
 
     protected SerializatorDecorator(final Serializator<PlayersCollection> serializator) {
         this.serializator = serializator;

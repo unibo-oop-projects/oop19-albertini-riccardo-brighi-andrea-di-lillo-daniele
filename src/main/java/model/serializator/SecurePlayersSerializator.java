@@ -33,10 +33,10 @@ public final class SecurePlayersSerializator extends SerializatorDecorator {
                 map(i -> new Pair<>(i.getName(), getSecureValue(i)))
                 .toArray(), path + System.getProperty("file.separator") + "secureCodes.json", "Key", "Value");
 
-        JSONObject obj = this.convertIntoJSONObject(object);
+        final JSONObject obj = this.convertIntoJSONObject(object);
 
         try {
-            FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
+            final FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
             file.write(obj.toJSONString());
             file.close();
         } catch (IOException e) {
@@ -47,20 +47,20 @@ public final class SecurePlayersSerializator extends SerializatorDecorator {
 
     @Override
     public Optional<PlayersCollection> deserialize(final String path, final String fileName) throws IOException, ParseException {
-        Optional<PlayersCollection> optOc = this.getSerializator().deserialize(path, fileName);
+        final Optional<PlayersCollection> optOc = this.getSerializator().deserialize(path, fileName);
         if (optOc.isEmpty()) {
             return Optional.empty();
         }
-        PlayersCollection pc = optOc.get();
-        PlayersCollection secureCollection = new PlayersCollectionImpl();
+        final PlayersCollection pc = optOc.get();
+        final PlayersCollection secureCollection = new PlayersCollectionImpl();
 
-        JSONParser parser = new JSONParser();
+        final JSONParser parser = new JSONParser();
 
         try (Reader reader = new FileReader(path + System.getProperty("file.separator") + "secureCodes.json")) {
-            JSONObject jsonObject = (JSONObject) parser.parse(reader);
+            final JSONObject jsonObject = (JSONObject) parser.parse(reader);
 
-            for (Player player : pc.getPlayers().get()) {
-                int secureValue = ((Long) jsonObject.get(player.getName())).intValue();
+            for (final Player player : pc.getPlayers().get()) {
+                final int secureValue = ((Long) jsonObject.get(player.getName())).intValue();
                 if (secureValue == getSecureValue(player)) {
                     secureCollection.addPlayer(player);
                 } else {

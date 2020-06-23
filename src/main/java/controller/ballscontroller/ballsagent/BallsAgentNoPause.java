@@ -5,11 +5,11 @@ import model.ball.Ball;
 
 import java.util.Optional;
 
-public class BallsAgentThreadNoPause implements BallsAgent {
+public class BallsAgentNoPause implements BallsAgent {
 
     private final BallsAgent ballsAgent;
 
-    public BallsAgentThreadNoPause(final BallsAgent ballsAgent) {
+    public BallsAgentNoPause(final BallsAgent ballsAgent) {
         this.ballsAgent = ballsAgent;
     }
 

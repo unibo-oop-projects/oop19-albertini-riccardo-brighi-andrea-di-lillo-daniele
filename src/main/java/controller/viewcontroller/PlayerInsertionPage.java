@@ -18,10 +18,9 @@ import javafx.scene.layout.Pane;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Random;
 import java.util.ResourceBundle;
 
-public class PlayerInsertionPage implements Initializable {
+public final class PlayerInsertionPage implements Initializable {
 
     @FXML
     private ImageView imgPlay;
@@ -33,27 +32,28 @@ public class PlayerInsertionPage implements Initializable {
     private TextField txtTextBox;
 
     @FXML
-    private Pane MainPageContent;
+    private Pane mainPageContent;
 
     @FXML
     private Label lblCurrentPlayer;
 
     @FXML
-    public void btnSelect_onClick() throws IOException, ParseException {
-        String name = txtTextBox.getText();
-        name = name.toUpperCase();
-        if(name.isEmpty())
+    public void btnSelectOnClick() throws IOException, ParseException {
+        if (txtTextBox.getText().isEmpty()) {
             return;
+        }
+        final String rawName = txtTextBox.getText();
+        final String name = rawName.toUpperCase();
         int present = 0;
-        PlayersCollection leaderboard = PlayersCollectionImpl.getCollectionFromDisk();
-        for(Player p:leaderboard.getPlayers().get()){
-            if(p.getName().equals(name)){
+        final PlayersCollection leaderboard = PlayersCollectionImpl.getCollectionFromDisk();
+        for (final Player p : leaderboard.getPlayers().get()) {
+            if (p.getName().equals(name)) {
                 present = 1;
             }
         }
-        if(present == 1) {
+        if (present == 1) {
             leaderboard.setCurrentPlayer(name);
-            lblControl.setText("Bentornato "+name);
+            lblControl.setText("Bentornato " + name);
         } else {
             System.out.println("Assente");
             leaderboard.addPlayer(name);
@@ -65,38 +65,39 @@ public class PlayerInsertionPage implements Initializable {
     }
 
     @FXML
-    public void btnGetBack_onClick() throws IOException {
-        Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        MainPageContent.getChildren().setAll(pane);
+    public void btnGetBackOnClick() throws IOException {
+        final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        mainPageContent.getChildren().setAll(pane);
     }
 
-    public void imgPlay_onClick() throws IOException, ParseException {
-        if(PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()){
+    public void imgPlayOnClick() throws IOException, ParseException {
+        if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
             lblControl.setText("Non sei loggato");
             return;
         }
-        Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
-        Scene gameScene = new Scene(startGameParent);
-        Stage window =(Stage)this.MainPageContent.getScene().getWindow();
+        final Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
+        final Scene gameScene = new Scene(startGameParent);
+        final Stage window = (Stage) this.mainPageContent.getScene().getWindow();
         window.setScene(gameScene);
         window.show();
     }
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        PlayersCollection leaderboard = null;
+    public void initialize(final URL url, final ResourceBundle resourceBundle) {
+        PlayersCollection leaderboard;
         try {
             leaderboard = PlayersCollectionImpl.getCollectionFromDisk();
-            if(leaderboard.getCurrentPlayer().isPresent())
+            if (leaderboard.getCurrentPlayer().isPresent()) {
                 lblCurrentPlayer.setText(leaderboard.getCurrentPlayer().get().getName());
-            else
+            } else {
                 lblCurrentPlayer.setText("");
+            }
         } catch (IOException | ParseException e) {
             e.printStackTrace();
         }
 
         lblControl.setText("");
-        imgPlay.setOnMouseExited(ImageEffects.imgMouseExit);
-        imgPlay.setOnMouseEntered(ImageEffects.imgMouseOver);
+        imgPlay.setOnMouseExited(ImageEffects.imgMouseExit());
+        imgPlay.setOnMouseEntered(ImageEffects.imgMouseOver());
     }
 }
