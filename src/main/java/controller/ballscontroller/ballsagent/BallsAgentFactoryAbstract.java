@@ -35,7 +35,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
     }
 
     @Override
-    public final BallsAgent unPauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
+    public final BallsAgent noPauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
         return new BallsAgentNoPause(this.pauseBallsAgent(startPoint, timeConverter, timeInterval, time));
     }
 
@@ -45,7 +45,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
             private Point2D startPosition = startPoint;
             private Optional<Point2D> endPoint = Optional.empty();
-            private final BallsAgentMovement ballsAgentMovement = ballsAgentInternal(timeConverter, timeInterval, time);
+            private final BallsAgentMovement ballsAgentMovement = ballsAgentMovement(timeConverter, timeInterval, time);
 
             @Override
 
@@ -150,6 +150,6 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
      * @param calculateTime the function to calculate the time
      * @return a BallsAgentInternal
      */
-    protected abstract BallsAgentMovement ballsAgentInternal(TimeConverter timeConverter, long timeInterval, Time calculateTime);
+    protected abstract BallsAgentMovement ballsAgentMovement(TimeConverter timeConverter, long timeInterval, Time calculateTime);
 }
 

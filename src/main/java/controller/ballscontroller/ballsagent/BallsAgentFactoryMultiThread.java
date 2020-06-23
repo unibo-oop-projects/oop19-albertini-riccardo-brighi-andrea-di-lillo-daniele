@@ -21,7 +21,7 @@ public class BallsAgentFactoryMultiThread extends BallsAgentFactoryAbstract {
      * @return a BallsAgentMovement with multi-thread
      */
     @Override
-    protected BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+    protected BallsAgentMovement ballsAgentMovement(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgentMovement() {
 
             private final Map<Ball, MoveThread> mapping = new HashMap<>();
