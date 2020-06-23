@@ -155,20 +155,15 @@ public final class MainViewController implements Initializable  {
 
     private void addAnimationOnButtons() {
         //btnStats
-        addAnimationOnButton(btnStats);
+        ImageEffects.addAnimationOnImage(btnStats);
         //btnLogin
-        addAnimationOnButton(btnUser);
+        ImageEffects.addAnimationOnImage(btnUser);
         //btnHelp
-        addAnimationOnButton(btnHelp);
+        ImageEffects.addAnimationOnImage(btnHelp);
         //btnShop
-        addAnimationOnButton(btnShop);
+        ImageEffects.addAnimationOnImage(btnShop);
         //play
-        addAnimationOnButton(play);
-    }
-
-    private void addAnimationOnButton(final ImageView btn) {
-        btn.setOnMouseEntered(ImageEffects.imgMouseOver());
-        btn.setOnMouseExited(ImageEffects.imgMouseExit());
+        ImageEffects.addAnimationOnImage(play);
     }
 
     //Method to animate bbTANBot

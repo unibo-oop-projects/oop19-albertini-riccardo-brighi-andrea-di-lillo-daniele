@@ -81,13 +81,8 @@ public final class HelpViewController implements Initializable {
 
     private void addAnimationOnButtons() {
         //back
-        addAnimationOnButton(back);
+        ImageEffects.addAnimationOnImage(back);
         //home
-        addAnimationOnButton(home);
-    }
-
-    private void addAnimationOnButton(final ImageView btn) {
-        btn.setOnMouseEntered(ImageEffects.imgMouseOver());
-        btn.setOnMouseExited(ImageEffects.imgMouseExit());
+        ImageEffects.addAnimationOnImage(home);
     }
 }
