@@ -1,6 +1,6 @@
 package controller.mouseactions;
 
-import controller.mainController.MainController;
+import controller.maincontroller.MainController;
 import element.Point2D;
 import element.Point2DImpl;
 import element.Vector2D;

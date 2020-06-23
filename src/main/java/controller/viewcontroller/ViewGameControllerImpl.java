@@ -2,8 +2,8 @@ package controller.viewcontroller;
 
 import controller.gameController.GameController;
 import controller.gameController.GameControllerImpl;
-import controller.mainController.MainController;
-import controller.mainController.MainControllerImpl;
+import controller.maincontroller.MainController;
+import controller.maincontroller.MainControllerImpl;
 import controller.mouseactions.MouseMovement;
 import element.Point2D;
 import element.Point2DImpl;
