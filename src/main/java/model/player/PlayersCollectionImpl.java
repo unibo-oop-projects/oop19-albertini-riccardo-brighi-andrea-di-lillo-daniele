@@ -33,14 +33,14 @@ public final class PlayersCollectionImpl implements PlayersCollection {
      * @throws IOException if any error occurred
      */
     public static PlayersCollection getCollectionFromDisk() throws IOException, ParseException {
-        String path = getPath();
+        final String path = getPath();
 
-        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
-        Optional<PlayersCollection> optCollection = ser.deserialize(path, "testPlayerSer.json");
+        final Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
+        final Optional<PlayersCollection> optCollection = ser.deserialize(path, "testPlayerSer.json");
         if (optCollection.isPresent()) {
             return optCollection.get();
         } else {
-            PlayersCollection newCollection = new PlayersCollectionImpl();
+            final PlayersCollection newCollection = new PlayersCollectionImpl();
             ser.serialize(path, newCollection, "testPlayerSer.json");
             return newCollection;
         }
@@ -73,7 +73,7 @@ public final class PlayersCollectionImpl implements PlayersCollection {
         if (containsPlayer(name.toUpperCase())) {
             throw new IllegalStateException();
         }
-        PlayerBuilder builder = new PlayerBuilderImpl().setNamePlayer(name.toUpperCase());
+        final PlayerBuilder builder = new PlayerBuilderImpl().addNamePlayer(name.toUpperCase());
         this.players.add(builder.build());
     }
 
@@ -118,7 +118,7 @@ public final class PlayersCollectionImpl implements PlayersCollection {
             return false;
         }
 
-        return (players.stream().map(i -> i.getName()).filter(i -> i.equals(name.toUpperCase())).count() > 0);
+        return players.stream().map(i -> i.getName()).filter(i -> i.equals(name.toUpperCase())).count() > 0;
     }
 
     @Override
@@ -147,8 +147,8 @@ public final class PlayersCollectionImpl implements PlayersCollection {
 
     @Override
     public void update() throws IOException {
-        String path = getPath();
-        Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
+        final String path = getPath();
+        final Serializator<PlayersCollection> ser = new SerializatorFactoryImpl().securePlayersCollectionSerializator();
         ser.serialize(path, this, "testPlayerSer.json");
     }
 
@@ -162,10 +162,6 @@ public final class PlayersCollectionImpl implements PlayersCollection {
 
     @Override
     public String toString() {
-        StringBuilder info = new StringBuilder();
-        for (Player p : players) {
-            info.append(p.getName() + "-");
-        }
-        return info.toString();
+        return this.players.stream().map(i -> i.getName()).collect(Collectors.joining("-", "{", "}"));
     }
 }
