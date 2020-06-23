@@ -1,14 +1,10 @@
 package controller.viewcontroller;
 
-import controller.viewcontroller.FinalPageController;
-import controller.viewcontroller.HelpViewController;
-import controller.PauseController;
 import controller.gameController.GameController;
 import controller.gameController.GameControllerImpl;
 import controller.mainController.MainController;
 import controller.mainController.MainControllerImpl;
 import controller.mouseactions.MouseMovement;
-import controller.viewcontroller.ViewGameController;
 import element.Point2D;
 import element.Point2DImpl;
 import javafx.animation.Interpolator;
@@ -299,7 +295,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     private void bonusBlockHit(final Shape bonusBlock) {
         Platform.runLater(() -> {
             BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
-            boolean bt = bonusHitted.hit();
+            boolean bt = bonusHitted.getLogicBonus().hitted();
             if (bt) {
                 this.blockPane.getChildren().remove(bonusBlock);
                 this.myBlock.remove(bonusBlock);
@@ -317,7 +313,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         final int rowDelete = 5;
         this.myBlock.stream()
                 .filter(i -> i instanceof BonusView)
-                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * DEFAULT_X_STEP) + this.gameController.getHeaderY() + this.gameController.getDifferenceBonusNormal() || ((BonusView) i).isHitted())
+                .filter(i -> ((BonusView) i).getPosition().getY() == (rowDelete * DEFAULT_X_STEP) + this.gameController.getHeaderY() + this.gameController.getDifferenceBonusNormal() || ((BonusView) i).getLogicBonus().getHitted())
                 .forEach(i -> {
                     this.blockPane.getChildren().remove(i);
                     tmpBonus.add(i);

@@ -1,4 +1,4 @@
-package controller;
+package controller.viewcontroller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
