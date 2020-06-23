@@ -1,4 +1,4 @@
-package controller.mainController;
+package controller.maincontroller;
 
 import controller.ballscontroller.BallsControllerBuilderImpl;
 import controller.ballscontroller.BallsController;
@@ -210,10 +210,7 @@ public final class MainControllerImpl implements MainController {
 
     @Override
     public void notifyHittedBlocks(final List<Shape> blocks) {
-        if (this.ballsController.getBalls().stream().findAny().isEmpty()) {
-            throw new IllegalStateException();
-        }
-        int damage = this.ballsController.getBalls().stream().findAny().get().getDamage();
+        int damage = player.getCurrentBallDamage();
         this.viewController.blockHit(blocks, damage);
     }
 

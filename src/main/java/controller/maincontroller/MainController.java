@@ -1,4 +1,4 @@
-package controller.mainController;
+package controller.maincontroller;
 
 import element.Point2D;
 import element.Vector2D;
@@ -12,6 +12,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * This interface model the core of the game: the Main Controller.
+ */
 public interface MainController {
 
     /**
