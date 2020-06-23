@@ -2,11 +2,11 @@ package controller.ballscontroller.launch;
 
 import element.Vector2D;
 
-public class LaunchControllerThreadNoPause implements LaunchController {
+public class LaunchControllerNoPause implements LaunchController {
 
     private final LaunchController thread;
 
-    public LaunchControllerThreadNoPause(final LaunchController thread) {
+    public LaunchControllerNoPause(final LaunchController thread) {
         this.thread = thread;
     }
 

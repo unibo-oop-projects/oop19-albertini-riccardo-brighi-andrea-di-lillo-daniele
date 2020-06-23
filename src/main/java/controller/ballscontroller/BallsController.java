@@ -35,7 +35,7 @@ public interface BallsController extends Pause {
     Set<Ball> getBalls();
 
     /**
-     * @return true if all the balls have direction equala to the vector arithmetic null else false
+     * @return true if all the balls have direction equal to the vector arithmetic null else false
      */
 
     boolean areBallsStationary();
