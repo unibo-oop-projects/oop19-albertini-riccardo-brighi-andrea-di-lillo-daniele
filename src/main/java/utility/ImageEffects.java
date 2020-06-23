@@ -39,6 +39,10 @@ public final class ImageEffects {
         return MOUSEEXIT;
     }
 
+    /**
+     * Method to add mouse over and exit animation for image.
+     * @param image to set the animation.
+     */
     public static void addAnimationOnImage(final ImageView image) {
         image.setOnMouseEntered(ImageEffects.imgMouseOver());
         image.setOnMouseExited(ImageEffects.imgMouseExit());
