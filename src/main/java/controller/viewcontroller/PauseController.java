@@ -14,7 +14,7 @@ public class PauseController {
     private Pane mainPane;
 
     /**
-     * Open ne pause
+     * Open ne pause.
      */
     public void apriPause() {
         this.mainPane.setVisible(true);

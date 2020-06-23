@@ -83,10 +83,9 @@ public class ShopController implements Initializable {
                 },
                 () -> {
                     pane.getChildren().clear();
-                    final Label b = createLabel("PER ACCEDERE ALLO SHOP \n BISOGNA PRIMA EFFETTUARE IL LOGIN");
+                    final BorderPane borderPane = createBrdPane();
+                    final Label b = createLabel("PER ACCEDERE ALLO SHOP BISOGNA \n PRIMA EFFETTUARE IL LOGIN");
                     final ImageView img = new ImageView();
-                    img.setLayoutX(82);
-                    img.setLayoutY(105);
                     img.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/Login-button.png"))));
                     img.setOnMouseClicked(e -> {
                         try {
@@ -96,7 +95,9 @@ public class ShopController implements Initializable {
                             ioException.printStackTrace();
                         }
                     });
-                    pane.getChildren().addAll(img, b);
+                    borderPane.setTop(b);
+                    borderPane.setCenter(img);
+                    pane.getChildren().add(borderPane);
                 }
         );
     }
@@ -137,7 +138,7 @@ public class ShopController implements Initializable {
 
     private Button createBtn(final int a) {
         final Button btn = new Button(Integer.toString(COSTRADIUS));
-        btn.setMaxWidth(300);
+        btn.setMaxWidth(Double.MAX_VALUE);
         btn.setOnAction(b -> {
             if (buying(COSTRADIUS)) {
                 p.addUnlockedRadius(a);
