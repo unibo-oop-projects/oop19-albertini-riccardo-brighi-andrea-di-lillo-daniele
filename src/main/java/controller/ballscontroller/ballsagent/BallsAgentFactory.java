@@ -14,7 +14,7 @@ public interface BallsAgentFactory {
      * @return a BallAgent
      */
 
-    BallsAgent unPauseBallsAgent(Point2D startPoint, TimeConverter timeConverter, long timeInterval, Time time);
+    BallsAgent noPauseBallsAgent(Point2D startPoint, TimeConverter timeConverter, long timeInterval, Time time);
 
     /**
      * @param startPoint    the start point

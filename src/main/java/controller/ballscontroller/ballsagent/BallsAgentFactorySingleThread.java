@@ -62,7 +62,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
      * @return a BallsAgentMovement with single new thread
      */
     @Override
-    protected BallsAgentMovement ballsAgentInternal(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
+    protected BallsAgentMovement ballsAgentMovement(final TimeConverter timeConverter, final long timeInterval, final Time calculateTime) {
         return new BallsAgentThread(timeConverter, timeInterval, calculateTime);
     }
 }
