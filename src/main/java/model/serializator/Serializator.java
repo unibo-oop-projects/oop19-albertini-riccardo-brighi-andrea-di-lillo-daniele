@@ -9,7 +9,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.Reader;
 import java.io.IOException;
-import java.util.Optional;;
+import java.util.Optional;
 
 public interface Serializator<X> {
 
@@ -39,8 +39,9 @@ public interface Serializator<X> {
         try {
             Reader reader = new FileReader(path + System.getProperty("file.separator") + fileName);
             JSONObject jsonObject = (JSONObject) parserDes.parse(reader);
+            reader.close();
             return Optional.of(this.deserializeJSONObject(jsonObject));
-        } catch (Exception e) {
+        } catch (IOException e) {
             if (e instanceof FileNotFoundException) {
                 return Optional.empty();
             }
