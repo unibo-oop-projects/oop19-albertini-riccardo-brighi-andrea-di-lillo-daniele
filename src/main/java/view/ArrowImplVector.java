@@ -34,11 +34,12 @@ public class ArrowImplVector extends Group implements Arrow<Point2D, Vector2D> {
      */
     @Override
     public void setEnd(final Vector2D vector) {
-        final double distance = Math.sqrt(vector.getXComponent() * vector.getXComponent() + vector.getYComponent() * vector.getYComponent());
-        setEndDotLine(vector, distance);
-        setEndFixLine(vector, distance);
-        setEndTriangle(vector.getDegreesAngle());
-
+        if (!vector.isNullVector()) {
+            final double distance = Math.sqrt(vector.getXComponent() * vector.getXComponent() + vector.getYComponent() * vector.getYComponent());
+            setEndDotLine(vector, distance);
+            setEndFixLine(vector, distance);
+            setEndTriangle(vector.getDegreesAngle());
+        }
     }
 
     /**
