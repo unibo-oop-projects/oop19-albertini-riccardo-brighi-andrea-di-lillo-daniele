@@ -1,4 +1,4 @@
-package controller.mouseactions;
+package view;
 
 import javafx.scene.paint.Color;
 

@@ -1,4 +1,4 @@
-package controller.mouseactions;
+package view;
 
 import element.Point2D;
 import element.Point2DImpl;
