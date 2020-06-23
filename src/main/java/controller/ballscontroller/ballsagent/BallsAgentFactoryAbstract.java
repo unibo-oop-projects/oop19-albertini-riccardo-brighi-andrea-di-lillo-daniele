@@ -12,7 +12,6 @@ import java.util.Optional;
 import java.util.Set;
 
 public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
-
     protected interface BallsAgentMovement extends Pause {
 
         /**
@@ -66,7 +65,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
             }
 
             @Override
-            public Optional<Point2D> getEndPoint() {
+            public synchronized Optional<Point2D> getEndPoint() {
                 return this.endPoint;
             }
 

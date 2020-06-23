@@ -19,14 +19,14 @@ public interface Vector2D {
      * @throws IllegalStateException if the vector is arithmetic null
      */
 
-    double getRadiansAngle() throws IllegalStateException;
+    double getRadiansAngle();
 
     /**
      * @return the value in degrees of the angle of the vector
      * @throws IllegalStateException if the vector is arithmetic null
      */
 
-    double getDegreesAngle() throws IllegalStateException;
+    double getDegreesAngle();
 
     /**
      * @return true if the vector is arithmetic null, else return false
@@ -43,6 +43,7 @@ public interface Vector2D {
     /**
      * @return a new vector with the same angle but with module 1
      * @throws ArithmeticException if the vector is arithmetic null
+     * @throws IllegalStateException if the vector is arithmetic null
      */
 
     Vector2D getNormalizedVector() throws ArithmeticException;

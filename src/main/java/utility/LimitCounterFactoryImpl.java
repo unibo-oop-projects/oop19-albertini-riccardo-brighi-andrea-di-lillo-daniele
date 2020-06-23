@@ -8,6 +8,7 @@ public class LimitCounterFactoryImpl implements LimitCounterFactory {
      * @param <T>     the type of the counter
      * @return a counter that is limited to @param limit
      */
+    @Override
     public <T extends Number & Comparable<T>> Counter<T> limitCounter(final Counter<T> counter, final T limit) {
         return this.limitCounterNotify(counter, limit, false);
     }
@@ -18,6 +19,7 @@ public class LimitCounterFactoryImpl implements LimitCounterFactory {
      * @param <T>     the  type of the counter
      * @return a counter that is limited to @param limit notify and then reset.
      */
+    @Override
     public <T extends Number & Comparable<T>> CounterWithEvents<T> limitCounterNotifyAndReset(final Counter<T> counter, final T limit) {
         return this.limitCounterNotify(counter, limit, true);
     }

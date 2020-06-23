@@ -13,7 +13,7 @@ public class TestBallsControllerBuilder {
 
     @Test
     void testError() {
-        BallsControllerBuilder builder = new BallsControllerBuilderImpl();
+        final BallsControllerBuilder builder = new BallsControllerBuilderImpl();
         assertThrows(IllegalArgumentException.class, () -> builder.addPause(null));
         assertThrows(IllegalArgumentException.class, () -> builder.addEndLaunch(null));
         assertThrows(IllegalStateException.class, builder::build);
@@ -30,7 +30,7 @@ public class TestBallsControllerBuilder {
 
     @Test
     void testErrorAfterType() {
-        BallsControllerBuilder builder = new BallsControllerBuilderImpl()
+        final BallsControllerBuilder builder = new BallsControllerBuilderImpl()
                 .addType(BallsControllerBuilder.Type.SINGLE_THREAD);
         assertThrows(IllegalArgumentException.class, () -> builder.addPause(null));
         assertThrows(IllegalArgumentException.class, () -> builder.addTime(null));

@@ -32,7 +32,7 @@ public interface BallBuilder {
      * @return a BallBuilder
      */
 
-    BallBuilder setRadius(double radius);
+    BallBuilder addRadius(double radius);
 
     /**
      * @param damage the damage of the ball

@@ -147,14 +147,12 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
     @Override
     public final BallsController build() {
-        final Set<Ball> balls = new HashSet<>();
-        BallsAgent ballsAgent;
-        LaunchController launchController;
-        BallsAgentFactory ballsAgentFactory;
         if (Objects.isNull(this.type) || Objects.isNull(this.time)
                 || Objects.isNull(this.pause) || Objects.isNull(this.timeConverter)) {
             throw new IllegalStateException();
         }
+
+        BallsAgentFactory ballsAgentFactory;
         switch (this.type) {
             case SINGLE_THREAD:
                 ballsAgentFactory = new BallsAgentFactorySingleThread();
@@ -165,6 +163,9 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             default:
                 throw new IllegalStateException("Unexpected value: " + this.type);
         }
+        final Set<Ball> balls = new HashSet<>();
+        BallsAgent ballsAgent;
+        LaunchController launchController;
         switch (this.pause) {
             case PAUSE:
                 ballsAgent = ballsAgentFactory.pauseBallsAgent(this.startPoint, this.timeConverter, this.timeInterval, this.time);
@@ -184,7 +185,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             ballsAgent.groupBall(ball);
             synchronized (notify) {
                 if (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped() && !notify.get()) {
-                    for (int ignored : new RangeFactoryImpl().standardRange(ballsToAdd.getValue())) {
+                    for (final int ignored : new RangeFactoryImpl().standardRange(ballsToAdd.getValue())) {
                         synchronized (balls) {
                             balls.add(ballsBuilder
                                     .addStartPosition(ballsAgent.getStartPoint())

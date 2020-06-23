@@ -5,13 +5,12 @@ import java.util.function.BinaryOperator;
 public abstract class CounterFactoryAbstract<T extends Number & Comparable<T>> implements CounterFactory<T> {
 
     /**
-     *
      * @param startValue the start value of the counter
-     * @param step the value of the step of the counter
-     * @param sum the BinaryOperator between step and current value
+     * @param step       the value of the step of the counter
+     * @param sum        the BinaryOperator between step and current value
      * @return a counter
      */
-    public Counter<T> counterFromValueWithStep(final T startValue, final T step, final BinaryOperator<T> sum) {
+    protected Counter<T> counterFromValueWithStep(final T startValue, final T step, final BinaryOperator<T> sum) {
         return new Counter<>() {
 
             private T value = startValue;

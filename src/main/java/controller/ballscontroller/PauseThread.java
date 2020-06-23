@@ -91,6 +91,7 @@ public abstract class PauseThread extends Thread implements Pause {
     /**
      * @return true if the thread is end
      */
+    @Override
     public synchronized boolean isEndGame() {
         return this.isEndGame;
     }
