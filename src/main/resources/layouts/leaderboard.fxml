@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="MainPageContent" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewcontroller.LBController">
+<Pane fx:id="mainPageContent" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewcontroller.LBController">
     <BorderPane maxHeight="600.0" maxWidth="350.0" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #500546;" stylesheets="@../css/style.css">
         <top>
             <VBox BorderPane.alignment="CENTER">
@@ -70,7 +70,7 @@
 
                         </children>
                     </StackPane>
-                    <ImageView fx:id="restartButton" fitHeight="53.0" fitWidth="164.0" onMouseClicked="#getBack" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="restartButton" fitHeight="53.0" fitWidth="164.0" onMouseClicked="#turnBack" pickOnBounds="true" preserveRatio="true">
                         <image>
                             <Image url="@../images/play-again_mouseOver.png" />
                         </image>

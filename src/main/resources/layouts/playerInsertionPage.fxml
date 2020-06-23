@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane fx:id="MainPageContent" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewcontroller.PlayerInsertionPage">
+<Pane fx:id="mainPageContent" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewcontroller.PlayerInsertionPage">
    <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: #000000;" stylesheets="@../css/style.css">
       <bottom>
          <ImageView fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
@@ -33,12 +33,12 @@
                </TextField>
                <HBox alignment="CENTER" prefHeight="102.0" prefWidth="350.0">
                   <children>
-                     <Button fx:id="btnGetBack" defaultButton="true" mnemonicParsing="false" onMouseClicked="#btnGetBack_onClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="Indietro">
+                     <Button fx:id="btnGetBack" defaultButton="true" mnemonicParsing="false" onMouseClicked="#btnGetBackOnClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="Indietro">
                         <HBox.margin>
                            <Insets right="20.0" />
                         </HBox.margin>
                      </Button>
-                     <Button fx:id="btnSelect" mnemonicParsing="false" onMouseClicked="#btnSelect_onClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="Seleziona">
+                     <Button fx:id="btnSelect" mnemonicParsing="false" onMouseClicked="#btnSelectOnClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="Seleziona">
                         <HBox.margin>
                            <Insets left="20.0" />
                         </HBox.margin>
@@ -49,7 +49,7 @@
                   </VBox.margin>
                </HBox>
                <Label fx:id="lblControl" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Controllo" textFill="WHITE" />
-               <ImageView fx:id="imgPlay" fitHeight="74.0" fitWidth="139.0" onMouseClicked="#imgPlay_onClick" pickOnBounds="true" preserveRatio="true">
+               <ImageView fx:id="imgPlay" fitHeight="74.0" fitWidth="139.0" onMouseClicked="#imgPlayOnClick" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../images/play-again.png" />
                   </image>
