@@ -1,6 +1,6 @@
 package controller.gameController;
 
-import controller.mainController.MainController;
+import controller.maincontroller.MainController;
 import controller.viewcontroller.ViewGameController;
 import controller.viewcontroller.ViewGameControllerImpl;
 import element.Point2DImpl;
