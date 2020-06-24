@@ -37,7 +37,7 @@ public abstract class SerializatorDecorator implements Serializator<PlayersColle
     /**
      *
      * @param object The json object that you want to deserialize, converting it into its generic type X.
-     * @return
+     * @return Return the PlayersCollection that corresponds to the JSONObject using deserialization methods.
      */
     @Override
     public PlayersCollection deserializeJSONObject(final JSONObject object) {

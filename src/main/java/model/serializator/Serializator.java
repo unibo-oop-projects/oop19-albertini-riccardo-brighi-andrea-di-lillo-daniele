@@ -55,7 +55,7 @@ public interface Serializator<X> {
      * @param path     Is the path where is stored the json file.
      * @param object   Is the X object to be serialized into a json file.
      * @param fileName Is the name of the stored file.
-     * @throws Exception Throws an Exception if any parsing or writing error occurs.
+     * @throws IOException Throws an Exception if any parsing or writing error occurs.
      */
     default void serialize(String path, X object, String fileName) throws IOException {
         JSONObject jo = convertIntoJSONObject(object);
