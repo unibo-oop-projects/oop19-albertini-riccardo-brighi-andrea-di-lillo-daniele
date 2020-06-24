@@ -1,5 +1,8 @@
 package model.block;
 
+/**
+ * Interface used for logic Block
+ */
 public interface Block {
 
     /**

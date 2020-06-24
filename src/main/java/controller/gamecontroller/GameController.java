@@ -4,6 +4,9 @@ import javafx.scene.shape.Shape;
 
 import java.util.List;
 
+/**
+ * Interface used for Game
+ */
 public interface GameController {
 
     /**

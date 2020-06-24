@@ -6,6 +6,9 @@ import javafx.scene.text.Text;
 import model.block.Block;
 import model.block.BlockImpl;
 
+/**
+ * This class implements BlockView and used for graphic block
+ */
 public class BlockViewImpl extends Rectangle implements BlockView {
 
     private final Block block;
