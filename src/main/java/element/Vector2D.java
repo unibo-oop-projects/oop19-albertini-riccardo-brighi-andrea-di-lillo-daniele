@@ -1,5 +1,11 @@
 package element;
 
+/**
+ * 
+ * Interface of Vector2D.
+ *
+ */
+
 public interface Vector2D {
 
     /**
@@ -42,11 +48,11 @@ public interface Vector2D {
 
     /**
      * @return a new vector with the same angle but with module 1
-     * @throws ArithmeticException if the vector is arithmetic null
+     * @throws ArithmeticException   if the vector is arithmetic null
      * @throws IllegalStateException if the vector is arithmetic null
      */
 
-    Vector2D getNormalizedVector() throws ArithmeticException;
+    Vector2D getNormalizedVector();
 
     /**
      * @param scalar the scalar value of the multiplication
@@ -61,19 +67,21 @@ public interface Vector2D {
      * @throws IllegalStateException if either of them is arithmetic null
      */
 
-    boolean hasSameNormalizedVector(Vector2D vector2D) throws IllegalStateException;
+    boolean hasSameNormalizedVector(Vector2D vector2D);
 
     /**
      * @param vector2D  the vector to compare
      * @param precision the precision of the comparison
-     * @return true if the normalized vectors are equals with precision @param precision
+     * @return true if the normalized vectors are equals with precision @param
+     *         precision
      * @throws IllegalStateException if either of them is arithmetic null
      */
-    boolean hasSameNormalizedVector(Vector2D vector2D, int precision) throws IllegalStateException;
+    boolean hasSameNormalizedVector(Vector2D vector2D, int precision);
 
     /**
      * @param vector2D the Vector value of the multiplication
-     * @return a new vector resulting from multiplication between current Vector and another
+     * @return a new vector resulting from multiplication between current Vector and
+     *         another
      */
     Vector2D vectorMultiplication(Vector2D vector2D);
 }
