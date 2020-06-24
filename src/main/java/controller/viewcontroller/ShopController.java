@@ -102,7 +102,7 @@ public class ShopController implements Initializable {
         );
     }
 
-    private <T extends Number> void updateRadius(final Set<T> set) {
+    private void updateRadius(final Set<Integer> set) {
         IntStream.range(MINRADIUS, MAXRADIUS).
                 filter(v -> !set.contains(v)).
                 forEach(v -> {
