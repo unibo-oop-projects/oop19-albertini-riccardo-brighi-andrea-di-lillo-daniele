@@ -63,6 +63,12 @@ public final class HelpViewController implements Initializable {
         this.rootPane.getParent().setVisible(true);
     }
 
+    /**
+     * initializator for this controller.
+     *
+     * @param main boolean to understand if is main. true is main, false no.
+     * @param r runnable only to return to game (restart thread).
+     */
     public void init(final boolean main, final Runnable r) {
         if (main) {
             back.setVisible(false);
