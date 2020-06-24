@@ -9,7 +9,7 @@
 
 <Pane fx:id="rootPane" prefHeight="600.0" prefWidth="350.0" style="-fx-background-color: BLACK" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.viewcontroller.ShopController">
 
-    <Label alignment="TOP_CENTER" layoutX="92.0" layoutY="14.0" prefHeight="39.0" prefWidth="174.0" text="NEGOZIO">
+    <Label alignment="TOP_CENTER" layoutX="92.0" layoutY="14.0" prefHeight="39.0" prefWidth="174.0" text="SHOP">
         <styleClass>
             <String fx:value="blockPageLabel" />
             <String fx:value="gold_text" />
@@ -30,7 +30,7 @@
                 <String fx:value="bronze_text" />
             </styleClass>
         </Label>
-        <Label layoutX="19.0" layoutY="24.0" prefHeight="36.0" prefWidth="76.0" styleClass="scrollpane-text" text="SOLDI">
+        <Label layoutX="19.0" layoutY="24.0" prefHeight="36.0" prefWidth="76.0" styleClass="scrollpane-text" text="COIN">
             <font>
                 <Font size="25.0" />
             </font>
@@ -47,23 +47,21 @@
             </font>
         </Button>
 
-        <Button fx:id="btnDanni" layoutX="164.0" layoutY="433.0" mnemonicParsing="false" onAction="#btnBuyDmg" prefHeight="39.0" prefWidth="107.0" styleClass="buttonWheel_style" text="Danni " />
+        <Button fx:id="btnDanni" layoutX="164.0" layoutY="433.0" mnemonicParsing="false" onAction="#btnBuyDmg" prefHeight="39.0" prefWidth="107.0" styleClass="buttonWheel_style" text="Damage" />
         <Label fx:id="lblDmg" alignment="CENTER" layoutX="14.0" layoutY="433.0" prefHeight="39.0" prefWidth="107.0" text="Label">
             <font>
                 <Font size="20.0" />
             </font>
             <styleClass>
-                <String fx:value="textfield_style" />
                 <String fx:value="silver_text" />
                 <String fx:value="scrollpane-text" />
             </styleClass>
         </Label>
-      <Label layoutX="14.0" layoutY="379.0" prefHeight="39.0" prefWidth="107.0" text="Danni">
+      <Label layoutX="14.0" layoutY="379.0" prefHeight="39.0" prefWidth="107.0" text="Damage">
           <font>
               <Font size="20.0" />
           </font>
           <styleClass>
-              <String fx:value="textfield_style" />
               <String fx:value="silver_text" />
               <String fx:value="scrollpane-text" />
           </styleClass>
