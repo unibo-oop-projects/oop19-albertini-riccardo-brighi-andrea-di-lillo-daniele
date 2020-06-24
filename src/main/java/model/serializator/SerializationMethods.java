@@ -12,6 +12,9 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
+/**
+ * This is a simple class that collect static methods that perform some simple serialization/deserialization job.
+ */
 public final class SerializationMethods {
 
     private SerializationMethods() {

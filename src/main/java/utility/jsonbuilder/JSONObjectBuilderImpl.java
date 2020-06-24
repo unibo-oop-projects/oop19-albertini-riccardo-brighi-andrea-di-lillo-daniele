@@ -2,6 +2,9 @@ package utility.jsonbuilder;
 
 import org.json.simple.JSONObject;
 
+/**
+ * This class implements JSONObjectBuilder interface.
+ */
 public final class JSONObjectBuilderImpl implements JSONObjectBuilder {
 
     private final JSONObject jsonObject = new JSONObject();

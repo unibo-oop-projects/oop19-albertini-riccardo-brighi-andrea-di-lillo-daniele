@@ -5,8 +5,14 @@ import java.util.Set;
 
 public final class UnlockedItemsImpl<X> implements UnlockedItems<X> {
 
+    /**
+     * This is the current element currently used by the player in this inventory.
+     */
     private X currentElement;
 
+    /**
+     * This is the values set unlocked by the user for this item.
+     */
     private final Set<X> unlockedItems;
 
     public UnlockedItemsImpl(final X currentElement) {

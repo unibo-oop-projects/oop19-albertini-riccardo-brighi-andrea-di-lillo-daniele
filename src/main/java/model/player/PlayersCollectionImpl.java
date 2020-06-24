@@ -47,7 +47,7 @@ public final class PlayersCollectionImpl implements PlayersCollection {
         }
     }
 
-    /**
+    /** This method is used to simplify the path obtainment.
      * @return Return the correct leaderboard file path if using Windows or Mac/Linux
      * where saving the Players data
      */

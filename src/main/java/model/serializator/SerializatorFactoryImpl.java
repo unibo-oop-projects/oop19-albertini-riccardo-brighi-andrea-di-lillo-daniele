@@ -15,6 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * This class implements the Serializator interface.
+ */
 public final class SerializatorFactoryImpl implements SerializatorFactory {
 
     @Override

@@ -9,6 +9,9 @@ import utility.CounterFactoryInteger;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * This class implements PlayerBuilder interface, implementing its methods.
+ */
 public final class PlayerBuilderImpl implements PlayerBuilder {
 
     /**

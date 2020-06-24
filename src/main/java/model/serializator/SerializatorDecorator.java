@@ -3,6 +3,10 @@ package model.serializator;
 import model.player.PlayersCollection;
 import org.json.simple.JSONObject;
 
+/**
+ * This is an abstract class created for implementing Decorator Pattern: this class can be extended and
+ * decorated with new functionality.
+ */
 public abstract class SerializatorDecorator implements Serializator<PlayersCollection> {
 
     /**

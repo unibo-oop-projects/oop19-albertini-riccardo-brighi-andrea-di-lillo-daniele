@@ -82,6 +82,11 @@ public final class SecurePlayersSerializator extends SerializatorDecorator {
         }
     }
 
+    /**
+     * This method is a simple function that return a secure value created from a single player.
+     * @param player Is the player who you want to calculate the secure value.
+     * @return Return the secure value for player.
+     */
     private int getSecureValue(final Player player) {
         return player.getBestScore() + player.getName().length() + player.getCurrentMoney();
     }

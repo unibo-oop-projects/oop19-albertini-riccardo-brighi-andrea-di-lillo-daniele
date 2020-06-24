@@ -31,26 +31,71 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * This class implements the MainController interface, modelling the core of the game.
+ */
 public final class MainControllerImpl implements MainController {
 
+    /**
+     * This enum models the game state during the session.
+     */
     enum GameState {
         PAUSED,
         WAIT_END_LAUNCH,
         READY_TO_LAUNCH
     }
 
+    /**
+     * Represent the top border of the game.
+     */
     private static final int TOP = 538;
+    /**
+     * Represent the bottom border of the game.
+     */
     private static final int BOTTOM = 110;
+    /**
+     * Represent the right border of the game.
+     */
     private static final int RIGHT = 0;
+    /**
+     * Represent the left border of the game.
+     */
     private static final int LEFT = 350;
+    /**
+     * Represent the x coordinates of first launch.
+     */
     private static final int START_X = 150;
+    /**
+     * Represent the y coordinates of first launch.
+     */
     private static final int START_Y = 410;
+    /**
+     * Represent minus angle of launch.
+     */
     private static final double MINUS_ANGLE_DEGREE = -170.0;
+    /**
+     * Represent the start speed of the ball.
+     */
     private static final int START_SPEED = 150;
+    /**
+     * Represent the limit speed of the ball.
+     */
     private static final int LIMIT_SPEED = 180;
+    /**
+     * Represent the increment step for the speed.
+     */
     private static final int INCREMENT_STEP = 50;
+    /**
+     * Represent the initial number of balls.
+     */
     private static final int INITIAL_BALLS = 1;
+    /**
+     * Represent the step between the balls.
+     */
     private static final int STEP_BETWEEN_BALLS = 1;
+    /**
+     * Represent the time interval for the BallsController.
+     */
     private static final int TIME_INTERVAL = 20;
 
     private final Player player;
@@ -205,6 +250,10 @@ public final class MainControllerImpl implements MainController {
         this.gameState = GameState.WAIT_END_LAUNCH;
     }
 
+    /**
+     *
+     * @return Return true if launch is possible, false otherwise.
+     */
     private boolean isLaunchPossible() {
         return this.gameState == GameState.READY_TO_LAUNCH;
     }

@@ -3,6 +3,10 @@ package model.serializator;
 import model.player.Player;
 import model.player.PlayersCollection;
 
+/**
+ * This interface model a Factory for Serializator interface: this create different type of serializator pre-built
+ * and ready to use.
+ */
 public interface SerializatorFactory {
 
     /**

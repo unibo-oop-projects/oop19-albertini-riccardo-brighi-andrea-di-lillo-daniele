@@ -4,6 +4,9 @@ import utility.BallColor;
 
 import java.util.Set;
 
+/**
+ * This interface model the player in its own properties.
+ */
 public interface Player {
 
     /**
