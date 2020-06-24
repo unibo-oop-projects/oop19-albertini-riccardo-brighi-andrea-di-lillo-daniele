@@ -11,18 +11,17 @@ import java.util.Objects;
 
 /**
  * This class represent the implementation of graphical bonus.
- *
  */
 public final class BonusViewImpl extends Circle implements BonusView {
-	/**
-	 * bonusBlock representing the logic block.
-	 */
-	private final BonusBlock logicBonus;
+    /**
+     * bonusBlock representing the logic block.
+     */
+    private final BonusBlock logicBonus;
 
     /**
      * Factory method for the creation of the bonus.
-     * 
-     * @param bonus representing the logic. 
+     *
+     * @param bonus representing the logic.
      * @return an implementation of BonusViewImpl
      */
     public static BonusViewImpl createBonusView(final BonusBlock bonus) {
@@ -34,7 +33,7 @@ public final class BonusViewImpl extends Circle implements BonusView {
 
     /**
      * Private constructor of the class.
-     * 
+     *
      * @param bonus representing the logic.
      */
     BonusViewImpl(final BonusBlock bonus) {
