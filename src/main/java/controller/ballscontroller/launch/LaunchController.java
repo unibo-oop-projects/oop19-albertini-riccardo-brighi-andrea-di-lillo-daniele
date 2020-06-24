@@ -14,7 +14,8 @@ public interface LaunchController extends Pause {
 
     /**
      * @param direction the direction of the launch
-     * @throws IllegalArgumentException if the vector is null, arithmetic null or with yComponent <=0 or not valid
+     * @throws IllegalArgumentException if the vector is null, arithmetic null
+     *                                  or with yComponent minor or equal0 or not valid
      */
 
     void setVector(Vector2D direction);
