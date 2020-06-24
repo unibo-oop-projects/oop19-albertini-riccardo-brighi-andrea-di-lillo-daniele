@@ -3,6 +3,11 @@ package view.ball;
 import element.Point2D;
 import utility.BallColor;
 
+/**
+ * Factory to create ballView.
+ *
+ * @param <T> the view element that represent the ball.
+ */
 public interface BallViewFactory<T extends BallView> {
 
     /**
