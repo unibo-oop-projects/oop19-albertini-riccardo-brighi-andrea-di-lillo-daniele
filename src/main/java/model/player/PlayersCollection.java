@@ -54,6 +54,7 @@ public interface PlayersCollection {
 
     /**
      * Update method to save all modify performed.
+     * @throws IOException Throw an IOException if any error occurred updating the collection.
      */
     void update() throws IOException;
 
@@ -64,6 +65,7 @@ public interface PlayersCollection {
 
     /**
      * Logout method, set empty the current player.
+     * @throws IOException Throw an IOException if any error occurred updating the collection.
      */
     void logout() throws IOException;
 
