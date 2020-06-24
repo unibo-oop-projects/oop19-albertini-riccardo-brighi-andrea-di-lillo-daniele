@@ -31,6 +31,7 @@ public class BonusFactoryImpl implements BonusFactory {
      */
     @Override
     public BonusBlock coin(final Point2D pos) {
+        legalPosition(pos);
         return createBonus(BonusType.COIN, pos);
     }
 
@@ -40,6 +41,7 @@ public class BonusFactoryImpl implements BonusFactory {
      */
     @Override
     public BonusBlock addBall(final Point2D pos) {
+        legalPosition(pos);
         return createBonus(BonusType.ADDBALL, pos);
     }
 
@@ -49,6 +51,7 @@ public class BonusFactoryImpl implements BonusFactory {
      */
     @Override
     public BonusBlock horizontal(final Point2D pos) {
+        legalPosition(pos);
         return createBonus(BonusType.HORIZONTAL, pos);
     }
 
@@ -58,6 +61,7 @@ public class BonusFactoryImpl implements BonusFactory {
      */
     @Override
     public BonusBlock vertical(final Point2D pos) {
+        legalPosition(pos);
         return createBonus(BonusType.VERTICAL, pos);
     }
 
