@@ -1,5 +1,10 @@
 package utility;
 
+/**
+ * 
+ *
+ * @param <T> the type of the value notify by the source.
+ */
 @FunctionalInterface
 public interface Observer<T> {
 

@@ -1,5 +1,10 @@
 package element;
 
+/**
+ * 
+ * Interface of the Point2D.
+ *
+ */
 public interface Point2D {
 
     /**

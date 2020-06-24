@@ -1,10 +1,19 @@
 package element;
 
+/**
+ * Class that represent the vector2D.
+ *
+ */
 public class Vector2DImpl implements Vector2D {
 
     private final double xComponent;
     private final double yComponent;
 
+    /**
+     * 
+     * @param xComponent x component of the vector
+     * @param yComponent y component of the vector
+     */
     public Vector2DImpl(final double xComponent, final double yComponent) {
         final int precision = 8;
         this.xComponent = Elements.round(xComponent, precision);
@@ -35,7 +44,7 @@ public class Vector2DImpl implements Vector2D {
     }
 
     /**
-     * @return the value in radians of the angle of the vector
+     * @return the value in radiant of the angle of the vector
      * @throws IllegalStateException if the vector is arithmetic null
      */
     @Override
@@ -71,7 +80,7 @@ public class Vector2DImpl implements Vector2D {
 
     /**
      * @return a new vector with the same angle but with module 1
-     * @throws ArithmeticException if the vector is arithmetic null
+     * @throws ArithmeticException   if the vector is arithmetic null
      * @throws IllegalStateException if the vector is arithmetic null
      */
     @Override
@@ -96,7 +105,7 @@ public class Vector2DImpl implements Vector2D {
      * @throws IllegalStateException if either of them is arithmetic null
      */
     @Override
-    public boolean hasSameNormalizedVector(final Vector2D vector2D) throws IllegalStateException {
+    public boolean hasSameNormalizedVector(final Vector2D vector2D) {
         final int precision = -2;
         return this.hasSameNormalizedVector(vector2D, precision);
     }
@@ -104,24 +113,27 @@ public class Vector2DImpl implements Vector2D {
     /**
      * @param vector2D  the vector to compare
      * @param precision the precision of the comparison
-     * @return true if the normalized vectors are equals with precision @param precision
+     * @return true if the normalized vectors are equals with precision @param
+     *         precision
      * @throws IllegalStateException if either of them is arithmetic null
      */
     @Override
-    public boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) throws IllegalStateException {
+    public boolean hasSameNormalizedVector(final Vector2D vector2D, final int precision) {
         if (this.isNullVector() || vector2D.isNullVector()) {
             throw new IllegalStateException();
         }
         final Vector2D v1 = this.getNormalizedVector();
         final Vector2D v2 = vector2D.getNormalizedVector();
         final double delta = Math.pow(10, precision);
-        return Math.abs(v1.getXComponent() - v2.getXComponent()) <= delta && Math.abs(v1.getYComponent() - v2.getYComponent()) <= delta;
+        return Math.abs(v1.getXComponent() - v2.getXComponent()) <= delta
+                && Math.abs(v1.getYComponent() - v2.getYComponent()) <= delta;
 
     }
 
     /**
      * @param vector2D the Vector value of the multiplication
-     * @return a new vector resulting from multiplication between current Vector and another
+     * @return a new vector resulting from multiplication between current Vector and
+     *         another
      */
     @Override
     public Vector2D vectorMultiplication(final Vector2D vector2D) {
@@ -162,7 +174,7 @@ public class Vector2DImpl implements Vector2D {
 
     /**
      *
-     * @return a int that represent the hash of the vector
+     * @return a integer that represent the hash of the vector
      */
     @Override
     public int hashCode() {
@@ -175,6 +187,5 @@ public class Vector2DImpl implements Vector2D {
         result = hash * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
-
 
 }

@@ -1,5 +1,10 @@
 package utility;
 
+/**
+ * Interface for counter with generic.
+ *
+ * @param <T> type of value of counter
+ */
 public interface Counter<T extends Number> {
 
     /**
