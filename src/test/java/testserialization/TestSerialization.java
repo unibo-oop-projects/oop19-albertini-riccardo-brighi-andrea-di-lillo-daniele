@@ -8,20 +8,25 @@ import model.serializator.SerializatorFactory;
 import model.serializator.SerializatorFactoryImpl;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 import utility.BallColor;
 
 import java.io.IOException;
 import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.*;
 
 public final class TestSerialization {
 
-    private static final String PATH = System.getenv("APPDATA")+"/BBTAN";
+    private String path;
     private static final String FILENAME = "testPlayerSer.json";
     private final SerializatorFactory sf = new SerializatorFactoryImpl();
     private final PlayersCollection collection = new PlayersCollectionImpl();
 
     private void init() {
+    	if (System.getProperty("os.name").contains("Windows")) {
+            path = System.getenv("APPDATA") + System.getProperty("file.separator") + "BBTAN";
+        } else {
+            path = System.getenv("HOME") + System.getProperty("file.separator") + "BBTAN";
+        }
         collection.addPlayer(new PlayerBuilderImpl().addNamePlayer("Daniele").addBestScore(45).build());
         collection.addPlayer(new PlayerBuilderImpl().addNamePlayer("Gianluca").addBestScore(50).build());
         collection.addPlayer(new PlayerBuilderImpl().addNamePlayer("Andrea").addBestScore(60).build());
@@ -30,16 +35,17 @@ public final class TestSerialization {
     }
 
     @Test
-    private void testPlayerSerialization() throws IOException, ParseException {
+    void testPlayerSerialization() throws IOException, ParseException {
         final Serializator<Player> spc = sf.playerSerializator();
         final Player player = new PlayerBuilderImpl().addNamePlayer("Daniele").build();
+        init();
         player.setNewScore(20);
         player.addMoney(20);
         player.addNewColor(BallColor.AQUA_MARINE);
         player.addUnlockedRadius(10);
 
-        spc.serialize(PATH, player, FILENAME);
-        final Optional<Player> playerDeserialized = spc.deserialize(PATH, FILENAME);
+        spc.serialize(path, player, FILENAME);
+        final Optional<Player> playerDeserialized = spc.deserialize(path, FILENAME);
         if (playerDeserialized.isEmpty()) {
             throw new IllegalStateException();
         }
@@ -48,11 +54,11 @@ public final class TestSerialization {
     }
 
     @Test
-    private void testPlayersCollection() throws IOException, ParseException {
+    void testPlayersCollection() throws IOException, ParseException {
         final Serializator<PlayersCollection> serializator = this.sf.playersCollectionSerializator();
         init();
-        serializator.serialize(PATH, collection, FILENAME);
-        final Optional<PlayersCollection> collDeserialized = serializator.deserialize(PATH, FILENAME);
+        serializator.serialize(path, collection, FILENAME);
+        final Optional<PlayersCollection> collDeserialized = serializator.deserialize(path, FILENAME);
         if (collDeserialized.isEmpty()) {
            throw new IllegalStateException();
         }
@@ -60,19 +66,19 @@ public final class TestSerialization {
     }
 
     @Test
-    private void testSecureSerialization() throws IOException, ParseException {
+    void testSecureSerialization() throws IOException, ParseException {
         final Serializator<PlayersCollection> serializator = this.sf.securePlayersCollectionSerializator();
         init();
-        serializator.serialize(PATH, collection, FILENAME);
-        final Optional<PlayersCollection> optAlteredColl = this.sf.playersCollectionSerializator().deserialize(PATH, FILENAME);
+        serializator.serialize(path, collection, FILENAME);
+        final Optional<PlayersCollection> optAlteredColl = this.sf.playersCollectionSerializator().deserialize(path, FILENAME);
         if(optAlteredColl.isEmpty()) {
             return;
         }
         final PlayersCollection alteredColl = optAlteredColl.get();
         alteredColl.getPlayer("DANIELE").get().addMoney(500);
         final Serializator<PlayersCollection> insecureSerializator = this.sf.playersCollectionSerializator();
-        insecureSerializator.serialize(PATH, alteredColl, FILENAME);
-        final Optional<PlayersCollection> optSecureColl = serializator.deserialize(PATH, FILENAME);
+        insecureSerializator.serialize(path, alteredColl, FILENAME);
+        final Optional<PlayersCollection> optSecureColl = serializator.deserialize(path, FILENAME);
         if(optSecureColl.isEmpty()) {
             return;
         }
