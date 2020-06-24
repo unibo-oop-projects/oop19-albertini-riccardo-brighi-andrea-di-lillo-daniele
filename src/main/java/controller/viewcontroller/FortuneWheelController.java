@@ -19,6 +19,9 @@ import java.net.URL;
 import java.util.Random;
 import java.util.ResourceBundle;
 
+/**
+ * This class defines a controller for the fortuneWheelPage.fxml, managing its events.
+ */
 public final class FortuneWheelController implements Initializable {
 
     private static final int PRICE = 1;
@@ -44,6 +47,9 @@ public final class FortuneWheelController implements Initializable {
 
     private Random random;
 
+    /**
+     * This method is used to rotate the fortune wheel.
+     */
     @FXML
     public void rotate() {
         if (running) {
@@ -96,6 +102,10 @@ public final class FortuneWheelController implements Initializable {
         });
     }
 
+    /**
+     * This method is used to turn back to the game over page.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void turnBack() throws IOException {
         final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));

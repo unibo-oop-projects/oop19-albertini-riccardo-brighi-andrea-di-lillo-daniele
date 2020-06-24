@@ -20,6 +20,9 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * This class defines a controller for the playerInsertionPage.fxml, managing its events.
+ */
 public final class PlayerInsertionPage implements Initializable {
 
     @FXML
@@ -37,6 +40,11 @@ public final class PlayerInsertionPage implements Initializable {
     @FXML
     private Label lblCurrentPlayer;
 
+    /**
+     * This method is used to select the player written and login.
+     * @throws IOException Throws IOException if any error occurred.
+     * @throws ParseException ParseException Throws IOEsxception if any error occurred.
+     */
     @FXML
     public void btnSelectOnClick() throws IOException, ParseException {
         if (txtTextBox.getText().isEmpty()) {
@@ -65,12 +73,22 @@ public final class PlayerInsertionPage implements Initializable {
         leaderboard.update();
     }
 
+    /**
+     * This method is called to get back on main page.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void btnGetBackOnClick() throws IOException {
         final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         mainPageContent.getChildren().setAll(pane);
     }
 
+    /**
+     * This method is called to play game.
+     * @throws IOException Throws IOException if any error occurred.
+     * @throws ParseException Throws ParseException if any error occurred.
+     */
+    @FXML
     public void imgPlayOnClick() throws IOException, ParseException {
         if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
             lblControl.setText("Non sei loggato");

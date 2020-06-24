@@ -19,6 +19,9 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * This class defines a controller for the leaderboard.fxml, managing its events.
+ */
 public final class LBController implements Initializable {
 
     @FXML
@@ -32,6 +35,10 @@ public final class LBController implements Initializable {
 
     private int callingPage;
 
+    /**
+     * This method is called to turn back to the game over page.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void turnBack() throws IOException {
         Pane pane;
@@ -45,6 +52,11 @@ public final class LBController implements Initializable {
         Logger.info("PAGE CHANGING: Changed to previous page from game over page");
     }
 
+    /**
+     * This method is used to set data variabile for turning back to different pages.
+     * If 1 is passed means that when turnBack() in fired is turned back to the game over page.
+     * @param data Data to be passed as index turning back pages.
+     */
     public void init(final int data) {
         this.callingPage = data;
     }
@@ -62,6 +74,11 @@ public final class LBController implements Initializable {
         }
     }
 
+    /**
+     * This method is called to load players for the leaderboard show.
+     * @throws IOException Throws IOException if any error occurred.
+     * @throws ParseException Throws ParseException if any error occurred.
+     */
     private void loadPlayers() throws IOException, ParseException {
         final PlayersCollection list = PlayersCollectionImpl.getCollectionFromDisk();
         if (list.getPlayersInOrder().isEmpty()) {

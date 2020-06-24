@@ -24,9 +24,18 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * This class defines a controller for the endGamePage.fxml, managing its events.
+ */
 public final class FinalPageController implements Initializable {
 
+    /**
+     * This is the minimum and maximum angle for the rotation animation.
+     */
     private static final int ANGLE = 5;
+    /**
+     * This is the animation duration in seconds.
+     */
     private static final int DURATION = 1;
 
     @FXML
@@ -61,6 +70,10 @@ public final class FinalPageController implements Initializable {
 
     private PlayersCollection listPlayers;
 
+    /**
+     * This method is called to open the leaderboard page.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void openLeaderboard() throws IOException {
         final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/leaderboard.fxml"));
@@ -73,6 +86,10 @@ public final class FinalPageController implements Initializable {
         Logger.info("PAGE CHANGING: Changed to leaderboard page from game over page");
     }
 
+    /**
+     * This method is called to turn back to the main page.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void btnHomeOnClick() throws IOException {
         final Parent wheelViewParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
@@ -83,6 +100,10 @@ public final class FinalPageController implements Initializable {
         Logger.info("PAGE CHANGING: Changed to home page from game over page");
     }
 
+    /**
+     * This method is used to play another game.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void replay() throws IOException {
         final Parent gameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));
@@ -93,6 +114,12 @@ public final class FinalPageController implements Initializable {
         Logger.info("PAGE CHANGING: Changed to new game page from game over page");
     }
 
+    /**
+     * This method is used to set the Player Score when game page call this class.
+     * @param score This is the score performed by the player.
+     * @param money This is the amount of money earned by the player.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     public void setPlayerScore(final int score, final int money) throws IOException {
 
         if (listPlayers.getCurrentPlayer().isPresent()) {
@@ -109,6 +136,10 @@ public final class FinalPageController implements Initializable {
         }
     }
 
+    /**
+     * This method is called to get to the FortuneWheelPage.
+     * @throws IOException Throws IOException if any error occurred.
+     */
     @FXML
     public void newColor() throws IOException {
         if (listPlayers.getCurrentPlayer().isEmpty()) {
