@@ -4,8 +4,8 @@ import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import controller.ballscontroller.ballsagent.BallsAgentFactory;
-import controller.ballscontroller.ballsagent.BallsAgentFactoryMultiThread;
-import controller.ballscontroller.ballsagent.BallsAgentFactorySingleThread;
+import controller.ballscontroller.ballsagent.MultiThreadBallsAgentFactory;
+import controller.ballscontroller.ballsagent.SingleThreadBallsAgentFactory;
 import controller.ballscontroller.launch.LaunchController;
 import controller.ballscontroller.launch.LaunchControllerFactory;
 import controller.ballscontroller.launch.LaunchControllerFactoryImpl;
@@ -201,10 +201,10 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         BallsAgentFactory ballsAgentFactory;
         switch (this.type) {
         case SINGLE_THREAD:
-            ballsAgentFactory = new BallsAgentFactorySingleThread();
+            ballsAgentFactory = new SingleThreadBallsAgentFactory();
             break;
         case MULTI_THREAD:
-            ballsAgentFactory = new BallsAgentFactoryMultiThread();
+            ballsAgentFactory = new MultiThreadBallsAgentFactory();
             break;
         default:
             throw new IllegalStateException("Unexpected value: " + this.type);
