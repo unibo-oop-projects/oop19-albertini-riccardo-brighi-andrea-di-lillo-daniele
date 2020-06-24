@@ -56,7 +56,7 @@ public final class PlayerView implements Initializable {
         }
         if (collection.getCurrentPlayer().isEmpty()) {
             try {
-                Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+                final Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
                 rootPane.getChildren().setAll(mainPane);
             } catch (IOException e) {
                 e.printStackTrace();
@@ -81,25 +81,25 @@ public final class PlayerView implements Initializable {
     @FXML
     private void onChange() {
         if (Objects.nonNull(boxRadius.getValue())) {
-            int radius = boxRadius.getValue() * 4;
+            final int radius = boxRadius.getValue() * 4;
             circleColor.setRadius(radius);
         }
         if (Objects.nonNull(boxColor.getValue())) {
-            Color color = boxColor.getValue().getColor();
+            final Color color = boxColor.getValue().getColor();
             circleColor.setFill(color);
         }
     }
 
     @FXML
     private void backHome() throws IOException {
-        Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        final Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
     }
 
     @FXML
     private void onConfirmClick() {
-        int radius = boxRadius.getValue();
-        BallColor ballColor = boxColor.getValue();
+        final int radius = boxRadius.getValue();
+        final BallColor ballColor = boxColor.getValue();
         player.setCurrentColor(ballColor);
         player.modifyCurrentBallRadius(radius);
         try {
@@ -110,10 +110,11 @@ public final class PlayerView implements Initializable {
         }
     }
 
+    @FXML
     public void onClickLoLogout() {
         try {
             collection.logout();
-            Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
+            final Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));
             rootPane.getChildren().setAll(mainPane);
         } catch (IOException e) {
             e.printStackTrace();

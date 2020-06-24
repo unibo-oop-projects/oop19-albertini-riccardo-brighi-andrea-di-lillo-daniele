@@ -69,5 +69,4 @@ public final class SerializationMethods {
         }
         return integerSet;
     }
-
 }

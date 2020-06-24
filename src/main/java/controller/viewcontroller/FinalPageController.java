@@ -118,6 +118,7 @@ public final class FinalPageController implements Initializable {
             lblStateMessage.setText("Hai bisogno di almeno 1 monete");
             return;
         }
+
         final Pane pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/fortuneWheelPage.fxml"));
         this.mainPageContent.getChildren().setAll(pane);
         Logger.info("PAGE CHANGING: Changed to fortune wheel page from game over page");

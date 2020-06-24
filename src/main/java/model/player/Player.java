@@ -99,5 +99,4 @@ public interface Player {
      * @return Return true if player has money greater or equal than price, false otherwise.
      */
     boolean hasEnoughMoney(int price);
-
 }

@@ -42,5 +42,4 @@ public interface UnlockedItems<X> {
      * @throws IllegalArgumentException Throws an exception if item is not contained in the inventory
      */
     void setCurrentItem(X item);
-
 }

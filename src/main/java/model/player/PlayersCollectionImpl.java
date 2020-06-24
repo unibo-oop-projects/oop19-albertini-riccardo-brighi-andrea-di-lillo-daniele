@@ -165,4 +165,5 @@ public final class PlayersCollectionImpl implements PlayersCollection {
     public String toString() {
         return this.players.stream().map(i -> i.getName()).collect(Collectors.joining("-", "{", "}"));
     }
+
 }

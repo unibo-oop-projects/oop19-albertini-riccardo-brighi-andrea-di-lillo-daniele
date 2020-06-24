@@ -17,6 +17,7 @@ public abstract class GameThreadImpl extends Thread {
     /**
      * This method is used to start the thread.
      */
+    @Override
     public synchronized void start() {
         this.isStarted = true;
         this.isOver = false;
@@ -91,5 +92,4 @@ public abstract class GameThreadImpl extends Thread {
     public synchronized boolean isPause() {
         return this.isPaused;
     }
-
 }

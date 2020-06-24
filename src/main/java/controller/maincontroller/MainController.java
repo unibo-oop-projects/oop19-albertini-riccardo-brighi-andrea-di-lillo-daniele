@@ -110,5 +110,4 @@ public interface MainController {
      * This method is called to draw and perform new game cycle.
      */
     void newGameCycle();
-
 }

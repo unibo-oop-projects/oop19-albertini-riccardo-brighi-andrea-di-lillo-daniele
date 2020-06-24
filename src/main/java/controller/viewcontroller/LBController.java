@@ -35,6 +35,7 @@ public final class LBController implements Initializable {
     @FXML
     public void turnBack() throws IOException {
         Pane pane;
+
         if (callingPage == 1) {
             pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
         } else {

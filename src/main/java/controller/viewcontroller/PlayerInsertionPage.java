@@ -46,6 +46,7 @@ public final class PlayerInsertionPage implements Initializable {
         final String name = rawName.toUpperCase();
         int present = 0;
         final PlayersCollection leaderboard = PlayersCollectionImpl.getCollectionFromDisk();
+
         for (final Player p : leaderboard.getPlayers().get()) {
             if (p.getName().equals(name)) {
                 present = 1;

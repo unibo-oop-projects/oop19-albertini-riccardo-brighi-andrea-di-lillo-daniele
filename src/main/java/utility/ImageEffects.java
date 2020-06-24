@@ -13,8 +13,8 @@ public final class ImageEffects {
      * This is a simple image effect change when mouse is over an image.
      */
     private static final EventHandler<MouseEvent> MOUSEOVER = mouseEvent -> {
-        ImageView img = (ImageView) mouseEvent.getSource();
-        Glow glow = new Glow(EFFECTSVALUE);
+        final ImageView img = (ImageView) mouseEvent.getSource();
+        final Glow glow = new Glow(EFFECTSVALUE);
         img.setEffect(glow);
     };
 
@@ -22,8 +22,8 @@ public final class ImageEffects {
      * This is a simple image effect change when mouse is exiting from an image.
      */
     private static final EventHandler<MouseEvent> MOUSEEXIT = mouseEvent -> {
-        ImageView img = (ImageView) mouseEvent.getSource();
-        Glow glow = new Glow(STANDARDVALUE);
+        final ImageView img = (ImageView) mouseEvent.getSource();
+        final Glow glow = new Glow(STANDARDVALUE);
         img.setEffect(glow);
     };
 

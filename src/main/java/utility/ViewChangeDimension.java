@@ -1,17 +1,17 @@
 package utility;
 
-public class ViewChangeDimension {
+public final class ViewChangeDimension {
 
-    private static Source v = new SourceImpl<Double>();
+    private final static Source<Double> view = new SourceImpl<>();
 
     private ViewChangeDimension() { }
 
     public static Source<Double> getViewChangeObject() {
-        return v;
+        return view;
     }
 
     public static void notifyNewDimension(final double newDimension) {
-        v.notifyObservers(newDimension);
+        view.notifyObservers(newDimension);
     }
 
 }

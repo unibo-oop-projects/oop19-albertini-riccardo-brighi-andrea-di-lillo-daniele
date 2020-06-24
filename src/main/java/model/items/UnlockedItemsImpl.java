@@ -3,6 +3,10 @@ package model.items;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * This class implements the UnlockedItemsImpl
+ * @param <X> The X is the generic type.
+ */
 public final class UnlockedItemsImpl<X> implements UnlockedItems<X> {
 
     /**

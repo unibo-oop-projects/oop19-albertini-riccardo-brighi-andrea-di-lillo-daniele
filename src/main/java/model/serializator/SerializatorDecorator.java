@@ -47,4 +47,5 @@ public abstract class SerializatorDecorator implements Serializator<PlayersColle
     public PlayersCollection deserializeJSONObject(final JSONObject object) {
         return serializator.deserializeJSONObject(object);
     }
+
 }

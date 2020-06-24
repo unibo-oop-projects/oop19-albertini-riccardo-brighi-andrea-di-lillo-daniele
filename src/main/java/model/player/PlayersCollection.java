@@ -83,4 +83,5 @@ public interface PlayersCollection {
      * @param list List players to be set as current list of players registered
      */
     void setPlayers(List<Player> list);
+
 }

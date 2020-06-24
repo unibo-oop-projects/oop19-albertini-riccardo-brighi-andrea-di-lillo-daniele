@@ -64,13 +64,9 @@ public interface Serializator<X> {
      */
     default void serialize(String path, X object, String fileName) throws IOException {
         JSONObject jo = convertIntoJSONObject(object);
-        try {
-            FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
-            file.write(jo.toJSONString());
-            file.close();
-        } catch (IOException e) {
-            throw e;
-        }
+        FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
+        file.write(jo.toJSONString());
+        file.close();
     }
 
 }

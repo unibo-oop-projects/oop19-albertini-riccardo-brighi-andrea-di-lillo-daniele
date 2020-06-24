@@ -124,5 +124,4 @@ public final class TestPlayersCollection {
         orderedList.add(p2);
         assertEquals(list.get(), orderedList);
     }
-
 }

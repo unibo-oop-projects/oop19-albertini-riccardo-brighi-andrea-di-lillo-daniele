@@ -84,6 +84,5 @@ public final class TestSerialization {
         }
         final PlayersCollection secureColl = optSecureColl.get();
         assertFalse(secureColl.containsPlayer("DANIELE"));
-
     }
 }

@@ -29,5 +29,4 @@ public interface SerializatorFactory {
      * @return The secure player serializator/deserializator using Decorator Pattern
      */
     Serializator<PlayersCollection> securePlayersCollectionSerializator();
-
 }

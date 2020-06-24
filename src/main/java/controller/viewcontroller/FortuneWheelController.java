@@ -46,11 +46,13 @@ public final class FortuneWheelController implements Initializable {
         if (running) {
             return;
         }
+
         if (!listPlayers.getCurrentPlayer().get().hasEnoughMoney(PRICE)) {
             lblUpState.setText("Prezzo: " + PRICE);
             lblColor.setText("Non hai abbastanza monete");
             return;
         }
+
         running = true;
         final int casuale = (int) (Math.random() * MAX_COLORS);
         final BallColor color = BallColor.getColorByIndex(casuale);

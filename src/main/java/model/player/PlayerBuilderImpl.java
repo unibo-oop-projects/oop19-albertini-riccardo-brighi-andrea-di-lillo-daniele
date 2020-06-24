@@ -18,7 +18,6 @@ public final class PlayerBuilderImpl implements PlayerBuilder {
      * Initial radius of the standard ball.
      */
     private static final int INITIAL_RADIUS = 8;
-
     private int bestScore;
     private String playerName;
     private int initialMoney;

@@ -90,4 +90,5 @@ public final class SecurePlayersSerializator extends SerializatorDecorator {
     private int getSecureValue(final Player player) {
         return player.getBestScore() + player.getName().length() + player.getCurrentMoney();
     }
+
 }

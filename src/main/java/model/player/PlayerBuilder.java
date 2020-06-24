@@ -57,5 +57,4 @@ public interface PlayerBuilder {
      * @return Return if all ok the Player built, making this object useless
      */
     Player build();
-
 }
