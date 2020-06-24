@@ -23,8 +23,8 @@ Per visionare la JAVADOC è sufficiente scaricarla nella sezione downloads.
 
 ## Credits:
 
-* Albertini RIccardo
+* Albertini Riccardo
 * Brighi Andrea
 * Di Lillo Daniele
-* Giorgetto Alex
+* Giorgetti Alex
 * Pasolini Gianluca
