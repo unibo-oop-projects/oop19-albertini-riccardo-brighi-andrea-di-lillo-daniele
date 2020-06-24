@@ -27,9 +27,9 @@ public class GameControllerImpl implements GameController {
 
     private BonusFactory bonus;
 
-    private final int maxBlockOnLine = 7;
-    private final double differenceBonusNormal = 25;
-    private final double headerY = 120;
+    private static int maxBlockOnLine = 7;
+    private static double differenceBonusNormal = 25;
+    private static double headerY = 120;
     private int bonusProbability = DEFAULT_BONUS_PROB;
 
     private static final double DEFAULT_X_STEP = 50;
