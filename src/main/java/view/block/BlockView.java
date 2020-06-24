@@ -24,7 +24,7 @@ public interface BlockView {
     Block getBlock();
 
     /**
-     * @return true if the block has been deleted (value <= 0), false otherwise
+     * @return true if the block has been deleted (value minor or equal to 0), false otherwise
      */
     boolean deletedBlock();
 
