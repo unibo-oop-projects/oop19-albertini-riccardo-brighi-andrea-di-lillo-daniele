@@ -107,7 +107,7 @@ public final class MainControllerImpl implements MainController {
             try {
                 allBallsBackToHome();
             } catch (IOException e) {
-                Logger.error("ERROR_MAINCONTROLLER! Error occurred while balls turning back");
+                Logger.error("ERROR_MAINCONTROLLER! Error occurred while balls turning back!");
                 e.printStackTrace();
             }
         };
