@@ -3,9 +3,8 @@ package view;
 import javafx.scene.paint.Color;
 
 /**
- *
- * @param <P> The type to pass in setStart
- * @param <V> The type to pass in setEnd
+ * @param <P> The type to pass in setStart.
+ * @param <V> The type to pass in setEnd.
  */
 public interface Arrow<P, V> {
 
