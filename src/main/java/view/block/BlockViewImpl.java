@@ -148,7 +148,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
      * @param value amount of hit
      * this method is called when a block get hitted, he change color and block value
      */
-    public void getHit(final int value) {
+    public void isHitted(final int value) {
         this.block.setValueBlock(this.block.getValueBlock() - value);
         this.setBlockColor();
         this.updateBrightnessColor(true);
