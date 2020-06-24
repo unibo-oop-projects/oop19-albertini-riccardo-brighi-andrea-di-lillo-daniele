@@ -1,5 +1,11 @@
 package utility;
 
+/**
+ * 
+ * Factory for the counter.
+ *
+ * @param <T>
+ */
 public interface CounterFactory<T extends Number & Comparable<T>> {
 
     /**
