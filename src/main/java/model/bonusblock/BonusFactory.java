@@ -35,12 +35,24 @@ public interface BonusFactory {
         private final String img;
         private final boolean instatDelete;
 
+        /**
+         *
+         * @param radius the radius of the bonus.
+         * @param img the name of the img.
+         * @param instatDelete if the bonus is deleted after being hit once.
+         */
         BonusType(final double radius, final String img, final boolean instatDelete) {
             this.radius = radius;
             this.img = img;
             this.instatDelete = instatDelete;
         }
 
+        /**
+         * Return the {@link BonusFactory.BonusType} of the specified {@index}.
+         *
+         * @param index index corresponding to a specific {@link BonusFactory.BonusType}.
+         * @return a {@link BonusFactory.BonusType} based on the {@index}.
+         */
         public static BonusType getBonusByIndex(final int index) {
             switch (index) {
                 case 0:

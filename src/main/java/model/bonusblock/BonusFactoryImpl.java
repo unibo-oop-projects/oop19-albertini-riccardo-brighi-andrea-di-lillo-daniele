@@ -7,10 +7,18 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * Implementation of the BonusFactory.
+ */
 public class BonusFactoryImpl implements BonusFactory {
 
     private final Map<BonusType, Strategy<BonusBlock>> map;
 
+    /**
+     * Constructor of the BonusFactoryImpl.
+     *
+     * @param mapPassed the map which contains the Strategy interface.
+     */
     public BonusFactoryImpl(final Map<BonusType, Strategy<BonusBlock>> mapPassed) {
         this.map = mapPassed;
     }

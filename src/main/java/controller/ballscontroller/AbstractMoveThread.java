@@ -32,7 +32,7 @@ public abstract class AbstractMoveThread extends AbstractPauseThread {
     }
 
     /**
-     * method executed in loop, until thread is over o endGame.
+     * method executed in loop, until thread is over or endGame.
      */
     @Override
     protected void loop() {
@@ -40,7 +40,7 @@ public abstract class AbstractMoveThread extends AbstractPauseThread {
         try {
             Thread.sleep(this.timeInterval);
         } catch (InterruptedException e) {
-            e.addSuppressed(e);
+            e.printStackTrace();
         }
     }
 

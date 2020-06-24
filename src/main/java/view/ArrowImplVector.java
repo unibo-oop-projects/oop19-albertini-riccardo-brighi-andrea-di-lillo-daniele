@@ -11,7 +11,7 @@ import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
 
 /**
- * Implementation of the arrow.
+ * Implementation of the arrow that extends group.
  */
 public class ArrowImplVector extends Group implements Arrow<Point2D, Vector2D> {
     /**
@@ -27,6 +27,9 @@ public class ArrowImplVector extends Group implements Arrow<Point2D, Vector2D> {
     private final Line dotLine = new Line();
     private final Polygon triangle = new Polygon();
 
+    /**
+     * The constructor of the ArrowImpl.
+     */
     public ArrowImplVector() {
         super();
         this.getChildren().addAll(this.dotLine, this.fixLine, this.triangle);

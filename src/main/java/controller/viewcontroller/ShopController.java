@@ -64,6 +64,8 @@ public class ShopController implements Initializable {
     private PlayersCollection pC;
 
     /**
+     * initialize the controller
+     *
      * @param location  the location.
      * @param resources contains all the fxml things.
      */
