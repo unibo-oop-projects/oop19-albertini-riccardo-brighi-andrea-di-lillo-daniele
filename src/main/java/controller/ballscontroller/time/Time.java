@@ -1,5 +1,9 @@
 package controller.ballscontroller.time;
 
+/**
+ * The Interface to get the elapsed time.
+ *
+ */
 @FunctionalInterface
 public interface Time {
 
