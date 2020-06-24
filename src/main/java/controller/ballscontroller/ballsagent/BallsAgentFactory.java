@@ -1,8 +1,14 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.time.Time;
+
 import controller.ballscontroller.time.TimeConverter;
 import element.Point2D;
+
+/**
+ * 
+ * Interface to create the BallsAgent.
+ */
 
 public interface BallsAgentFactory {
 
