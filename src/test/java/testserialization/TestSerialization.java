@@ -1,4 +1,4 @@
-package testSerialization;
+package testserialization;
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
 import model.player.Player;
@@ -14,7 +14,7 @@ import utility.BallColor;
 import java.io.IOException;
 import java.util.Optional;
 
-public final class testSerialization {
+public final class TestSerialization {
 
     private static final String PATH = System.getenv("APPDATA")+"/BBTAN";
     private static final String FILENAME = "testPlayerSer.json";

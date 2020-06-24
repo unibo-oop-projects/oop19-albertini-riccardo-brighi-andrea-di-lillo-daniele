@@ -1,4 +1,4 @@
-package testPlayer;
+package testplayer;
 
 import model.player.PlayersCollection;
 import model.player.PlayersCollectionImpl;
@@ -14,7 +14,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public final class testPlayersCollection {
+public final class TestPlayersCollection {
 
     private PlayersCollection playersList;
 
