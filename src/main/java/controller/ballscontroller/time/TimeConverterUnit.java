@@ -1,5 +1,10 @@
 package controller.ballscontroller.time;
 
+/**
+ * 
+ * Possible Implementation of TimeConverter.
+ *
+ */
 public enum TimeConverterUnit implements TimeConverter {
     /**
      * convert millisecond in millisecond.
