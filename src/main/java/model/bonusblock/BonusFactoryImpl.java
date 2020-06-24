@@ -17,7 +17,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     /**
      * @param pos the position of the bonus.
-     * @return a BonusBlock random
+     * @return a BonusBlock random.
      */
     @Override
     public BonusBlock random(final Point2D pos) {
@@ -37,7 +37,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     /**
      * @param pos the position of the bonus.
-     * @return a BonusBlock {@link BonusFactory.BonusType#ADDBALL}
+     * @return a BonusBlock {@link BonusFactory.BonusType#ADDBALL}.
      */
     @Override
     public BonusBlock addBall(final Point2D pos) {
@@ -47,7 +47,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     /**
      * @param pos the position of the bonus.
-     * @return a a BonusBlock {@link BonusFactory.BonusType#HORIZONTAL}
+     * @return a a BonusBlock {@link BonusFactory.BonusType#HORIZONTAL}.
      */
     @Override
     public BonusBlock horizontal(final Point2D pos) {
@@ -57,7 +57,7 @@ public class BonusFactoryImpl implements BonusFactory {
 
     /**
      * @param pos the position of the bonus.
-     * @return a BonusBlock {@link BonusFactory.BonusType#VERTICAL}
+     * @return a BonusBlock {@link BonusFactory.BonusType#VERTICAL}.
      */
     @Override
     public BonusBlock vertical(final Point2D pos) {

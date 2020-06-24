@@ -1,5 +1,8 @@
 package model.bonusblock;
 
+/**
+ * The interface representing the value inside type of the bonus.
+ */
 public interface BonusEnum {
 
     /**

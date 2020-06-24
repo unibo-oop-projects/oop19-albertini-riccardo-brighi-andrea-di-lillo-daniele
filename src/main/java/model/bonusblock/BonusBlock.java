@@ -3,7 +3,7 @@ package model.bonusblock;
 import element.Point2D;
 
 /**
- * Rapresent
+ * Interface that represent the logic bonus.
  *
  */
 public interface BonusBlock {
