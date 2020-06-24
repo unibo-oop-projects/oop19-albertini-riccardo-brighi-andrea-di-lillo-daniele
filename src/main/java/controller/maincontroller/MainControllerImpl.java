@@ -115,7 +115,7 @@ public final class MainControllerImpl implements MainController {
         ballsController = new BallsControllerBuilderImpl().addType(BallsControllerBuilder.Type.MULTI_THREAD)
                 .addBallsBuilder(new BallBuilderImpl()
                         .addDamage(damage)
-                        .setRadius(getRadius())
+                        .addRadius(getRadius())
                         .addMovement(checkCollision)
                         .addStartSpeed(START_SPEED)
                         .addSpeedLimit(LIMIT_SPEED)
@@ -222,6 +222,9 @@ public final class MainControllerImpl implements MainController {
 
     @Override
     public void newGameCycle() {
+        this.ballsController.getBalls().forEach((i) -> {
+            System.out.println("Posizione:"+i.getPosition());
+        });
         this.viewController.drawBalls(this.ballsController.getBalls().stream().map(Ball::getPosition).collect(Collectors.toSet()));
     }
 
