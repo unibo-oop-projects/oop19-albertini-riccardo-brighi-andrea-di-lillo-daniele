@@ -40,7 +40,7 @@ public abstract class AbstractMoveThread extends AbstractPauseThread {
         try {
             Thread.sleep(this.timeInterval);
         } catch (InterruptedException e) {
-            e.addSuppressed(e);
+            e.printStackTrace();
         }
     }
 
