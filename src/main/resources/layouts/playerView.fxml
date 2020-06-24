@@ -104,6 +104,6 @@
 
 
         <Button layoutX="40.0" layoutY="470.0" text="Confirm" onAction="#onConfirmClick"  styleClass="button_style_big" />
-        <Button layoutX="190.0" layoutY="470.0" text="Logout" onAction="#onClickLoLogout"  styleClass="button_style_big" />
+        <Button layoutX="190.0" layoutY="470.0" text="Logout" onAction="#onClickLogout"  styleClass="button_style_big" />
     </Pane>
 </Pane>
