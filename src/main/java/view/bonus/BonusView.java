@@ -5,18 +5,15 @@ import model.bonusblock.BonusBlock;
 
 /**
  * This class represent the graphic bonus.
- *
  */
 public interface BonusView {
 
     /**
-     *
      * @return the radius of the bonus.
      */
     double getRadius();
 
     /**
-     *
      * @return the position of the ball.
      */
     Point2D getPosition();
@@ -26,11 +23,10 @@ public interface BonusView {
      *
      * @param newPos the new position.
      */
-    void setPosition(Point2D newPos); 
+    void setPosition(Point2D newPos);
 
     /**
-     *
-     * @return the logic bonus representing the BonusView
+     * @return the logic bonus representing the BonusView.
      */
     BonusBlock getLogicBonus();
 

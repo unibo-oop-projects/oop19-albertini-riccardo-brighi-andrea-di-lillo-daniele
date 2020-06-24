@@ -12,12 +12,11 @@ import javafx.scene.transform.Rotate;
 
 /**
  * Implementation of the arrow.
- *
  */
 public class ArrowImplVector extends Group implements Arrow<Point2D, Vector2D> {
     /**
      * Length of the fixed arrow.
-	 */
+     */
     private static final int LENGTHF = 100;
     /**
      * Size of the triangle.
