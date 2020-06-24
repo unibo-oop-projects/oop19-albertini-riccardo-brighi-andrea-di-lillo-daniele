@@ -3,6 +3,10 @@ package view.bonus;
 import element.Point2D;
 import model.bonusblock.BonusBlock;
 
+/**
+ * This class represent the graphic bonus.
+ *
+ */
 public interface BonusView {
 
     /**
@@ -22,11 +26,11 @@ public interface BonusView {
      *
      * @param newPos the new position.
      */
-    void setPosition(Point2D newPos);
+    void setPosition(Point2D newPos); 
 
     /**
      *
-     * @return the logic bonus rapresenting the BonusView
+     * @return the logic bonus representing the BonusView
      */
     BonusBlock getLogicBonus();
 

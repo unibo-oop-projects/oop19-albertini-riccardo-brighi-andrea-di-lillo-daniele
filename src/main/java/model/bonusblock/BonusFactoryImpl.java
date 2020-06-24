@@ -100,7 +100,7 @@ public class BonusFactoryImpl implements BonusFactory {
             }
 
             @Override
-            public boolean getHitted() {
+            public boolean isHitted() {
                 return hitted;
             }
 

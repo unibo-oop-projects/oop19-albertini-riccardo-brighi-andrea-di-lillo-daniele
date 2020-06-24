@@ -2,14 +2,18 @@ package model.bonusblock;
 
 import element.Point2D;
 
+/**
+ * Rapresent
+ *
+ */
 public interface BonusBlock {
 
     /**
      * Set the position of the bonus.
      *
-     * @param p the new position.
+     * @param newPosition the new position.
      */
-    void setPosition(Point2D p);
+    void setPosition(Point2D newPosition);
 
     /**
      * @return the position of the ball.
@@ -34,7 +38,7 @@ public interface BonusBlock {
     /**
      * @return whether or not the bonus has been hitted.
      */
-    boolean getHitted();
+    boolean isHitted();
 
     /**
      * When the bonus is hit.
