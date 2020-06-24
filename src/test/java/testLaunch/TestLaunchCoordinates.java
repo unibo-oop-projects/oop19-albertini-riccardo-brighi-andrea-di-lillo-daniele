@@ -14,15 +14,13 @@ public class TestLaunchCoordinates {
 
     @Test
     void zero() {
-        assertThrows(Exception.class, () -> {
-            this.a.setEnd(new Vector2DImpl(0, 0));
-        });
+        this.a.setEnd(new Vector2DImpl(0, 0));
     }
 
     @Test
     void lotOfVector() {
-        for(int i = -100; i < 100; i++){
-            for(int j = -100; j < 100; j++){
+        for (int i = -100; i < 100; i++) {
+            for (int j = -100; j < 100; j++) {
                 Vector2D v = new Vector2DImpl(i, j);
                 this.a.setEnd(v);
             }
