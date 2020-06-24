@@ -10,9 +10,18 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.transform.Rotate;
 
+/**
+ * Implementation of the arrow.
+ *
+ */
 public class ArrowImplVector extends Group implements Arrow<Point2D, Vector2D> {
-
+    /**
+     * Length of the fixed arrow.
+	 */
     private static final int LENGTHF = 100;
+    /**
+     * Size of the triangle.
+     */
     private static final int TRIANGLESIZE = 8;
 
     private final Line fixLine = new Line();
