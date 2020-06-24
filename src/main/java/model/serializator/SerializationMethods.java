@@ -24,12 +24,12 @@ public final class SerializationMethods {
      * @param path    Is the path you want to save the json file created.
      * @param getters The getters are the name of the getter methods of that values you want to convert into json.
      */
-    public static void serializeSimpleArray(final Object object, final String path, final String... getters) {
+    @SuppressWarnings("unchecked")
+    public static void serializeSimpleArray(final Object[] object, final String path, final String... getters) {
         if (object.getClass().isArray()) {
             try {
                 final JSONObject obj = new JSONObject();
                 for (int i = 0; i < Array.getLength(object); i++) {
-                    System.out.println(Array.get(object, i));
                     Object[] attributes = new Object[2];
                     int cont = 0;
                     for (final String getter : getters) {
@@ -38,7 +38,7 @@ public final class SerializationMethods {
                         attributes[cont] = m.invoke(o);
                         cont++;
                     }
-                    obj.put(attributes[0], attributes[1]);
+                    obj.put(attributes[0].toString(), attributes[1]);
                 }
                 final FileWriter file = new FileWriter(path);
                 file.write(obj.toJSONString());
@@ -56,6 +56,7 @@ public final class SerializationMethods {
      * @param name    Is the name of the json array saved into the file.
      * @return Return the set of Integer already created.
      */
+    @SuppressWarnings("unchecked")
     public static Set<Integer> deserializeSimpleJsonArray(final JSONObject jsonObj, final String name) {
         final Set<Integer> integerSet = new HashSet<>();
         final JSONArray radiusSetArray = (JSONArray) jsonObj.get(name);
