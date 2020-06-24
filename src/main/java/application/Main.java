@@ -5,12 +5,19 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.tinylog.Logger;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
  */
 public final class Main extends Application {
+    /**
+     * default width.
+     */
     private static final int WIDTH = 350;
+    /**
+     * default height.
+     */
     private static final int HEIGHT = 600;
 
     @Override
@@ -26,15 +33,17 @@ public final class Main extends Application {
         stage.show();
 
         stage.setOnCloseRequest(event -> {
-            System.out.println("Stage is closing");
+            Logger.info("Stage is closing");
             System.exit(0);
         });
 
+        /*
         //Methods to future improve for dynamic change dimension
+
         //stage.setX(MouseInfo.getPointerInfo().getLocation().getX());
         //stage.setY(MouseInfo.getPointerInfo().getLocation().getY());
-        /*
         Methods to future improve for dynamic change dimension
+
         stage.xProperty().addListener((obs, oldVal, newVal) -> {
             var dim2 = getRightDimension();
             System.out.println(stage.getWidth());
@@ -48,6 +57,7 @@ public final class Main extends Application {
 
     /*
     Methods to future improve for dynamic change dimension
+
     private double getRightDimension() {
         //actual size screen
         final double currentWidth = MouseInfo.getPointerInfo().getDevice().getDisplayMode().getWidth(); //1920
