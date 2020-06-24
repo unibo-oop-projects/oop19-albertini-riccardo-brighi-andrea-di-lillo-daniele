@@ -9,9 +9,22 @@ import model.bonusblock.BonusBlock;
 
 import java.util.Objects;
 
+/**
+ * This class represent the implementation of graphical bonus.
+ *
+ */
 public final class BonusViewImpl extends Circle implements BonusView {
+	/**
+	 * bonusBlock representing the logic block.
+	 */
+	private final BonusBlock logicBonus;
 
-    private final BonusBlock logicBonus;
+    /**
+     * Factory method for the creation of the bonus.
+     * 
+     * @param bonus representing the logic. 
+     * @return an implementation of BonusViewImpl
+     */
     public static BonusViewImpl createBonusView(final BonusBlock bonus) {
         if (Objects.isNull(bonus)) {
             throw new IllegalStateException();
@@ -19,9 +32,14 @@ public final class BonusViewImpl extends Circle implements BonusView {
         return new BonusViewImpl(bonus);
     }
 
-    BonusViewImpl(final BonusBlock b) {
-        super(b.getPosition().getX(), b.getPosition().getY(), b.getRadius());
-        this.logicBonus = b;
+    /**
+     * Private constructor of the class.
+     * 
+     * @param bonus representing the logic.
+     */
+    BonusViewImpl(final BonusBlock bonus) {
+        super(bonus.getPosition().getX(), bonus.getPosition().getY(), bonus.getRadius());
+        this.logicBonus = bonus;
         this.setFill(new ImagePattern(new Image(String.valueOf(ClassLoader.getSystemResource("images/" + this.logicBonus.getImg() + ".png")))));
     }
 
