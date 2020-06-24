@@ -134,7 +134,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
     }
 
     /**
-     * @return true if the block has been deleted (value <= 0), false otherwise
+     * @return true if the block has been deleted (value minor or equal to 0), false otherwise
      */
     public boolean deletedBlock() {
         return this.block.getValueBlock() <= 0;
