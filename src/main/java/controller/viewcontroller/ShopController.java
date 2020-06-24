@@ -30,6 +30,9 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+/**
+ * The controller used for the Shop.fxml.
+ */
 public class ShopController implements Initializable {
 
     private static final int COSTRADIUS = 5;
@@ -61,7 +64,7 @@ public class ShopController implements Initializable {
     private PlayersCollection pC;
 
     /**
-     * @param location the location.
+     * @param location  the location.
      * @param resources contains all the fxml things.
      */
     @Override

@@ -6,6 +6,9 @@ import javafx.scene.layout.Pane;
 
 import java.io.IOException;
 
+/**
+ * The controller used for the Pause.fxml.
+ */
 public class PauseController {
 
     private Runnable r;
