@@ -17,7 +17,7 @@ import java.io.FileNotFoundException;
 import java.util.Optional;
 
 /**
- * This class uses Decorator Pattern: it extends SerializatorDecorator class. In this way is created a decorator of Serializator<PlayersCollection>
+ * This class uses Decorator Pattern: it extends SerializatorDecorator class. In this way is created a decorator of PlayersCollection Serializator
  * that uses some of its functions and overrides two important functionality: the serialization and deserialization,
  * in order to implements a player-corrupted control, discarding those players which data are manually modified.
  */
