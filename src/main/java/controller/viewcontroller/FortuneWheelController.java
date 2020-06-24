@@ -16,6 +16,7 @@ import utility.BallColor;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 public final class FortuneWheelController implements Initializable {
@@ -41,12 +42,18 @@ public final class FortuneWheelController implements Initializable {
 
     private PlayersCollection listPlayers;
 
+    private Random random;
+
+    @edu.umd.cs.findbugs.annotations.SuppressFBWarnings("DMI_RANDOM_USED_ONLY_ONCE")
     @FXML
     public void rotate() {
         if (running) {
             return;
         }
 
+        if (listPlayers.getCurrentPlayer().isEmpty()) {
+            throw new IllegalStateException();
+        }
         if (!listPlayers.getCurrentPlayer().get().hasEnoughMoney(PRICE)) {
             lblUpState.setText("Prezzo: " + PRICE);
             lblColor.setText("Non hai abbastanza monete");
@@ -54,7 +61,8 @@ public final class FortuneWheelController implements Initializable {
         }
 
         running = true;
-        final int casuale = (int) (Math.random() * MAX_COLORS);
+
+        final int casuale = random.nextInt() * MAX_COLORS;
         final BallColor color = BallColor.getColorByIndex(casuale);
         final String name = color.getName();
         final int degree = color.getDegreeValue();
@@ -97,6 +105,7 @@ public final class FortuneWheelController implements Initializable {
 
     @Override
     public void initialize(final URL url, final ResourceBundle resourceBundle) {
+        random = new Random();
         this.running = false;
         lblUpState.setText("Gira la ruota della fortuna");
         try {

@@ -100,9 +100,9 @@ public final class FinalPageController implements Initializable {
             currentPlayer.setNewScore(score);
             currentPlayer.addMoney(money);
             listPlayers.update();
-            lblPunteggio.setText(((Integer) currentPlayer.getLastScore()).toString());
-            lblBestScore.setText(((Integer) currentPlayer.getBestScore()).toString());
-            lblMonete.setText(((Integer) currentPlayer.getCurrentMoney()).toString());
+            lblPunteggio.setText(String.valueOf(currentPlayer.getLastScore()));
+            lblBestScore.setText(String.valueOf(currentPlayer.getBestScore()));
+            lblMonete.setText(String.valueOf(currentPlayer.getCurrentMoney()));
             lblMonetineAggiuntive.setText("+" + money);
         } else {
             throw new IllegalStateException();
@@ -152,9 +152,9 @@ public final class FinalPageController implements Initializable {
                 throw new IllegalStateException();
             } else {
                 final Player p = listPlayers.getCurrentPlayer().get();
-                lblPunteggio.setText(((Integer) p.getLastScore()).toString());
-                lblBestScore.setText(((Integer) p.getBestScore()).toString());
-                lblMonete.setText(((Integer) p.getCurrentMoney()).toString());
+                lblPunteggio.setText(String.valueOf(p.getLastScore()));
+                lblBestScore.setText(String.valueOf(p.getBestScore()));
+                lblMonete.setText(String.valueOf(p.getCurrentMoney()));
             }
         } catch (IOException | ParseException e) {
             e.printStackTrace();
