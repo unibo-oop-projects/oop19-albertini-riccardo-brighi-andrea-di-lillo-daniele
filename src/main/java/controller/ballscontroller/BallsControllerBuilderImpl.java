@@ -4,8 +4,8 @@ import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import controller.ballscontroller.ballsagent.BallsAgentFactory;
-import controller.ballscontroller.ballsagent.BallsAgentFactoryMultiThread;
-import controller.ballscontroller.ballsagent.BallsAgentFactorySingleThread;
+import controller.ballscontroller.ballsagent.MultiThreadBallsAgentFactory;
+import controller.ballscontroller.ballsagent.SingleThreadBallsAgentFactory;
 import controller.ballscontroller.launch.LaunchController;
 import controller.ballscontroller.launch.LaunchControllerFactory;
 import controller.ballscontroller.launch.LaunchControllerFactoryImpl;
@@ -14,7 +14,7 @@ import element.Vector2D;
 import model.ball.Ball;
 import model.ball.BallBuilder;
 import utility.Counter;
-import utility.CounterFactoryInteger;
+import utility.IntegerCounterFactory;
 import utility.RangeFactoryImpl;
 
 import java.util.HashSet;
@@ -22,6 +22,10 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+/**
+ * The implementation of the BallsControllerBuilder interface.
+ *
+ */
 public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
     private static final double ANGLE = 20;
@@ -39,8 +43,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     private Runnable ballsStop;
     private final LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
 
+    /**
+     * Check if the @param type is not null and add it.
+     */
     @Override
-    public final BallsControllerBuilder addType(final Type type) {
+    public BallsControllerBuilder addType(final Type type) {
         if (Objects.isNull(type)) {
             throw new IllegalArgumentException();
         }
@@ -48,8 +55,12 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if the type is not null and the @param pause is not null and add
+     * the @param pause.
+     */
     @Override
-    public final BallsControllerBuilder addPause(final Pause pause) {
+    public BallsControllerBuilder addPause(final Pause pause) {
         if (Objects.isNull(this.type) || Objects.isNull(pause)) {
             throw new IllegalArgumentException();
         }
@@ -57,8 +68,12 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if the type is not null and the @param time is not null and add
+     * the @param time.
+     */
     @Override
-    public final BallsControllerBuilder addTime(final Time time) {
+    public BallsControllerBuilder addTime(final Time time) {
         if (Objects.isNull(this.type) || Objects.isNull(time)) {
             throw new IllegalArgumentException();
         }
@@ -66,8 +81,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if the @param angle angle is not between 0 90 and -90 -180 and ad it.
+     */
     @Override
-    public final BallsControllerBuilder addMinusAngleDegrees(final double angle) {
+    public BallsControllerBuilder addMinusAngleDegrees(final double angle) {
         final double rectAngle = 90;
         final double plateAngle = 180;
         if (!((0 <= angle && angle <= rectAngle) || (-plateAngle <= angle && angle <= -rectAngle))) {
@@ -77,13 +95,20 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * /** Check if the @param angle is not between 0 and pi/2 and not between -pi/2
+     * and -pi.
+     */
     @Override
-    public final BallsControllerBuilder addMinusAngleRadians(final double angle) {
+    public BallsControllerBuilder addMinusAngleRadians(final double angle) {
         return this.addMinusAngleDegrees(angle * 180 / Math.PI);
     }
 
+    /**
+     * Check if @param timeConverter is not null and add it.
+     */
     @Override
-    public final BallsControllerBuilder addTimeMeasures(final TimeConverter timeConverter) {
+    public BallsControllerBuilder addTimeMeasures(final TimeConverter timeConverter) {
         if (Objects.isNull(time)) {
             throw new IllegalArgumentException();
         }
@@ -91,8 +116,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if @param initialBalls is grater than 0 and add it.
+     */
     @Override
-    public final BallsControllerBuilder addInitialBalls(final int initialBalls) {
+    public BallsControllerBuilder addInitialBalls(final int initialBalls) {
         if (initialBalls <= 0) {
             throw new IllegalArgumentException();
         }
@@ -100,8 +128,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if @param ballsBuilder is not null and add it.
+     */
     @Override
-    public final BallsControllerBuilder addBallsBuilder(final BallBuilder ballsBuilder) {
+    public BallsControllerBuilder addBallsBuilder(final BallBuilder ballsBuilder) {
         if (Objects.isNull(ballsBuilder)) {
             throw new IllegalArgumentException();
         }
@@ -109,8 +140,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if @param startPoint is not null and add it.
+     */
     @Override
-    public final BallsControllerBuilder addStartPosition(final Point2D startPoint) {
+    public BallsControllerBuilder addStartPosition(final Point2D startPoint) {
         if (Objects.isNull(startPoint)) {
             throw new IllegalArgumentException();
         }
@@ -118,8 +152,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if the @param timeInterval is grater than 0 and add it.
+     */
     @Override
-    public final BallsControllerBuilder addTimeInterval(final long timeInterval) {
+    public BallsControllerBuilder addTimeInterval(final long timeInterval) {
         if (timeInterval <= 0) {
             throw new IllegalArgumentException();
         }
@@ -127,8 +164,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if the @param stepBetweenBalls is grater than 0 and add it.
+     */
     @Override
-    public final BallsControllerBuilder addNumberOfStepBetweenBalls(final int stepBetweenBalls) {
+    public BallsControllerBuilder addNumberOfStepBetweenBalls(final int stepBetweenBalls) {
         if (stepBetweenBalls < 0) {
             throw new IllegalArgumentException();
         }
@@ -136,8 +176,11 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * Check if @param endLaunch is not null and add it.
+     */
     @Override
-    public final BallsControllerBuilder addEndLaunch(final Runnable endLaunch) {
+    public BallsControllerBuilder addEndLaunch(final Runnable endLaunch) {
         if (Objects.isNull(endLaunch)) {
             throw new IllegalArgumentException();
         }
@@ -145,41 +188,48 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         return this;
     }
 
+    /**
+     * build the BallsController.
+     */
     @Override
-    public final BallsController build() {
-        if (Objects.isNull(this.type) || Objects.isNull(this.time)
-                || Objects.isNull(this.pause) || Objects.isNull(this.timeConverter)) {
+    public BallsController build() {
+        if (Objects.isNull(this.type) || Objects.isNull(this.time) || Objects.isNull(this.pause)
+                || Objects.isNull(this.timeConverter)) {
             throw new IllegalStateException();
         }
 
         BallsAgentFactory ballsAgentFactory;
         switch (this.type) {
-            case SINGLE_THREAD:
-                ballsAgentFactory = new BallsAgentFactorySingleThread();
-                break;
-            case MULTI_THREAD:
-                ballsAgentFactory = new BallsAgentFactoryMultiThread();
-                break;
-            default:
-                throw new IllegalStateException("Unexpected value: " + this.type);
+        case SINGLE_THREAD:
+            ballsAgentFactory = new SingleThreadBallsAgentFactory();
+            break;
+        case MULTI_THREAD:
+            ballsAgentFactory = new MultiThreadBallsAgentFactory();
+            break;
+        default:
+            throw new IllegalStateException("Unexpected value: " + this.type);
         }
         final Set<Ball> balls = new HashSet<>();
         BallsAgent ballsAgent;
         LaunchController launchController;
         switch (this.pause) {
-            case PAUSE:
-                ballsAgent = ballsAgentFactory.pauseBallsAgent(this.startPoint, this.timeConverter, this.timeInterval, this.time);
-                launchController = this.launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent, this.timeConverter, this.timeInterval * this.stepBetweenBalls, angle);
-                break;
-            case UNPAUSE:
-                ballsAgent = ballsAgentFactory.noPauseBallsAgent(this.startPoint, this.timeConverter, this.timeInterval, this.time);
-                launchController = this.launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent, this.timeConverter, this.timeInterval * this.stepBetweenBalls, this.angle);
-                break;
-            default:
-                throw new IllegalStateException("Unexpected value: " + this.pause);
+        case PAUSE:
+            ballsAgent = ballsAgentFactory.pauseBallsAgent(this.startPoint, this.timeConverter, this.timeInterval,
+                    this.time);
+            launchController = this.launchControllerFactory.standardThreadPauseBallLaunch(balls, ballsAgent,
+                    this.timeConverter, this.timeInterval * this.stepBetweenBalls, angle);
+            break;
+        case UNPAUSE:
+            ballsAgent = ballsAgentFactory.noPauseBallsAgent(this.startPoint, this.timeConverter, this.timeInterval,
+                    this.time);
+            launchController = this.launchControllerFactory.standardThreadBallLaunch(balls, ballsAgent,
+                    this.timeConverter, this.timeInterval * this.stepBetweenBalls, this.angle);
+            break;
+        default:
+            throw new IllegalStateException("Unexpected value: " + this.pause);
         }
         final AtomicBoolean notify = new AtomicBoolean(false);
-        final Counter<Integer> ballsToAdd = new CounterFactoryInteger().standardCounter();
+        final Counter<Integer> ballsToAdd = new IntegerCounterFactory().standardCounter();
         this.ballsBuilder = this.ballsBuilder.addStop(ball -> {
             ballsAgent.setEndPoint(ball.getPosition());
             ballsAgent.groupBall(ball);
@@ -187,9 +237,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
                 if (ballsAgent.areBallsStationary() && ballsAgent.areBallsGrouped() && !notify.get()) {
                     for (final int ignored : new RangeFactoryImpl().standardRange(ballsToAdd.getValue())) {
                         synchronized (balls) {
-                            balls.add(ballsBuilder
-                                    .addStartPosition(ballsAgent.getStartPoint())
-                                    .build());
+                            balls.add(ballsBuilder.addStartPosition(ballsAgent.getStartPoint()).build());
                         }
                     }
                     ballsToAdd.reset();
@@ -200,9 +248,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
         });
 
         for (final int ignored : new RangeFactoryImpl().standardRange(this.initialBalls)) {
-            balls.add(this.ballsBuilder
-                    .addStartPosition(ballsAgent.getStartPoint())
-                    .build());
+            balls.add(this.ballsBuilder.addStartPosition(ballsAgent.getStartPoint()).build());
         }
         return new BallsController() {
             @Override
@@ -224,9 +270,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
             public void addBall() {
                 if (this.areBallsStationary()) {
                     synchronized (balls) {
-                        balls.add(ballsBuilder
-                                .addStartPosition(ballsAgent.getStartPoint())
-                                .build());
+                        balls.add(ballsBuilder.addStartPosition(ballsAgent.getStartPoint()).build());
                     }
                 } else {
                     ballsToAdd.increment();

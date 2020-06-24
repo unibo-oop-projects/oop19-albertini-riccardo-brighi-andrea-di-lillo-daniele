@@ -1,13 +1,17 @@
 package controller.ballscontroller;
 
-public abstract class PauseThread extends Thread implements Pause {
+/**
+ * Abstract class that use Thread and can pause it.
+ *
+ */
+public abstract class AbstractPauseThread extends Thread implements Pause {
 
-    private volatile boolean isPause = false;
+    private volatile boolean isPause;
     private volatile boolean isOver = true;
-    private volatile boolean isEndGame = false;
+    private volatile boolean isEndGame;
 
     /**
-     * thread method.
+     * run, thread method.
      */
     @Override
     public void run() {
@@ -20,8 +24,16 @@ public abstract class PauseThread extends Thread implements Pause {
         }
     }
 
+    /**
+     * the method to implement that is looped until the conditionOver if true and
+     * restart when is call method start.
+     */
     protected abstract void loop();
 
+    /**
+     * 
+     * @return true if the thread is over but can be restart
+     */
     protected abstract boolean conditionOver();
 
     /**
@@ -49,7 +61,8 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     /**
-     * pause the current thread if the variable pause is true (use inside the run or loop method).
+     * pause the current thread if the variable pause is true (use inside the run or
+     * loop method).
      */
     protected synchronized void pauseThread() {
         if (this.isPause) {
@@ -97,7 +110,8 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     /**
-     * set the params for the end (not definitive) for the thread, put it in pause until start.
+     * set the value for the end (not definitive) for the thread, put it in pause
+     * until start.
      */
     protected synchronized void over() {
         this.isOver = true;
@@ -111,7 +125,7 @@ public abstract class PauseThread extends Thread implements Pause {
     }
 
     /**
-     * set the params for the define end of the thread.
+     * set the value for the define end of the thread.
      */
     @Override
     public synchronized void endGame() {

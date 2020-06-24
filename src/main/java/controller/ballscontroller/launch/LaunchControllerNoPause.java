@@ -2,12 +2,21 @@ package controller.ballscontroller.launch;
 
 import element.Vector2D;
 
+/**
+ * 
+ * Class for a LaunchController without pause.
+ *
+ */
 public class LaunchControllerNoPause implements LaunchController {
 
     private final LaunchController thread;
 
-    public LaunchControllerNoPause(final LaunchController thread) {
-        this.thread = thread;
+    /**
+     * 
+     * @param launchController the launch controller with pause
+     */
+    public LaunchControllerNoPause(final LaunchController launchController) {
+        this.thread = launchController;
     }
 
     /**

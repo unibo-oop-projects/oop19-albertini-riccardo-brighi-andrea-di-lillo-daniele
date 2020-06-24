@@ -1,5 +1,9 @@
 package controller.ballscontroller.time;
 
+/**
+ * 
+ * Class that implements Timer.
+ */
 public class TimerImpl implements Timer {
 
     private final Time calculateTime;
@@ -7,6 +11,12 @@ public class TimerImpl implements Timer {
     private final long timeInterval;
     private long lastUpdate;
 
+    /**
+     * 
+     * @param calculateTime the time to calculate
+     * @param timeConverter the conversion of time
+     * @param timeInterval the abstract interval of time
+     */
     public TimerImpl(final Time calculateTime, final TimeConverter timeConverter, final long timeInterval) {
         this.calculateTime = calculateTime;
         this.timeInterval = timeInterval;

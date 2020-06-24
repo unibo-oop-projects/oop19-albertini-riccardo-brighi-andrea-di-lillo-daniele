@@ -1,5 +1,10 @@
 package controller.ballscontroller.time;
 
+/**
+ * 
+ * Interface of Timer.
+ *
+ */
 public interface Timer {
 
     /**

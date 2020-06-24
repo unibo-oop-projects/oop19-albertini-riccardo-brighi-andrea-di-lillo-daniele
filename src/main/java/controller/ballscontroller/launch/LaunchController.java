@@ -3,6 +3,11 @@ package controller.ballscontroller.launch;
 import controller.ballscontroller.Pause;
 import element.Vector2D;
 
+/**
+ * 
+ * Interface for LaunchController.
+ *
+ */
 public interface LaunchController extends Pause {
 
 

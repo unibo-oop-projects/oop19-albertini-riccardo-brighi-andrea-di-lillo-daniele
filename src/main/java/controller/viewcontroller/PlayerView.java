@@ -47,6 +47,12 @@ public final class PlayerView implements Initializable {
     }
 
 
+    /**
+     * Update the value of the view elements.
+     *
+     * @param location The location used to resolve relative paths for the root object, or null if the location is not known.
+     * @param resources The resources used to localize the root object, or null if the root object was not localized.
+     */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         try {
@@ -111,7 +117,7 @@ public final class PlayerView implements Initializable {
     }
 
     @FXML
-    public void onClickLoLogout() {
+    private void onClickLogout() {
         try {
             collection.logout();
             final Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/playerInsertionPage.fxml"));

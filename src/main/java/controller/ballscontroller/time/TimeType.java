@@ -2,6 +2,10 @@ package controller.ballscontroller.time;
 
 import java.util.function.BiFunction;
 
+/**
+ * Possible implementation of Time.
+ *
+ */
 public enum TimeType implements Time {
     /**
      * use the elapsed time.

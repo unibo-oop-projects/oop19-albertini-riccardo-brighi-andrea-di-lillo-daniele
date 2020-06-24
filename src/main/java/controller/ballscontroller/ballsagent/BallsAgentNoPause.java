@@ -1,80 +1,128 @@
 package controller.ballscontroller.ballsagent;
 
 import element.Point2D;
+
 import model.ball.Ball;
 
 import java.util.Optional;
+
+/**
+ * A class that create a ballsAgent without pause from one with pause.
+ *
+ */
 
 public class BallsAgentNoPause implements BallsAgent {
 
     private final BallsAgent ballsAgent;
 
+    /**
+     * 
+     * @param ballsAgent the BallsAgent with pause.
+     */
     public BallsAgentNoPause(final BallsAgent ballsAgent) {
         this.ballsAgent = ballsAgent;
     }
 
+    /**
+     * @throw UnsupportedOperationException
+     */
     @Override
-    public final void restart() {
+    public void restart() {
         throw new UnsupportedOperationException();
     }
 
+    /**
+     * @throw UnsupportedOperationException
+     */
     @Override
-    public final void pause() {
+    public void pause() {
         throw new UnsupportedOperationException();
     }
 
+    /**
+     * end the game.
+     */
     @Override
-    public final void endGame() {
+    public void endGame() {
         this.ballsAgent.endGame();
     }
 
+    /**
+     * move the ball.
+     */
     @Override
     public final void move(final Ball ball) {
         ballsAgent.move(ball);
     }
 
+    /**
+     * @return false
+     */
     @Override
-    public final boolean isPause() {
-        return ballsAgent.isPause();
+    public boolean isPause() {
+        return false;
     }
 
+    /**
+     * @return true if the ballsAgent is over
+     */
     @Override
-    public final boolean isOver() {
+    public boolean isOver() {
         return ballsAgent.isOver();
     }
 
+    /**
+     * @return true if game is end
+     */
     @Override
-    public final boolean isEndGame() {
+    public boolean isEndGame() {
         return this.ballsAgent.isEndGame();
     }
 
+    /**
+     * set the end point.
+     */
     @Override
-    public final void setEndPoint(final Point2D endPoint) {
+    public void setEndPoint(final Point2D endPoint) {
         ballsAgent.setEndPoint(endPoint);
     }
 
+    /**
+     * @return the start point.
+     */
     @Override
     public final Point2D getStartPoint() {
         return ballsAgent.getStartPoint();
     }
 
+    /**
+     * @return the end point if is present.
+     */
     @Override
-    public final Optional<Point2D> getEndPoint() {
+    public Optional<Point2D> getEndPoint() {
         return ballsAgent.getEndPoint();
     }
 
+    /**
+     * group the @param ball with the other.
+     */
     @Override
-    public final void groupBall(final Ball ball) {
+    public void groupBall(final Ball ball) {
         ballsAgent.groupBall(ball);
     }
 
+    /**
+     * @return true if the ball are stationary.
+     */
     @Override
-    public final boolean areBallsStationary() {
+    public boolean areBallsStationary() {
         return ballsAgent.areBallsStationary();
     }
-
+    /**
+     * @return true if the ball are grouped.
+     */
     @Override
-    public final boolean areBallsGrouped() {
+    public boolean areBallsGrouped() {
         return this.ballsAgent.areBallsGrouped();
     }
 }

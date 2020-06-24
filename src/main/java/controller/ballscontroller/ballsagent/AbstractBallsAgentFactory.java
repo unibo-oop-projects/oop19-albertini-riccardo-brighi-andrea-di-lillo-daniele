@@ -1,6 +1,6 @@
 package controller.ballscontroller.ballsagent;
 
-import controller.ballscontroller.MoveThread;
+import controller.ballscontroller.AbstractMoveThread;
 import controller.ballscontroller.Pause;
 import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
@@ -11,7 +11,16 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
+/**
+ * Factory for the BallsAgents, define joint operations.
+ *
+ */
+public abstract class AbstractBallsAgentFactory implements BallsAgentFactory {
+
+    /**
+     * 
+     * Interface used to move the balls.
+     */
     protected interface BallsAgentMovement extends Pause {
 
         /**
@@ -24,7 +33,7 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
          * @return the Thread that move the ball
          */
 
-        MoveThread getBallThread(Ball ball);
+        AbstractMoveThread getBallThread(Ball ball);
 
         /**
          * @return the set of balls
@@ -33,13 +42,21 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
 
     }
 
+    /**
+     * create a BallsAgent that not support pause.
+     */
     @Override
-    public final BallsAgent noPauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
+    public BallsAgent noPauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter,
+            final long timeInterval, final Time time) {
         return new BallsAgentNoPause(this.pauseBallsAgent(startPoint, timeConverter, timeInterval, time));
     }
 
+    /**
+     * create a BallsAgent that support pause.
+     */
     @Override
-    public final BallsAgent pauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter, final long timeInterval, final Time time) {
+    public BallsAgent pauseBallsAgent(final Point2D startPoint, final TimeConverter timeConverter,
+            final long timeInterval, final Time time) {
         return new BallsAgent() {
 
             private Point2D startPosition = startPoint;
@@ -80,10 +97,11 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
                     throw new IllegalArgumentException();
                 }
                 if (!ball.getPosition().equals(this.getEndPoint().get())) {
-                    ball.setDirection(this.getEndPoint().orElseThrow(IllegalStateException::new).subtraction(ball.getPosition()));
+                    ball.setDirection(
+                            this.getEndPoint().orElseThrow(IllegalStateException::new).subtraction(ball.getPosition()));
                     ball.setDestination(this.getEndPoint().get());
                     ball.notAbleToCollide();
-                    final MoveThread thread = this.ballsAgentMovement.getBallThread(ball);
+                    final AbstractMoveThread thread = this.ballsAgentMovement.getBallThread(ball);
                     if (thread.isOver()) {
                         thread.start();
                     }
@@ -99,14 +117,16 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
             @Override
             public boolean areBallsStationary() {
                 synchronized (this.ballsAgentMovement) {
-                    return this.ballsAgentMovement.getBalls().isEmpty() || this.ballsAgentMovement.getBalls().stream().allMatch(Ball::isStationary);
+                    return this.ballsAgentMovement.getBalls().isEmpty()
+                            || this.ballsAgentMovement.getBalls().stream().allMatch(Ball::isStationary);
                 }
             }
 
             @Override
             public boolean areBallsGrouped() {
                 synchronized (this.ballsAgentMovement) {
-                    return this.ballsAgentMovement.getBalls().isEmpty() || this.ballsAgentMovement.getBalls().stream().map(Ball::getPosition).distinct().count() == 1;
+                    return this.ballsAgentMovement.getBalls().isEmpty() || this.ballsAgentMovement.getBalls().stream()
+                            .map(Ball::getPosition).distinct().count() == 1;
                 }
             }
 
@@ -142,13 +162,12 @@ public abstract class BallsAgentFactoryAbstract implements BallsAgentFactory {
         };
     }
 
-
     /**
      * @param timeConverter the unit to converter
      * @param timeInterval  the interval between the ball
      * @param calculateTime the function to calculate the time
      * @return a BallsAgentInternal
      */
-    protected abstract BallsAgentMovement ballsAgentMovement(TimeConverter timeConverter, long timeInterval, Time calculateTime);
+    protected abstract BallsAgentMovement ballsAgentMovement(TimeConverter timeConverter, long timeInterval,
+            Time calculateTime);
 }
-

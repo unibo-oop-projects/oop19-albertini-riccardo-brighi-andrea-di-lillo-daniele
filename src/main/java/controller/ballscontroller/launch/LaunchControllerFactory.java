@@ -6,6 +6,11 @@ import model.ball.Ball;
 
 import java.util.Set;
 
+/**
+ * 
+ * Interface for the factory for the LaunchController.
+ *
+ */
 public interface LaunchControllerFactory {
 
     /**
