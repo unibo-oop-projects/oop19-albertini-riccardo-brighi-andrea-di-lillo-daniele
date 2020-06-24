@@ -4,7 +4,7 @@ package utility;
  * 
  * Factory for the counter.
  *
- * @param <T>
+ * @param <T> type of value of counter
  */
 public interface CounterFactory<T extends Number & Comparable<T>> {
 
