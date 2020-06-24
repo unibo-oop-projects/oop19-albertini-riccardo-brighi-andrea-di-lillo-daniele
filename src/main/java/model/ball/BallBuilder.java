@@ -2,8 +2,16 @@ package model.ball;
 
 import element.Point2D;
 
+/**
+ * Interface for the builder of the ball.
+ *
+ */
 public interface BallBuilder {
 
+    /**
+     * Interface for the movement of the ball.
+     *
+     */
     interface Movement {
         /**
          *
@@ -12,6 +20,10 @@ public interface BallBuilder {
         void ballMovement(Ball ball);
     }
 
+    /**
+     * Interface for the stop of the ball.
+     *
+     */
     interface Stop {
         /**
          *
