@@ -1,11 +1,17 @@
 package controller.ballscontroller;
 
 import element.Point2D;
+
 import element.Vector2D;
 import model.ball.Ball;
 
 import java.util.Set;
 
+/**
+ * 
+ * Interface that represent the balls controller.
+ *
+ */
 public interface BallsController extends Pause {
 
     /**
@@ -35,7 +41,8 @@ public interface BallsController extends Pause {
     Set<Ball> getBalls();
 
     /**
-     * @return true if all the balls have direction equal to the vector arithmetic null else false
+     * @return true if all the balls have direction equal to the vector arithmetic
+     *         null else false
      */
 
     boolean areBallsStationary();

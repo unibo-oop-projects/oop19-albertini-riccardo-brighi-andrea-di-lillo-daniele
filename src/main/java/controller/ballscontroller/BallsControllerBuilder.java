@@ -1,20 +1,32 @@
 package controller.ballscontroller;
 
 import controller.ballscontroller.time.Time;
+
 import controller.ballscontroller.time.TimeConverter;
 import element.Point2D;
 import model.ball.BallBuilder;
 
+/**
+ * Interface that build the BallsController.
+ *
+ */
+
 public interface BallsControllerBuilder {
 
+    /**
+     * The two possible type of thread used by BallsController.
+     *
+     */
     enum Type {
-        SINGLE_THREAD,
-        MULTI_THREAD
+        SINGLE_THREAD, MULTI_THREAD
     }
 
+    /**
+     * The two possible type of pause used by BallsController.
+     *
+     */
     enum Pause {
-        PAUSE,
-        UNPAUSE
+        PAUSE, UNPAUSE
     }
 
     /**
@@ -49,14 +61,14 @@ public interface BallsControllerBuilder {
     /**
      * @param angle the minus angle of the launch
      * @return the BallsControllerBuilder
-     * @throws IllegalArgumentException if the @param angle is not between 0 90 and -90 -180
+     * @throws IllegalArgumentException if the @param angle is not validate
      */
     BallsControllerBuilder addMinusAngleDegrees(double angle);
 
     /**
      * @param angle the minus angle of the launch
      * @return the BallsControllerBuilder
-     * @throws IllegalArgumentException if the @param angle is not between 0 pi/2 and -pi/2 -pi
+     * @throws IllegalArgumentException if the @param angle is not validate
      */
     BallsControllerBuilder addMinusAngleRadians(double angle);
 
@@ -115,6 +127,5 @@ public interface BallsControllerBuilder {
      */
 
     BallsControllerBuilder addEndLaunch(Runnable endLaunch);
-
 
 }
