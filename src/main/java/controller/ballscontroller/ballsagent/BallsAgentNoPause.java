@@ -22,7 +22,7 @@ public class BallsAgentNoPause implements BallsAgent {
     }
 
     /**
-     * @throw UnsupportedOperationException always
+     * @throws UnsupportedOperationException always
      */
     @Override
     public void restart() throws UnsupportedOperationException {
@@ -30,7 +30,7 @@ public class BallsAgentNoPause implements BallsAgent {
     }
 
     /**
-     * @throw UnsupportedOperationException always
+     * @throws UnsupportedOperationException always
      */
     @Override
     public void pause() throws UnsupportedOperationException {
