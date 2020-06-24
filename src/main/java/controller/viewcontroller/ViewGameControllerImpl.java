@@ -1,7 +1,7 @@
 package controller.viewcontroller;
 
-import controller.gameController.GameController;
-import controller.gameController.GameControllerImpl;
+import controller.gamecontroller.GameController;
+import controller.gamecontroller.GameControllerImpl;
 import controller.maincontroller.MainController;
 import controller.maincontroller.MainControllerImpl;
 import controller.mouseactions.MouseMovement;
@@ -84,9 +84,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*Game Controller*/
     private GameController gameController;
 
-    private int playerBestScore = 0;
-    private final double blockPaneWidth = 350;
-    private int easterEgg = 0;
+    private static double blockPaneWidth = 350;
+    private int playerBestScore;
+    private int easterEgg;
     private List<Shape> myBlock = new ArrayList<>();
 
     private static final double BLOCKPANE_HEIGHT = 600;
@@ -100,6 +100,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     public void initialize() throws IOException, ParseException {
 
+        this.playerBestScore = 0;
+        this.easterEgg = 0;
+
         this.blockPane.setPrefWidth(this.blockPaneWidth);
         this.blockPane.setPrefHeight(BLOCKPANE_HEIGHT);
 
@@ -110,7 +113,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         this.mainController = new MainControllerImpl(this);
         this.gameController = new GameControllerImpl(this.mainController, this);
 
-        Set<Point2D> firstPosition = new HashSet<>();
+        final Set<Point2D> firstPosition = new HashSet<>();
         firstPosition.add(this.mainController.getBallsStartPosition());
         this.drawBalls(firstPosition);
 
@@ -123,6 +126,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
         new MouseMovement(this.gameBorderPane, this.mainController).addAllEvent();
     }
 
+    @Override
     public Point2D getPosition(final Shape shape) {
         if (shape instanceof BlockViewImpl) {
             return new Point2DImpl(((BlockViewImpl) shape).getX(), ((BlockViewImpl) shape).getY());
@@ -133,8 +137,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void addPausePage() throws IOException {
         /* Aggiungiamo pagina Pause */
-        FXMLLoader loaderPause = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause.fxml"));
-        Pane panePause = loaderPause.load();
+        final FXMLLoader loaderPause = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause.fxml"));
+        final Pane panePause = loaderPause.load();
         this.pauseController = loaderPause.getController();
         this.pauseController.init(() -> this.mainController.restartGame());
         this.mainPane.getChildren().add(panePause);
@@ -142,42 +146,45 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void addHelpPage() throws IOException {
         /* Aggiungiamo pagina Help */
-        FXMLLoader loaderHelp = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
-        Pane paneHelp = loaderHelp.load();
+        final FXMLLoader loaderHelp = new FXMLLoader(ClassLoader.getSystemResource("layouts/helpPage.fxml"));
+        final Pane paneHelp = loaderHelp.load();
         this.helpController = loaderHelp.getController();
         this.helpController.init(false, () -> this.mainController.restartGame());
         this.mainPane.getChildren().add(paneHelp);
     }
 
     private void addLosePage() throws IOException {
-        FXMLLoader loaderEndGame = new FXMLLoader(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
-        Parent root = loaderEndGame.load();
+        final FXMLLoader loaderEndGame = new FXMLLoader(ClassLoader.getSystemResource("layouts/endGamePage.fxml"));
+        final Parent root = loaderEndGame.load();
         //Set Y of second scene to Height of window
         root.translateYProperty().set(this.mainPane.getScene().getHeight());
         //Add second scene. Now both first and second scene is present
         this.mainPane.getChildren().add(root);
 
         /*FinalPage Controller*/
-        FinalPageController finalPageController = loaderEndGame.getController();
+        final FinalPageController finalPageController = loaderEndGame.getController();
         finalPageController.setPlayerScore(Integer.parseInt(this.lblPoint.getText()), this.mainController.getEarnedMoney());
 
         //Create new TimeLine animation
-        Timeline timeline = new Timeline();
+        final Timeline timeline = new Timeline();
         //Animate Y property
-        KeyValue kv = new KeyValue(root.translateYProperty(), 0, Interpolator.EASE_IN);
-        KeyFrame kf = new KeyFrame(Duration.seconds(FRAME_DURATION), kv);
+        final KeyValue kv = new KeyValue(root.translateYProperty(), 0, Interpolator.EASE_IN);
+        final KeyFrame kf = new KeyFrame(Duration.seconds(FRAME_DURATION), kv);
         timeline.getKeyFrames().add(kf);
         timeline.play();
     }
 
+    @Override
     public double getBlockPaneWidth() {
         return this.blockPaneWidth;
     }
 
+    @Override
     public List<Shape> getMyBlock() {
         return this.myBlock;
     }
 
+    @Override
     public void drawBalls(final Set<Point2D> point2DSet) {
         Platform.runLater(() -> {
             this.blockPane.getChildren().removeIf(i -> i instanceof BallView);
@@ -212,16 +219,16 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void addNewBlockLine(final List<Shape> list) {
         Platform.runLater(() -> {
-            for (Shape block : this.myBlock) {
+            for (final Shape block : this.myBlock) {
                 double y = this.getPosition(block).getY();
                 y += DEFAULT_X_STEP;
                 if (block instanceof BlockViewImpl) {
-                    BlockViewImpl selectedBlock = (BlockViewImpl) block;
+                    final BlockViewImpl selectedBlock = (BlockViewImpl) block;
                     selectedBlock.updateBrightnessColor(false);
                     selectedBlock.setY(y);
                     selectedBlock.getText().setY(y + DEFAULT_Y_STEP);
                 } else {
-                    BonusView selectedBonus = (BonusView) block;
+                    final BonusView selectedBonus = (BonusView) block;
                     selectedBonus.setPosition(new Point2DImpl(selectedBonus.getPosition().getX(), y));
                 }
             }
@@ -231,7 +238,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
             this.incrementPointLabel();
             this.removeBonus();
 
-            int checkBonus = (int) this.myBlock.stream()
+            final int checkBonus = (int) this.myBlock.stream()
                     .filter(i -> i instanceof BonusViewImpl).count();
 
             if (checkBonus < 3) {
@@ -252,10 +259,12 @@ public final class ViewGameControllerImpl implements ViewGameController {
         });
     }
 
+    @Override
     public void newLine() {
         this.addNewBlockLine(this.gameController.newBlockLine(Integer.parseInt(this.lblPoint.getText()) + 1));
     }
 
+    @Override
     public void columnHit(final double index) {
         Platform.runLater(() -> this.myBlock.stream()
                 .filter(i -> i instanceof BlockViewImpl)
@@ -263,6 +272,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 .forEach(i -> this.normalBlockHit(i, 1)));
     }
 
+    @Override
     public void rowHit(final double index) {
         Platform.runLater(() -> this.myBlock.stream()
                 .filter(i -> i instanceof BlockViewImpl)
@@ -270,8 +280,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
                 .forEach(i -> this.normalBlockHit(i, 1)));
     }
 
+    @Override
     public void blockHit(final List<Shape> blockList, final int amount) {
-        for (Shape block : blockList) {
+        for (final Shape block : blockList) {
             if (block instanceof BlockViewImpl) {
                 this.normalBlockHit(block, amount);
             } else {
@@ -282,8 +293,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void normalBlockHit(final Shape block, final int amount) {
         Platform.runLater(() -> {
-            BlockViewImpl blockHitted = (BlockViewImpl) block;
-            blockHitted.getHit(amount);
+            final BlockViewImpl blockHitted = (BlockViewImpl) block;
+            blockHitted.blockHit(amount);
             if (blockHitted.deletedBlock()) {
                 this.blockPane.getChildren().remove(blockHitted);
                 this.blockPane.getChildren().remove(blockHitted.getText());
@@ -294,8 +305,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     private void bonusBlockHit(final Shape bonusBlock) {
         Platform.runLater(() -> {
-            BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
-            boolean bt = bonusHitted.getLogicBonus().hit();
+            final BonusViewImpl bonusHitted = (BonusViewImpl) bonusBlock;
+            final boolean bt = bonusHitted.getLogicBonus().hit();
             if (bt) {
                 this.blockPane.getChildren().remove(bonusBlock);
                 this.myBlock.remove(bonusBlock);
@@ -309,7 +320,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void removeBonus() {
-        List<Shape> tmpBonus = new ArrayList<>();
+        final List<Shape> tmpBonus = new ArrayList<>();
         final int rowDelete = 5;
         this.myBlock.stream()
                 .filter(i -> i instanceof BonusView)
@@ -368,7 +379,7 @@ public final class ViewGameControllerImpl implements ViewGameController {
     }
 
     private void runEasterEgg() {
-        ImageView img = new ImageView();
+        final ImageView img = new ImageView();
         img.setImage(new Image(String.valueOf(ClassLoader.getSystemResource("images/EasterEgg.png"))));
         img.setFitHeight(HEIGHT_IMG);
         img.setFitWidth(WIDTH_IMG);

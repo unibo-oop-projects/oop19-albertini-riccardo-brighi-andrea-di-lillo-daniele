@@ -1,4 +1,4 @@
-package controller.gameController;
+package controller.gamecontroller;
 
 import controller.maincontroller.MainController;
 import controller.viewcontroller.ViewGameController;

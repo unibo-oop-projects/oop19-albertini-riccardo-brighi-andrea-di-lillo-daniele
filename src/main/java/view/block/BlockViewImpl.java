@@ -10,7 +10,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
 
     private final Block block;
     private final Text text;
-    private final double blockStroke = 3;
+    private static double blockStroke = 3;
     private Color colorValue;
 
     private static final double RED_MAX = 10;
@@ -73,6 +73,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
      * @param control it's used to understand if we have a hit o a new line (different brighten)
      * this method permit to change the brightness color of block
      */
+    @Override
     public void updateBrightnessColor(final boolean control) {
         if (control) {
             this.colorValue = this.colorValue.desaturate().desaturate().brighter().brighter();
@@ -121,6 +122,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
      * @return the Text of value block
      * getter of Text
      */
+    @Override
     public Text getText() {
         return this.text;
     }
@@ -129,6 +131,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
      * @return the 'logic' block
      * getter of 'logic' block
      */
+    @Override
     public Block getBlock() {
         return this.block;
     }
@@ -136,6 +139,7 @@ public class BlockViewImpl extends Rectangle implements BlockView {
     /**
      * @return true if the block has been deleted (value minor or equal to 0), false otherwise
      */
+    @Override
     public boolean deletedBlock() {
         return this.block.getValueBlock() <= 0;
     }
@@ -144,7 +148,8 @@ public class BlockViewImpl extends Rectangle implements BlockView {
      * @param value amount of hit
      * this method is called when a block get hitted, he change color and block value
      */
-    public void getHit(final int value) {
+    @Override
+    public void blockHit(final int value) {
         this.block.setValueBlock(this.block.getValueBlock() - value);
         this.setBlockColor();
         this.updateBrightnessColor(true);

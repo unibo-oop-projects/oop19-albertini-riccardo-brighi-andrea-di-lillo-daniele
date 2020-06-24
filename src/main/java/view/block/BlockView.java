@@ -32,6 +32,6 @@ public interface BlockView {
      * @param value amount of hit
      * this method is called when a block get hitted, he change color and block value
      */
-    void getHit(int value);
+    void blockHit(int value);
 
 }
