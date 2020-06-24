@@ -42,7 +42,7 @@ public class TestBallsControllerBuilder {
                 .addBallsBuilder(new BallBuilderImpl()
                         .addDamage(1)
                         .addStartSpeed(0.1)
-                        .setRadius(1))
+                        .addRadius(1))
                 .addInitialBalls(1)
                 .addType(BallsControllerBuilder.Type.SINGLE_THREAD)
                 .addPause(BallsControllerBuilder.Pause.PAUSE)
