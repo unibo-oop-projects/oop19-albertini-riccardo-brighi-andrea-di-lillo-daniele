@@ -1,6 +1,6 @@
 package controller.ballscontroller.launch;
 
-import controller.ballscontroller.PauseThread;
+import controller.ballscontroller.AbstractPauseThread;
 import controller.ballscontroller.time.TimeConverter;
 import controller.ballscontroller.ballsagent.BallsAgent;
 import element.Vector2D;
@@ -10,9 +10,13 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * Factory to create a launchController.
+ *
+ */
 public class LaunchControllerFactoryImpl implements LaunchControllerFactory {
 
-    private static final class LaunchControllerThread extends PauseThread implements LaunchController {
+    private static final class LaunchControllerThread extends AbstractPauseThread implements LaunchController {
         private Optional<Vector2D> direction = Optional.empty();
         private final double minAngle;
         private final BallsAgent ballsAgent;
