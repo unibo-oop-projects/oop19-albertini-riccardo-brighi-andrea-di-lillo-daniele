@@ -31,6 +31,7 @@ public final class PlayersCollectionImpl implements PlayersCollection {
      *
      * @return return the PlayersCollection object serialized in File System
      * @throws IOException if any error occurred
+     * @throws ParseException if any error parsing the json file occurred
      */
     public static PlayersCollection getCollectionFromDisk() throws IOException, ParseException {
         final String path = getPath();

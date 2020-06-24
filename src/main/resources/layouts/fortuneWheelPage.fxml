@@ -64,6 +64,11 @@
                      </Button>
                   </children>
                </HBox>
+               <Label style="-fx-font-family: SquareFont;" text="Prezzo: 3 monetine" textFill="WHITE">
+                  <font>
+                     <Font size="20.0" />
+                  </font>
+               </Label>
             </children>
          </VBox>
       </center>
