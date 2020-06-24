@@ -44,7 +44,6 @@ public final class FortuneWheelController implements Initializable {
 
     private Random random;
 
-    @edu.umd.cs.findbugs.annotations.SuppressFBWarnings("DMI_RANDOM_USED_ONLY_ONCE")
     @FXML
     public void rotate() {
         if (running) {
