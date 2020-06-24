@@ -78,6 +78,7 @@ public final class SecurePlayersSerializator extends SerializatorDecorator {
                 return Optional.empty();
             }
             Logger.error("ERROR! Cannot open or parse secure codes file");
+            throw e;
         }
     }
 
