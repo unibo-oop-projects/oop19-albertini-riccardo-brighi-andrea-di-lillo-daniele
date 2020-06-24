@@ -10,6 +10,7 @@ import java.util.Optional;
  * Class to implement all collision with borders.
  */
 final class CollisionBordersImpl extends DefaultReallocation implements CollisionBorders {
+    private static final double PRECISION = .0000001;
     private final double top;
     private final double left;
     private final double bottom;
@@ -30,15 +31,16 @@ final class CollisionBordersImpl extends DefaultReallocation implements Collisio
 
     @Override
     public synchronized Optional<CollisionDetected> checkCollision(final Ball ball, final Point2D relocatedPosition) {
-        if (relocatedPosition.getY() + ball.getRadius() == top) {
+        if (Math.abs(relocatedPosition.getY() + ball.getRadius() - top) < PRECISION) {
             return this.collisionWithBottomBorder(relocatedPosition);
         }
         Vector2D newDirection = ball.getDirection();
-        if (relocatedPosition.getY() - ball.getRadius() == bottom) {
+        if (Math.abs(relocatedPosition.getY() - ball.getRadius() - bottom) < PRECISION) {
             System.out.println("Collision Top Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent(), newDirection.getYComponent() * -1);
         }
-        if (relocatedPosition.getX() + ball.getRadius() == left || relocatedPosition.getX() - ball.getRadius() == right) {
+        if (Math.abs(relocatedPosition.getX() + ball.getRadius() - left) < PRECISION
+                || Math.abs(relocatedPosition.getX() - ball.getRadius() - right) < PRECISION) {
             System.out.println("Collision Lateral Border");
             newDirection = new Vector2DImpl(newDirection.getXComponent() * -1, newDirection.getYComponent());
         }
