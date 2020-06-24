@@ -3,7 +3,6 @@ package controller.viewcontroller;
 import element.Point2D;
 import javafx.scene.shape.Shape;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 
@@ -27,7 +26,7 @@ public interface ViewGameController {
     /**
      * used to create a new line of blocks.
      */
-    void newLine() throws IOException;
+    void newLine();
 
     /**
      * @param blockList all block hitted (normal and bonus)
