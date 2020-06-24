@@ -2,6 +2,10 @@ package view.ball;
 
 import element.Point2D;
 
+/**
+ * Interface for the View of the Ball.
+ *
+ */
 public interface BallView {
 
     /**
@@ -10,7 +14,7 @@ public interface BallView {
     double getRadius();
 
     /**
-     * @return the position of hte ball
+     * @return the position of the ball
      */
 
     Point2D getPosition();

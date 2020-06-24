@@ -2,6 +2,11 @@ package utility;
 
 import java.util.Set;
 
+/**
+ * Interface useful for Observer pattern.
+ *
+ * @param <T> the type of the value of the source
+ */
 public interface Source<T> {
 
     /**
