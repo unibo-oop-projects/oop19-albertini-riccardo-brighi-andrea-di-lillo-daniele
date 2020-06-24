@@ -1,7 +1,10 @@
 package controller.ballscontroller;
 
+/**
+ * Interface for pause something.
+ *
+ */
 public interface Pause {
-
 
     /**
      * @throws UnsupportedOperationException if the class doesn't support pause
@@ -25,7 +28,6 @@ public interface Pause {
      * end the actions.
      */
     void endGame();
-
 
     /**
      * @return true if it's in pause else false

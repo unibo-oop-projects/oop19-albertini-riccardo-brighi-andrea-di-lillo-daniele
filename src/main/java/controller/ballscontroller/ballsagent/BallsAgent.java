@@ -1,11 +1,16 @@
 package controller.ballscontroller.ballsagent;
 
 import controller.ballscontroller.Pause;
+
 import model.ball.Ball;
 import element.Point2D;
 
 import java.util.Optional;
 
+/**
+ * Interface that control the thread of the movement of the balls.
+ *
+ */
 public interface BallsAgent extends Pause {
 
     /**
