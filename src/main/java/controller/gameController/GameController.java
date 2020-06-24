@@ -1,4 +1,4 @@
-package controller.gamecontroller;
+package controller.gameController;
 
 import javafx.scene.shape.Shape;
 
