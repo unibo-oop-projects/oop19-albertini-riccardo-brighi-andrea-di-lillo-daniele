@@ -29,7 +29,7 @@ public class TestCollisionWith2Blocks {
     }
 
     private void setBall(final int x, final int y, final int radius, final Vector2D dir) {
-        ball = builder.addStartPosition(new Point2DImpl(x, y)).setRadius(radius).build();
+        ball = builder.addStartPosition(new Point2DImpl(x, y)).addRadius(radius).build();
         ball.setDirection(dir);
     }
 

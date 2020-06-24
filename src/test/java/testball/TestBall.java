@@ -25,7 +25,7 @@ public class TestBall {
         final int invalidNUmber = -2;
         assertThrows(IllegalStateException.class, builder::build);
 
-        assertThrows(IllegalArgumentException.class, () -> builder.setRadius(invalidNUmber));
+        assertThrows(IllegalArgumentException.class, () -> builder.addRadius(invalidNUmber));
 
         assertThrows(IllegalArgumentException.class, () -> builder.addDamage(invalidNUmber));
 
