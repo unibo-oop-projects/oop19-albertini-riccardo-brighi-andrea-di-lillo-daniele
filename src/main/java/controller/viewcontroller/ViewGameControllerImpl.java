@@ -1,7 +1,7 @@
 package controller.viewcontroller;
 
-import controller.gameController.GameController;
-import controller.gameController.GameControllerImpl;
+import controller.gamecontroller.GameController;
+import controller.gamecontroller.GameControllerImpl;
 import controller.maincontroller.MainController;
 import controller.maincontroller.MainControllerImpl;
 import controller.mouseactions.MouseMovement;
@@ -84,9 +84,9 @@ public final class ViewGameControllerImpl implements ViewGameController {
     /*Game Controller*/
     private GameController gameController;
 
-    private int playerBestScore = 0;
-    private final double blockPaneWidth = 350;
-    private int easterEgg = 0;
+    private static double blockPaneWidth = 350;
+    private int playerBestScore;
+    private int easterEgg;
     private List<Shape> myBlock = new ArrayList<>();
 
     private static final double BLOCKPANE_HEIGHT = 600;
@@ -100,6 +100,8 @@ public final class ViewGameControllerImpl implements ViewGameController {
 
     public void initialize() throws IOException, ParseException {
 
+        this.playerBestScore = 0;
+        this.easterEgg = 0;
         this.blockPane.setPrefWidth(this.blockPaneWidth);
         this.blockPane.setPrefHeight(BLOCKPANE_HEIGHT);
 
