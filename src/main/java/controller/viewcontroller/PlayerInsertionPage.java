@@ -62,12 +62,11 @@ public final class PlayerInsertionPage implements Initializable {
         }
         if (present == 1) {
             leaderboard.setCurrentPlayer(name);
-            lblControl.setText("Bentornato " + name);
+            lblControl.setText("Welcome  " + name);
         } else {
-            System.out.println("Assente");
             leaderboard.addPlayer(name);
             leaderboard.setCurrentPlayer(name);
-            lblControl.setText("Hai creato il tuo profilo");
+            lblControl.setText("Created new profile");
         }
         lblCurrentPlayer.setText(name);
         leaderboard.update();
@@ -91,7 +90,7 @@ public final class PlayerInsertionPage implements Initializable {
     @FXML
     public void imgPlayOnClick() throws IOException, ParseException {
         if (PlayersCollectionImpl.getCollectionFromDisk().getCurrentPlayer().isEmpty()) {
-            lblControl.setText("Non sei loggato");
+            lblControl.setText("Not logged");
             return;
         }
         final Parent startGameParent = FXMLLoader.load(ClassLoader.getSystemResource("layouts/gamePage.fxml"));

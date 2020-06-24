@@ -155,7 +155,7 @@
                            </ImageView>
                         </right>
                         <left>
-                           <Label style="-fx-font-family: 'SquareFont';" text="TENTA LA FORTUNA" textFill="WHITE" BorderPane.alignment="CENTER">
+                           <Label style="-fx-font-family: 'SquareFont';" text="Try your luck" textFill="WHITE" BorderPane.alignment="CENTER">
                               <font>
                                  <Font size="22.0" />
                               </font>

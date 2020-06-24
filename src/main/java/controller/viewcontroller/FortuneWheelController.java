@@ -59,8 +59,8 @@ public final class FortuneWheelController implements Initializable {
             throw new IllegalStateException();
         }
         if (!listPlayers.getCurrentPlayer().get().hasEnoughMoney(PRICE)) {
-            lblUpState.setText("Prezzo: " + PRICE);
-            lblColor.setText("Non hai abbastanza monete");
+            lblUpState.setText("Price: " + PRICE);
+            lblColor.setText("Not enough money");
             return;
         }
 
@@ -85,7 +85,7 @@ public final class FortuneWheelController implements Initializable {
         final var ev = rotateTransition.onFinishedProperty();
 
         ev.setValue(actionEvent -> {
-            lblColor.setText("Colore: " + name);
+            lblColor.setText("Color: " + name);
             try {
                 if (listPlayers.getCurrentPlayer().isEmpty()) {
                     throw new IllegalStateException();
@@ -115,7 +115,7 @@ public final class FortuneWheelController implements Initializable {
     public void initialize(final URL url, final ResourceBundle resourceBundle) {
         random = new Random();
         this.running = false;
-        lblUpState.setText("Gira la ruota della fortuna");
+        lblUpState.setText("Spin the fortune wheel");
         try {
             listPlayers = PlayersCollectionImpl.getCollectionFromDisk();
         } catch (IOException | ParseException e) {

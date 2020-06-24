@@ -18,7 +18,7 @@
       <center>
          <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
             <children>
-               <Label alignment="CENTER" style="-fx-text-fill: #FFFFFF;" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Inserisci il tuo nome utente">
+               <Label alignment="CENTER" style="-fx-text-fill: #FFFFFF;" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Insert your name">
                   <font>
                      <Font size="20.0" />
                   </font>
@@ -33,12 +33,12 @@
                </TextField>
                <HBox alignment="CENTER" prefHeight="102.0" prefWidth="350.0">
                   <children>
-                     <Button fx:id="btnGetBack" defaultButton="true" mnemonicParsing="false" onMouseClicked="#btnGetBackOnClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="Indietro">
+                     <Button fx:id="btnGetBack" defaultButton="true" mnemonicParsing="false" onMouseClicked="#btnGetBackOnClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="back">
                         <HBox.margin>
                            <Insets right="20.0" />
                         </HBox.margin>
                      </Button>
-                     <Button fx:id="btnSelect" mnemonicParsing="false" onMouseClicked="#btnSelectOnClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="Seleziona">
+                     <Button fx:id="btnSelect" mnemonicParsing="false" onMouseClicked="#btnSelectOnClick" prefHeight="41.0" prefWidth="90.0" style="-fx-font-family: &quot;SquareFont&quot;;" styleClass="button_style" text="select">
                         <HBox.margin>
                            <Insets left="20.0" />
                         </HBox.margin>
@@ -48,7 +48,7 @@
                      <Insets top="40.0" />
                   </VBox.margin>
                </HBox>
-               <Label fx:id="lblControl" styleClass="scrollpane-text" stylesheets="@../css/style.css" text="Controllo" textFill="WHITE" />
+               <Label fx:id="lblControl" styleClass="scrollpane-text" stylesheets="@../css/style.css" textFill="WHITE" />
                <ImageView fx:id="imgPlay" fitHeight="74.0" fitWidth="139.0" onMouseClicked="#imgPlayOnClick" pickOnBounds="true" preserveRatio="true">
                   <image>
                      <Image url="@../images/play-again.png" />

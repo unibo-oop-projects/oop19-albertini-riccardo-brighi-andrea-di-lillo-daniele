@@ -146,7 +146,7 @@ public final class FinalPageController implements Initializable {
             throw new IllegalStateException();
         }
         if (listPlayers.getCurrentPlayer().get().getCurrentMoney() < 1) {
-            lblStateMessage.setText("Hai bisogno di almeno 1 monete");
+            lblStateMessage.setText("You need at least 1 coin");
             return;
         }
 
