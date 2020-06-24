@@ -4,14 +4,18 @@ import element.Elements;
 import element.Point2D;
 import element.Vector2D;
 import utility.Counter;
-import utility.CounterFactoryDouble;
-import utility.CounterFactoryInteger;
+import utility.DoubleCounterFactory;
+import utility.IntegerCounterFactory;
 import utility.LimitCounterFactory;
 import utility.LimitCounterFactoryImpl;
 
 import java.util.Objects;
 import java.util.Optional;
 
+/**
+ * Builder for ball.
+ *
+ */
 public class BallBuilderImpl implements BallBuilder {
 
     private static final double STANDARD_SPEED_INCREMENT = 5;
@@ -30,7 +34,7 @@ public class BallBuilderImpl implements BallBuilder {
     private boolean ballAbleToCollide = true;
 
     /**
-     * @return a ball with the selected params
+     * @return a ball with the selected parameters
      */
     @Override
     public Ball build() {
@@ -49,13 +53,13 @@ public class BallBuilderImpl implements BallBuilder {
         }
         return new Ball() {
 
-            private final Counter<Double> speed = limit.limitCounter(new CounterFactoryDouble().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
-            private final Counter<Integer> step = limit.limitCounterNotifyAndReset(new CounterFactoryInteger().standardCounter(), incrementSpeedStep, (source, argument) -> this.incrementSpeed());
+            private final Counter<Double> speed = limit.limitCounter(new DoubleCounterFactory().counterFromValueWithStep(startSpeed, speedIncrement), speedLimit);
+            private final Counter<Integer> step = limit.limitCounterNotifyAndReset(new IntegerCounterFactory().standardCounter(), incrementSpeedStep, (source, argument) -> this.incrementSpeed());
             private Point2D position = startPosition;
             private Vector2D direction = Elements.VECTOR_NULL;
             private Optional<Point2D> destination = Optional.empty();
             private boolean isAbleToCollide = ballAbleToCollide;
-            private boolean insideAnotherObject = false;
+            private boolean insideAnotherObject;
 
             @Override
             public double getRadius() {

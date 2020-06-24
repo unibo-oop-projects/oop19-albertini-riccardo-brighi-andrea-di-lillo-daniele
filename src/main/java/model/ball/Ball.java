@@ -3,6 +3,10 @@ package model.ball;
 import element.Point2D;
 import element.Vector2D;
 
+/**
+ * Interface that represents ball.
+ *
+ */
 public interface Ball {
 
     /**
