@@ -8,6 +8,11 @@ package model.bonusblock;
 @FunctionalInterface
 public interface Strategy<B extends BonusBlock> {
 
+    /**
+     * The action performed on hit.
+     *
+     * @param bonusBlock the generic that extend bonus passed as parameter.
+     */
     void doHit(B bonusBlock);
 
 }
