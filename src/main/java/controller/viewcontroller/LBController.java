@@ -93,7 +93,7 @@ public final class LBController implements Initializable {
             boxLeft.getChildren().add(label1);
             leaderPane.setLeft(boxLeft);
 
-            final Label label2 = new Label(((Integer) p.getBestScore()).toString());
+            final Label label2 = new Label(String.valueOf(p.getBestScore()));
             label2.getStyleClass().add("scrollpane-text");
             label2.getStyleClass().add(styleClass);
             boxRight.getChildren().add(label2);
