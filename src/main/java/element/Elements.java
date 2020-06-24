@@ -3,6 +3,10 @@ package element;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+/**
+ * Class with static method and constant of element.
+ *
+ */
 public final class Elements {
 
     /**
