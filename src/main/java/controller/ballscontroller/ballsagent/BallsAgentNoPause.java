@@ -8,7 +8,6 @@ import java.util.Optional;
 
 /**
  * A class that create a ballsAgent without pause from one with pause.
- *
  */
 
 public class BallsAgentNoPause implements BallsAgent {
@@ -16,7 +15,6 @@ public class BallsAgentNoPause implements BallsAgent {
     private final BallsAgent ballsAgent;
 
     /**
-     * 
      * @param ballsAgent the BallsAgent with pause.
      */
     public BallsAgentNoPause(final BallsAgent ballsAgent) {
@@ -27,7 +25,7 @@ public class BallsAgentNoPause implements BallsAgent {
      * @throw UnsupportedOperationException always
      */
     @Override
-    public void restart() {
+    public void restart() throws UnsupportedOperationException {
         throw new UnsupportedOperationException();
     }
 
@@ -35,7 +33,7 @@ public class BallsAgentNoPause implements BallsAgent {
      * @throw UnsupportedOperationException always
      */
     @Override
-    public void pause() {
+    public void pause() throws UnsupportedOperationException {
         throw new UnsupportedOperationException();
     }
 
@@ -118,6 +116,7 @@ public class BallsAgentNoPause implements BallsAgent {
     public boolean areBallsStationary() {
         return ballsAgent.areBallsStationary();
     }
+
     /**
      * @return true if the ball are grouped.
      */
