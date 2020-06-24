@@ -2,7 +2,12 @@ package utility;
 
 import java.util.function.BinaryOperator;
 
-public abstract class CounterFactoryAbstract<T extends Number & Comparable<T>> implements CounterFactory<T> {
+/**
+ * Factory for counter with generic.
+ *
+ * @param <T> value of the counter
+ */
+public abstract class AbstractCounterFactory<T extends Number & Comparable<T>> implements CounterFactory<T> {
 
     /**
      * @param startValue the start value of the counter

@@ -3,7 +3,7 @@ package testutility;
 import org.junit.jupiter.api.Test;
 import utility.Counter;
 import utility.CounterFactory;
-import utility.CounterFactoryInteger;
+import utility.IntegerCounterFactory;
 import utility.Observer;
 import utility.RangeFactory;
 import utility.RangeFactoryImpl;
@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestUtility {
 
     private final RangeFactory rangeFactory = new RangeFactoryImpl();
-    private final CounterFactory<Integer> integerCounterFactory = new CounterFactoryInteger();
+    private final CounterFactory<Integer> integerCounterFactory = new IntegerCounterFactory();
 
     @Test
     void testRangeIterator() {
