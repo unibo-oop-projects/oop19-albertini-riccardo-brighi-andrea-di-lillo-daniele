@@ -25,7 +25,6 @@ import java.util.ResourceBundle;
 public final class FortuneWheelController implements Initializable {
 
     private static final int PRICE = 1;
-    private static final int MAX_COLORS = 12;
     private static final int ROTATION_DEGREE = 720;
     private static final int ROTATION_ADJ = 90;
 
@@ -67,7 +66,7 @@ public final class FortuneWheelController implements Initializable {
 
         running = true;
 
-        final int casuale = random.nextInt(13) * MAX_COLORS;
+        final int casuale = random.nextInt(13);
         final BallColor color = BallColor.getColorByIndex(casuale);
         final String name = color.getName();
         final int degree = color.getDegreeValue();
