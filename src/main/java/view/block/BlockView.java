@@ -3,6 +3,9 @@ package view.block;
 import javafx.scene.text.Text;
 import model.block.Block;
 
+/**
+ * Interface used for graphic block
+ */
 public interface BlockView {
 
     /**

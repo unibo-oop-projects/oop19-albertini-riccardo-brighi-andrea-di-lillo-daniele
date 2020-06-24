@@ -3,6 +3,9 @@ package model.block;
 import controller.gamecontroller.GameControllerImpl;
 import controller.viewcontroller.ViewGameControllerImpl;
 
+/**
+ * This class implements BlockView and used for logic block
+ */
 public class BlockImpl implements Block {
 
     private final double blockSize;

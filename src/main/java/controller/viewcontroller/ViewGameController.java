@@ -6,6 +6,9 @@ import javafx.scene.shape.Shape;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Interface for View
+ */
 public interface ViewGameController {
 
     /**

@@ -18,7 +18,9 @@ import java.util.Map;
 import java.util.Random;
 import java.util.ArrayList;
 
-
+/**
+ * The Controller used for static game object
+ */
 public class GameControllerImpl implements GameController {
 
     private MainController mainController;
