@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Players Collection that abstract the leaderboard game and manage the Players
- * registered.
+ * This class is a Players Collection that abstract the leaderboard game and manage the Players
+ * registered, offering a simple way to insert and searching all the players.
  */
 public interface PlayersCollection {
 

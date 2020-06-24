@@ -11,6 +11,11 @@ import java.io.Reader;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * This interface model a Serializator of a X type object. This interface define methods that must be implemented
+ * for the specific object serializator.
+ * @param <X> X is the generic type.
+ */
 public interface Serializator<X> {
 
     /**

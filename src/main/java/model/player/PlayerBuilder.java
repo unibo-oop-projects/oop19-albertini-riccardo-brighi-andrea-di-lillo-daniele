@@ -4,6 +4,9 @@ import utility.BallColor;
 
 import java.util.Set;
 
+/**
+ * This interface model a builder for the player using the Builder Pattern.
+ */
 public interface PlayerBuilder {
 
     /**
