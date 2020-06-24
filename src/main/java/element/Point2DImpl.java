@@ -1,10 +1,19 @@
 package element;
 
+/**
+ * Class that represent the point2D.
+ *
+ */
 public class Point2DImpl implements Point2D {
 
     private final double x;
     private final double y;
 
+    /**
+     * 
+     * @param x x coordinate of the point
+     * @param y y coordinate of the point
+     */
     public Point2DImpl(final double x, final double y) {
         final int precision = 6;
         this.x = Elements.round(x, precision);
