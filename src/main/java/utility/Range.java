@@ -1,5 +1,9 @@
 package utility;
 
+/**
+ * Interface for the range from a iterator.
+ *
+ */
 public interface Range extends Iterable<Integer> {
 
     /**

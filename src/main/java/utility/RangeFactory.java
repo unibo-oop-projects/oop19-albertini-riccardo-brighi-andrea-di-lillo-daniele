@@ -1,5 +1,9 @@
 package utility;
 
+/**
+ * Interface for the factory of the Range.
+ *
+ */
 public interface RangeFactory {
 
     /**

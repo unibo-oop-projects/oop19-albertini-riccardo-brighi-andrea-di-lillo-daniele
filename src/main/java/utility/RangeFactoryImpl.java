@@ -1,32 +1,54 @@
 package utility;
 
-import org.checkerframework.checker.nullness.qual.NonNull;
-
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * Factory to create Range.
+ *
+ */
 public class RangeFactoryImpl implements RangeFactory {
+
+    private static final int STANDARD_START = 0;
+    private static final int STANDARD_STEP = 1;
+
+    /**
+     * Create range with limit.
+     * 
+     * @throws IllegalArgumentException if the parameters don't are compatible.
+     */
     @Override
-    public final Range standardRange(final int limit) throws IllegalArgumentException {
-        final int start = 0;
-        final int step = 1;
-        return this.rangeWithStepFrom(start, limit, step);
+    public final Range standardRange(final int limit) {
+        return this.rangeWithStepFrom(STANDARD_START, limit, STANDARD_STEP);
     }
 
+    /**
+     * Create range with limit and step.
+     * 
+     * @throws IllegalArgumentException if the parameters don't are compatible.
+     */
     @Override
-    public final Range rangeWithStep(final int limit, final int step) throws IllegalArgumentException {
-        final int start = 0;
-        return this.rangeWithStepFrom(start, limit, step);
+    public final Range rangeWithStep(final int limit, final int step) {
+        return this.rangeWithStepFrom(STANDARD_START, limit, step);
     }
 
+    /**
+     * Create range with start and limit.
+     * 
+     * @throws IllegalArgumentException if the parameters don't are compatible.
+     */
     @Override
-    public final Range standardRangeFrom(final int start, final int limit) throws IllegalArgumentException {
-        final int step = 1;
-        return this.rangeWithStepFrom(start, limit, step);
+    public final Range standardRangeFrom(final int start, final int limit) {
+        return this.rangeWithStepFrom(start, limit, STANDARD_STEP);
     }
 
+    /**
+     * Create range with start, limit and step.
+     * 
+     * @throws IllegalArgumentException if the parameters don't are compatible.
+     */
     @Override
-    public final Range rangeWithStepFrom(final int start, final int limit, final int step) throws IllegalArgumentException {
+    public final Range rangeWithStepFrom(final int start, final int limit, final int step) {
         if (step != 0 && (limit - start) / step < 0) {
             throw new IllegalArgumentException();
         }
@@ -46,11 +68,13 @@ public class RangeFactoryImpl implements RangeFactory {
                 return step;
             }
 
-            @NonNull
             @Override
             public Iterator<Integer> iterator() {
                 return new Iterator<>() {
 
+                    /**
+                     * current value of the counter.
+                     */
                     private int current = start;
 
                     @Override
