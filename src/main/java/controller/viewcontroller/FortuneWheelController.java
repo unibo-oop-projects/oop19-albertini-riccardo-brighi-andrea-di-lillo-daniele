@@ -67,7 +67,7 @@ public final class FortuneWheelController implements Initializable {
 
         running = true;
 
-        final int casuale = random.nextInt() * MAX_COLORS;
+        final int casuale = random.nextInt(13) * MAX_COLORS;
         final BallColor color = BallColor.getColorByIndex(casuale);
         final String name = color.getName();
         final int degree = color.getDegreeValue();
