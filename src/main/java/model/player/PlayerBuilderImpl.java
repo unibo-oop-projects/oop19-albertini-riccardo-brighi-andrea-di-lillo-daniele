@@ -4,7 +4,7 @@ import model.items.UnlockedItems;
 import model.items.UnlockedItemsImpl;
 import utility.BallColor;
 import utility.Counter;
-import utility.CounterFactoryInteger;
+import utility.IntegerCounterFactory;
 
 import java.util.Optional;
 import java.util.Set;
@@ -74,7 +74,7 @@ public final class PlayerBuilderImpl implements PlayerBuilder {
 
     @Override
     public PlayerBuilder addDamage(final int damage) {
-        this.damage = Optional.of(new CounterFactoryInteger().standardCounterFromValue(damage));
+        this.damage = Optional.of(new IntegerCounterFactory().standardCounterFromValue(damage));
         return this;
     }
 
@@ -91,7 +91,7 @@ public final class PlayerBuilderImpl implements PlayerBuilder {
             this.unlockedRadius = Optional.of(new UnlockedItemsImpl<>(INITIAL_RADIUS));
         }
         if (damage.isEmpty()) {
-            this.damage = Optional.of(new CounterFactoryInteger().standardCounterFromValue(1));
+            this.damage = Optional.of(new IntegerCounterFactory().standardCounterFromValue(1));
         }
 
         return new Player() {
