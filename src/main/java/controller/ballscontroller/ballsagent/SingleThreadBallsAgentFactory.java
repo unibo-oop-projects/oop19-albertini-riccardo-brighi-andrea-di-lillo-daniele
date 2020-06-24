@@ -1,6 +1,6 @@
 package controller.ballscontroller.ballsagent;
 
-import controller.ballscontroller.MoveThread;
+import controller.ballscontroller.AbstractMoveThread;
 import controller.ballscontroller.time.Time;
 import controller.ballscontroller.time.TimeConverter;
 import model.ball.Ball;
@@ -8,10 +8,10 @@ import model.ball.Ball;
 import java.util.HashSet;
 import java.util.Set;
 
-public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
+public class SingleThreadBallsAgentFactory extends AbstractBallsAgentFactory {
 
 
-    private static class BallsAgentThread extends MoveThread implements BallsAgentMovement {
+    private static class BallsAgentThread extends AbstractMoveThread implements BallsAgentMovement {
 
         private final Set<Ball> balls = new HashSet<>();
 
@@ -44,7 +44,7 @@ public class BallsAgentFactorySingleThread extends BallsAgentFactoryAbstract {
         }
 
         @Override
-        public MoveThread getBallThread(final Ball ball) {
+        public AbstractMoveThread getBallThread(final Ball ball) {
             return this;
         }
 
