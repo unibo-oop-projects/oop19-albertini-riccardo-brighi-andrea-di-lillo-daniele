@@ -5,7 +5,6 @@ import java.util.NoSuchElementException;
 
 /**
  * Factory to create Range.
- *
  */
 public class RangeFactoryImpl implements RangeFactory {
 
@@ -14,7 +13,7 @@ public class RangeFactoryImpl implements RangeFactory {
 
     /**
      * Create range with limit.
-     * 
+     *
      * @throws IllegalArgumentException if the parameters don't are compatible.
      */
     @Override
@@ -24,7 +23,7 @@ public class RangeFactoryImpl implements RangeFactory {
 
     /**
      * Create range with limit and step.
-     * 
+     *
      * @throws IllegalArgumentException if the parameters don't are compatible.
      */
     @Override
@@ -34,7 +33,7 @@ public class RangeFactoryImpl implements RangeFactory {
 
     /**
      * Create range with start and limit.
-     * 
+     *
      * @throws IllegalArgumentException if the parameters don't are compatible.
      */
     @Override
@@ -44,7 +43,7 @@ public class RangeFactoryImpl implements RangeFactory {
 
     /**
      * Create range with start, limit and step.
-     * 
+     *
      * @throws IllegalArgumentException if the parameters don't are compatible.
      */
     @Override
@@ -72,9 +71,6 @@ public class RangeFactoryImpl implements RangeFactory {
             public Iterator<Integer> iterator() {
                 return new Iterator<>() {
 
-                    /**
-                     * current value of the counter.
-                     */
                     private int current = start;
 
                     @Override

@@ -7,26 +7,17 @@ import controller.ballscontroller.time.TimerImpl;
 
 /**
  * An abstract class that is used for the loop and the pause of the thread.
- *
  */
 public abstract class AbstractMoveThread extends AbstractPauseThread {
-    /**
-     * timer of the MoveThread.
-     */
-    private final transient Timer timer;
-    /**
-     * abstract time of interval.
-     */
-    private final transient long timeInterval;
+    private final Timer timer;
+    private final long timeInterval;
 
     /**
-     * 
      * @param calculateTime the real elapsed time
      * @param timeConverter the timeConverted used
      * @param timeInterval  the abstract interval of time
      */
     protected AbstractMoveThread(final Time calculateTime, final TimeConverter timeConverter, final long timeInterval) {
-        super();
         this.timeInterval = timeInterval;
         this.timer = new TimerImpl(calculateTime, timeConverter, timeInterval);
     }
@@ -53,21 +44,17 @@ public abstract class AbstractMoveThread extends AbstractPauseThread {
      * start the thread and the timer.
      */
     @Override
-    public void start() {
-        synchronized (this) {
-            super.start();
-            this.timer.reset();
-        }
+    public synchronized void start() {
+        super.start();
+        this.timer.reset();
     }
 
     /**
      * restart the thread and the timer.
      */
     @Override
-    public void restart() {
-        synchronized (this) {
-            super.restart();
-            this.timer.reset();
-        }
+    public synchronized void restart() {
+        super.restart();
+        this.timer.reset();
     }
 }
