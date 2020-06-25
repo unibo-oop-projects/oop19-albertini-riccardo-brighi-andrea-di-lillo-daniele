@@ -19,6 +19,9 @@ import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
+/**
+ * Controller that show the player info.
+ */
 public final class PlayerView implements Initializable {
 
 
@@ -84,6 +87,9 @@ public final class PlayerView implements Initializable {
 
     }
 
+    /**
+     * Update the value of radius and color of the view ball.
+     */
     @FXML
     private void onChange() {
         if (Objects.nonNull(boxRadius.getValue())) {
@@ -96,12 +102,19 @@ public final class PlayerView implements Initializable {
         }
     }
 
+    /**
+     * Go back to home page.
+     * @throws IOException if there is a error in the loading of the page
+     */
     @FXML
     private void backHome() throws IOException {
         final Pane mainPane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         rootPane.getChildren().setAll(mainPane);
     }
 
+    /**
+     * Change the value in the Player.
+     */
     @FXML
     private void onConfirmClick() {
         final int radius = boxRadius.getValue();
@@ -116,6 +129,9 @@ public final class PlayerView implements Initializable {
         }
     }
 
+    /**
+     * Logout the player.
+     */
     @FXML
     private void onClickLogout() {
         try {
