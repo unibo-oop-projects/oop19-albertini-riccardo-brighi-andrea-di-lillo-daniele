@@ -35,9 +35,9 @@ public final class PlayerView implements Initializable {
     @FXML
     private ChoiceBox<Integer> boxRadius;
     @FXML
-    private Circle circleColor;
+    private Circle circleBall;
     @FXML
-    private Label lblDmg;
+    private Label lblDamage;
 
     private PlayersCollection collection;
     private Player player;
@@ -74,7 +74,7 @@ public final class PlayerView implements Initializable {
         this.updateLabel(lblName, player.getName());
         this.updateLabel(lblTopScore, String.valueOf(player.getBestScore()));
         this.updateLabel(lblCoin, String.valueOf(player.getCurrentMoney()));
-        this.updateLabel(lblDmg, String.valueOf(player.getCurrentBallDamage()));
+        this.updateLabel(lblDamage, String.valueOf(player.getCurrentBallDamage()));
 
         boxColor.getItems().addAll(player.getColors());
         boxColor.getSelectionModel().select(player.getCurrentColor());
@@ -88,11 +88,11 @@ public final class PlayerView implements Initializable {
     private void onChange() {
         if (Objects.nonNull(boxRadius.getValue())) {
             final int radius = boxRadius.getValue() * 4;
-            circleColor.setRadius(radius);
+            circleBall.setRadius(radius);
         }
         if (Objects.nonNull(boxColor.getValue())) {
             final Color color = boxColor.getValue().getColor();
-            circleColor.setFill(color);
+            circleBall.setFill(color);
         }
     }
 
