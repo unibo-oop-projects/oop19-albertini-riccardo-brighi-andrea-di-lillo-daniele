@@ -75,16 +75,18 @@ public interface Serializator<X> {
     default void serialize(String path, X object, String fileName) throws IOException {
         JSONObject jo = convertIntoJSONObject(object);
         FileWriter file = null;
+        boolean wrote = false;
         try {
             file = new FileWriter(path + System.getProperty("file.separator") + fileName);
             file.write(jo.toJSONString());
             file.flush();
             file.close();
+            wrote = true;
         } catch (IOException e) {
             Logger.error("ERROR! Cannot open serialization file");
             throw e;
         } finally {
-            if (file != null) {
+            if (file != null && !wrote) {
                 try {
                     file.flush();
                 } catch (IOException e) {

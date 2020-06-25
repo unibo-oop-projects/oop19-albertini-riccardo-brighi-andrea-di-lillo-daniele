@@ -34,32 +34,7 @@ public final class SecurePlayersSerializator extends SerializatorDecorator {
                 map(i -> new Pair<>(i.getName(), getSecureValue(i)))
                 .toArray(), path + System.getProperty("file.separator") + "secureCodes.json", "Key", "Value");
 
-        final JSONObject obj = this.convertIntoJSONObject(object);
-        FileWriter file = null;
-        try {
-            file = new FileWriter(path + System.getProperty("file.separator") + fileName);
-            file.write(obj.toJSONString());
-            file.flush();
-            file.close();
-        } catch (IOException e) {
-            Logger.error("ERROR! Cannot open serialization file");
-            throw e;
-        } finally {
-            if(file != null) {
-                try {
-                    file.flush();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                try {
-                    file.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-
-
+        this.getSerializator().serialize(path, object, fileName);
     }
 
     @Override
