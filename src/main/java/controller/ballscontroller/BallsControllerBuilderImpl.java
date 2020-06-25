@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class BallsControllerBuilderImpl implements BallsControllerBuilder {
 
-    private static final double ANGLE = 20;
+    private static final double STANDARD_ANGLE = 20;
 
     private Type type;
     private Pause pause;
@@ -38,7 +38,7 @@ public class BallsControllerBuilderImpl implements BallsControllerBuilder {
     private int stepBetweenBalls = 2;
     private BallBuilder ballsBuilder;
     private Point2D startPoint;
-    private double angle = ANGLE;
+    private double angle = STANDARD_ANGLE;
     private TimeConverter timeConverter;
     private Runnable ballsStop;
     private final LaunchControllerFactory launchControllerFactory = new LaunchControllerFactoryImpl();
