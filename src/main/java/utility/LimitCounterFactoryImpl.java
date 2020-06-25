@@ -2,7 +2,6 @@ package utility;
 
 /**
  * Factory for the limitCounter.
- *
  */
 public class LimitCounterFactoryImpl implements LimitCounterFactory {
 
@@ -25,7 +24,7 @@ public class LimitCounterFactoryImpl implements LimitCounterFactory {
      */
     @Override
     public <T extends Number & Comparable<T>> CounterWithEvents<T> limitCounterNotifyAndReset(final Counter<T> counter,
-            final T limit) {
+                                                                                              final T limit) {
         return this.limitCounterNotify(counter, limit, true);
     }
 
@@ -38,7 +37,7 @@ public class LimitCounterFactoryImpl implements LimitCounterFactory {
      */
     @Override
     public <T extends Number & Comparable<T>> CounterWithEvents<T> limitCounterNotifyAndReset(final Counter<T> counter,
-            final T limit, final Observer<T> limitObserver) {
+                                                                                              final T limit, final Observer<T> limitObserver) {
         final CounterWithEvents<T> counterWithEvents = this.limitCounterNotifyAndReset(counter, limit);
         counterWithEvents.addObserver(limitObserver);
         return counterWithEvents;
@@ -46,25 +45,13 @@ public class LimitCounterFactoryImpl implements LimitCounterFactory {
 
     private static final class CounterWithEventsImpl<T extends Number & Comparable<T>> extends SourceImpl<T>
             implements CounterWithEvents<T> {
-        /**
-         * Counter used.
-         */
         private final Counter<T> counter;
-        /**
-         * limit of the counter.
-         */
         private final T limit;
-        /**
-         * the initial comparison value.
-         */
-        private final transient int initialComparison;
-        /**
-         * variable for the reset after the notification.
-         */
+        private final int initialComparison;
         private final boolean reset;
 
         private CounterWithEventsImpl(final Counter<T> counter, final T limit, final int initialComparison,
-                final boolean reset) {
+                                      final boolean reset) {
             this.counter = counter;
             this.limit = limit;
             this.initialComparison = initialComparison;
@@ -106,7 +93,7 @@ public class LimitCounterFactoryImpl implements LimitCounterFactory {
     }
 
     private <T extends Number & Comparable<T>> CounterWithEvents<T> limitCounterNotify(final Counter<T> counter,
-            final T limit, final boolean reset) {
+                                                                                       final T limit, final boolean reset) {
         final int initialComparation = limit.compareTo(counter.getStart());
         if (initialComparation == -limit.compareTo(counter.getValue())
                 || initialComparation != Math.signum(counter.getStep().doubleValue())) {

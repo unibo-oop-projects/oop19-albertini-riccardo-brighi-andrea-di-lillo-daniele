@@ -48,10 +48,10 @@ public interface BonusFactory {
         }
 
         /**
-         * Return the {@link BonusFactory.BonusType} of the specified {@index}.
+         * Return the {@link BonusFactory.BonusType} of the specified at @param.
          *
          * @param index index corresponding to a specific {@link BonusFactory.BonusType}.
-         * @return a {@link BonusFactory.BonusType} based on the {@index}.
+         * @return a {@link BonusFactory.BonusType} based on the @param.
          */
         public static BonusType getBonusByIndex(final int index) {
             switch (index) {

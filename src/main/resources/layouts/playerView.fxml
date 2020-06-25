@@ -62,7 +62,7 @@
             </styleClass>
         </Label>
 
-        <Label fx:id="lblDmg" layoutX="14.0" layoutY="170.0" prefHeight="39.0" prefWidth="229.0" text="Damage:">
+        <Label fx:id="lblDamage" layoutX="14.0" layoutY="170.0" prefHeight="39.0" prefWidth="229.0" text="Damage:">
             <font>
                 <Font size="25.0"/>
             </font>
@@ -74,7 +74,7 @@
         </Label>
 
 
-        <Circle fx:id="circleColor" layoutX="160.0" layoutY="280.0" radius="20.0" stroke="WHITE" strokeType="INSIDE"/>
+        <Circle fx:id="circleBall" layoutX="160.0" layoutY="280.0" radius="20.0" stroke="WHITE" strokeType="INSIDE"/>
 
         <Label layoutX="14.0" layoutY="350.0" prefHeight="39.0" prefWidth="102.0" text="Color:">
             <font>

@@ -10,7 +10,7 @@ import java.util.Set;
  */
 public class SourceImpl<T> implements Source<T> {
 
-    private final transient Set<Observer<? super T>> observers = new HashSet<>();
+    private final Set<Observer<? super T>> observers = new HashSet<>();
 
     @Override
     public final void addObserver(final Observer<? super T> observer) {
