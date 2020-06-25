@@ -3,6 +3,7 @@ package model.serializator;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.tinylog.Logger;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
@@ -41,8 +42,9 @@ public interface Serializator<X> {
      */
     default Optional<X> deserialize(String path, String fileName) throws IOException, ParseException {
         JSONParser parserDes = new JSONParser();
+        Reader reader = null;
         try {
-            Reader reader = new FileReader(path + System.getProperty("file.separator") + fileName);
+            reader = new FileReader(path + System.getProperty("file.separator") + fileName);
             JSONObject jsonObject = (JSONObject) parserDes.parse(reader);
             reader.close();
             return Optional.of(this.deserializeJSONObject(jsonObject));
@@ -51,6 +53,14 @@ public interface Serializator<X> {
                 return Optional.empty();
             }
             throw e;
+        } finally {
+            if(reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
         }
     }
 
@@ -64,9 +74,29 @@ public interface Serializator<X> {
      */
     default void serialize(String path, X object, String fileName) throws IOException {
         JSONObject jo = convertIntoJSONObject(object);
-        FileWriter file = new FileWriter(path + System.getProperty("file.separator") + fileName);
-        file.write(jo.toJSONString());
-        file.close();
+        FileWriter file = null;
+        try {
+            file = new FileWriter(path + System.getProperty("file.separator") + fileName);
+            file.write(jo.toJSONString());
+            file.flush();
+            file.close();
+        } catch (IOException e) {
+            Logger.error("ERROR! Cannot open serialization file");
+            throw e;
+        } finally {
+            if (file != null) {
+                try {
+                    file.flush();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                try {
+                    file.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
 }
